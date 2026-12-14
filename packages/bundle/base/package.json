@@ -83,6 +83,7 @@
     "@turbo-agent/turbo-ptc-runtime-node": "workspace:*",
     "@turbo-agent/turbo-pwsh-sandbox": "workspace:*",
     "@turbo-agent/turbo-repeat-tool-reminder": "workspace:*",
+    "@turbo-agent/turbo-tool-lazy-loader": "workspace:*",
     "@turbo-agent/turbo-sandbox-local": "workspace:*",
     "@turbo-agent/turbo-sandbox-policy": "workspace:*",
     "@turbo-agent/turbo-session-checkpoint-policy": "workspace:*",

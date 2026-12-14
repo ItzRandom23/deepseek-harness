@@ -752,6 +752,7 @@
       "@turbo-agent/turbo-tool-fs-search": ["./packages/fs/tool-fs-search/src"],
       "@turbo-agent/turbo-tool-goal": ["./packages/goal/tool-goal/src"],
       "@turbo-agent/turbo-tool-jobs": ["./packages/jobs/tool-jobs/src"],
+      "@turbo-agent/turbo-tool-lazy-loader": ["./packages/guard/tool-lazy-loader/src"],
       "@turbo-agent/turbo-tool-lsp": ["./packages/lsp/tool-lsp/src"],
       "@turbo-agent/turbo-tool-present": ["./packages/deliverables/tool-present/src"],
       "@turbo-agent/turbo-tool-pwsh-persistent": ["./packages/shell/tool-pwsh-persistent/src"],

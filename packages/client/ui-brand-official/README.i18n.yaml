@@ -3,44 +3,41 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/client/ui-brand-official/README.md
 /:
-  en: a46a90b8cedd5c45
-  zh: 9b4f0d5fd9ffa945
-/deepseek-ai-dsh-client-ui-brand-official:
-  en: 7cee1be833cea807
-  zh: 9953e1b38cb23d34
-/deepseek-ai-dsh-client-ui-brand-official/summary:
-  en: 784b8216e88b0578
-  zh: 70165dea21d9a2ab
-/deepseek-ai-dsh-client-ui-brand-official/table-of-contents:
+  en: 1347eedc906e946e
+  zh: 64c2af8041aa0ce3
+/turbo-agent-turbo-client-ui-brand-official:
+  en: cfc7449d9a0cc0d2
+  zh: 01759c140e843468
+/turbo-agent-turbo-client-ui-brand-official/summary:
+  en: 8e931e8d96d42f0f
+  zh: 03644581eeca9a5e
+/turbo-agent-turbo-client-ui-brand-official/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/deepseek-ai-dsh-client-ui-brand-official/use-this-package:
-  en: 8144a213ca978516
-  zh: 43dfefbd708d87bf
-/deepseek-ai-dsh-client-ui-brand-official/use-this-package/choosing-the-profile:
-  en: 876e7a0e21eaa396
-  zh: 596fcdec565e3eae
-/deepseek-ai-dsh-client-ui-brand-official/use-this-package/home-feedback:
-  en: f79f52c71a3d1491
-  zh: bda67c8b4050316a
-/deepseek-ai-dsh-client-ui-brand-official/use-this-package/replacing-the-brand:
-  en: 3fd4b315b27cfa23
-  zh: 8f76a10d642a5811
-/deepseek-ai-dsh-client-ui-brand-official/understand-the-implementation:
-  en: 9aa4506e321d92e4
-  zh: 42b0d911fbf07248
-/deepseek-ai-dsh-client-ui-brand-official/further-exploration:
-  en: 268cb9edf0c7d2f0
-  zh: 9b75285a61b44008
-/deepseek-ai-dsh-client-ui-brand-official/model-experience:
+/turbo-agent-turbo-client-ui-brand-official/use-this-package:
+  en: 6f4d96fc60fa80d3
+  zh: ea709cb7f5e097b6
+/turbo-agent-turbo-client-ui-brand-official/use-this-package/choosing-the-profile:
+  en: edb0f99e9eb1bdf8
+  zh: 06221e6ef9316b00
+/turbo-agent-turbo-client-ui-brand-official/use-this-package/replacing-the-brand:
+  en: 933a5232292c02b1
+  zh: 8647942a2c7c0ad0
+/turbo-agent-turbo-client-ui-brand-official/understand-the-implementation:
+  en: 4d6bf3538be519cd
+  zh: fa61e994febc106c
+/turbo-agent-turbo-client-ui-brand-official/further-exploration:
+  en: 4e947455b33884b8
+  zh: fa37ca59b85af958
+/turbo-agent-turbo-client-ui-brand-official/model-experience:
   en: 618008c7641070e7
-  zh: 7233febb4d92ccfb
-/deepseek-ai-dsh-client-ui-brand-official/model-experience/kv-cache-effect:
+  zh: 00bc93f6273618df
+/turbo-agent-turbo-client-ui-brand-official/model-experience/kv-cache-effect:
   en: ca75c51c89c2c9b0
   zh: f57cc48a1b5cbfa9
-/deepseek-ai-dsh-client-ui-brand-official/known-limitations-and-deferred-work:
-  en: b8f0ff2ff02bc0be
-  zh: 8f52f9dee0225fad
-/deepseek-ai-dsh-client-ui-brand-official/known-limitations-and-deferred-work/dev-note:
+/turbo-agent-turbo-client-ui-brand-official/known-limitations-and-deferred-work:
+  en: 89e2b4bd095a0265
+  zh: 57f3b6302dfc44df
+/turbo-agent-turbo-client-ui-brand-official/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

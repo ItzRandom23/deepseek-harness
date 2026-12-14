@@ -3219,6 +3219,9 @@ importers:
       '@turbo-agent/turbo-tool-jobs':
         specifier: workspace:*
         version: link:../../jobs/tool-jobs
+      '@turbo-agent/turbo-tool-lazy-loader':
+        specifier: workspace:*
+        version: link:../../guard/tool-lazy-loader
       '@turbo-agent/turbo-tool-present':
         specifier: workspace:*
         version: link:../../deliverables/tool-present
@@ -17532,6 +17535,43 @@ importers:
       '@turbo-agent/turbo-tool-registry-native':
         specifier: workspace:*
         version: link:../../core/tool-registry-native
+      '@turbo-agent/turbo-tool-testkit':
+        specifier: workspace:*
+        version: link:../../test-support/tool-testkit
+      '@turbo-agent/turbo-tools':
+        specifier: workspace:*
+        version: link:../../core/tools
+
+  packages/guard/tool-lazy-loader:
+    dependencies:
+      '@deepseek-ai/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@turbo-agent/turbo-agent':
+        specifier: workspace:*
+        version: link:../../core/agent
+      '@turbo-agent/turbo-agent-loop':
+        specifier: workspace:*
+        version: link:../../core/agent-loop
+      '@turbo-agent/turbo-agent-loop-testkit':
+        specifier: workspace:*
+        version: link:../../test-support/agent-loop-testkit
+      '@turbo-agent/turbo-brand':
+        specifier: workspace:*
+        version: link:../../util/brand
+      '@turbo-agent/turbo-llm':
+        specifier: workspace:*
+        version: link:../../llm/llm
+      '@turbo-agent/turbo-session':
+        specifier: workspace:*
+        version: link:../../core/session
+      '@turbo-agent/turbo-session-projection':
+        specifier: workspace:*
+        version: link:../../session/session-projection
       '@turbo-agent/turbo-tool-testkit':
         specifier: workspace:*
         version: link:../../test-support/tool-testkit

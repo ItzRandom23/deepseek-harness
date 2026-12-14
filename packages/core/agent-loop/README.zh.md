@@ -27,7 +27,7 @@ kind: "package-reference"
 
 在任何应运行 agent 的组合中挂载 `dsh-agent-loop`。它注册 `ctx.agents` 背后的创建工厂；[`dsh-base`](../../bundle/base/README.zh.md) 与 [`dsh-sdk-minimal`](../../bundle/sdk-minimal/README.zh.md) 都将它作为显式配置行挂载。循环还需要 `ctx.sessionData` 提供方；两个 bundle 都为此挂载 `dsh-session-data-persisted`。
 
-`maxParallelToolCalls` 是 volatile 正整数 Config 字段，默认值为 `10`；`1` 表示串行执行。循环在每个批次调用 `execute()` 时传入当前值，其优先级高于根注册表自身的上限。实时修改从下一个批次生效。生成的[配置目录](../../../docs/config-catalog.zh.md#deepseek-aidsh-agent-loop) 列出所有接受的字段。
+`maxParallelToolCalls` 是 volatile 正整数 Config 字段，默认值为 `10`；`1` 表示串行执行。循环在每个批次调用 `execute()` 时传入当前值，其优先级高于根注册表自身的上限。实时修改从下一个批次生效。生成的[配置目录](../../../docs/config-catalog.zh.md#turbo-agentturbo-agent-loop) 列出所有接受的字段。
 
 已移除的 `agents` 配置键会导致配置校验失败；请通过 `ctx.agents` 创建和恢复 Agent。
 

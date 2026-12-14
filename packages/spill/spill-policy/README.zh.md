@@ -44,7 +44,7 @@ kind: "package-reference"
 | `stripAnsi` | `true` | 定价前从文字结果中清除 ANSI 转义序列和回车进度更新；`read` 结果除外 |
 | `collapseDuplicateLines` | `true` | 定价前将连续相同非空行折叠为省略标记 |
 
-生成的[配置目录](../../../docs/config-catalog.zh.md#deepseek-aidsh-spill-policy)是每个受支持字段的穷尽式真源。负数或小数上限会让插件加载失败，而不是破坏每次调用的行为。
+生成的[配置目录](../../../docs/config-catalog.zh.md#turbo-agentturbo-spill-policy)是每个受支持字段的穷尽式真源。负数或小数上限会让插件加载失败，而不是破坏每次调用的行为。
 
 ### 模型看到什么
 

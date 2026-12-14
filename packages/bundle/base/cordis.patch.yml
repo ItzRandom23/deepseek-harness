@@ -491,6 +491,14 @@
         restartCountAfter: [wait_agent, job_output, ask_user_question]
         argumentsPreviewChars: 500
 
+    # Lazy tool loading: deployments list heavyweight tools here to keep their
+    # schemas out of every agent until the model searches for and loads them.
+    # Empty by default, which leaves the plugin inert.
+    - id: tool-lazy-loader
+      name: '@turbo-agent/turbo-tool-lazy-loader'
+      config:
+        defer: []
+
     # The shared base enables the stable model-facing web_search and web_fetch
     # tools. The Web app disables this host row and composes both tools per agent
     # preset; products with a stricter network policy override tool-web. Search

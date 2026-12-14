@@ -109,7 +109,7 @@ A successful `selectModel` response acknowledges the recorded Session selection 
 |---|---:|---|
 | `listWorkSliceMs` | `16` | Positive integral list-work time slice in milliseconds; checks occur between complete rows |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-api-session-controller) is the exhaustive source for accepted fields and their JSDoc.
+The generated [configuration catalog](../../../docs/config-catalog.md#turbo-agentturbo-api-session-controller) is the exhaustive source for accepted fields and their JSDoc.
 
 -----
 

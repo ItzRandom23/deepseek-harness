@@ -85,6 +85,7 @@ import * as StagehandBrowserTools from '@turbo-agent/turbo-experimental-browser-
 import TeamService from '@turbo-agent/turbo-agent-team'
 import * as ToolTeam from '@turbo-agent/turbo-tool-agent-team'
 import * as ToolTodo from '@turbo-agent/turbo-tool-todo'
+import * as ToolLazyLoader from '@turbo-agent/turbo-tool-lazy-loader'
 import type PluginManager from '@turbo-agent/turbo-plugin-manager'
 import * as PluginManagerTools from '@turbo-agent/turbo-plugin-manager/tools'
 import type PluginMarket from '@turbo-agent/turbo-plugin-market'
@@ -771,6 +772,21 @@ const TOOL_PACKAGES: ToolPackage[] = [
     },
     note:
       'todo_write is session-owned state; UIs render the latest todo/write event as a checklist. `allowParallelInProgress` is required with no default, so the catalog states its choice: `true`, whose description invites several `in_progress` items. A deployment choosing `false` receives the same tool with a description asking for exactly one active task.',
+  },
+  {
+    pkg: '@turbo-agent/turbo-tool-lazy-loader',
+    dir: 'tool-lazy-loader',
+    source: 'packages/guard/tool-lazy-loader/src/index.ts',
+    requires: ['ctx.tools', 'ctx.agents', 'a calling Agent'],
+    writes: ['tool/call', 'tool/result'],
+    async mount(ctx) {
+      // A non-empty defer list is what registers the loader tools; the named
+      // probe need not exist for schema harvest.
+      await ctx.plugin(AgentRegistry)
+      await ctx.plugin(ToolLazyLoader, { defer: ['catalog_probe'] })
+    },
+    note:
+      'search_tools and load_tools are present only when the deployment defers at least one tool; the catalog mounts one probe name to record their schemas. Deferred tools themselves are catalogued under their owning packages.',
   },
   {
     pkg: '@turbo-agent/turbo-experimental-tool-worktree',

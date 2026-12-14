@@ -5843,6 +5843,30 @@ export type CompletionDelivery = 'quiet' | 'wakeup'
 ```
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-tool-jobs -->
 
+<!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tool-lazy-loader -->
+<a id="turbo-agentturbo-tool-lazy-loader"></a>
+
+## `@turbo-agent/turbo-tool-lazy-loader`
+
+- `inject`: `agents` · `tools`
+- `source`: [`packages/guard/tool-lazy-loader/src/index.ts:27`](../packages/guard/tool-lazy-loader/src/index.ts)
+
+```ts config-catalog
+/**
+ * Plugin configuration. Misconfiguration fails loud at load: a duplicated or
+ * empty `defer` entry, deferring the loader tools themselves, or a
+ * `catalogDescriptionMaxLength` below 4 throws at plugin load rather than
+ * silently degrading to eager loading.
+ */
+export interface Config {
+  /** Tool names hidden from new agents until loaded on demand. Empty (default) disables the plugin. */
+  defer?: string[]
+  /** Maximum characters of each tool description shown by `search_tools` (default 160). */
+  catalogDescriptionMaxLength?: number
+}
+```
+<!-- END GENERATED config-catalog:@turbo-agent/turbo-tool-lazy-loader -->
+
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tool-lsp -->
 <a id="turbo-agentturbo-tool-lsp"></a>
 

@@ -48,7 +48,7 @@ Mount `@turbo-agent/turbo-im-session-commands` alongside `@turbo-agent/turbo-im`
 | `locale` | `'zh'` | Reply language (`'zh'` or `'en'`) |
 | `retentionMs` | 7 days | Minimum age before recorded command receipts expire |
 
-See the generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-im-session-commands) for the complete schema.
+See the generated [configuration catalog](../../../docs/config-catalog.md#turbo-agentturbo-im-session-commands) for the complete schema.
 
 ### Commands
 

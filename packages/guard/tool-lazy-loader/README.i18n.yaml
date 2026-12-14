@@ -1,0 +1,79 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/guard/tool-lazy-loader/README.md
+/:
+  en: 80cf560f50ab30f4
+  zh: 730cab001962b278
+/turbo-agent-turbo-tool-lazy-loader:
+  en: eef777d8cd240309
+  zh: 14aab8c6621da421
+/turbo-agent-turbo-tool-lazy-loader/summary:
+  en: 3557c82448f01b55
+  zh: 14476fc6e63529d3
+/turbo-agent-turbo-tool-lazy-loader/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: c72b311df185caf1
+/turbo-agent-turbo-tool-lazy-loader/use-this-package:
+  en: 68164c62eed761f5
+  zh: 89e101bbf1eb251b
+/turbo-agent-turbo-tool-lazy-loader/use-this-package/when-to-choose-it:
+  en: 257e6f65530bf6e2
+  zh: 5c9f754284618d03
+/turbo-agent-turbo-tool-lazy-loader/use-this-package/configure-the-deferred-tools:
+  en: ee64b2bc3a4f3969
+  zh: 17c88eae7a297e79
+/turbo-agent-turbo-tool-lazy-loader/use-this-package/what-you-get:
+  en: 0cc44b6b4322203c
+  zh: da6f3dd1dabfac63
+/turbo-agent-turbo-tool-lazy-loader/understand-the-implementation:
+  en: 42b15ac6321706aa
+  zh: 4ed0861911abaf5d
+/turbo-agent-turbo-tool-lazy-loader/understand-the-implementation/design-concept:
+  en: 729c2b5410e4da88
+  zh: d16e76c994f6df03
+/turbo-agent-turbo-tool-lazy-loader/understand-the-implementation/source-map:
+  en: 08f5076f910fa135
+  zh: 28ef89a532a4c07b
+/turbo-agent-turbo-tool-lazy-loader/further-exploration:
+  en: e3158bfb10ed64f0
+  zh: b45c8be30ee94179
+/turbo-agent-turbo-tool-lazy-loader/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/turbo-agent-turbo-tool-lazy-loader/model-experience/deferred-tool-search:
+  en: 4e564cb6aab8e2df
+  zh: 2f27ac10742f2add
+/turbo-agent-turbo-tool-lazy-loader/model-experience/deferred-tool-search/what-the-model-sees:
+  en: c5cb30ed3d1958d5
+  zh: 8b5fc824edec8764
+/turbo-agent-turbo-tool-lazy-loader/model-experience/deferred-tool-search/what-the-model-sees/search-result:
+  en: 76e6c14bfdd0fe82
+  zh: ed671dfc16d8bd47
+/turbo-agent-turbo-tool-lazy-loader/model-experience/deferred-tool-search/token-effect:
+  en: f319ea23f2113768
+  zh: c36bfe03510f86f0
+/turbo-agent-turbo-tool-lazy-loader/model-experience/deferred-tool-search/kv-cache-effect:
+  en: 94161244e606e918
+  zh: 772a3e227a016cdd
+/turbo-agent-turbo-tool-lazy-loader/model-experience/deferred-tool-loading:
+  en: 37df8fceba1d4e16
+  zh: ac2b97f182e50bf5
+/turbo-agent-turbo-tool-lazy-loader/model-experience/deferred-tool-loading/what-the-model-sees:
+  en: d8bf9a07c4bd6281
+  zh: f142421edf94f69c
+/turbo-agent-turbo-tool-lazy-loader/model-experience/deferred-tool-loading/what-the-model-sees/load-confirmation:
+  en: c9914ca5b8b18eb9
+  zh: 5e02db251679fd89
+/turbo-agent-turbo-tool-lazy-loader/model-experience/deferred-tool-loading/token-effect:
+  en: fea8ad11c0409ef7
+  zh: fa9f9175808259c2
+/turbo-agent-turbo-tool-lazy-loader/model-experience/deferred-tool-loading/kv-cache-effect:
+  en: 1268472eb9597175
+  zh: 700dfd60ea2f71f3
+/turbo-agent-turbo-tool-lazy-loader/known-limitations-and-deferred-work:
+  en: 9cb44863a71745ca
+  zh: 0195e6fa8359d220
+/turbo-agent-turbo-tool-lazy-loader/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 8b28a893c997cffb
