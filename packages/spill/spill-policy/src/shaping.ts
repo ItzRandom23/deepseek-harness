@@ -10,8 +10,14 @@ import type { ContentBlock } from '@turbo-agent/turbo-llm'
 export interface ShapingOptions {
   /** Remove ANSI escape sequences and carriage-return progress updates. */
   readonly stripAnsi: boolean
-  /** Collapse runs of identical consecutive non-empty lines behind a marker. */
+  /** Collapse runs of identical consecutive short non-empty lines behind a marker. */
   readonly collapseDuplicateLines: boolean
+  /**
+   * Maximum line length (UTF-16 code units) eligible for collapsing.
+   * Longer repeated lines are payload, not progress spam, and stay intact
+   * for the retention budget to spill instead.
+   */
+  readonly collapseDuplicateLineMaxLength: number
 }
 
 /** CSI, OSC, and single-character escape sequences. */
@@ -34,12 +40,13 @@ function stripAnsiAndProgress(text: string): string {
 }
 
 /**
- * Collapse runs of identical consecutive non-empty lines, replacing the
- * extra copies with one omission marker line.
+ * Collapse runs of identical consecutive short non-empty lines, replacing
+ * the extra copies with one omission marker line.
  * @param text - progress-stripped tool-result text.
+ * @param maxLineLength - longest line length eligible for collapsing.
  * @returns the collapsed text.
  */
-function collapseDuplicateLines(text: string): string {
+function collapseDuplicateLines(text: string, maxLineLength: number): string {
   const lines = text.split('\n')
   const collapsed: string[] = []
   let previous: string | undefined
@@ -49,7 +56,7 @@ function collapseDuplicateLines(text: string): string {
     repeated = 0
   }
   for (const line of lines) {
-    if (line !== '' && line === previous) {
+    if (line !== '' && line.length <= maxLineLength && line === previous) {
       repeated += 1
       continue
     }
@@ -75,7 +82,7 @@ export function shapeContent(content: readonly ContentBlock[], options: ShapingO
     if (block.type !== 'text') return block
     let text = block.text
     if (options.stripAnsi) text = stripAnsiAndProgress(text)
-    if (options.collapseDuplicateLines) text = collapseDuplicateLines(text)
+    if (options.collapseDuplicateLines) text = collapseDuplicateLines(text, options.collapseDuplicateLineMaxLength)
     return text === block.text ? block : { ...block, text }
   })
   return shaped.some((block, index) => block !== content[index]) ? shaped : content

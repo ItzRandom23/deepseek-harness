@@ -57,6 +57,10 @@ Start with the [development guide](docs/development.md) and [architecture docume
 
 For agents, follow [AGENTS.md](AGENTS.md).
 
+## Token optimizations
+
+Turbo Agent ships the token-saving features described in [docs/turbo/optimizations.md](docs/turbo/optimizations.md) — prompt-cache stability, tool-output shaping, compaction-time dedupe, lazy tool loading, and model routing — with measured keyless baselines in [docs/turbo/baseline.md](docs/turbo/baseline.md). Per-turn token accounting (system prompt, tool schemas, history, tool results, cached vs uncached input) is built in via the token meter and shown in the Web UI context meter.
+
 ## Based on
 
 Turbo Agent is based on DeepSeek Harness (MIT), originally developed by DeepSeek AI. See [LICENSE](LICENSE) for the original copyright notice, which is retained unchanged.

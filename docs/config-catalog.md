@@ -4845,8 +4845,10 @@ export interface Config {
   maxInlineTokens?: number
   /** Strip ANSI escape sequences and carriage-return progress updates from text results. Defaults to true. */
   stripAnsi?: boolean
-  /** Collapse runs of identical consecutive non-empty lines behind an omission marker. Defaults to true. */
+  /** Collapse runs of identical consecutive short non-empty lines behind an omission marker. Defaults to true. */
   collapseDuplicateLines?: boolean
+  /** Longest line length eligible for duplicate collapsing; longer repeated lines stay intact for retention. Defaults to 60. */
+  collapseDuplicateLineMaxLength?: number
 }
 ```
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-spill-policy -->

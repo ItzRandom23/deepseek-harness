@@ -164,7 +164,8 @@ export function apply(ctx: Context, config: Config): void {
       },
       render: (_args, value) => [{ type: 'text', text: value.text }],
     },
-    execute(args, exec) {
+    // oxlint-disable-next-line typescript/require-await -- the tool contract is promise-returning; the lookup is synchronous
+    async execute(args, exec) {
       if (exec.agent === undefined) throw new Error('search_tools requires an agent context')
       const state = stateFor(exec.agent)
       const query = args.query.toLowerCase()
@@ -195,7 +196,8 @@ export function apply(ctx: Context, config: Config): void {
       },
       render: (_args, value) => [{ type: 'text', text: value.text }],
     },
-    execute(args, exec) {
+    // oxlint-disable-next-line typescript/require-await -- the tool contract is promise-returning; the update is synchronous
+    async execute(args, exec) {
       if (exec.agent === undefined) throw new Error('load_tools requires an agent context')
       const state = stateFor(exec.agent)
       const registered = new Set(registeredDeferred().map(tool => tool.name))

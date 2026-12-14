@@ -175,6 +175,18 @@ describe('output shaping', () => {
     expect(textOf(result.content)).toContain('[... 2 identical lines omitted]')
   })
 
+  it('leaves long repeated lines intact for retention instead of collapsing them', async () => {
+    const { ctx } = await setup({ maxInlineTokens: 100_000 })
+    const long = `${'L'.repeat(100)}\n`.repeat(3)
+    ctx.tools.register(textTool('noisy', long))
+    const result = await executeToolFixture(ctx, exec('noisy'))
+    expect(textOf(result.content)).toBe(long)
+  })
+
+  it('rejects an invalid collapseDuplicateLineMaxLength', async () => {
+    await expect(setup({ maxInlineTokens: 100, collapseDuplicateLineMaxLength: 0 })).rejects.toThrow(/positive integer/)
+  })
+
   it('never shapes read results', async () => {
     const { ctx } = await setup({ maxInlineTokens: 100_000 })
     ctx.tools.register(textTool('read', noisy))

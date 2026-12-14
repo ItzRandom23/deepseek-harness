@@ -137,6 +137,7 @@ Loaded: <tool_name>. Available from the next step.
 
 工具列表在下一步发生变化：支持历史内工具追加的路由会追加一条 tool-addition 并保留缓存前缀；其他路由会重新声明完整列表。因此加载以一次声明变更换取每请求的 schema 节省。
 
+<a id="known-limitations-and-deferred-work"></a>
 ## 已知限制与待办
 
 这些限制界定了加载器不适用的场景。它们是当前的包约束，不是任务清单。

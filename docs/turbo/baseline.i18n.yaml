@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for baseline.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/turbo/baseline.md
+/turbo-agent-token-baseline:
+  en: 0199912a96f0371e
+  zh: 1d2fbed5ab7a1fec
+/turbo-agent-token-baseline/corpus:
+  en: cebcd52ae138587c
+  zh: 16b285bea9037288
+/turbo-agent-token-baseline/provider-reported-usage-all-folded-sessions:
+  en: 21d459c3cbfb2bfd
+  zh: 53c2e66fd3a0ed2a
+/turbo-agent-token-baseline/heuristic-composition-of-the-raw-logs-token-meter-fixed-estimate:
+  en: 395766951f1f5a6f
+  zh: c920f360c8f2fb8a
+/turbo-agent-token-baseline/largest-sessions:
+  en: 3c7ff452ebf4a3ea
+  zh: 75cded79664cf0d0
+/turbo-agent-token-baseline/caveats:
+  en: e2b69e18ee753957
+  zh: 37c3e4de24e86c43

@@ -30,8 +30,10 @@ export interface Config {
   maxInlineTokens?: number
   /** Strip ANSI escape sequences and carriage-return progress updates from text results. Defaults to true. */
   stripAnsi?: boolean
-  /** Collapse runs of identical consecutive non-empty lines behind an omission marker. Defaults to true. */
+  /** Collapse runs of identical consecutive short non-empty lines behind an omission marker. Defaults to true. */
   collapseDuplicateLines?: boolean
+  /** Longest line length eligible for duplicate collapsing; longer repeated lines stay intact for retention. Defaults to 60. */
+  collapseDuplicateLineMaxLength?: number
 }
 
 /** Cordis plugin identity. */
@@ -42,6 +44,7 @@ export const Config: z<Config> = z.object({
   maxInlineTokens: z.number(),
   stripAnsi: z.boolean().default(true),
   collapseDuplicateLines: z.boolean().default(true),
+  collapseDuplicateLineMaxLength: z.number().default(60),
 })
 
 /** Narrow the model's ordered content without rewriting unsupported blocks. */
@@ -63,9 +66,14 @@ export function apply(ctx: Context, config: Config): void {
     throw new Error(`spill-policy: maxInlineTokens must be a non-negative integer (got ${cap})`)
   }
   const maxTokens = cap
+  const collapseDuplicateLineMaxLength = config.collapseDuplicateLineMaxLength ?? 60
+  if (!Number.isSafeInteger(collapseDuplicateLineMaxLength) || collapseDuplicateLineMaxLength < 1) {
+    throw new Error(`spill-policy: collapseDuplicateLineMaxLength must be a positive integer (got ${collapseDuplicateLineMaxLength})`)
+  }
   const shaping: ShapingOptions = {
     stripAnsi: config.stripAnsi ?? true,
     collapseDuplicateLines: config.collapseDuplicateLines ?? true,
+    collapseDuplicateLineMaxLength,
   }
 
   /** Price actual request images and their accompanying descriptor text. */

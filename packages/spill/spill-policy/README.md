@@ -42,7 +42,8 @@ Load a spill backend and set `maxInlineTokens` in estimated tokens:
 |---|---|---|
 | `maxInlineTokens` | omitted | Estimated token cap for retained text, images, image descriptions, and notices; omission disables retention and shaping |
 | `stripAnsi` | `true` | Strip ANSI escape sequences and carriage-return progress updates from text results before pricing; `read` results are exempt |
-| `collapseDuplicateLines` | `true` | Collapse runs of identical consecutive non-empty lines behind an omission marker before pricing |
+| `collapseDuplicateLines` | `true` | Collapse runs of identical consecutive short non-empty lines behind an omission marker before pricing |
+| `collapseDuplicateLineMaxLength` | `60` | Longest line length eligible for collapsing; longer repeated lines stay intact for retention to spill |
 
 The generated [configuration catalog](../../../docs/config-catalog.md#turbo-agentturbo-spill-policy) is the exhaustive source for every accepted field. A negative or fractional cap fails plugin load rather than corrupting per-call behavior.
 

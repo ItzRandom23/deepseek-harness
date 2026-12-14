@@ -42,7 +42,8 @@ kind: "package-reference"
 |---|---|---|
 | `maxInlineTokens` | 省略 | 保留的文字、图片、图片说明和提示的估算 token 上限；省略时禁用保留与整形 |
 | `stripAnsi` | `true` | 定价前从文字结果中清除 ANSI 转义序列和回车进度更新；`read` 结果除外 |
-| `collapseDuplicateLines` | `true` | 定价前将连续相同非空行折叠为省略标记 |
+| `collapseDuplicateLines` | `true` | 定价前将连续相同短非空行折叠为省略标记 |
+| `collapseDuplicateLineMaxLength` | `60` | 可折叠的最长行长度；更长的重复行保持原样，交由保留策略 spill |
 
 生成的[配置目录](../../../docs/config-catalog.zh.md#turbo-agentturbo-spill-policy)是每个受支持字段的穷尽式真源。负数或小数上限会让插件加载失败，而不是破坏每次调用的行为。
 
