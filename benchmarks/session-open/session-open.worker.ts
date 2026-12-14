@@ -1,20 +1,20 @@
 /** Isolated worker for cold Session phase, first-history, and Agent-resume benchmarks. */
 
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@turbo-agent/turbo-brand'
 import { performance } from 'node:perf_hooks'
 import { scheduler } from 'node:timers/promises'
 import { Context } from '@deepseek-ai/cordis'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { agentPresetProjectionDefinition } from '@deepseek-ai/dsh-agent-preset-registry'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionStore, { Session, SessionPreparation } from '@deepseek-ai/dsh-session-store'
-import AgentRegistry, { type AgentHandle } from '@deepseek-ai/dsh-agent'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SessionQueryEngine from '@deepseek-ai/dsh-session-query'
-import type { SessionData } from '@deepseek-ai/dsh-session-data'
+import AgentLoop from '@turbo-agent/turbo-agent-loop'
+import { mountAgentLoopTestDependencies } from '@turbo-agent/turbo-agent-loop-testkit'
+import { agentPresetProjectionDefinition } from '@turbo-agent/turbo-agent-preset-registry'
+import type { SessionId } from '@turbo-agent/turbo-session'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import SessionStore, { Session, SessionPreparation } from '@turbo-agent/turbo-session-store'
+import AgentRegistry, { type AgentHandle } from '@turbo-agent/turbo-agent'
+import * as JsonlSessionPersistence from '@turbo-agent/turbo-session-persistence-jsonl'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import SessionQueryEngine from '@turbo-agent/turbo-session-query'
+import type { SessionData } from '@turbo-agent/turbo-session-data'
 import type {
   SessionEventSearchPage,
   SessionEventSearchRequest,
@@ -22,11 +22,11 @@ import type {
   SessionSearchHit,
   SessionSearchPage,
   SessionSearchRequest,
-} from '@deepseek-ai/dsh-session-query'
-import * as SessionStatsPlugin from '@deepseek-ai/dsh-session-stats'
-import SessionTitleService from '@deepseek-ai/dsh-session-title'
-import * as SessionTurnOutlinePlugin from '@deepseek-ai/dsh-session-turn-outline'
-import TokenMeter from '@deepseek-ai/dsh-token-meter'
+} from '@turbo-agent/turbo-session-query'
+import * as SessionStatsPlugin from '@turbo-agent/turbo-session-stats'
+import SessionTitleService from '@turbo-agent/turbo-session-title'
+import * as SessionTurnOutlinePlugin from '@turbo-agent/turbo-session-turn-outline'
+import TokenMeter from '@turbo-agent/turbo-token-meter'
 // These Host-only adapters have no public Node export and are compiled into the benchmark worker.
 import { HistoryController } from '../../packages/api/session-controller/src/history/controller.ts'
 import { WebController } from '../../packages/api/session-controller/src/web/controller.ts'
@@ -277,7 +277,7 @@ class SessionBenchmarkHost {
 }
 
 assertBuiltBenchmarkRuntime(import.meta.url, {
-  '@deepseek-ai/dsh-session-persistence-jsonl': import.meta.resolve('@deepseek-ai/dsh-session-persistence-jsonl'),
+  '@turbo-agent/turbo-session-persistence-jsonl': import.meta.resolve('@turbo-agent/turbo-session-persistence-jsonl'),
 })
 
 const [root, scenarioValue] = process.argv.slice(2)

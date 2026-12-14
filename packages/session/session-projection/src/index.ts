@@ -14,19 +14,19 @@
  * carry the complete post-change state, never a bare delta — it keeps every
  * unit's transition trivially cheap and every served value self-describing.
  *
- * @module @deepseek-ai/dsh-session-projection
+ * @module @turbo-agent/turbo-session-projection
  */
 
 import { Context, FiberState, Service } from '@deepseek-ai/cordis'
 import type { ZodType } from 'zod'
-import { SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
+import { SessionLogOffset, SessionSeq } from '@turbo-agent/turbo-session'
 import type {
   Session,
   SessionEvent,
   SessionHeader,
   SessionSeqCursor,
-} from '@deepseek-ai/dsh-session'
-import type { ReadonlySessionData, SessionStateRegistrationResult } from '@deepseek-ai/dsh-session-data'
+} from '@turbo-agent/turbo-session'
+import type { ReadonlySessionData, SessionStateRegistrationResult } from '@turbo-agent/turbo-session-data'
 
 declare module '@deepseek-ai/cordis' {
   interface Context {

@@ -27,24 +27,24 @@
  * chevron, and each row whose value that selection carries shows one in place
  * of its check mark.
  */
-import { MenuGroup, MenuSurface, observeStickyMenuGroups } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { MenuGroup, MenuSurface, observeStickyMenuGroups } from '@turbo-agent/turbo-client-ui-primitives/client'
 import {
   useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore,
   type ChangeEvent, type CSSProperties, type KeyboardEvent, type FocusEvent,
 } from 'react'
 import clsx from 'clsx'
-import type { ModelSelection } from '@deepseek-ai/dsh-api-remotes/client'
-import type { ModelReasoningEffort } from '@deepseek-ai/dsh-api-settings-controller/types'
+import type { ModelSelection } from '@turbo-agent/turbo-api-remotes/client'
+import type { ModelReasoningEffort } from '@turbo-agent/turbo-api-settings-controller/types'
 import {
   IconCheckOutlineRegular, IconChevronDownOutlineRegular, IconChevronRightOutlineRegular, IconCloseFillRegular,
   IconDataOutlineRegular, IconWarningOutlineRegular, Input, StateDot, Tag, Toast,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale, PropsRenderSlots, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+} from '@turbo-agent/turbo-client-ui-primitives/client'
+import type { PropsLocale, PropsRenderSlots, PropsRuntime } from '@turbo-agent/turbo-client-ui-slots/client'
 // Type-only: the `useMobile` standard prop merge.
-import type {} from '@deepseek-ai/dsh-client-ui-responsive/client'
+import type {} from '@turbo-agent/turbo-client-ui-responsive/client'
 import type { ModelLabelOwner, ModelMenuControls, ModelMenuPaneRef, ModelSelectInjected } from './slots.ts'
 import css from './ModelSelect.module.css'
-import { TextSearchIndex } from '@deepseek-ai/dsh-util-text-search'
+import { TextSearchIndex } from '@turbo-agent/turbo-util-text-search'
 import { orderModelProviders } from './provider-order.ts'
 
 /** Which pane the dropdown shows: the root menu, one drilled-in list, or a plugin-owned detail pane. */

@@ -3,11 +3,11 @@ import { mkdtemp, realpath, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
-import FsLocal from '@deepseek-ai/dsh-fs-local'
-import { PtcRuntime, type PtcRunRequest, type PtcRunResult, type PtcRunSpec } from '@deepseek-ai/dsh-ptc-runtime'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { type SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
-import { renderContextSnapshot, renderPrompt } from '@deepseek-ai/dsh-system-prompt'
+import FsLocal from '@turbo-agent/turbo-fs-local'
+import { PtcRuntime, type PtcRunRequest, type PtcRunResult, type PtcRunSpec } from '@turbo-agent/turbo-ptc-runtime'
+import { createUserMessage } from '@turbo-agent/turbo-llm'
+import { type SessionId, SessionSeq } from '@turbo-agent/turbo-session'
+import { renderContextSnapshot, renderPrompt } from '@turbo-agent/turbo-system-prompt'
 import {
   checkpointRowsOf,
   createInboxStub,
@@ -16,7 +16,7 @@ import {
   unsupportedInbox,
   unsupportedModel,
 } from '../src/index.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@turbo-agent/turbo-brand'
 
 function message(text: string) {
   return createUserMessage({ content: [{ type: 'text', text }], source: { kind: 'user' } })

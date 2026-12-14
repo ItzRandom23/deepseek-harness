@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-acp-app",
+  "name": "@turbo-agent/turbo-acp-app",
   "description": "The dsh ACP profile bundle: automation-only JSON-RPC stdio and process lifecycle over dsh-base",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ItzRandom23/deepseek-harness.git",
     "directory": "packages/bundle/acp-app"
   },
   "type": "module",
@@ -39,8 +39,8 @@
     }
   },
   "dependencies": {
-    "@deepseek-ai/dsh-acp": "workspace:*",
-    "@deepseek-ai/dsh-cmdline": "workspace:*",
+    "@turbo-agent/turbo-acp": "workspace:*",
+    "@turbo-agent/turbo-cmdline": "workspace:*",
     "commander": "^15.0.0"
   },
   "peerDependencies": {

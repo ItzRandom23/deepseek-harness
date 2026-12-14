@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-agent-loop-testkit",
+  "name": "@turbo-agent/turbo-agent-loop-testkit",
   "description": "Prerequisite mounting, production AgentLoop drivers, and Inbox stubs for tests",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ItzRandom23/deepseek-harness.git",
     "directory": "packages/test-support/agent-loop-testkit"
   },
   "type": "module",
@@ -30,42 +30,42 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-data": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
+    "@turbo-agent/turbo-agent": "workspace:*",
+    "@turbo-agent/turbo-agent-loop": "workspace:*",
+    "@turbo-agent/turbo-llm": "workspace:*",
+    "@turbo-agent/turbo-session": "workspace:*",
+    "@turbo-agent/turbo-session-data": "workspace:*",
+    "@turbo-agent/turbo-session-persistence": "workspace:*",
+    "@turbo-agent/turbo-session-store": "workspace:*",
+    "@turbo-agent/turbo-session-projection": "workspace:*",
+    "@turbo-agent/turbo-system-prompt": "workspace:*",
+    "@turbo-agent/turbo-tools": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-working-directory": "workspace:*",
-    "@deepseek-ai/dsh-working-directory-context": "workspace:*",
-    "@deepseek-ai/dsh-fs-local": "workspace:*"
+    "@turbo-agent/turbo-working-directory": "workspace:*",
+    "@turbo-agent/turbo-working-directory-context": "workspace:*",
+    "@turbo-agent/turbo-fs-local": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-session-data-persisted": "workspace:*",
-    "@deepseek-ai/dsh-tool-registry-native": "workspace:*",
-    "@deepseek-ai/dsh-tool-registry-ptc": "workspace:*"
+    "@turbo-agent/turbo-session-data-persisted": "workspace:*",
+    "@turbo-agent/turbo-tool-registry-native": "workspace:*",
+    "@turbo-agent/turbo-tool-registry-ptc": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-ptc-runtime": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-data": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
+    "@turbo-agent/turbo-brand": "workspace:*",
+    "@turbo-agent/turbo-agent": "workspace:*",
+    "@turbo-agent/turbo-agent-loop": "workspace:*",
+    "@turbo-agent/turbo-llm": "workspace:*",
+    "@turbo-agent/turbo-ptc-runtime": "workspace:*",
+    "@turbo-agent/turbo-session": "workspace:*",
+    "@turbo-agent/turbo-session-data": "workspace:*",
+    "@turbo-agent/turbo-session-persistence": "workspace:*",
+    "@turbo-agent/turbo-session-store": "workspace:*",
+    "@turbo-agent/turbo-session-projection": "workspace:*",
+    "@turbo-agent/turbo-system-prompt": "workspace:*",
+    "@turbo-agent/turbo-tools": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-working-directory": "workspace:*",
-    "@deepseek-ai/dsh-working-directory-context": "workspace:*",
-    "@deepseek-ai/dsh-fs-local": "workspace:*"
+    "@turbo-agent/turbo-working-directory": "workspace:*",
+    "@turbo-agent/turbo-working-directory-context": "workspace:*",
+    "@turbo-agent/turbo-fs-local": "workspace:*"
   }
 }

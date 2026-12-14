@@ -2,10 +2,10 @@
 /** Icon sprite: default symbols, theme replacements, replacement validation, and disposal. */
 import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { stubConfigForm } from '@deepseek-ai/dsh-client-test-runtime'
-import { ICON_SYMBOLS } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { ThemeSettings } from '@deepseek-ai/dsh-client-ui-theme/client'
-import { ThemeRuntime } from '@deepseek-ai/dsh-client-ui-theme/client'
+import { stubConfigForm } from '@turbo-agent/turbo-client-test-runtime'
+import { ICON_SYMBOLS } from '@turbo-agent/turbo-client-ui-primitives/client'
+import type { ThemeSettings } from '@turbo-agent/turbo-client-ui-theme/client'
+import { ThemeRuntime } from '@turbo-agent/turbo-client-ui-theme/client'
 import { installIconSprite } from '../src/client/icon-sprite.ts'
 
 const SEARCH = 'dsw-icon-search-outline-regular'

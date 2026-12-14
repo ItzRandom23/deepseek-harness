@@ -1,6 +1,6 @@
 /**
  * The `SessionStore` interface: the type of `ctx.sessions`.
- * @module @deepseek-ai/dsh-session/store
+ * @module @turbo-agent/turbo-session/store
  */
 
 import type { Session } from './session.ts'

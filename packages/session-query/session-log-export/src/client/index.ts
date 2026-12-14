@@ -1,15 +1,15 @@
 /** Browser plugin owning ZIP download and Markdown copy state, plus feedback controls. */
 
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-commands/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-message-feedback/client'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type {} from '@deepseek-ai/dsh-client-ui-context-menu/client'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import { IconCopyOutlineRegular, IconDownloadOutlineRegular, IconPaperPlaneOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
+import type {} from '@turbo-agent/turbo-client-locale/client'
+import type {} from '@turbo-agent/turbo-client-ui-commands/client'
+import type {} from '@turbo-agent/turbo-client-ui-renderer/client'
+import type {} from '@turbo-agent/turbo-client-ui-message-feedback/client'
+import { createSnapshotStore } from '@turbo-agent/turbo-client-store'
+import type {} from '@turbo-agent/turbo-client-ui-context-menu/client'
+import type {} from '@turbo-agent/turbo-client-ui-conversation/client'
+import { IconCopyOutlineRegular, IconDownloadOutlineRegular, IconPaperPlaneOutlineRegular } from '@turbo-agent/turbo-client-ui-primitives/client'
 import { SessionLogDownloadController } from './controller.ts'
 import { SessionMarkdownCopyController } from './copy-controller.ts'
 import { SessionMarkdownCopyToast, type SessionMarkdownCopyToastInjected } from './CopyToast.tsx'
@@ -22,7 +22,7 @@ declare module '@deepseek-ai/cordis' {
   }
 }
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@turbo-agent/turbo-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     'session-log-download': SessionLogDownloadKey
   }

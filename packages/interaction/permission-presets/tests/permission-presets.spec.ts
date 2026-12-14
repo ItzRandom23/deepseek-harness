@@ -2,20 +2,20 @@ import { afterEach, beforeEach, describe, expect, it, onTestFinished } from 'vit
 import {
   checkpointRowsOf, createDetachedSession, createUnpublishedSession, MemorySessionDataService,
   mountAgentLoopTestDependencies, mountAgentLoopTestHarness,
-} from '@deepseek-ai/dsh-agent-loop-testkit'
+} from '@turbo-agent/turbo-agent-loop-testkit'
 import { Context } from '@deepseek-ai/cordis'
 import {
   SessionId,
   SessionSeq,
-} from '@deepseek-ai/dsh-session'
-import SessionStore, { type Session } from '@deepseek-ai/dsh-session-store'
-import type { SandboxMode } from '@deepseek-ai/dsh-sandbox'
-import type { ApprovalPolicy } from '@deepseek-ai/dsh-user-approval'
+} from '@turbo-agent/turbo-session'
+import SessionStore, { type Session } from '@turbo-agent/turbo-session-store'
+import type { SandboxMode } from '@turbo-agent/turbo-sandbox'
+import type { ApprovalPolicy } from '@turbo-agent/turbo-user-approval'
 import PermissionPresetService, {
   AUTO_PRESET, CUSTOM_PRESET,
-} from '@deepseek-ai/dsh-permission-presets'
+} from '@turbo-agent/turbo-permission-presets'
 import { liveConfig } from '../../../settings/settings/tests/live-config.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@turbo-agent/turbo-brand'
 
 const configurations = new WeakMap<Context, Awaited<ReturnType<typeof liveConfig>>>()
 

@@ -1,6 +1,6 @@
-/** Attachment failure class. @module @deepseek-ai/dsh-attachment/error */
+/** Attachment failure class. @module @turbo-agent/turbo-attachment/error */
 
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import { HarnessError } from '@turbo-agent/turbo-error'
 
 const IMAGE_ADMISSION_ERROR_CODES = [
   'TOO_MANY_IMAGES',

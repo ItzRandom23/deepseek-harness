@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-webhook-github",
-  "description": "Signed GitHub HTTP webhook adapter for the DeepSeek Harness webhook runtime",
+  "name": "@turbo-agent/turbo-webhook-github",
+  "description": "Signed GitHub HTTP webhook adapter for the Turbo Agent webhook runtime",
   "version": "0.3.0-rc.1",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ItzRandom23/deepseek-harness.git",
     "directory": "packages/experimental/webhook-github"
   },
   "type": "module",
@@ -41,14 +41,14 @@
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-host-webserver": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-webhook": "workspace:*"
+    "@turbo-agent/turbo-credentials": "workspace:*",
+    "@turbo-agent/turbo-host-webserver": "workspace:*",
+    "@turbo-agent/turbo-session": "workspace:*",
+    "@turbo-agent/turbo-webhook": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
+    "@turbo-agent/turbo-brand": "workspace:*",
+    "@turbo-agent/turbo-util-values": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "@octokit/webhooks": "^14.2.0"
   },
@@ -56,9 +56,9 @@
     "@deepseek-ai/cordis": "workspace:~",
     "@deepseek-ai/cordis-plugin-include": "workspace:~",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-host-webserver": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-webhook": "workspace:*"
+    "@turbo-agent/turbo-credentials": "workspace:*",
+    "@turbo-agent/turbo-host-webserver": "workspace:*",
+    "@turbo-agent/turbo-session": "workspace:*",
+    "@turbo-agent/turbo-webhook": "workspace:*"
   }
 }

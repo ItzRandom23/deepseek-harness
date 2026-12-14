@@ -1,23 +1,23 @@
 /** Remote contribution and slot registrations of the forge panel. */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type { RemoteHostFacts } from '@deepseek-ai/dsh-api-remotes/client'
-import type {} from '@deepseek-ai/dsh-api-session-controller/client'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
-import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
-import type { QuoteSummary } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-session-panel/client'
-import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
-import type {} from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
-import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
-import type {} from '@deepseek-ai/dsh-experimental-client-ui-forge/remote'
-import type { ForgeReviewThread } from '@deepseek-ai/dsh-experimental-forge/types'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { RemoteResult, TypertRemoteContribution } from '@deepseek-ai/dsh-typert-protocol'
+import type { RemoteHostFacts } from '@turbo-agent/turbo-api-remotes/client'
+import type {} from '@turbo-agent/turbo-api-session-controller/client'
+import type {} from '@turbo-agent/turbo-client-locale/client'
+import type {} from '@turbo-agent/turbo-client-ui-conversation/client'
+import type {} from '@turbo-agent/turbo-client-ui-layout/client'
+import type {} from '@turbo-agent/turbo-client-ui-plugin-manager/client'
+import type { QuoteSummary } from '@turbo-agent/turbo-client-ui-primitives/client'
+import type {} from '@turbo-agent/turbo-client-ui-renderer/client'
+import type {} from '@turbo-agent/turbo-client-ui-session-panel/client'
+import type {} from '@turbo-agent/turbo-client-ui-settings/client'
+import type {} from '@turbo-agent/turbo-client-ui-sidebar-right/client'
+import type { HostObservable } from '@turbo-agent/turbo-client-ui-slots/client'
+import type {} from '@turbo-agent/turbo-client-ui-workspace/client'
+import type {} from '@turbo-agent/turbo-experimental-client-ui-forge/remote'
+import type { ForgeReviewThread } from '@turbo-agent/turbo-experimental-forge/types'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
+import type { RemoteResult, TypertRemoteContribution } from '@turbo-agent/turbo-typert-protocol'
 import type {
   ForgeChangeRequestListState, ForgeChangeRequestStatesFrame, ForgeExtensionState, ForgePanelState, ForgeProviderHostsFrame,
 } from '../types.ts'
@@ -70,7 +70,7 @@ export const inject = [
 ]
 
 /** The Forge bundle, whose page on the Plugins page lists the rows below. */
-export const FORGE_BUNDLE = '@deepseek-ai/dsh-experimental-forge-bundle'
+export const FORGE_BUNDLE = '@turbo-agent/turbo-experimental-forge-bundle'
 
 /** The worktree row of the Forge bundle, whose Plugins page carries the archive cleanup switch. */
 export const WORKTREE_ROW_KEY = `${FORGE_BUNDLE}#worktree`

@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-user-approval",
-  "description": "User-approval seam (ctx.approval) for the DeepSeek Harness: one-shot permission decisions dispatched to composed answerers over the approval/request waterfall, fail-closed by default",
+  "name": "@turbo-agent/turbo-user-approval",
+  "description": "User-approval seam (ctx.approval) for the Turbo Agent: one-shot permission decisions dispatched to composed answerers over the approval/request waterfall, fail-closed by default",
   "version": "0.3.0-rc.1",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ItzRandom23/deepseek-harness.git",
     "directory": "packages/interaction/user-approval"
   },
   "type": "module",
@@ -37,29 +37,29 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
+    "@turbo-agent/turbo-agent": "workspace:*",
+    "@turbo-agent/turbo-llm": "workspace:*",
+    "@turbo-agent/turbo-scope": "workspace:*",
+    "@turbo-agent/turbo-session": "workspace:*",
+    "@turbo-agent/turbo-system-prompt": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-session-projection": "workspace:*"
+    "@turbo-agent/turbo-session-projection": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
+    "@turbo-agent/turbo-brand": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "zod": "4.6.6"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
+    "@turbo-agent/turbo-agent": "workspace:*",
+    "@turbo-agent/turbo-llm": "workspace:*",
+    "@turbo-agent/turbo-scope": "workspace:*",
+    "@turbo-agent/turbo-session": "workspace:*",
+    "@turbo-agent/turbo-session-store": "workspace:*",
+    "@turbo-agent/turbo-system-prompt": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-session-data-persisted": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*"
+    "@turbo-agent/turbo-session-projection": "workspace:*",
+    "@turbo-agent/turbo-session-data-persisted": "workspace:*",
+    "@turbo-agent/turbo-agent-loop-testkit": "workspace:*"
   }
 }

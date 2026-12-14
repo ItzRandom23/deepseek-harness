@@ -4,30 +4,30 @@
  * runs, and the pre-step re-check of queued reader input, including input recovered from a durable Inbox.
  */
 import { Context } from '@deepseek-ai/cordis'
-import { type SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
+import { type SessionId, SessionSeq } from '@turbo-agent/turbo-session'
+import type { Agent, PreStepDecision } from '@turbo-agent/turbo-agent'
+import { createUserMessage } from '@turbo-agent/turbo-llm'
 import {
   MemorySessionDataService, createUnpublishedSession, mountAgentLoopTestDependencies, mountAgentLoopTestHarness,
-} from '@deepseek-ai/dsh-agent-loop-testkit'
-import TypertGateway from '@deepseek-ai/dsh-api-gateway'
-import RemoteAccessService from '@deepseek-ai/dsh-api-remote-access'
-import type { SessionRequestId } from '@deepseek-ai/dsh-api-session-controller'
-import { Peer } from '@deepseek-ai/dsh-client-connection'
+} from '@turbo-agent/turbo-agent-loop-testkit'
+import TypertGateway from '@turbo-agent/turbo-api-gateway'
+import RemoteAccessService from '@turbo-agent/turbo-api-remote-access'
+import type { SessionRequestId } from '@turbo-agent/turbo-api-session-controller'
+import { Peer } from '@turbo-agent/turbo-client-connection'
 import * as JsonlSessionPersistence from '../../../session/session-persistence-jsonl/src/index.ts'
-import { TypertRegistry } from '@deepseek-ai/dsh-typert-registry'
+import { TypertRegistry } from '@turbo-agent/turbo-typert-registry'
 import { createSessionTestController } from '../../../api/session-controller/tests/test-remote.ts'
 import { randomUUID } from 'node:crypto'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import type { TunnelRegistrationToken, TunnelWorkerEvent } from '@deepseek-ai/dsh-experimental-liveshare-protocol'
-import { identityKeyOf } from '@deepseek-ai/dsh-experimental-liveshare-protocol'
+import type { TunnelRegistrationToken, TunnelWorkerEvent } from '@turbo-agent/turbo-experimental-liveshare-protocol'
+import { identityKeyOf } from '@turbo-agent/turbo-experimental-liveshare-protocol'
 import { ForkRegistry } from '../src/host/fork-registry.ts'
 import { apply } from '../src/host/share-host.ts'
 import { shareViewerPrincipal } from '../src/host/viewer-principal.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@turbo-agent/turbo-brand'
 
 const worker = vi.hoisted(() => ({ event: undefined as ((event: TunnelWorkerEvent) => void) | undefined }))
 vi.mock('../src/host/tunnel-worker.ts', () => ({ TunnelWorker: class {

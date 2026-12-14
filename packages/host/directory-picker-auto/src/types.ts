@@ -1,6 +1,6 @@
 /**
  * Types shared by the adaptive chooser's Host and Client faces.
- * @module @deepseek-ai/dsh-host-directory-picker-auto/types
+ * @module @turbo-agent/turbo-host-directory-picker-auto/types
  */
 
 /**

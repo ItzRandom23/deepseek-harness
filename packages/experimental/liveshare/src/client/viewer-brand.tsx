@@ -7,14 +7,14 @@
  * and which DSH built it. The Relay's own release stays a detail on that link rather than a second
  * identifier in the page's chrome.
  *
- * @module @deepseek-ai/dsh-experimental-liveshare/src/client/viewer-brand
+ * @module @turbo-agent/turbo-experimental-liveshare/src/client/viewer-brand
  */
 
 import { useSyncExternalStore, type ReactNode } from 'react'
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import { FishLogo } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { SidebarBrandMarkOwnerProps } from '@deepseek-ai/dsh-client-ui-sidebar/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { FishLogo } from '@turbo-agent/turbo-client-ui-primitives/client'
+import type { SidebarBrandMarkOwnerProps } from '@turbo-agent/turbo-client-ui-sidebar/client'
+import type { PropsLocale } from '@turbo-agent/turbo-client-ui-slots/client'
 import { NS } from './locales.ts'
 import { identitySubjectLabel } from '../owner-identity.ts'
 import { viewerContextFacts } from './viewer-context.ts'

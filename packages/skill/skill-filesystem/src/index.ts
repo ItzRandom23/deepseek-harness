@@ -11,7 +11,7 @@
  * hosts: that execution host is then the agent's only machine, and its home
  * roots replace every root of the local host.
  *
- * @module @deepseek-ai/dsh-skill-filesystem
+ * @module @turbo-agent/turbo-skill-filesystem
  */
 
 import * as nodeFs from 'node:fs/promises'
@@ -20,17 +20,17 @@ import { unwatchFile, watchFile, type Stats } from 'node:fs'
 import * as nodePath from 'node:path'
 import { dirname, isAbsolute, join, posix, relative, resolve, sep, win32 } from 'node:path'
 import type { Context } from '@deepseek-ai/cordis'
-import type { ExecHostRegistry, ExecHostRunner } from '@deepseek-ai/dsh-exec-host'
-import { ExecHostFiles } from '@deepseek-ai/dsh-fs-exec-host'
-import type {} from '@deepseek-ai/dsh-tool-exec-host'
-import { fileOperation, fileOperationError, fileOperations } from '@deepseek-ai/dsh-util-file-operations'
+import type { ExecHostRegistry, ExecHostRunner } from '@turbo-agent/turbo-exec-host'
+import { ExecHostFiles } from '@turbo-agent/turbo-fs-exec-host'
+import type {} from '@turbo-agent/turbo-tool-exec-host'
+import { fileOperation, fileOperationError, fileOperations } from '@turbo-agent/turbo-util-file-operations'
 import chokidar from 'chokidar'
 import z from '@deepseek-ai/schemastery'
 import type Schema from '@deepseek-ai/schemastery'
 import { parse as parseYaml } from 'yaml'
-import type { FileSystem, FsTarget } from '@deepseek-ai/dsh-fs'
-import { errorMessage } from '@deepseek-ai/dsh-error'
-import { AGENTS_HOME_DIR_NAME, canonicalizeWatchPath, DSH_HOME_DIR_NAME, resolveAgentsHome, resolveDshHome } from '@deepseek-ai/dsh-home-paths'
+import type { FileSystem, FsTarget } from '@turbo-agent/turbo-fs'
+import { errorMessage } from '@turbo-agent/turbo-error'
+import { AGENTS_HOME_DIR_NAME, canonicalizeWatchPath, DSH_HOME_DIR_NAME, resolveAgentsHome, resolveDshHome } from '@turbo-agent/turbo-home-paths'
 import {
   BUNDLED_SKILL_RANK,
   isSkillName,
@@ -43,7 +43,7 @@ import {
   type SkillProviderControl,
   type SkillProviderObservation,
   type SkillResourceBase,
-} from '@deepseek-ai/dsh-skill'
+} from '@turbo-agent/turbo-skill'
 import {
   scanSkillRoots,
   skillDiscoveryResultSchema,
@@ -82,7 +82,7 @@ export interface Config {
   providerName?: string
   /** Whether project and user roots are included around custom roots. */
   includeDefaultRoots?: boolean
-  /** DeepSeek Harness config root. Defaults to `$DSH_HOME` or `~/.dsh`. */
+  /** Turbo Agent config root. Defaults to `$DSH_HOME` or `~/.dsh`. */
   dshHome?: string
   /** Shared agent config root. Defaults to `$DSH_AGENTS_HOME` or `~/.agents`. */
   agentsHome?: string

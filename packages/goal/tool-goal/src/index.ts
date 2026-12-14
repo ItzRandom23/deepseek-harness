@@ -1,23 +1,23 @@
 /**
  * Model-facing `get_goal`, `create_goal`, and `update_goal` tools over the
  * persisted same-session goal domain.
- * @module @deepseek-ai/dsh-tool-goal
+ * @module @turbo-agent/turbo-tool-goal
  */
 
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { GoalId, GoalRef, GoalView } from '@deepseek-ai/dsh-goal/types'
-import { boundContextSummary, createUserMessage, HarnessError } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-declare module '@deepseek-ai/dsh-llm' {
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { GoalId, GoalRef, GoalView } from '@turbo-agent/turbo-goal/types'
+import { boundContextSummary, createUserMessage, HarnessError } from '@turbo-agent/turbo-llm'
+import type { ContextFormed } from '@turbo-agent/turbo-llm'
+declare module '@turbo-agent/turbo-llm' {
   interface MessageSourceMap {
     'tool-goal': { kind: 'tool-goal' } & ContextFormed
   }
 }
 
-import { defineTool } from '@deepseek-ai/dsh-tools'
-import type { GenericCallView } from '@deepseek-ai/dsh-tools'
+import { defineTool } from '@turbo-agent/turbo-tools'
+import type { GenericCallView } from '@turbo-agent/turbo-tools'
 import {
   completionAuthority,
   goalToolExecution,

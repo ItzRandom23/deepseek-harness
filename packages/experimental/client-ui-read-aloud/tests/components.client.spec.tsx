@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 /** The message control, the Session notice, and the bundle details with the voice preference as the user sees them. */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
-import type { MessageId } from '@deepseek-ai/dsh-api-remotes/client'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { bindSnapshotSelector, makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
-import type { ReadAloudStatus } from '@deepseek-ai/dsh-read-aloud/types'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { MessageId } from '@turbo-agent/turbo-api-remotes/client'
+import { createSnapshotStore } from '@turbo-agent/turbo-client-store'
+import { bindSnapshotSelector, makeTranslate } from '@turbo-agent/turbo-client-test-runtime'
+import type { ReadAloudStatus } from '@turbo-agent/turbo-read-aloud/types'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
 import { afterEach, expect, it, vi } from 'vitest'
 import { ReadAloudAction, type ReadAloudActionProps } from '../src/client/ReadAloudAction.tsx'
 import { ReadAloudNotice, type ReadAloudNoticeProps } from '../src/client/ReadAloudNotice.tsx'

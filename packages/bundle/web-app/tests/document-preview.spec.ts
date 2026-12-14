@@ -6,21 +6,21 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include, { applyEntryPatches } from '@deepseek-ai/cordis-plugin-include'
-import { loadOverlayPatches } from '@deepseek-ai/dsh-app-boot'
-import WorkspaceFiles, { type WorkspaceFileScope } from '@deepseek-ai/dsh-api-workspace-files'
-import OfficeKit from '@deepseek-ai/dsh-office-kit'
-import * as DocumentPreview from '@deepseek-ai/dsh-client-ui-sidebar-documentpreview'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { MemorySessionDataService, createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
-import SandboxPolicyService from '@deepseek-ai/dsh-sandbox-policy'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import { FsError } from '@deepseek-ai/dsh-fs'
-import TypertRegistry from '@deepseek-ai/dsh-typert-registry'
+import { loadOverlayPatches } from '@turbo-agent/turbo-app-boot'
+import WorkspaceFiles, { type WorkspaceFileScope } from '@turbo-agent/turbo-api-workspace-files'
+import OfficeKit from '@turbo-agent/turbo-office-kit'
+import * as DocumentPreview from '@turbo-agent/turbo-client-ui-sidebar-documentpreview'
+import { type SessionId } from '@turbo-agent/turbo-session'
+import SessionStore from '@turbo-agent/turbo-session-store'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import { MemorySessionDataService, createLiveSession } from '@turbo-agent/turbo-agent-loop-testkit'
+import SandboxPolicyService from '@turbo-agent/turbo-sandbox-policy'
+import LocalFileSystem from '@turbo-agent/turbo-fs-local'
+import { FsError } from '@turbo-agent/turbo-fs'
+import TypertRegistry from '@turbo-agent/turbo-typert-registry'
 import type { Converter, ConverterOptions } from '@deepseek-ai/libreoffice-kit'
 import { expect, it, onTestFinished, vi } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@turbo-agent/turbo-brand'
 
 const kit = vi.hoisted(() => ({ create: vi.fn<(options?: ConverterOptions) => Promise<Converter>>() }))
 vi.mock('@deepseek-ai/libreoffice-kit', () => ({ createConverter: kit.create }))
@@ -39,8 +39,8 @@ it('loads the shipped Office rows with separately patched settings and authorize
   })
   const configPath = join(directory, 'cordis.yml')
   const expectedRows = {
-    'office-kit': '@deepseek-ai/dsh-office-kit',
-    'ui-sidebar-documentpreview': '@deepseek-ai/dsh-client-ui-sidebar-documentpreview',
+    'office-kit': '@turbo-agent/turbo-office-kit',
+    'ui-sidebar-documentpreview': '@turbo-agent/turbo-client-ui-sidebar-documentpreview',
   }
   const rows = loadOverlayPatches('web-office-test', fileURLToPath(new URL('../cordis.patch.yml', import.meta.url)))
     .flatMap(patch => patch.insert ?? []).filter(row => row.id !== undefined && Object.hasOwn(expectedRows, row.id))
@@ -53,13 +53,13 @@ it('loads the shipped Office rows with separately patched settings and authorize
   ], (message) => { throw new Error(message) }).data
   expect(configured.find(row => row.id === 'ui-sidebar-documentpreview')!.config).toEqual(clientConfig)
   await writeFile(configPath, JSON.stringify([
-    { name: '@deepseek-ai/dsh-agent-loop-testkit' },
-    { name: '@deepseek-ai/dsh-session-store' },
-    { name: '@deepseek-ai/dsh-session-projection' },
-    { name: '@deepseek-ai/dsh-sandbox-policy', config: { workspaceRoot: directory } },
-    { name: '@deepseek-ai/dsh-fs-local', config: { cwd: directory } },
-    { name: '@deepseek-ai/dsh-typert-registry' },
-    { name: '@deepseek-ai/dsh-api-workspace-files', config: { maxFileBytes: 1 } },
+    { name: '@turbo-agent/turbo-agent-loop-testkit' },
+    { name: '@turbo-agent/turbo-session-store' },
+    { name: '@turbo-agent/turbo-session-projection' },
+    { name: '@turbo-agent/turbo-sandbox-policy', config: { workspaceRoot: directory } },
+    { name: '@turbo-agent/turbo-fs-local', config: { cwd: directory } },
+    { name: '@turbo-agent/turbo-typert-registry' },
+    { name: '@turbo-agent/turbo-api-workspace-files', config: { maxFileBytes: 1 } },
     ...configured,
   ]))
   const pdf = Buffer.from('%PDF-1.7\nLoader preview\n%%EOF\n')
@@ -79,15 +79,15 @@ it('loads the shipped Office rows with separately patched settings and authorize
   ctx.loader.builtins.include = Include
   // Loader's native imports must share the test's source-plane Service classes.
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/dsh-agent-loop-testkit', MemorySessionDataService],
-    ['@deepseek-ai/dsh-session-store', SessionStore],
-    ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
-    ['@deepseek-ai/dsh-sandbox-policy', SandboxPolicyService],
-    ['@deepseek-ai/dsh-fs-local', LocalFileSystem],
-    ['@deepseek-ai/dsh-typert-registry', TypertRegistry],
-    ['@deepseek-ai/dsh-api-workspace-files', WorkspaceFiles],
-    ['@deepseek-ai/dsh-office-kit', OfficeKit],
-    ['@deepseek-ai/dsh-client-ui-sidebar-documentpreview', DocumentPreview],
+    ['@turbo-agent/turbo-agent-loop-testkit', MemorySessionDataService],
+    ['@turbo-agent/turbo-session-store', SessionStore],
+    ['@turbo-agent/turbo-session-projection', SessionProjectionRegistry],
+    ['@turbo-agent/turbo-sandbox-policy', SandboxPolicyService],
+    ['@turbo-agent/turbo-fs-local', LocalFileSystem],
+    ['@turbo-agent/turbo-typert-registry', TypertRegistry],
+    ['@turbo-agent/turbo-api-workspace-files', WorkspaceFiles],
+    ['@turbo-agent/turbo-office-kit', OfficeKit],
+    ['@turbo-agent/turbo-client-ui-sidebar-documentpreview', DocumentPreview],
   ])
   ctx.loader.internal = {
     version: 'v2',

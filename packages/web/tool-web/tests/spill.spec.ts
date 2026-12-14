@@ -6,11 +6,11 @@
  * tool-specific spill code, and the model-facing text changes ONLY by the
  * deliberate spill notice (the full formatted result lands in the spill file).
  */
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import { executeToolFixture } from '@turbo-agent/turbo-tool-testkit'
 
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import * as NativeToolRegistry from '@turbo-agent/turbo-tool-registry-native'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http'
 import { AddressInfo } from 'node:net'
@@ -18,22 +18,22 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
-import { estimateContent } from '@deepseek-ai/dsh-token-meter/estimate'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm/types'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import { ToolStep } from '@deepseek-ai/dsh-tools/pipeline'
-import type { ToolExecution } from '@deepseek-ai/dsh-tools'
-import AgentRegistry, { agentEvents, type Agent, type ModelSelection } from '@deepseek-ai/dsh-agent'
+import { estimateContent } from '@turbo-agent/turbo-token-meter/estimate'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { ToolCallId } from '@turbo-agent/turbo-llm/types'
+import type { SessionId } from '@turbo-agent/turbo-session'
+import SystemPrompt from '@turbo-agent/turbo-system-prompt'
+import ToolRuntime from '@turbo-agent/turbo-tools'
+import { ToolStep } from '@turbo-agent/turbo-tools/pipeline'
+import type { ToolExecution } from '@turbo-agent/turbo-tools'
+import AgentRegistry, { agentEvents, type Agent, type ModelSelection } from '@turbo-agent/turbo-agent'
 
 const testToolSignal = new AbortController().signal
-import WebRuntime from '@deepseek-ai/dsh-web'
-import * as WebFetchLocal from '@deepseek-ai/dsh-web-fetch-http'
-import LocalSpillStore from '@deepseek-ai/dsh-spill-local'
-import * as SpillPolicy from '@deepseek-ai/dsh-spill-policy'
-import * as ToolWeb from '@deepseek-ai/dsh-tool-web'
+import WebRuntime from '@turbo-agent/turbo-web'
+import * as WebFetchLocal from '@turbo-agent/turbo-web-fetch-http'
+import LocalSpillStore from '@turbo-agent/turbo-spill-local'
+import * as SpillPolicy from '@turbo-agent/turbo-spill-policy'
+import * as ToolWeb from '@turbo-agent/turbo-tool-web'
 
 type Handler = (req: IncomingMessage, res: ServerResponse) => void
 

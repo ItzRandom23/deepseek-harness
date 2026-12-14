@@ -9,8 +9,8 @@
 
 import {
   checkpointRowsOf, createLiveSession, createUnpublishedSession, MemorySessionDataService, prepareStoredSession, restoreCheckpoint,
-} from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { DecodedSessionLog } from '@deepseek-ai/dsh-agent-loop-testkit'
+} from '@turbo-agent/turbo-agent-loop-testkit'
+import type { DecodedSessionLog } from '@turbo-agent/turbo-agent-loop-testkit'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import { z } from 'zod'
@@ -21,22 +21,22 @@ import {
   SessionLogOffset,
   SessionSeq,
   type SessionSeqCursor,
-} from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import SessionStore, { type Session } from '@deepseek-ai/dsh-session-store'
-import type { SessionEvent, SessionHeader } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import type { ProjectionDefinition, ProjectionStateMeta } from '@deepseek-ai/dsh-session-projection'
-import { brandString } from '@deepseek-ai/dsh-brand'
+} from '@turbo-agent/turbo-session'
+import type { Session as SessionInterface } from '@turbo-agent/turbo-session'
+import SessionStore, { type Session } from '@turbo-agent/turbo-session-store'
+import type { SessionEvent, SessionHeader } from '@turbo-agent/turbo-session'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import type { ProjectionDefinition, ProjectionStateMeta } from '@turbo-agent/turbo-session-projection'
+import { brandString } from '@turbo-agent/turbo-brand'
 
-declare module '@deepseek-ai/dsh-session-projection/types' {
+declare module '@turbo-agent/turbo-session-projection/types' {
   interface SessionProjectionMap {
     'test/marks': { marks: string[] }
     'test/stable-view': { marks: string[] }
   }
 }
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@turbo-agent/turbo-session/types' {
   interface SessionEventMap {
     'test/mark': { marks: string[] }
   }

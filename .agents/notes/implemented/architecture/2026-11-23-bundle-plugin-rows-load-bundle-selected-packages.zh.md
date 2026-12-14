@@ -6,7 +6,7 @@ Status: implemented
 
 ## Problem
 
-profile 把多个 bundle 层组合成一棵根配置树，Loader 按名字从这棵树唯一的基地址（profile 目录）导入每一行。对 profile 内发出的请求，runtime resolution 先读 profile 目录里的物理副本，再读拦截层上的条目（[查找顺序](2026-09-19-profile-resolution-lookup-order.zh.md)）。profile 用平铺布局安装，三方插件在 `dependencies` 里写死某个 DSH 包的旧版本时，旧副本落在 `<profile>/node_modules`，`@deepseek-ai/dsh-base` 插入的同名行就加载这份旧副本。兼容性准入随后禁用该行，依赖它的服务一直等待，DSH 仍然照常启动（#8476）。
+profile 把多个 bundle 层组合成一棵根配置树，Loader 按名字从这棵树唯一的基地址（profile 目录）导入每一行。对 profile 内发出的请求，runtime resolution 先读 profile 目录里的物理副本，再读拦截层上的条目（[查找顺序](2026-09-19-profile-resolution-lookup-order.zh.md)）。profile 用平铺布局安装，三方插件在 `dependencies` 里写死某个 DSH 包的旧版本时，旧副本落在 `<profile>/node_modules`，`@turbo-agent/turbo-base` 插入的同名行就加载这份旧副本。兼容性准入随后禁用该行，依赖它的服务一直等待，DSH 仍然照常启动（#8476）。
 
 请求到达拦截时只带行名和 importer，不带插入这一行的 bundle。计算 resolution 时这项信息是齐的：`profile.layers` 里每个 bundle 层都带着解析好的 patch 和它自己的包目录，层与层之间有先后。
 

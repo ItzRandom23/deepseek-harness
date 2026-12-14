@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-api-remotes",
+  "name": "@turbo-agent/turbo-api-remotes",
   "description": "Remote BFF assembly for application-selected Host capabilities",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ItzRandom23/deepseek-harness.git",
     "directory": "packages/api/remotes"
   },
   "type": "module",
@@ -33,7 +33,7 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-gateway"
+        "@turbo-agent/turbo-api-gateway"
       ],
       "platform": "web",
       "immediately": true
@@ -55,60 +55,60 @@
     "src"
   ],
   "dependencies": {
-    "@deepseek-ai/dsh-deque": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*"
+    "@turbo-agent/turbo-deque": "workspace:*",
+    "@turbo-agent/turbo-util-values": "workspace:*"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-scope": "workspace:*"
+    "@turbo-agent/turbo-scope": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-preset-registry": "workspace:*",
-    "@deepseek-ai/dsh-api-gateway": "workspace:*",
-    "@deepseek-ai/dsh-api-job-controller": "workspace:*",
-    "@deepseek-ai/dsh-api-session-controller": "workspace:*",
-    "@deepseek-ai/dsh-api-settings-controller": "workspace:*",
-    "@deepseek-ai/dsh-api-workspace-controller": "workspace:*",
-    "@deepseek-ai/dsh-api-workspace-files": "workspace:*",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-client-file-upload": "workspace:*",
-    "@deepseek-ai/dsh-commands": "workspace:*",
-    "@deepseek-ai/dsh-cordis-host-runner": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-file-reference": "workspace:*",
-    "@deepseek-ai/dsh-goal": "workspace:*",
-    "@deepseek-ai/dsh-host-plugin-inventory": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-message-feedback": "workspace:*",
-    "@deepseek-ai/dsh-permission-presets": "workspace:*",
-    "@deepseek-ai/dsh-schedule": "workspace:*",
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*",
-    "@deepseek-ai/dsh-session-reference": "workspace:*",
-    "@deepseek-ai/dsh-settings": "workspace:*",
-    "@deepseek-ai/dsh-subagent": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-user-approval": "workspace:*",
-    "@deepseek-ai/dsh-user-questions": "workspace:*",
+    "@turbo-agent/turbo-agent": "workspace:*",
+    "@turbo-agent/turbo-agent-preset-registry": "workspace:*",
+    "@turbo-agent/turbo-api-gateway": "workspace:*",
+    "@turbo-agent/turbo-api-job-controller": "workspace:*",
+    "@turbo-agent/turbo-api-session-controller": "workspace:*",
+    "@turbo-agent/turbo-api-settings-controller": "workspace:*",
+    "@turbo-agent/turbo-api-workspace-controller": "workspace:*",
+    "@turbo-agent/turbo-api-workspace-files": "workspace:*",
+    "@turbo-agent/turbo-client-connection": "workspace:*",
+    "@turbo-agent/turbo-client-file-upload": "workspace:*",
+    "@turbo-agent/turbo-commands": "workspace:*",
+    "@turbo-agent/turbo-cordis-host-runner": "workspace:*",
+    "@turbo-agent/turbo-credentials": "workspace:*",
+    "@turbo-agent/turbo-file-reference": "workspace:*",
+    "@turbo-agent/turbo-goal": "workspace:*",
+    "@turbo-agent/turbo-host-plugin-inventory": "workspace:*",
+    "@turbo-agent/turbo-llm": "workspace:*",
+    "@turbo-agent/turbo-message-feedback": "workspace:*",
+    "@turbo-agent/turbo-permission-presets": "workspace:*",
+    "@turbo-agent/turbo-schedule": "workspace:*",
+    "@turbo-agent/turbo-scope": "workspace:*",
+    "@turbo-agent/turbo-session": "workspace:*",
+    "@turbo-agent/turbo-session-store": "workspace:*",
+    "@turbo-agent/turbo-session-reference": "workspace:*",
+    "@turbo-agent/turbo-settings": "workspace:*",
+    "@turbo-agent/turbo-subagent": "workspace:*",
+    "@turbo-agent/turbo-typert-protocol": "workspace:*",
+    "@turbo-agent/turbo-user-approval": "workspace:*",
+    "@turbo-agent/turbo-user-questions": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "zod": "4.6.6",
-    "@deepseek-ai/dsh-command-feedback": "workspace:*",
-    "@deepseek-ai/dsh-api-terminal-controller": "workspace:*",
-    "@deepseek-ai/dsh-plugin-manager": "workspace:*",
-    "@deepseek-ai/dsh-mcp-manager": "workspace:*",
-    "@deepseek-ai/dsh-plugin-market": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-connector-account": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-plugin-manager": "workspace:*",
-    "@deepseek-ai/dsh-office-kit": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-account": "workspace:*",
-    "@deepseek-ai/dsh-client-product-analytics": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-session-status": "workspace:*",
-    "@deepseek-ai/dsh-agent-team": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-trajectory": "workspace:*",
-    "@deepseek-ai/dsh-web": "workspace:*",
-    "@deepseek-ai/dsh-action-cards": "workspace:*",
-    "@deepseek-ai/dsh-plugin-recommendations": "workspace:*"
+    "@turbo-agent/turbo-command-feedback": "workspace:*",
+    "@turbo-agent/turbo-api-terminal-controller": "workspace:*",
+    "@turbo-agent/turbo-plugin-manager": "workspace:*",
+    "@turbo-agent/turbo-mcp-manager": "workspace:*",
+    "@turbo-agent/turbo-plugin-market": "workspace:*",
+    "@turbo-agent/turbo-client-ui-connector-account": "workspace:*",
+    "@turbo-agent/turbo-client-ui-plugin-manager": "workspace:*",
+    "@turbo-agent/turbo-office-kit": "workspace:*",
+    "@turbo-agent/turbo-deepseek-account": "workspace:*",
+    "@turbo-agent/turbo-client-product-analytics": "workspace:*",
+    "@turbo-agent/turbo-client-ui-session-status": "workspace:*",
+    "@turbo-agent/turbo-agent-team": "workspace:*",
+    "@turbo-agent/turbo-client-ui-trajectory": "workspace:*",
+    "@turbo-agent/turbo-web": "workspace:*",
+    "@turbo-agent/turbo-action-cards": "workspace:*",
+    "@turbo-agent/turbo-plugin-recommendations": "workspace:*"
   }
 }

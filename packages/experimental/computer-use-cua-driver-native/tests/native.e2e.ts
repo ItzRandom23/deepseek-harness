@@ -1,16 +1,16 @@
 /** Opt-in native SDK compatibility check without screenshots, input, or permission prompts. */
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import { executeToolFixture } from '@turbo-agent/turbo-tool-testkit'
 
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import * as NativeToolRegistry from '@turbo-agent/turbo-tool-registry-native'
 import { expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import ComputerUseRegistry from '@deepseek-ai/dsh-computer-use'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
+import ComputerUseRegistry from '@turbo-agent/turbo-computer-use'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { ToolCallId } from '@turbo-agent/turbo-llm'
+import SystemPrompt from '@turbo-agent/turbo-system-prompt'
+import ToolRuntime from '@turbo-agent/turbo-tools'
 import * as NativeProvider from '../src/index.ts'
 
 it.skipIf(process.env.DSH_COMPUTER_USE_NATIVE_E2E !== '1')(

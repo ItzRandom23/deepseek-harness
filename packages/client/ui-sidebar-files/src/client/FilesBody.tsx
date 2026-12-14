@@ -7,17 +7,17 @@
  * it is and opens the file where the right Sidebar places it by default
  * (`FileNavigator`).
  */
-import { selectSessionDirectory } from '@deepseek-ai/dsh-api-session-controller/client/directories'
-import { resolveWorkspacePath } from '@deepseek-ai/dsh-util-workspace-path'
+import { selectSessionDirectory } from '@turbo-agent/turbo-api-session-controller/client/directories'
+import { resolveWorkspacePath } from '@turbo-agent/turbo-util-workspace-path'
 import { useCallback, useEffect } from 'react'
 import type { ReactNode } from 'react'
-import type {} from '@deepseek-ai/dsh-client-ui-context-menu/client'
+import type {} from '@turbo-agent/turbo-client-ui-context-menu/client'
 import type {
   InjectFace, PropsLocale, PropsRenderFactories, PropsRenderSlots, PropsRuntime, PropsStore,
-} from '@deepseek-ai/dsh-client-ui-slots/client'
+} from '@turbo-agent/turbo-client-ui-slots/client'
 import {
   IconPauseOutlineRegular, IconPlayOutlineRegular, IconRefreshOutlineRegular, IconSearchOutlineRegular, PathLabel, Tooltip,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
+} from '@turbo-agent/turbo-client-ui-primitives/client'
 import type { FilesInjected } from './face.ts'
 import type {} from './FileNavigator.tsx'
 import type {} from './locales.ts'

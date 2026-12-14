@@ -1,6 +1,6 @@
 /**
  * Client plugin that exposes the host shell's renderer texture bridge as `ctx.sharedTexture`.
- * @module @deepseek-ai/dsh-shared-texture/client
+ * @module @turbo-agent/turbo-shared-texture/client
  */
 import type { Context } from '@deepseek-ai/cordis'
 import type { SharedTextureClientExport, SharedTextureHostExport } from '../types.ts'

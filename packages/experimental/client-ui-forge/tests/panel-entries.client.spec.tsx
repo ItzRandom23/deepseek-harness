@@ -6,14 +6,14 @@
  */
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { RemoteHostFacts } from '@deepseek-ai/dsh-api-remotes/client'
-import type { MergeRequest } from '@deepseek-ai/dsh-experimental-forge/types'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { bindSnapshotSelector, contextMenuHook, makeTranslate, responsiveHooks } from '@deepseek-ai/dsh-client-test-runtime'
-import type { ContextMenuTarget } from '@deepseek-ai/dsh-client-ui-context-menu/client'
-import type { PanelFoldProps } from '@deepseek-ai/dsh-client-ui-session-panel/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import type { RemoteHostFacts } from '@turbo-agent/turbo-api-remotes/client'
+import type { MergeRequest } from '@turbo-agent/turbo-experimental-forge/types'
+import { createSnapshotStore } from '@turbo-agent/turbo-client-store'
+import { bindSnapshotSelector, contextMenuHook, makeTranslate, responsiveHooks } from '@turbo-agent/turbo-client-test-runtime'
+import type { ContextMenuTarget } from '@turbo-agent/turbo-client-ui-context-menu/client'
+import type { PanelFoldProps } from '@turbo-agent/turbo-client-ui-session-panel/client'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
+import { brandString } from '@turbo-agent/turbo-brand'
 import {
   ChangeRequestsActions, ChangeRequestsSection, type ChangeRequestsActionsProps, type ChangeRequestsSectionProps,
 } from '../src/client/ChangeRequestsSection.tsx'

@@ -3,12 +3,12 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { LocalBashExecutor } from '@deepseek-ai/dsh-bash-local'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
-import SubprocessRuntime from '@deepseek-ai/dsh-subprocess'
-import type { SubprocessHandle, SubprocessOutcome, SubprocessOutputReader } from '@deepseek-ai/dsh-subprocess'
-import { MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
-import type { ShellExecSpec, ShellExecution, ShellProcess, ShellRunResult } from '@deepseek-ai/dsh-shell'
+import { LocalBashExecutor } from '@turbo-agent/turbo-bash-local'
+import LocalSubprocessRuntime from '@turbo-agent/turbo-subprocess-local'
+import SubprocessRuntime from '@turbo-agent/turbo-subprocess'
+import type { SubprocessHandle, SubprocessOutcome, SubprocessOutputReader } from '@turbo-agent/turbo-subprocess'
+import { MAX_TIMER_DELAY_MS } from '@turbo-agent/turbo-timeout'
+import type { ShellExecSpec, ShellExecution, ShellProcess, ShellRunResult } from '@turbo-agent/turbo-shell'
 
 /** Historical foreground shorthand over the unified execute() seam. */
 async function run(x: { execute(spec: ShellExecSpec): Promise<ShellExecution> }, spec: ShellExecSpec): Promise<ShellRunResult> {

@@ -1,8 +1,8 @@
 /** Office conversion reads and settlements bound to the renderer's declared store. */
-import type { BoundActions } from '@deepseek-ai/dsh-client-store'
-import type { TabId } from '@deepseek-ai/dsh-client-ui-dockkit/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { RemoteFailure } from '@deepseek-ai/dsh-api-remotes/client'
+import type { BoundActions } from '@turbo-agent/turbo-client-store'
+import type { TabId } from '@turbo-agent/turbo-client-ui-dockkit/client'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
+import type { RemoteFailure } from '@turbo-agent/turbo-api-remotes/client'
 import type { SessionFile, ReadDocumentBytes } from '../rpc.ts'
 import type { OfficeStore } from './store.ts'
 

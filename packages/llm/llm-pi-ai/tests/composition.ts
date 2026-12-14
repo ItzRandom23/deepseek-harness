@@ -5,15 +5,15 @@ import { pathToFileURL } from 'node:url'
 import type { Context } from '@deepseek-ai/cordis'
 import Loader, { type EntryOptions, type ModuleLoaderV2 } from '@deepseek-ai/cordis-plugin-loader'
 import Include, { stringifyEntryYaml, type PatchOptions } from '@deepseek-ai/cordis-plugin-include'
-import { readProfilePatches, reconcileProfilePatches } from '@deepseek-ai/dsh-app-boot'
-import * as LlmPiAi from '@deepseek-ai/dsh-llm-pi-ai'
-import * as ProviderRow from '@deepseek-ai/dsh-llm-pi-ai/provider'
+import { readProfilePatches, reconcileProfilePatches } from '@turbo-agent/turbo-app-boot'
+import * as LlmPiAi from '@turbo-agent/turbo-llm-pi-ai'
+import * as ProviderRow from '@turbo-agent/turbo-llm-pi-ai/provider'
 import { profileComposition } from '../../../settings/settings/tests/profile-composition.ts'
 
 /** Module name of the adapter row. */
-export const ADAPTER = '@deepseek-ai/dsh-llm-pi-ai'
+export const ADAPTER = '@turbo-agent/turbo-llm-pi-ai'
 /** Module name of a provider row. */
-export const PROVIDER = '@deepseek-ai/dsh-llm-pi-ai/provider'
+export const PROVIDER = '@turbo-agent/turbo-llm-pi-ai/provider'
 /** Entry id of the adapter row, which is the settings namespace of its `providers` dict. */
 export const NS = 'llm-pi-ai'
 

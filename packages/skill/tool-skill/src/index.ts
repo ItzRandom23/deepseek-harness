@@ -1,18 +1,18 @@
 /**
  * Durable session skill catalog and model-facing `skill` loader tool.
  *
- * @module @deepseek-ai/dsh-tool-skill
+ * @module @turbo-agent/turbo-tool-skill
  */
 
-import type {} from '@deepseek-ai/dsh-working-directory'
-import type {} from '@deepseek-ai/dsh-tool-exec-host'
+import type {} from '@turbo-agent/turbo-working-directory'
+import type {} from '@turbo-agent/turbo-tool-exec-host'
 import { createHash } from 'node:crypto'
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import { defineTool, ToolArgsError } from '@deepseek-ai/dsh-tools'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { SessionSeq, type UserMessage } from '@deepseek-ai/dsh-session'
+import type { Agent, PreStepDecision } from '@turbo-agent/turbo-agent'
+import { defineTool, ToolArgsError } from '@turbo-agent/turbo-tools'
+import { createUserMessage } from '@turbo-agent/turbo-llm'
+import { SessionSeq, type UserMessage } from '@turbo-agent/turbo-session'
 import {
   escapeText,
   isModelInvocable,
@@ -24,7 +24,7 @@ import {
   type SkillResourceBase,
   type SkillSummary,
   type SkillViewOptions,
-} from '@deepseek-ai/dsh-skill'
+} from '@turbo-agent/turbo-skill'
 
 export const name = 'tool-skill'
 export const inject = ['agents', 'tools', 'skills', 'workingDirectory']
@@ -47,7 +47,7 @@ export interface SkillCatalogSource {
   readonly entries: readonly { readonly name: string; readonly description: string }[]
 }
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@turbo-agent/turbo-llm' {
   interface MessageSourceMap {
     'skill-catalog': SkillCatalogSource
   }

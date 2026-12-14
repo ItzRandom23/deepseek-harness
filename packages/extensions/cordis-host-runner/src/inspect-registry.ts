@@ -2,13 +2,13 @@
 
 import { Service } from '@deepseek-ai/cordis'
 import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import type {} from '@deepseek-ai/dsh-api-gateway'
-import { snapshotJsonValue, type JsonValue } from '@deepseek-ai/dsh-util-values'
-import { assertSupportedJsonSchema, validateJsonSchemaValue } from '@deepseek-ai/dsh-tools'
-import type { JsonSchemaNode } from '@deepseek-ai/dsh-tools'
+import type { Agent } from '@turbo-agent/turbo-agent'
+import type { SessionId } from '@turbo-agent/turbo-session'
+import { HarnessError } from '@turbo-agent/turbo-error'
+import type {} from '@turbo-agent/turbo-api-gateway'
+import { snapshotJsonValue, type JsonValue } from '@turbo-agent/turbo-util-values'
+import { assertSupportedJsonSchema, validateJsonSchemaValue } from '@turbo-agent/turbo-tools'
+import type { JsonSchemaNode } from '@turbo-agent/turbo-tools'
 import type {
   CordisInspectMethodManifest, CordisInspectPlatform, CordisInspectProviderManifest,
   CordisInspectProviderView, CordisInspectQueryRequest, CordisInspectQueryResolution,

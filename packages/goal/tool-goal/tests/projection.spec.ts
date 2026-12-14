@@ -6,29 +6,29 @@
 
 import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
+import AgentRegistry from '@turbo-agent/turbo-agent'
 import {
   checkpointRowsOf, createUnpublishedSession, MemorySessionDataService, restoreCheckpoint,
-} from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { CheckpointRows, DecodedSessionLog } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { GoalId } from '@deepseek-ai/dsh-goal/types'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed, MessageSource } from '@deepseek-ai/dsh-llm'
+} from '@turbo-agent/turbo-agent-loop-testkit'
+import type { CheckpointRows, DecodedSessionLog } from '@turbo-agent/turbo-agent-loop-testkit'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { GoalId } from '@turbo-agent/turbo-goal/types'
+import { createUserMessage } from '@turbo-agent/turbo-llm'
+import type { ContextFormed, MessageSource } from '@turbo-agent/turbo-llm'
 import {
   SESSION_FORMAT_VERSION,
   type SessionEvent,
   type SessionId,
   SessionLogOffset,
   SessionSeq,
-} from '@deepseek-ai/dsh-session'
-import SessionStore, { type Session } from '@deepseek-ai/dsh-session-store'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import { goalToolTurnProjectionDefinition } from '@deepseek-ai/dsh-tool-goal/src/projection.ts'
-import type { GoalToolTurnState } from '@deepseek-ai/dsh-tool-goal/src/projection.ts'
+} from '@turbo-agent/turbo-session'
+import SessionStore, { type Session } from '@turbo-agent/turbo-session-store'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import type { ProjectionHandle } from '@turbo-agent/turbo-session-projection'
+import { goalToolTurnProjectionDefinition } from '@turbo-agent/turbo-tool-goal/src/projection.ts'
+import type { GoalToolTurnState } from '@turbo-agent/turbo-tool-goal/src/projection.ts'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@turbo-agent/turbo-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

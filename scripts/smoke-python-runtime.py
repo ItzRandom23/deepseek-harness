@@ -284,7 +284,7 @@ def write_advanced_profile_patch(
             },
         },
         {"insert": [
-            {"id": "ptc-runtime", "name": "@deepseek-ai/dsh-ptc-runtime-node"},
+            {"id": "ptc-runtime", "name": "@turbo-agent/turbo-ptc-runtime-node"},
         ]},
     ])
 
@@ -294,7 +294,7 @@ def write_mcp_patch(root: Path, sessions: Path, server_script: Path) -> Path:
     return write_profile_patch(root, "mcp.patch.yml", sessions, [{
         "insert": [{
             "id": "mcp-fixture",
-            "name": "@deepseek-ai/dsh-mcp-client",
+            "name": "@turbo-agent/turbo-mcp-client",
             "config": {
                 "serverName": "fixture",
                 "transport": "stdio",
@@ -496,7 +496,7 @@ def completion_chunks(body: dict[str, object]) -> list[dict[str, object]]:
     if prompt == "check missing plugin package manager":
         assert_advertised_tool(body, "plugin_manager")
         return tool_call_chunks("python-plugin-install", "plugin_manager", {
-            "action": "install_bundle", "target": "@deepseek-ai/dsh-subagent-codex",
+            "action": "install_bundle", "target": "@turbo-agent/turbo-subagent-codex",
         })
     if prompt == SNAPSHOT_DIRECT_CHILD_PROMPT:
         return text_chunks("DIRECT_CHILD_OK")
@@ -971,8 +971,8 @@ def smoke_cua_skill(base_url: str, executable: Path | None) -> None:
         root = Path(temporary)
         patch = root / "cua.patch.yml"
         patch.write_text(json.dumps([{"insert": [
-            {"id": "computer-use", "name": "@deepseek-ai/dsh-computer-use"},
-            {"id": "native-cua", "name": f"@deepseek-ai/dsh-cua-{platform}",
+            {"id": "computer-use", "name": "@turbo-agent/turbo-computer-use"},
+            {"id": "native-cua", "name": f"@turbo-agent/turbo-cua-{platform}",
              "config": {"offerSkill": True, "agentPreset": False, "helperPath": str(root / "unused-helper")}},
         ]}]))
         first = len(MockModelHandler.requests)
@@ -1826,7 +1826,7 @@ def smoke_sdk_snapshot_mode(
                 "parentSessionId": SNAPSHOT_SESSION_ID, "prompt": SNAPSHOT_WORKFLOW_CHILD_PROMPT,
                 "direct": {"prompt": SNAPSHOT_DIRECT_CHILD_PROMPT, "callId": "advanced-direct-child"},
             }},
-            {"id": "snapshot-message-feedback", "name": "@deepseek-ai/dsh-message-feedback",
+            {"id": "snapshot-message-feedback", "name": "@turbo-agent/turbo-message-feedback",
              "config": {"maxNoteBytes": 1024}},
             {"id": "snapshot-feedback-producer", "name": (
                 Path(__file__).resolve().parent.parent / "snapshots/sdk/text-turn/feedback-producer.mjs"

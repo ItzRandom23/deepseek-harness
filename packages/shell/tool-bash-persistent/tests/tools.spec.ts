@@ -1,15 +1,15 @@
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import { executeToolFixture } from '@turbo-agent/turbo-tool-testkit'
+import * as NativeToolRegistry from '@turbo-agent/turbo-tool-registry-native'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
-import { createUnpublishedSession, MemorySessionDataService, unsupportedModel, provideWorkingDirectoryFixture, unsupportedInbox } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { createUnpublishedSession, MemorySessionDataService, unsupportedModel, provideWorkingDirectoryFixture, unsupportedInbox } from '@turbo-agent/turbo-agent-loop-testkit'
 import { Context } from '@deepseek-ai/cordis'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import { SESSION_FORMAT_VERSION, type SessionId } from '@deepseek-ai/dsh-session'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import TerminalSessionService from '@deepseek-ai/dsh-terminal'
+import type { ToolCallId } from '@turbo-agent/turbo-llm'
+import { SESSION_FORMAT_VERSION, type SessionId } from '@turbo-agent/turbo-session'
+import AgentRegistry from '@turbo-agent/turbo-agent'
+import type { Agent } from '@turbo-agent/turbo-agent'
+import TerminalSessionService from '@turbo-agent/turbo-terminal'
 import type {
   TerminalBackend,
   TerminalBackendSession,
@@ -19,11 +19,11 @@ import type {
   TerminalSessionStatus,
   TerminalSignal,
   TerminalWaitReason,
-} from '@deepseek-ai/dsh-terminal'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import * as ToolBashPersistent from '@deepseek-ai/dsh-tool-bash-persistent'
-import { brandString } from '@deepseek-ai/dsh-brand'
+} from '@turbo-agent/turbo-terminal'
+import SystemPrompt from '@turbo-agent/turbo-system-prompt'
+import ToolRuntime from '@turbo-agent/turbo-tools'
+import * as ToolBashPersistent from '@turbo-agent/turbo-tool-bash-persistent'
+import { brandString } from '@turbo-agent/turbo-brand'
 
 const contexts: Context[] = []
 let callNumber = 0

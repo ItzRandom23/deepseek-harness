@@ -1,10 +1,10 @@
 /**
  * Typed failures shared by subagent service and provider operations.
  *
- * @module @deepseek-ai/dsh-subagent
+ * @module @turbo-agent/turbo-subagent
  */
 
-import { HarnessError } from '@deepseek-ai/dsh-llm'
+import { HarnessError } from '@turbo-agent/turbo-llm'
 
 /**
  * Every machine-routable subagent failure. Each code names one condition;

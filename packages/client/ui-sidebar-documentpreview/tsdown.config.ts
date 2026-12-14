@@ -104,11 +104,11 @@ const unusedGrammar = '\0dsh-unused-grammar'
 async function reachableGrammars(fromSource: boolean): Promise<ReadonlySet<string>> {
   const { LanguageDescription } = await import('@codemirror/language')
   const { languages } = await import('@codemirror/language-data')
-  let codeLanguage: typeof import('@deepseek-ai/dsh-util-code-language')
+  let codeLanguage: typeof import('@turbo-agent/turbo-util-code-language')
   if (fromSource) {
-    codeLanguage = await import('@deepseek-ai/dsh-util-code-language/src/index.ts')
+    codeLanguage = await import('@turbo-agent/turbo-util-code-language/src/index.ts')
   } else {
-    codeLanguage = await import('@deepseek-ai/dsh-util-code-language')
+    codeLanguage = await import('@turbo-agent/turbo-util-code-language')
   }
   const { CODE_HIGHLIGHT_EXTENSIONS, languageForPath } = codeLanguage
   const specifiers = new Set<string>()

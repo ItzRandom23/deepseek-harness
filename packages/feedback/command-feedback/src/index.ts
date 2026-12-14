@@ -5,16 +5,16 @@
  * authoritative log-only event and does not start model work. The append is
  * eager but unflushed, so acknowledgement reports that the entry is logged,
  * not that it reached disk.
- * @module @deepseek-ai/dsh-command-feedback
+ * @module @turbo-agent/turbo-command-feedback
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { CommandDefinitionId } from '@deepseek-ai/dsh-commands/types'
-import type { CommandInvocation, CommandResult } from '@deepseek-ai/dsh-commands'
-import type { Session } from '@deepseek-ai/dsh-session'
-import { getOrCreateAnonymousUserId } from '@deepseek-ai/dsh-anonymous-user-id'
-import { TypertRemoteService, Remote } from '@deepseek-ai/dsh-typert-protocol'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { CommandDefinitionId } from '@turbo-agent/turbo-commands/types'
+import type { CommandInvocation, CommandResult } from '@turbo-agent/turbo-commands'
+import type { Session } from '@turbo-agent/turbo-session'
+import { getOrCreateAnonymousUserId } from '@turbo-agent/turbo-anonymous-user-id'
+import { TypertRemoteService, Remote } from '@turbo-agent/turbo-typert-protocol'
 import type {
   FeedbackCategory,
   FeedbackRecord,
@@ -118,7 +118,7 @@ export class SessionFeedbackService extends TypertRemoteService {
 export function apply(ctx: Context): void {
   ctx.plugin(SessionFeedbackService)
   ctx.commands.register({
-    definitionId: brandString<CommandDefinitionId>('@deepseek-ai/dsh-command-feedback'),
+    definitionId: brandString<CommandDefinitionId>('@turbo-agent/turbo-command-feedback'),
     name: 'feedback',
     description: 'Record feedback about this session',
     input: { hint: '<text>' },

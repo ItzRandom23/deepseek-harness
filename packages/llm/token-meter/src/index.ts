@@ -1,28 +1,28 @@
 /**
  * Single replay-aware token-meter service for request and surface pressure.
  *
- * @module @deepseek-ai/dsh-token-meter
+ * @module @turbo-agent/turbo-token-meter
  */
 
 import { Context, Service } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-compaction-image-offload/projection'
+import type {} from '@turbo-agent/turbo-compaction-image-offload/projection'
 import z from '@deepseek-ai/schemastery'
-import type { LlmImageRequestPricing, LlmRuntime, Message, TokenUsage } from '@deepseek-ai/dsh-llm'
-import { deepFreeze } from '@deepseek-ai/dsh-util-values'
+import type { LlmImageRequestPricing, LlmRuntime, Message, TokenUsage } from '@turbo-agent/turbo-llm'
+import { deepFreeze } from '@turbo-agent/turbo-util-values'
 import type {
   EpochHeader,
   Session,
   SessionEvent,
   SessionSeq as SessionSeqType,
   SessionLogOffset as SessionLogOffsetType,
-} from '@deepseek-ai/dsh-session'
+} from '@turbo-agent/turbo-session'
 import {
   isSurfaceEvent,
   SessionLogOffset,
   SessionSeq,
-} from '@deepseek-ai/dsh-session'
-import { canonicalHeader, headerEquals } from '@deepseek-ai/dsh-session-store'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
+} from '@turbo-agent/turbo-session'
+import { canonicalHeader, headerEquals } from '@turbo-agent/turbo-session-store'
+import type { ProjectionHandle } from '@turbo-agent/turbo-session-projection'
 import type {
   ContextPressureProjection,
   TokenMeasurement,

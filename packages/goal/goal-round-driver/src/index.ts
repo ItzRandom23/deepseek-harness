@@ -1,17 +1,17 @@
 /**
  * Same-session goal-round driver over public agent, session, and goal services.
- * @module @deepseek-ai/dsh-goal-round-driver
+ * @module @turbo-agent/turbo-goal-round-driver
  */
 
 import { isDeepStrictEqual } from 'node:util'
 import { FiberState } from '@deepseek-ai/cordis'
 import type { Context } from '@deepseek-ai/cordis'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import type { GoalMessageSource, GoalRef, GoalView } from '@deepseek-ai/dsh-goal'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { ContentBlock, MessageId, MessageSource } from '@deepseek-ai/dsh-llm'
-import type { Session, SessionEvent, UserMessage } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-subagent'
+import type { Agent, PreStepDecision } from '@turbo-agent/turbo-agent'
+import type { GoalMessageSource, GoalRef, GoalView } from '@turbo-agent/turbo-goal'
+import { createUserMessage } from '@turbo-agent/turbo-llm'
+import type { ContentBlock, MessageId, MessageSource } from '@turbo-agent/turbo-llm'
+import type { Session, SessionEvent, UserMessage } from '@turbo-agent/turbo-session'
+import type {} from '@turbo-agent/turbo-subagent'
 import { renderGoalRoundPrompt } from './prompt.ts'
 
 export { renderGoalRoundPrompt } from './prompt.ts'

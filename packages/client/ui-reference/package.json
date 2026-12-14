@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-reference",
+  "name": "@turbo-agent/turbo-client-ui-reference",
   "description": "Unified Web @file and @session reference source",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ItzRandom23/deepseek-harness.git",
     "directory": "packages/client/ui-reference"
   },
   "type": "module",
@@ -29,15 +29,15 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-remotes",
-        "@deepseek-ai/dsh-api-session-controller",
-        "@deepseek-ai/dsh-client-connection",
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-conversation",
-        "@deepseek-ai/dsh-client-ui-renderer",
-        "@deepseek-ai/dsh-client-ui-input-trigger",
-        "@deepseek-ai/dsh-client-ui-sidebar-right",
-        "@deepseek-ai/dsh-client-ui-context-menu"
+        "@turbo-agent/turbo-api-remotes",
+        "@turbo-agent/turbo-api-session-controller",
+        "@turbo-agent/turbo-client-connection",
+        "@turbo-agent/turbo-client-locale",
+        "@turbo-agent/turbo-client-ui-conversation",
+        "@turbo-agent/turbo-client-ui-renderer",
+        "@turbo-agent/turbo-client-ui-input-trigger",
+        "@turbo-agent/turbo-client-ui-sidebar-right",
+        "@turbo-agent/turbo-client-ui-context-menu"
       ],
       "platform": "web"
     }
@@ -51,28 +51,28 @@
     "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-api-remotes": "workspace:*",
-    "@deepseek-ai/dsh-api-session-controller": "workspace:*",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-conversation": "workspace:*",
+    "@turbo-agent/turbo-brand": "workspace:*",
+    "@turbo-agent/turbo-api-remotes": "workspace:*",
+    "@turbo-agent/turbo-api-session-controller": "workspace:*",
+    "@turbo-agent/turbo-client-connection": "workspace:*",
+    "@turbo-agent/turbo-client-locale": "workspace:*",
+    "@turbo-agent/turbo-client-store": "workspace:*",
+    "@turbo-agent/turbo-client-test-runtime": "workspace:*",
+    "@turbo-agent/turbo-client-ui-conversation": "workspace:*",
     "react": "^19.3.1",
-    "@deepseek-ai/dsh-client-ui-input-trigger": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-renderer": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-workspace": "workspace:*",
-    "@deepseek-ai/dsh-file-reference": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-reference": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-util-workspace-path": "workspace:*",
+    "@turbo-agent/turbo-client-ui-input-trigger": "workspace:*",
+    "@turbo-agent/turbo-client-ui-primitives": "workspace:*",
+    "@turbo-agent/turbo-client-ui-renderer": "workspace:*",
+    "@turbo-agent/turbo-client-ui-slots": "workspace:*",
+    "@turbo-agent/turbo-client-ui-workspace": "workspace:*",
+    "@turbo-agent/turbo-file-reference": "workspace:*",
+    "@turbo-agent/turbo-session": "workspace:*",
+    "@turbo-agent/turbo-session-reference": "workspace:*",
+    "@turbo-agent/turbo-typert-protocol": "workspace:*",
+    "@turbo-agent/turbo-util-workspace-path": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-client-ui-sidebar-right": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-context-menu": "workspace:*"
+    "@turbo-agent/turbo-client-ui-sidebar-right": "workspace:*",
+    "@turbo-agent/turbo-client-ui-context-menu": "workspace:*"
   },
   "files": [
     "locale/*.json",

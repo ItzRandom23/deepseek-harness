@@ -12,19 +12,19 @@
  * execution host is the agent's only machine, and the user-global files in its home directory
  * follow this machine's in the same snapshot run.
  *
- * @module @deepseek-ai/dsh-agent-instructions
+ * @module @turbo-agent/turbo-agent-instructions
  */
 
-import type {} from '@deepseek-ai/dsh-working-directory'
+import type {} from '@turbo-agent/turbo-working-directory'
 import type { Context } from '@deepseek-ai/cordis'
 import * as nodePath from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import type { ExecHostRegistry, ExecHostRunner } from '@deepseek-ai/dsh-exec-host'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { Session, UserMessage } from '@deepseek-ai/dsh-session'
-import type { ToolHostTarget, ToolExecution, ToolExecutionResult, ToolExecutionToken } from '@deepseek-ai/dsh-tools'
-import type {} from '@deepseek-ai/dsh-tool-exec-host'
+import type { Agent, PreStepDecision } from '@turbo-agent/turbo-agent'
+import type { ExecHostRegistry, ExecHostRunner } from '@turbo-agent/turbo-exec-host'
+import { createUserMessage } from '@turbo-agent/turbo-llm'
+import type { Session, UserMessage } from '@turbo-agent/turbo-session'
+import type { ToolHostTarget, ToolExecution, ToolExecutionResult, ToolExecutionToken } from '@turbo-agent/turbo-tools'
+import type {} from '@turbo-agent/turbo-tool-exec-host'
 import { Config, resolveConfig, workspaceBaselineIdentity, type ResolvedConfig } from './config.ts'
 import { executionHostHomeFiles, loadBaselineInstructionSet, type ExecutionHostFiles } from './files.ts'
 import { trimmedInstructionDigest } from './digest.ts'

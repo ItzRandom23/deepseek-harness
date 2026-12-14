@@ -7,19 +7,19 @@
  * ordering. Each provider owns its storage runtime; this suite pins the
  * equivalent observable behavior the seam requires.
  *
- * @module @deepseek-ai/dsh-session-persistence/tests/live-write-contract
+ * @module @turbo-agent/turbo-session-persistence/tests/live-write-contract
  */
 
 import { describe, expect, it, vi } from 'vitest'
 import type { Context } from '@deepseek-ai/cordis'
-import type { Session, SessionId } from '@deepseek-ai/dsh-session'
-import { appendPluginRecord, pluginRecordOf } from '@deepseek-ai/dsh-session-store'
-import { createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
+import type { Session, SessionId } from '@turbo-agent/turbo-session'
+import { appendPluginRecord, pluginRecordOf } from '@turbo-agent/turbo-session-store'
+import { createLiveSession } from '@turbo-agent/turbo-agent-loop-testkit'
+import type { SessionEvent } from '@turbo-agent/turbo-session'
 import type { SessionPersistence } from '../src/index.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@turbo-agent/turbo-brand'
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@turbo-agent/turbo-session/types' {
   interface PluginRecordMap {
     'plugin:persistence-test/state': { count: number }
   }

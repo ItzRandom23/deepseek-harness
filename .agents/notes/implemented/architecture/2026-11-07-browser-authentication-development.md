@@ -20,7 +20,7 @@ This complete function-plugin example receives a trusted in-process verifier and
 
 ```ts
 import type { Context } from '@deepseek-ai/cordis'
-import type { ConnectionTrustRequest, Principal } from '@deepseek-ai/dsh-client-connection'
+import type { ConnectionTrustRequest, Principal } from '@turbo-agent/turbo-client-connection'
 
 export const name = 'example-authentication'
 export const inject = ['connection', 'connection.authentication']
@@ -52,7 +52,7 @@ The example below registers ordinary business handlers. The Host supplies `Confi
 
 ```ts
 import type { Context } from '@deepseek-ai/cordis'
-import type { WebUpgradeRoute } from '@deepseek-ai/dsh-host-webserver'
+import type { WebUpgradeRoute } from '@turbo-agent/turbo-host-webserver'
 
 export const name = 'example-protected-routes'
 export const inject = ['webServer']

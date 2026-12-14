@@ -3,19 +3,19 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { onTestFinished } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createAssistantMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { MessageId } from '@deepseek-ai/dsh-llm/types'
+import { createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@turbo-agent/turbo-agent-loop-testkit'
+import { brandString } from '@turbo-agent/turbo-brand'
+import { createAssistantMessage, createUserMessage } from '@turbo-agent/turbo-llm'
+import type { MessageId } from '@turbo-agent/turbo-llm/types'
 import { SessionLogOffset,
   SESSION_FORMAT_VERSION,
   type SessionId,
   type SessionEvent,
   type SessionHeader,
-} from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface, SessionHeaderMeta } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+} from '@turbo-agent/turbo-session'
+import type { Session as SessionInterface, SessionHeaderMeta } from '@turbo-agent/turbo-session'
+import SessionStore from '@turbo-agent/turbo-session-store'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
 import SessionPersistence, {
   SessionAlreadyExistsError,
   SessionHandleClosedError,
@@ -25,7 +25,7 @@ import SessionPersistence, {
   type SessionAccess,
   type SessionHandle,
   type SessionPersistenceSnapshot,
-} from '@deepseek-ai/dsh-session-persistence'
+} from '@turbo-agent/turbo-session-persistence'
 import MessageFeedbackService, {
   type MessageFeedbackDeleteRequest,
   type MessageFeedbackDeleteResult,

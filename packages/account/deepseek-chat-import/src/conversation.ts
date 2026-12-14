@@ -12,18 +12,18 @@
  */
 
 import { createHash } from 'node:crypto'
-import type { AttachmentId, FileAttachmentRef, ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
-import { brandNumber, brandString } from '@deepseek-ai/dsh-brand'
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import type { AttachmentId, FileAttachmentRef, ImageAttachmentRef } from '@turbo-agent/turbo-attachment'
+import { brandNumber, brandString } from '@turbo-agent/turbo-brand'
+import { HarnessError } from '@turbo-agent/turbo-error'
 import type {
   AssistantMessage, ContentBlock, LlmFailure, MessageId, SystemMessage, ToolCallBlock, ToolCallId, ToolResultMessage,
   UserMessage,
-} from '@deepseek-ai/dsh-llm'
-import type { SessionEvent, SessionSeq } from '@deepseek-ai/dsh-session'
-import { normalizeSessionTitle } from '@deepseek-ai/dsh-session-title'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
-import { formatFetchOutput, formatSearchOutput, fetchMetaFromValue, searchMetaFromValue } from '@deepseek-ai/dsh-tool-web'
-import type { WebFetchResult, WebSearchResult } from '@deepseek-ai/dsh-web'
+} from '@turbo-agent/turbo-llm'
+import type { SessionEvent, SessionSeq } from '@turbo-agent/turbo-session'
+import { normalizeSessionTitle } from '@turbo-agent/turbo-session-title'
+import type { JsonValue } from '@turbo-agent/turbo-util-values'
+import { formatFetchOutput, formatSearchOutput, fetchMetaFromValue, searchMetaFromValue } from '@turbo-agent/turbo-tool-web'
+import type { WebFetchResult, WebSearchResult } from '@turbo-agent/turbo-web'
 import { parseExportTime, parseKnownFragment } from './format.ts'
 import type { ExportFileEntry, ExportMessage, ExportSessionFile, KnownFragment } from './format.ts'
 

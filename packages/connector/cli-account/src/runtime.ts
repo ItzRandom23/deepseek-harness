@@ -2,10 +2,10 @@
 
 import { randomUUID } from 'node:crypto'
 import type { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@turbo-agent/turbo-brand'
 import type {
   ConnectorAccountSource, ConnectorOperation, ConnectorOperationId, ConnectorOperationResult,
-} from '@deepseek-ai/dsh-client-ui-connector-account/types'
+} from '@turbo-agent/turbo-client-ui-connector-account/types'
 import type { CliCommandExecutor, CliCommandResult, CliRunOptions } from './executor.ts'
 import type { CliAccountRegistration, CliAccountView, CliCommandFailure, CliOperationControl } from './types.ts'
 

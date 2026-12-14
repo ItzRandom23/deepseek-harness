@@ -1,13 +1,13 @@
 /** Reviewed synthetic tool history shared by continuation and child-catalog measurements. */
 
 import type { Context } from '@deepseek-ai/cordis'
-import { createUnpublishedSession } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { AssistantStreamAccumulator } from '@deepseek-ai/dsh-llm/assistant-stream'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { MessageId, ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { ContentBlock, StreamChunk } from '@deepseek-ai/dsh-llm'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
+import { createUnpublishedSession } from '@turbo-agent/turbo-agent-loop-testkit'
+import { AssistantStreamAccumulator } from '@turbo-agent/turbo-llm/assistant-stream'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { MessageId, ToolCallId } from '@turbo-agent/turbo-llm'
+import type { ContentBlock, StreamChunk } from '@turbo-agent/turbo-llm'
+import { type SessionId } from '@turbo-agent/turbo-session'
+import type { SessionEvent } from '@turbo-agent/turbo-session'
 
 /** Workload dimensions, independent of environment and recorded user material. */
 export const WORKLOAD = {

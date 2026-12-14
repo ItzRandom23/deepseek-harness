@@ -16,13 +16,13 @@
  * example by an importer or an SDK profile. Its composition is recorded once
  * its Agent starts a turn under a preset, and its preset stays selectable until
  * a turn starts under the recorded one; `agentPresetSelectable` folds that.
- * @module @deepseek-ai/dsh-agent-preset-registry/session
+ * @module @turbo-agent/turbo-agent-preset-registry/session
  */
 
-import type { ProjectionDefinition } from '@deepseek-ai/dsh-session-projection'
+import type { ProjectionDefinition } from '@turbo-agent/turbo-session-projection'
 import { z } from 'zod'
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@turbo-agent/turbo-session/types' {
   interface SessionEventMap {
     /**
      * The session's agent preset was recorded after creation: chosen before a

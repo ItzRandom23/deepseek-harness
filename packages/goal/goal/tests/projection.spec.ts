@@ -10,21 +10,21 @@
 
 import { describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry, { agentEvents } from '@deepseek-ai/dsh-agent'
-import type { Agent, AgentStatus } from '@deepseek-ai/dsh-agent'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import type { Session, SessionId } from '@deepseek-ai/dsh-session'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { GoalId } from '@deepseek-ai/dsh-goal/types'
-import GoalService, { applyGoalProjection, foldGoal, goalProjectionDefinition } from '@deepseek-ai/dsh-goal'
-import type { GoalProjection, GoalProjectionState, GoalRef } from '@deepseek-ai/dsh-goal'
-import { createLiveSession, unsupportedModel, unsupportedInbox } from '@deepseek-ai/dsh-agent-loop-testkit'
+import AgentRegistry, { agentEvents } from '@turbo-agent/turbo-agent'
+import type { Agent, AgentStatus } from '@turbo-agent/turbo-agent'
+import { createUserMessage } from '@turbo-agent/turbo-llm'
+import type { ContextFormed } from '@turbo-agent/turbo-llm'
+import SessionStore from '@turbo-agent/turbo-session-store'
+import type { Session, SessionId } from '@turbo-agent/turbo-session'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { GoalId } from '@turbo-agent/turbo-goal/types'
+import GoalService, { applyGoalProjection, foldGoal, goalProjectionDefinition } from '@turbo-agent/turbo-goal'
+import type { GoalProjection, GoalProjectionState, GoalRef } from '@turbo-agent/turbo-goal'
+import { createLiveSession, unsupportedModel, unsupportedInbox } from '@turbo-agent/turbo-agent-loop-testkit'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@turbo-agent/turbo-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

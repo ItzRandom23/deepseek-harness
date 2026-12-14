@@ -5,11 +5,11 @@
  */
 import { sep } from 'node:path'
 import type { Context } from '@deepseek-ai/cordis'
-import type { SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
-import type { ProjectionHandle, SessionProjectionMap } from '@deepseek-ai/dsh-session-projection'
-import type {} from '@deepseek-ai/dsh-session-query'
-import type {} from '@deepseek-ai/dsh-working-directory'
-import type {} from '@deepseek-ai/dsh-workspace'
+import type { SessionHeader, SessionId } from '@turbo-agent/turbo-session'
+import type { ProjectionHandle, SessionProjectionMap } from '@turbo-agent/turbo-session-projection'
+import type {} from '@turbo-agent/turbo-session-query'
+import type {} from '@turbo-agent/turbo-working-directory'
+import type {} from '@turbo-agent/turbo-workspace'
 import type { WorktreeProjectionState } from './projection.ts'
 import type { CreatedWorktree, WorktreeCleanup, WorktreeCreation } from './types.ts'
 

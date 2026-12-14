@@ -9,23 +9,23 @@
  * idle→running→idle, while teardown is a registry lifecycle.
  */
 
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import * as NativeToolRegistry from '@turbo-agent/turbo-tool-registry-native'
 import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
-import { createUserMessage, LlmAdapter } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, StreamChunk } from '@deepseek-ai/dsh-llm'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import AgentRegistry, { type Agent } from '@deepseek-ai/dsh-agent'
+import LlmRuntime from '@turbo-agent/turbo-llm'
+import { createUserMessage, LlmAdapter } from '@turbo-agent/turbo-llm'
+import type { GenerateOptions, StreamChunk } from '@turbo-agent/turbo-llm'
+import { type SessionId } from '@turbo-agent/turbo-session'
+import SessionStore from '@turbo-agent/turbo-session-store'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import SystemPrompt from '@turbo-agent/turbo-system-prompt'
+import ToolRuntime from '@turbo-agent/turbo-tools'
+import AgentRegistry, { type Agent } from '@turbo-agent/turbo-agent'
 
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import AgentLoop from '@turbo-agent/turbo-agent-loop'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
 import fc from 'fast-check'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@turbo-agent/turbo-brand'
 
 /** A never-exhausting adapter: every model call returns the same short reply. */
 class EchoAdapter extends LlmAdapter {

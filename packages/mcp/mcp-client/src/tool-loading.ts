@@ -7,10 +7,10 @@
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { truncateWithoutSplittingSurrogatePair } from '@deepseek-ai/dsh-output-retention'
-import { createScope, type Scope } from '@deepseek-ai/dsh-scope'
-import { defineTool, type ToolDefinition } from '@deepseek-ai/dsh-tools'
+import type { Agent } from '@turbo-agent/turbo-agent'
+import { truncateWithoutSplittingSurrogatePair } from '@turbo-agent/turbo-output-retention'
+import { createScope, type Scope } from '@turbo-agent/turbo-scope'
+import { defineTool, type ToolDefinition } from '@turbo-agent/turbo-tools'
 import type { McpToolRegistrar } from './status.ts'
 import { publicToolName } from './tools.ts'
 

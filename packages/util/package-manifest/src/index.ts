@@ -1,6 +1,6 @@
 /**
  * Public package manifest and plugin display types, with no runtime exports.
- * @module @deepseek-ai/dsh-package-manifest
+ * @module @turbo-agent/turbo-package-manifest
  */
 
 export type {

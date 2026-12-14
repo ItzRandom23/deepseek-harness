@@ -16,7 +16,7 @@ A supplier outside the shell must satisfy two constraints. A plugin bundle's fac
 
 ### `ui-react` provides five module ids
 
-[`@deepseek-ai/dsh-client-ui-react`](../../../../packages/client/ui-react/README.md) is a dynamic plugin package with `platform: 'web'` and `immediately: true`, an empty Host `apply`, and a `/client` entry that exports only an empty `apply`. Its row provides `react`, `react/jsx-runtime`, `react-dom`, `react-dom/client`, and `@tanstack/react-virtual` to the module table, and [`packages/bundle/web-app/cordis.patch.yml`](../../../../packages/bundle/web-app/cordis.patch.yml) lists it. A composition changes the React runtime by replacing this row with a package that provides the same ids.
+[`@turbo-agent/turbo-client-ui-react`](../../../../packages/client/ui-react/README.md) is a dynamic plugin package with `platform: 'web'` and `immediately: true`, an empty Host `apply`, and a `/client` entry that exports only an empty `apply`. Its row provides `react`, `react/jsx-runtime`, `react-dom`, `react-dom/client`, and `@tanstack/react-virtual` to the module table, and [`packages/bundle/web-app/cordis.patch.yml`](../../../../packages/bundle/web-app/cordis.patch.yml) lists it. A composition changes the React runtime by replacing this row with a package that provides the same ids.
 
 [`PLATFORM_MODULES`](../../../../packages/client/web/src/platform.ts) is unchanged: it remains the list of specifiers every dynamic bundle leaves to the module table, and only the supplier of these five entries moved.
 

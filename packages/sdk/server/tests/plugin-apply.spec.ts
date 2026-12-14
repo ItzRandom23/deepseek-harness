@@ -10,14 +10,14 @@ import { PassThrough, Writable } from 'node:stream'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context, FiberState } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { LlmAdapter } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, StreamChunk } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import SubagentRuntime, { NO_START_CAPABILITIES } from '@deepseek-ai/dsh-subagent'
+import AgentLoop from '@turbo-agent/turbo-agent-loop'
+import { mountAgentLoopTestDependencies } from '@turbo-agent/turbo-agent-loop-testkit'
+import { brandString } from '@turbo-agent/turbo-brand'
+import { LlmAdapter } from '@turbo-agent/turbo-llm'
+import type { GenerateOptions, StreamChunk } from '@turbo-agent/turbo-llm'
+import type { SessionId } from '@turbo-agent/turbo-session'
+import * as JsonlSessionPersistence from '@turbo-agent/turbo-session-persistence-jsonl'
+import SubagentRuntime, { NO_START_CAPABILITIES } from '@turbo-agent/turbo-subagent'
 import * as jsonrpc from '../src/index.ts'
 
 /**
@@ -509,7 +509,7 @@ describe('dsh-sdk-jsonrpc-server plugin apply', () => {
       const error = await harness.waitForFrame(frame => frame.id === 'probe-1', 'error response for unknown method')
       expect(error.error).toMatchObject({
         code: -32603,
-        message: 'unknown DeepSeek Harness SDK runtime method: nope/unknown',
+        message: 'unknown Turbo Agent SDK runtime method: nope/unknown',
       })
 
       await harness.fiber.dispose()

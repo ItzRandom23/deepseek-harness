@@ -1,12 +1,12 @@
 /**
  * Array-backed Session data and its read-only forwarding view.
- * @module @deepseek-ai/dsh-session-data/data-array
+ * @module @turbo-agent/turbo-session-data/data-array
  */
 
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import { deepFreeze } from '@deepseek-ai/dsh-util-values'
-import { needsInheritedSeedMarker, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { CheckSessionLogResult, SessionEvent, SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
+import { HarnessError } from '@turbo-agent/turbo-error'
+import { deepFreeze } from '@turbo-agent/turbo-util-values'
+import { needsInheritedSeedMarker, SessionLogOffset, SessionSeq } from '@turbo-agent/turbo-session'
+import type { CheckSessionLogResult, SessionEvent, SessionHeader, SessionId } from '@turbo-agent/turbo-session'
 import { SESSION_DATA_READONLY, SESSION_DATA_SERVICE_UNAVAILABLE } from './data.ts'
 import type {
   ReadonlySessionData, SessionData, SessionDataService, SessionForkOptions, SessionStateEntry, SessionStateKeySelection,

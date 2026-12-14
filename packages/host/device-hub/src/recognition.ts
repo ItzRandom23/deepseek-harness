@@ -1,6 +1,6 @@
 /** Stable directory IDs for recognition sources and the built-in browser profile policy. */
 import { createHash } from 'node:crypto'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { JsonValue } from '@turbo-agent/turbo-util-values'
 import type { DeviceId } from './types.ts'
 
 /** Name advertised by the default browser recognition policy. */

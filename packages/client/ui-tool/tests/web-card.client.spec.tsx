@@ -1,18 +1,18 @@
 // @vitest-environment jsdom
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { useDisclosure } from '@deepseek-ai/dsh-client-ui-chat/src/client/chat/use-disclosure.ts'
+import { useDisclosure } from '@turbo-agent/turbo-client-ui-chat/src/client/chat/use-disclosure.ts'
 import { cleanup, fireEvent, render } from '@testing-library/react'
-import type { StartedToolCall, ToolResultNode } from '@deepseek-ai/dsh-client-ui-chat/client'
-import type { ToolCallOwnerProps } from '@deepseek-ai/dsh-client-ui-tool/client'
-import { IconGlobeOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { StartedToolCall, ToolResultNode } from '@turbo-agent/turbo-client-ui-chat/client'
+import type { ToolCallOwnerProps } from '@turbo-agent/turbo-client-ui-tool/client'
+import { IconGlobeOutlineRegular } from '@turbo-agent/turbo-client-ui-primitives/client'
 import { webCardModel, webFetchHref } from '../src/client/tool/models/web-card-model.ts'
 import { GenericToolCard } from '../src/client/tool/toolviews/GenericToolCard.tsx'
 import { WebRow, webToolview } from '../src/client/tool/toolviews/web-row.tsx'
-import { contextMenuHook, makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
-import { zh as commonZh } from '@deepseek-ai/dsh-client-locale/src/locales/zh.ts'
-import { zh } from '@deepseek-ai/dsh-client-ui-conversation/src/client/locales.ts'
-import { PartialArguments } from '@deepseek-ai/dsh-util-values'
+import { contextMenuHook, makeTranslate } from '@turbo-agent/turbo-client-test-runtime'
+import { zh as commonZh } from '@turbo-agent/turbo-client-locale/src/locales/zh.ts'
+import { zh } from '@turbo-agent/turbo-client-ui-conversation/src/client/locales.ts'
+import { PartialArguments } from '@turbo-agent/turbo-util-values'
 
 afterEach(cleanup)
 

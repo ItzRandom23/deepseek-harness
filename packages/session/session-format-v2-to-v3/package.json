@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-session-format-v2-to-v3",
+  "name": "@turbo-agent/turbo-session-format-v2-to-v3",
   "description": "Streaming system-prompt, canonical-envelope and PTC migration into V3",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ItzRandom23/deepseek-harness.git",
     "directory": "packages/session/session-format-v2-to-v3"
   },
   "type": "module",
@@ -42,9 +42,9 @@
     }
   },
   "dependencies": {
-    "@deepseek-ai/dsh-session-format": "workspace:*",
-    "@deepseek-ai/dsh-session-format-v0-to-v1": "workspace:*",
-    "@deepseek-ai/dsh-session-format-v1-to-v2": "workspace:*"
+    "@turbo-agent/turbo-session-format": "workspace:*",
+    "@turbo-agent/turbo-session-format-v0-to-v1": "workspace:*",
+    "@turbo-agent/turbo-session-format-v1-to-v2": "workspace:*"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"

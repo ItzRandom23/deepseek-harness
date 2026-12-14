@@ -1,20 +1,20 @@
 /**
  * Plugin-owned human-command registry shared by interactive UI adapters.
- * @module @deepseek-ai/dsh-commands
+ * @module @turbo-agent/turbo-commands
  */
 
 import { Context } from '@deepseek-ai/cordis'
-import { randomUUID } from '@deepseek-ai/dsh-util-crypto'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { AttachmentError, admitEncodedImages } from '@deepseek-ai/dsh-attachment'
-import type { EncodedImageAttachment, FileAttachmentRef, ImageAttachmentRef } from '@deepseek-ai/dsh-attachment/types'
-import type { FileBlock, ImageBlock } from '@deepseek-ai/dsh-llm'
-import { NamedEntries, ScopedLayers } from '@deepseek-ai/dsh-scope'
-import type { ScopeKey, ScopeLayer } from '@deepseek-ai/dsh-scope'
-import { SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Session, SessionEvent, SessionEventMap } from '@deepseek-ai/dsh-session'
-import { TypertRemoteService, Remote } from '@deepseek-ai/dsh-typert-protocol'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { randomUUID } from '@turbo-agent/turbo-util-crypto'
+import type { Agent } from '@turbo-agent/turbo-agent'
+import { AttachmentError, admitEncodedImages } from '@turbo-agent/turbo-attachment'
+import type { EncodedImageAttachment, FileAttachmentRef, ImageAttachmentRef } from '@turbo-agent/turbo-attachment/types'
+import type { FileBlock, ImageBlock } from '@turbo-agent/turbo-llm'
+import { NamedEntries, ScopedLayers } from '@turbo-agent/turbo-scope'
+import type { ScopeKey, ScopeLayer } from '@turbo-agent/turbo-scope'
+import { SessionSeq } from '@turbo-agent/turbo-session'
+import type { Session, SessionEvent, SessionEventMap } from '@turbo-agent/turbo-session'
+import { TypertRemoteService, Remote } from '@turbo-agent/turbo-typert-protocol'
+import { brandString } from '@turbo-agent/turbo-brand'
 import type { CommandDefinitionId, CommandId } from './brand.ts'
 import type {
   CommandDescriptor,

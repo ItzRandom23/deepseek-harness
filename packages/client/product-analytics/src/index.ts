@@ -1,14 +1,14 @@
 /** Desktop-only analytics RPC and live compaction collection. */
 import { type Context, type Volatile } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import type {} from '@deepseek-ai/dsh-host-product-telemetry-otel'
-import { collectEnvironment, type EnvironmentAttributes } from '@deepseek-ai/dsh-host-environment'
-import type {} from '@deepseek-ai/dsh-deepseek-account'
-import type {} from '@deepseek-ai/dsh-settings'
+import { Remote, TypertRemoteService } from '@turbo-agent/turbo-typert-protocol'
+import type {} from '@turbo-agent/turbo-host-product-telemetry-otel'
+import { collectEnvironment, type EnvironmentAttributes } from '@turbo-agent/turbo-host-environment'
+import type {} from '@turbo-agent/turbo-deepseek-account'
+import type {} from '@turbo-agent/turbo-settings'
 import type {} from '@deepseek-ai/cordis-plugin-loader'
-import type {} from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-compaction/types'
+import type {} from '@turbo-agent/turbo-session'
+import type {} from '@turbo-agent/turbo-compaction/types'
 import type { ProductEvent } from './events.ts'
 
 /** Application-owned collection policy; no user settings surface. */

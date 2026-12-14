@@ -3,7 +3,7 @@ description: "Create and manage scheduled instructions, with delivery to existin
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-schedule
+# @turbo-agent/turbo-schedule
 
 English | [中文](README.zh.md)
 
@@ -193,8 +193,8 @@ Construct producers inside their owning `ctx.effect`. In this example, the integ
 
 ```ts
 import type { Context } from '@deepseek-ai/cordis'
-import type { AutomationCandidate } from '@deepseek-ai/dsh-schedule'
-import type { ScheduleId } from '@deepseek-ai/dsh-schedule/client'
+import type { AutomationCandidate } from '@turbo-agent/turbo-schedule'
+import type { ScheduleId } from '@turbo-agent/turbo-schedule/client'
 
 class ObservationSource {
   constructor(private readonly submit: (candidate: AutomationCandidate) => Promise<void>) {}
@@ -245,7 +245,7 @@ Target, provider, and persistence failures propagate to the source without deliv
 
 #### What the model sees
 
-The [generated tool catalog](../../../docs/tool-catalog.md#deepseek-aidsh-tool-schedule) contains the descriptions and schemas for `schedule_create`, `schedule_list`, `schedule_view`, and `schedule_edit`, which [`@deepseek-ai/dsh-tool-schedule`](../tool-schedule/README.md) contributes to the presets that mount it.
+The [generated tool catalog](../../../docs/tool-catalog.md#deepseek-aidsh-tool-schedule) contains the descriptions and schemas for `schedule_create`, `schedule_list`, `schedule_view`, and `schedule_edit`, which [`@turbo-agent/turbo-tool-schedule`](../tool-schedule/README.md) contributes to the presets that mount it.
 
 #### Token effect
 

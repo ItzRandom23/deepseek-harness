@@ -1,14 +1,14 @@
 /**
  * Durable and model-facing Schedule value types.
- * @module @deepseek-ai/dsh-schedule/types
+ * @module @turbo-agent/turbo-schedule/types
  */
 
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { MessageId } from '@deepseek-ai/dsh-llm/types'
-import type { Branded } from '@deepseek-ai/dsh-brand'
-import type {} from '@deepseek-ai/dsh-typert-protocol'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
+import type { MessageId } from '@turbo-agent/turbo-llm/types'
+import type { Branded } from '@turbo-agent/turbo-brand'
+import type {} from '@turbo-agent/turbo-typert-protocol'
 // Type-only: the Workspace registry's archive-admission family map this plugin merges `schedule` into.
-import type {} from '@deepseek-ai/dsh-workspace/types'
+import type {} from '@turbo-agent/turbo-workspace/types'
 
 /** Stable globally unique reminder identity. */
 export type ScheduleId = Branded<'ScheduleId'>
@@ -600,7 +600,7 @@ export interface ScheduleExecutionPendingResult {
 /** Task state after a manual delivery, or a non-mutating miss or refusal. */
 export type ScheduleRunResult = ScheduleCatalogEntry | ScheduleNotFoundResult | ScheduleExecutionPendingResult
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@turbo-agent/turbo-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** The Schedule request failed validation before it was stored. */
     'schedule/input-invalid': { readonly code: ScheduleInputErrorCode }
@@ -615,14 +615,14 @@ export interface ScheduleDeleteInactiveResult {
   readonly deleted: number
 }
 
-declare module '@deepseek-ai/dsh-workspace/types' {
+declare module '@turbo-agent/turbo-workspace/types' {
   interface SessionActivityKindMap {
     /** A scheduled follow-up for this session is still active. */
     schedule: true
   }
 }
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@turbo-agent/turbo-session/types' {
   interface SessionEventMap {
     /**
      * Historical version-1 Session-local reminder mutation. New tasks live in Host storage;

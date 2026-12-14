@@ -3,11 +3,11 @@
 import { randomUUID } from 'node:crypto'
 import type { Context } from '@deepseek-ai/cordis'
 import type {} from '@deepseek-ai/cordis-plugin-loader'
-import type {} from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-cmdline'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { SessionId, SessionEvent } from '@deepseek-ai/dsh-session'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import type {} from '@turbo-agent/turbo-agent'
+import type {} from '@turbo-agent/turbo-cmdline'
+import { createUserMessage } from '@turbo-agent/turbo-llm'
+import type { SessionId, SessionEvent } from '@turbo-agent/turbo-session'
+import { brandString } from '@turbo-agent/turbo-brand'
 
 /** Observations from one isolated Agent's run through the shipped headless profile. */
 export interface SourceToolEvidence {

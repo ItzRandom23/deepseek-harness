@@ -1,23 +1,23 @@
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { ToolExecutionPipeline, ToolStep } from '@deepseek-ai/dsh-tools/pipeline'
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import { ToolExecutionPipeline, ToolStep } from '@turbo-agent/turbo-tools/pipeline'
+import { executeToolFixture } from '@turbo-agent/turbo-tool-testkit'
+import * as NativeToolRegistry from '@turbo-agent/turbo-tool-registry-native'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry, { agentEvents, type Agent, type AgentOptions, type ModelSelection } from '@deepseek-ai/dsh-agent'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { CredentialKey, CredentialRef } from '@deepseek-ai/dsh-credentials'
-import { createScope, type Scope } from '@deepseek-ai/dsh-scope'
+import AgentRegistry, { agentEvents, type Agent, type AgentOptions, type ModelSelection } from '@turbo-agent/turbo-agent'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@turbo-agent/turbo-agent-loop-testkit'
+import type { CredentialKey, CredentialRef } from '@turbo-agent/turbo-credentials'
+import { createScope, type Scope } from '@turbo-agent/turbo-scope'
 import TurndownService from 'turndown'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm/types'
-import SystemPrompt, { renderPrompt } from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { type ToolExecutionInput, type ToolExecutionResult } from '@deepseek-ai/dsh-tools'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import WebRuntime from '@deepseek-ai/dsh-web'
-import type { WebFetchProvider, WebSearchProvider, WebSearchResult } from '@deepseek-ai/dsh-web'
-import * as ToolWeb from '@deepseek-ai/dsh-tool-web'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { ToolCallId } from '@turbo-agent/turbo-llm/types'
+import SystemPrompt, { renderPrompt } from '@turbo-agent/turbo-system-prompt'
+import ToolRuntime, { type ToolExecutionInput, type ToolExecutionResult } from '@turbo-agent/turbo-tools'
+import type { SessionId } from '@turbo-agent/turbo-session'
+import WebRuntime from '@turbo-agent/turbo-web'
+import type { WebFetchProvider, WebSearchProvider, WebSearchResult } from '@turbo-agent/turbo-web'
+import * as ToolWeb from '@turbo-agent/turbo-tool-web'
 import {
   formatSearchOutput,
   formatFetchOutput,
@@ -32,9 +32,9 @@ import {
   fetchMetaFromResult,
   WEB_SEARCH_MAX_QUERIES,
   WEB_SEARCH_MAX_RESULTS,
-} from '@deepseek-ai/dsh-tool-web'
-import { createUserMessage, type ContentBlock } from '@deepseek-ai/dsh-llm'
-import type { ToolResult } from '@deepseek-ai/dsh-tools'
+} from '@turbo-agent/turbo-tool-web'
+import { createUserMessage, type ContentBlock } from '@turbo-agent/turbo-llm'
+import type { ToolResult } from '@turbo-agent/turbo-tools'
 import { parseSearchArgs } from '../src/search.ts'
 import { MockAdapter, textResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 
@@ -1626,5 +1626,5 @@ describe('web tools offered by route readiness', () => {
 
 /** Preserve the default persona and exact section separators in the oracle. */
 function withPersona(...sections: string[]): string {
-  return ['You are an AI agent powered by DeepSeek Harness.', ...sections].join('\n\n')
+  return ['You are an AI agent powered by Turbo Agent.', ...sections].join('\n\n')
 }

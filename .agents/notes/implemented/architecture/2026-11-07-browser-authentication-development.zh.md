@@ -20,7 +20,7 @@ Connection 插件提供独立嵌套服务 `connection.authentication`。Provider
 
 ```ts
 import type { Context } from '@deepseek-ai/cordis'
-import type { ConnectionTrustRequest, Principal } from '@deepseek-ai/dsh-client-connection'
+import type { ConnectionTrustRequest, Principal } from '@turbo-agent/turbo-client-connection'
 
 export const name = 'example-authentication'
 export const inject = ['connection', 'connection.authentication']
@@ -52,7 +52,7 @@ export function apply(ctx: Context, config: Config): void {
 
 ```ts
 import type { Context } from '@deepseek-ai/cordis'
-import type { WebUpgradeRoute } from '@deepseek-ai/dsh-host-webserver'
+import type { WebUpgradeRoute } from '@turbo-agent/turbo-host-webserver'
 
 export const name = 'example-protected-routes'
 export const inject = ['webServer']

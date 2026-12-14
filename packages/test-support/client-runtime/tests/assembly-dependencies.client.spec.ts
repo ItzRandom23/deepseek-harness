@@ -3,10 +3,10 @@ import { FiberState } from '@deepseek-ai/cordis'
 import { describe, expect, vi } from 'vitest'
 import { createClientTest, webApp } from '../src/assembly/index.ts'
 
-const HMR = '@deepseek-ai/dsh-client-hmr'
-const MODULES = '@deepseek-ai/dsh-client-modules'
-const SESSIONS = '@deepseek-ai/dsh-api-session-controller'
-const FILE_UPLOAD = '@deepseek-ai/dsh-client-file-upload'
+const HMR = '@turbo-agent/turbo-client-hmr'
+const MODULES = '@turbo-agent/turbo-client-modules'
+const SESSIONS = '@turbo-agent/turbo-api-session-controller'
+const FILE_UPLOAD = '@turbo-agent/turbo-client-file-upload'
 const hmrRoster = webApp.closure([HMR])
 const sessionRoster = webApp.closure([SESSIONS])
 const hmrTest = createClientTest({ roster: hmrRoster }, { awaitConnected: false })

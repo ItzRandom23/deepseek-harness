@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-read-aloud",
+  "name": "@turbo-agent/turbo-read-aloud",
   "description": "Experimental paced read-aloud of assistant replies for browser clients",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ItzRandom23/deepseek-harness.git",
     "directory": "packages/experimental/read-aloud"
   },
   "type": "module",
@@ -55,19 +55,19 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence": "workspace:*",
-    "@deepseek-ai/dsh-text-to-speech": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*"
+    "@turbo-agent/turbo-llm": "workspace:*",
+    "@turbo-agent/turbo-session": "workspace:*",
+    "@turbo-agent/turbo-session-persistence": "workspace:*",
+    "@turbo-agent/turbo-text-to-speech": "workspace:*",
+    "@turbo-agent/turbo-typert-protocol": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence": "workspace:*",
-    "@deepseek-ai/dsh-text-to-speech": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
+    "@turbo-agent/turbo-llm": "workspace:*",
+    "@turbo-agent/turbo-session": "workspace:*",
+    "@turbo-agent/turbo-session-persistence": "workspace:*",
+    "@turbo-agent/turbo-text-to-speech": "workspace:*",
+    "@turbo-agent/turbo-typert-protocol": "workspace:*",
     "@types/mdast": "^4.0.4",
     "mdast-util-from-markdown": "^2.1.0",
     "mdast-util-gfm": "^3.1.0",

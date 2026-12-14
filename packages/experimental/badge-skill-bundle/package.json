@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-experimental-badge-skill-bundle",
+  "name": "@turbo-agent/turbo-experimental-badge-skill-bundle",
   "description": "Let agents add a “powered by dsh” badge to documents, pull requests, and other outputs.",
   "version": "0.3.0-rc.1",
   "icon": "./icon.svg",
@@ -8,7 +8,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ItzRandom23/deepseek-harness.git",
     "directory": "packages/experimental/badge-skill-bundle"
   },
   "type": "module",
@@ -42,7 +42,7 @@
     }
   },
   "dependencies": {
-    "@deepseek-ai/dsh-skill-badge": "workspace:*"
+    "@turbo-agent/turbo-skill-badge": "workspace:*"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"

@@ -2,11 +2,11 @@
  * Vocabulary for the filesystem Service Definition (`ctx.fs`): the opaque target/version
  * identities, the metadata `stat` returns, the write-intent and outcome shapes, the
  * literal-edit request/outcome, and the typed error taxonomy.
- * @module @deepseek-ai/dsh-fs/types
+ * @module @turbo-agent/turbo-fs/types
  */
 
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import type { Branded } from '@deepseek-ai/dsh-brand'
+import { HarnessError } from '@turbo-agent/turbo-error'
+import type { Branded } from '@turbo-agent/turbo-brand'
 
 /**
  * Opaque key for stale guards and target lookup. The local backend uses a

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createUserMessage, type ToolCallId, type ContentBlock } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+import { brandString } from '@turbo-agent/turbo-brand'
+import { createUserMessage, type ToolCallId, type ContentBlock } from '@turbo-agent/turbo-llm'
+import type { SessionId } from '@turbo-agent/turbo-session'
 import { createSettlementMessage } from '../src/continuation-messages.ts'
 
 const childId = brandString<SessionId>('settled-child')

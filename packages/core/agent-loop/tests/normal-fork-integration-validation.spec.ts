@@ -4,11 +4,11 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it, onTestFinished, vi } from 'vitest'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { SessionId, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import { buildForkSeed } from '@deepseek-ai/dsh-session'
-import * as persistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import { createDetachedSession, createLiveSession, mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
+import AgentLoop from '@turbo-agent/turbo-agent-loop'
+import { SessionId, SessionLogOffset, SessionSeq } from '@turbo-agent/turbo-session'
+import { buildForkSeed } from '@turbo-agent/turbo-session'
+import * as persistence from '@turbo-agent/turbo-session-persistence-jsonl'
+import { createDetachedSession, createLiveSession, mountAgentLoopTestDependencies } from '@turbo-agent/turbo-agent-loop-testkit'
 
 async function fixture(cold: boolean) {
   const root = await mkdtemp(join(tmpdir(), 'dsh-fork-load-cancel-'))

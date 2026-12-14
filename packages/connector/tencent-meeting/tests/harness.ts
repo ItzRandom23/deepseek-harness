@@ -8,21 +8,21 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { PassThrough } from 'node:stream'
 import { Context } from '@deepseek-ai/cordis'
-import CliAccounts from '@deepseek-ai/dsh-cli-account'
-import type { ConnectorAccountRegistration } from '@deepseek-ai/dsh-client-ui-connector-account/types'
-import SkillRegistry from '@deepseek-ai/dsh-skill'
-import { SubprocessRuntime } from '@deepseek-ai/dsh-subprocess'
+import CliAccounts from '@turbo-agent/turbo-cli-account'
+import type { ConnectorAccountRegistration } from '@turbo-agent/turbo-client-ui-connector-account/types'
+import SkillRegistry from '@turbo-agent/turbo-skill'
+import { SubprocessRuntime } from '@turbo-agent/turbo-subprocess'
 import type {
   SubprocessCollectedOutputs,
   SubprocessHandle,
   SubprocessOutcome,
   SubprocessSpawnSpec,
   SubprocessTerminalEnvironment,
-} from '@deepseek-ai/dsh-subprocess'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import UpstreamSkills, { type Config as UpstreamSkillsConfig } from '@deepseek-ai/dsh-upstream-skills'
+} from '@turbo-agent/turbo-subprocess'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import SystemPrompt from '@turbo-agent/turbo-system-prompt'
+import UpstreamSkills, { type Config as UpstreamSkillsConfig } from '@turbo-agent/turbo-upstream-skills'
 import { executableFileName } from '../src/directory.ts'
 import type { TencentMeetingState } from '../src/types.ts'
 

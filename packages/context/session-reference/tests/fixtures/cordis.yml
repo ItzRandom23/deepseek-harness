@@ -1,25 +1,25 @@
-- name: '@deepseek-ai/dsh-session-store'
-- name: '@deepseek-ai/dsh-system-prompt'
-- name: '@deepseek-ai/dsh-tools'
-- name: '@deepseek-ai/dsh-tool-registry-native'
-- name: '@deepseek-ai/dsh-fs-local'
-- name: '@deepseek-ai/dsh-session-persistence-jsonl'
+- name: '@turbo-agent/turbo-session-store'
+- name: '@turbo-agent/turbo-system-prompt'
+- name: '@turbo-agent/turbo-tools'
+- name: '@turbo-agent/turbo-tool-registry-native'
+- name: '@turbo-agent/turbo-fs-local'
+- name: '@turbo-agent/turbo-session-persistence-jsonl'
   config:
     root: '{{sessionsRoot}}'
     compression: none
-- name: '@deepseek-ai/dsh-session-data-persisted'
-- name: '@deepseek-ai/dsh-session-projection'
-- name: '@deepseek-ai/dsh-working-directory'
-- name: '@deepseek-ai/dsh-tool-fs'
-- name: '@deepseek-ai/dsh-session-query-sqlite'
+- name: '@turbo-agent/turbo-session-data-persisted'
+- name: '@turbo-agent/turbo-session-projection'
+- name: '@turbo-agent/turbo-working-directory'
+- name: '@turbo-agent/turbo-tool-fs'
+- name: '@turbo-agent/turbo-session-query-sqlite'
   config:
     path: ':memory:'
     openAt: never
-- name: '@deepseek-ai/dsh-session-reference'
+- name: '@turbo-agent/turbo-session-reference'
   config:
     maxReferenceBytes: 360
 - name: './source-session.ts'
-- name: '@deepseek-ai/dsh-spill-local'
+- name: '@turbo-agent/turbo-spill-local'
   config:
     root: '{{spillRoot}}'
     cleanupPeriodDays: 0

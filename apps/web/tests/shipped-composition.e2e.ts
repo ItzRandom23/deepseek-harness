@@ -1,4 +1,4 @@
-import { executeToolFixture, executeModelToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import { executeToolFixture, executeModelToolFixture } from '@turbo-agent/turbo-tool-testkit'
 // Boots the shipped Web composition over the built dist this lane already uses
 // and asserts its catalog, defaults, Loader lifecycle, and one complete Auto
 // producer-to-tool path. Browser scenarios in this lane own visual behavior.
@@ -9,26 +9,26 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, expect, it } from 'vitest'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { LlmAdapter, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@deepseek-ai/dsh-llm'
-import { canonicalPath, writableRoots } from '@deepseek-ai/dsh-sandbox'
-import { SESSION_FORMAT_VERSION, type SessionId, type SessionEvent } from '@deepseek-ai/dsh-session'
-import { auditStartupEntries, composeEntries, loadOverlayPatches } from '@deepseek-ai/dsh-app-boot'
+import type { Agent } from '@turbo-agent/turbo-agent'
+import { brandString } from '@turbo-agent/turbo-brand'
+import { LlmAdapter, type ToolCallId } from '@turbo-agent/turbo-llm'
+import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@turbo-agent/turbo-llm'
+import { canonicalPath, writableRoots } from '@turbo-agent/turbo-sandbox'
+import { SESSION_FORMAT_VERSION, type SessionId, type SessionEvent } from '@turbo-agent/turbo-session'
+import { auditStartupEntries, composeEntries, loadOverlayPatches } from '@turbo-agent/turbo-app-boot'
 // These imports carry the tools/sandboxPolicy/approval Context merges.
-import { RUN_CODE_NAME } from '@deepseek-ai/dsh-tools'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
-import type {} from '@deepseek-ai/dsh-user-approval'
-import type {} from '@deepseek-ai/dsh-permission-presets'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry'
-import type {} from '@deepseek-ai/dsh-commands'
-import type {} from '@deepseek-ai/dsh-system-prompt'
-import type {} from '@deepseek-ai/dsh-terminal'
+import { RUN_CODE_NAME } from '@turbo-agent/turbo-tools'
+import type {} from '@turbo-agent/turbo-sandbox-policy'
+import type {} from '@turbo-agent/turbo-user-approval'
+import type {} from '@turbo-agent/turbo-permission-presets'
+import type {} from '@turbo-agent/turbo-agent-preset-registry'
+import type {} from '@turbo-agent/turbo-commands'
+import type {} from '@turbo-agent/turbo-system-prompt'
+import type {} from '@turbo-agent/turbo-terminal'
 import { launchWebScaffold, readPersistedEvents, type WebScaffold } from './scaffold.ts'
 import { AUTO_REVIEW_FIXTURE } from './auto-review-fixture.ts'
 import { REPO_ROOT } from './support.ts'
-import { ToolStep } from '@deepseek-ai/dsh-tools/pipeline'
+import { ToolStep } from '@turbo-agent/turbo-tools/pipeline'
 
 
 const FILE_REFERENCE_PROMPT = fileURLToPath(new URL(
@@ -645,7 +645,7 @@ it('assembles the shipped Web transport, catalog, guidance, and defaults', async
   })
   try {
     expect(scaffold.ctx.commands.list(commandHandle.agent)).toContainEqual({
-      definitionId: '@deepseek-ai/dsh-command-feedback',
+      definitionId: '@turbo-agent/turbo-command-feedback',
       name: 'feedback',
       description: 'Record feedback about this session',
       input: { hint: '<text>' },

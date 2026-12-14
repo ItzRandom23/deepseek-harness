@@ -16,22 +16,22 @@
  * the data view it opens and {@link SessionProjectionCache.checkpointRowsForHeader}
  * for zero-I/O snapshots. Design authority: the session-projection RFC
  * (.agents/notes/proposed/architecture/2026-07-27-session-projection-and-command-log.md).
- * @module @deepseek-ai/dsh-session-projection-cache
+ * @module @turbo-agent/turbo-session-projection-cache
  */
 
 import { Context, Service } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import { snapshotJsonValue } from '@deepseek-ai/dsh-util-values'
-import { SessionLogOffset } from '@deepseek-ai/dsh-session'
+import { snapshotJsonValue } from '@turbo-agent/turbo-util-values'
+import { SessionLogOffset } from '@turbo-agent/turbo-session'
 import type {
   Session,
   SessionEvent,
   SessionHeader,
   SessionId,
   SessionSeqCursor,
-} from '@deepseek-ai/dsh-session'
-import type { ReadonlySessionData, SessionStoredStateRows } from '@deepseek-ai/dsh-session-data'
-import type { KvTable } from '@deepseek-ai/dsh-storage-domain'
+} from '@turbo-agent/turbo-session'
+import type { ReadonlySessionData, SessionStoredStateRows } from '@turbo-agent/turbo-session-data'
+import type { KvTable } from '@turbo-agent/turbo-storage-domain'
 import { projectionCacheDomainSpec } from './spec.ts'
 import type { CheckpointIdentity, CheckpointRecord } from './spec.ts'
 

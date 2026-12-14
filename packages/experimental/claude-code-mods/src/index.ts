@@ -7,27 +7,27 @@
  * `turn.complete` on `turn/end`, `session.end` on `agent/disposed`, and
  * `command.run` from the commands a mod registers. The `$` a hook receives is
  * served by {@link createHostOps} over the composed harness services.
- * @module @deepseek-ai/dsh-experimental-claude-code-mods
+ * @module @turbo-agent/turbo-experimental-claude-code-mods
  */
 
 import { FiberState, type Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-working-directory'
+import type {} from '@turbo-agent/turbo-working-directory'
 import z from '@deepseek-ai/schemastery'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import { extractTextContent } from '@deepseek-ai/dsh-llm/message'
-import type { AssistantMessage, ContentBlock, TokenUsage } from '@deepseek-ai/dsh-llm'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { UserMessage } from '@deepseek-ai/dsh-session'
-import { validateJsonSchemaValue } from '@deepseek-ai/dsh-tools'
-import type { PostToolDecision, ToolExecutionResult, ToolExecutionToken } from '@deepseek-ai/dsh-tools'
+import type { Agent, PreStepDecision } from '@turbo-agent/turbo-agent'
+import { Remote, TypertRemoteService } from '@turbo-agent/turbo-typert-protocol'
+import { extractTextContent } from '@turbo-agent/turbo-llm/message'
+import type { AssistantMessage, ContentBlock, TokenUsage } from '@turbo-agent/turbo-llm'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
+import type { UserMessage } from '@turbo-agent/turbo-session'
+import { validateJsonSchemaValue } from '@turbo-agent/turbo-tools'
+import type { PostToolDecision, ToolExecutionResult, ToolExecutionToken } from '@turbo-agent/turbo-tools'
 import type { LoadedMod } from './chain.ts'
 import { RewriteRefusedError } from './chain.ts'
 import { ModsEngine } from './engine.ts'
 import { createHostOps, toolCallResultOf } from './host-ops.ts'
 import type { AgentBinding } from './host-ops.ts'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { JsonValue } from '@turbo-agent/turbo-util-values'
 import { SurfaceTable } from './surfaces.ts'
 import { createToolNameAliases } from './tool-names.ts'
 import { messageOf, record, stringify } from './values.ts'

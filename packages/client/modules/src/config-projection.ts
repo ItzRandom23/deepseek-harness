@@ -4,8 +4,8 @@
  */
 import { isDeepStrictEqual } from 'node:util'
 import type { Volatile } from '@deepseek-ai/cordis'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
-import type { SyncedConfigValues } from '@deepseek-ai/dsh-client-config/types'
+import type { JsonValue } from '@turbo-agent/turbo-util-values'
+import type { SyncedConfigValues } from '@turbo-agent/turbo-client-config/types'
 
 /** Schemastery node fields the projection reads; a Schemastery schema satisfies it structurally. */
 export interface SchemaNode {

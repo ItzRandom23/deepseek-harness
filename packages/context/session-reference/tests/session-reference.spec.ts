@@ -1,20 +1,20 @@
-import { prepareStoredSession, createDetachedSession, createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { prepareStoredSession, createDetachedSession, createLiveSession } from '@turbo-agent/turbo-agent-loop-testkit'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry, { agentEvents, type Agent } from '@deepseek-ai/dsh-agent'
-import type { CompactionId } from '@deepseek-ai/dsh-compaction/types'
-import { compactCheckpointSource } from '@deepseek-ai/dsh-compaction'
-import LlmRuntime, { createDeveloperMessage, createMessage, createSystemMessage, createToolResultMessage, createUserMessage, LlmError, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import { buildSessionHeader, type SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import type { ProjectionSnapshot } from '@deepseek-ai/dsh-session-projection'
-import SessionQueryEngine from '@deepseek-ai/dsh-session-query'
-import SessionTitleService from '@deepseek-ai/dsh-session-title'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
+import AgentRegistry, { agentEvents, type Agent } from '@turbo-agent/turbo-agent'
+import type { CompactionId } from '@turbo-agent/turbo-compaction/types'
+import { compactCheckpointSource } from '@turbo-agent/turbo-compaction'
+import LlmRuntime, { createDeveloperMessage, createMessage, createSystemMessage, createToolResultMessage, createUserMessage, LlmError, type ToolCallId } from '@turbo-agent/turbo-llm'
+import type { ContextFormed } from '@turbo-agent/turbo-llm'
+import { buildSessionHeader, type SessionId, SessionSeq } from '@turbo-agent/turbo-session'
+import type { Session as SessionInterface } from '@turbo-agent/turbo-session'
+import SessionStore from '@turbo-agent/turbo-session-store'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import type { ProjectionSnapshot } from '@turbo-agent/turbo-session-projection'
+import SessionQueryEngine from '@turbo-agent/turbo-session-query'
+import SessionTitleService from '@turbo-agent/turbo-session-title'
+import SystemPrompt from '@turbo-agent/turbo-system-prompt'
 import SessionReferenceResolver, {
   decodeSessionReferenceUri,
   encodeSessionReferenceUri,
@@ -22,12 +22,12 @@ import SessionReferenceResolver, {
   parseSessionReferenceText,
   type Config,
   type SessionReferenceErrorCode,
-} from '@deepseek-ai/dsh-session-reference'
+} from '@turbo-agent/turbo-session-reference'
 import { stringifyTagSafeJson } from '../src/serialization.ts'
-import { type SpillLocator, SpillStore, type SaveTextSpill, type SpillRef } from '@deepseek-ai/dsh-spill'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { type SpillLocator, SpillStore, type SaveTextSpill, type SpillRef } from '@turbo-agent/turbo-spill'
+import { brandString } from '@turbo-agent/turbo-brand'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@turbo-agent/turbo-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
     'workspace': { kind: 'workspace' } & ContextFormed

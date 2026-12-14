@@ -1,7 +1,7 @@
 /** Read-only remote configuration service; consumers decide whether and how to use its values. */
 import { Context, Service } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-deepseek-account'
-import { getOrCreateAnonymousUserId } from '@deepseek-ai/dsh-anonymous-user-id'
+import type {} from '@turbo-agent/turbo-deepseek-account'
+import { getOrCreateAnonymousUserId } from '@turbo-agent/turbo-anonymous-user-id'
 import { requestConfiguration } from './request.ts'
 import { DomainCache } from './cache.ts'
 import { ConfigController } from './controller.ts'
@@ -46,7 +46,7 @@ export class RemoteConfig extends Service {
 
   /**
    * Read without I/O. Later reads may return different values; existing snapshots remain immutable.
-   * @see [Reading and subscribing](https://github.com/deepseek-ai/deepseek-harness/blob/HEAD/packages/boot/remote-config/README.md#reading-and-subscribing)
+   * @see [Reading and subscribing](https://github.com/ItzRandom23/deepseek-harness/blob/HEAD/packages/boot/remote-config/README.md#reading-and-subscribing)
    * @returns Current immutable snapshot. For cached settings, the fetch time comes from the saved record.
    */
   get(): RemoteConfigSnapshot { return this.controller.get() }
@@ -55,7 +55,7 @@ export class RemoteConfig extends Service {
    * Deliver the current snapshot immediately, then the first usable configuration and changes to known feature values.
    * @param listener Receives an immutable snapshot. Delivery does not wait for asynchronous callbacks.
    * @returns A disposer that stops delivery for this subscription.
-   * @see [Reading and subscribing](https://github.com/deepseek-ai/deepseek-harness/blob/HEAD/packages/boot/remote-config/README.md#reading-and-subscribing)
+   * @see [Reading and subscribing](https://github.com/ItzRandom23/deepseek-harness/blob/HEAD/packages/boot/remote-config/README.md#reading-and-subscribing)
    */
   subscribe(listener: (snapshot: RemoteConfigSnapshot) => void | Promise<void>): () => void {
     return this.controller.subscribe(listener)

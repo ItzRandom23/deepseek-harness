@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { MemorySessionDataService, replaySessionFixture } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { type SessionId, SessionLogOffset, type SessionEvent, type SessionHeader } from '@deepseek-ai/dsh-session'
-import { sessionFormatCatalog } from '@deepseek-ai/dsh-session-format-catalog'
-import type { SessionFormatEvent } from '@deepseek-ai/dsh-session-format'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { MemorySessionDataService, replaySessionFixture } from '@turbo-agent/turbo-agent-loop-testkit'
+import { type SessionId, SessionLogOffset, type SessionEvent, type SessionHeader } from '@turbo-agent/turbo-session'
+import { sessionFormatCatalog } from '@turbo-agent/turbo-session-format-catalog'
+import type { SessionFormatEvent } from '@turbo-agent/turbo-session-format'
+import { brandString } from '@turbo-agent/turbo-brand'
 
 type Row = { type: string; data: Record<string, unknown>; surfaceOp?: unknown; sourceEventSeqs?: number[]; ignorable?: true }
 const row = (type: string, data: Record<string, unknown>): Row => ({ type, data })

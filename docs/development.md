@@ -97,7 +97,7 @@ pnpm run build:native-system
 pnpm exec tsx scripts/generate-typert.ts
 tsc -b <tsconfig.host.json references>
 tsdown --env.DSH_BUILD_FACE host
-pnpm --filter @deepseek-ai/dsh-desktop run bundle
+pnpm --filter @turbo-agent/turbo-desktop run bundle
 tsc -b <tsconfig.client.json references>
 tsdown --env.DSH_BUILD_FACE client
 pnpm run build:web
@@ -149,7 +149,7 @@ DEEPSEEK_API_KEY=sk-...
 DEEPSEEK_BASE_URL=https://... # optional
 ```
 
-`DEEPSEEK_BASE_URL` is optional and defaults to the public API. The e2e and Web Vitest configurations, and the snapshot configuration when `DSH_SNAPSHOT=record`, load the root `.env` themselves; `pnpm dsh` and `pnpm run demo:ptc` launched from the repository root read it as a project `.env`, which may not set `DEEPSEEK_BASE_URL`, so export that variable or put it in `$DSH_HOME/.env` for those launches. Never commit real credentials. The real-API e2e suites self-skip when `DEEPSEEK_API_KEY` is not set.
+`DEEPSEEK_BASE_URL` is optional and defaults to the public API. The e2e and Web Vitest configurations, and the snapshot configuration when `DSH_SNAPSHOT=record`, load the root `.env` themselves; `pnpm turbo` and `pnpm run demo:ptc` launched from the repository root read it as a project `.env`, which may not set `DEEPSEEK_BASE_URL`, so export that variable or put it in `$DSH_HOME/.env` for those launches. Never commit real credentials. The real-API e2e suites self-skip when `DEEPSEEK_API_KEY` is not set.
 
 ### Git integrations
 
@@ -196,7 +196,7 @@ pnpm run build
 The one-shot Headless coding agent needs `DEEPSEEK_API_KEY` in the environment or repo-root `.env`:
 
 ```sh
-pnpm dsh --profile headless "summarize this workspace"
+pnpm turbo --profile headless "summarize this workspace"
 ```
 
 The PTC mode demo runs the same headless profile with code presentation enabled:
@@ -210,7 +210,7 @@ pnpm run demo:ptc -- "summarize this workspace"
 Web and Desktop share one command pair. `start:*` launches the artifacts of a prior `pnpm run build` or `build:artifacts`; `dev:*` runs `build:artifacts` first and then launches. Web additionally keeps client bundles rebuilt on source edits, because its Host runs from source while the browser loads built bundles:
 
 ```sh
-pnpm run start:web       # serve built Web artifacts through the source launcher (the same launch as pnpm dsh web)
+pnpm run start:web       # serve built Web artifacts through the source launcher (the same launch as pnpm turbo web)
 pnpm run dev:web         # build, serve, and rebuild Web client bundles on source edits
 pnpm run start:desktop   # launch built Desktop artifacts
 pnpm run dev:desktop     # build, then launch Desktop
@@ -218,7 +218,7 @@ pnpm run dev:desktop     # build, then launch Desktop
 
 Arguments after a Web command reach `dsh web`, for example `pnpm run dev:web --no-open --port 3081`; `dev:web` also accepts `--skip-build` to reuse the existing artifact tree and `--no-serve` to run only the rebuild watchers beside a server started elsewhere. `--poll[=ms]`, which the `dev:web` script passes, switches the tsdown and vite watchers to polling, and the compiler's watcher only with `typescript6`: on a mount that delivers no file events, a native compiler emits `lib/types` once and not again, so compile with `typescript6`, the default, there. If `typescript7` in watch mode leaves untracked `.js`, `.d.ts`, or map files in a package's `src` directory, delete them. To test [Client package isolation](../packages/client/modules/README.md#script-isolated-packages), pass `--isolate <entry-id>[:mode]` once per Loader entry. A bare entry id selects `script`; use `--isolate=ui-schedule:style` for scoped styles only, or `scriptandstyle` for both. Its temporary overlay is the last `--patch`; a missing entry logs `patch: entry "<id>" not found` and remains unpatched. The Web and Desktop commands use the normal Harness home; the [Desktop README](../apps/desktop/README.md) describes when Desktop keeps a local development home instead. The root `Makefile` names the same commands as `make web`, `make dev-web`, `make desktop`, `make dev-desktop`, and `make build`; `ARGS='--no-open'` forwards options.
 
-`pnpm dsh`, `start:web`, and `dev:web` start the source launcher with `--heapsnapshot-near-heap-limit=1` and `--report-on-fatalerror`. A process that exhausts its V8 heap writes one `Heap.*.heapsnapshot` as the heap approaches its limit and a `report.*.json` diagnostic report when it aborts, both in the repository root, which Git ignores. Writing a snapshot of a multi-gigabyte heap blocks the process for tens of seconds, needs free memory beyond the heap, and occupies about as much disk as the heap; open it in Chrome DevTools under Memory. Both files contain process memory, including credentials such as `DEEPSEEK_API_KEY` and Session content, so keep them on trusted machines and do not attach them to Issues or chats.
+`pnpm turbo`, `start:web`, and `dev:web` start the source launcher with `--heapsnapshot-near-heap-limit=1` and `--report-on-fatalerror`. A process that exhausts its V8 heap writes one `Heap.*.heapsnapshot` as the heap approaches its limit and a `report.*.json` diagnostic report when it aborts, both in the repository root, which Git ignores. Writing a snapshot of a multi-gigabyte heap blocks the process for tens of seconds, needs free memory beyond the heap, and occupies about as much disk as the heap; open it in Chrome DevTools under Memory. Both files contain process memory, including credentials such as `DEEPSEEK_API_KEY` and Session content, so keep them on trusted machines and do not attach them to Issues or chats.
 
 ### TODO markers
 

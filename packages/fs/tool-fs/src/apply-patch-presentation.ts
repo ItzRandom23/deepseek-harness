@@ -1,7 +1,7 @@
 /** Pure patch call previews and known applied diff metadata for Host and Web replay. */
-import { parsePatch, PatchParseError } from '@deepseek-ai/dsh-fs-patch'
-import type { DiffCallView, DiffResultView, FileDiff, ToolResult } from '@deepseek-ai/dsh-tools'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import { parsePatch, PatchParseError } from '@turbo-agent/turbo-fs-patch'
+import type { DiffCallView, DiffResultView, FileDiff, ToolResult } from '@turbo-agent/turbo-tools'
+import { assertNever } from '@turbo-agent/turbo-util-values'
 import { diffsFromMeta, stoppedFromMeta } from './diff.ts'
 
 /**

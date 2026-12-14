@@ -3,13 +3,13 @@ import type { Context } from '@deepseek-ai/cordis'
 import { fixtureRestored, fixtureSession } from './fixtures.ts'
 /** Tool additions bind to one historical request header across Session lifecycle paths. */
 import { describe, expect, it } from 'vitest'
-import { createDeveloperMessage } from '@deepseek-ai/dsh-llm'
-import type { ToolSchema } from '@deepseek-ai/dsh-llm'
-import { type SessionId, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
-import { buildForkSeed } from '@deepseek-ai/dsh-session'
+import { createDeveloperMessage } from '@turbo-agent/turbo-llm'
+import type { ToolSchema } from '@turbo-agent/turbo-llm'
+import { type SessionId, SessionLogOffset, SessionSeq } from '@turbo-agent/turbo-session'
+import type { SessionEvent } from '@turbo-agent/turbo-session'
+import { buildForkSeed } from '@turbo-agent/turbo-session'
 import { foldSurface } from '../src/surface.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@turbo-agent/turbo-brand'
 
 const first: ToolSchema = { name: 'search', description: 'First', parameters: { type: 'object' } }
 const second: ToolSchema = { name: 'search', description: 'Second', parameters: { properties: { query: { type: 'string' } } } }

@@ -19,10 +19,10 @@
 
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
 // Type-only: pulls the ctx.remote merge into this program.
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
-import type { SessionSummary } from '@deepseek-ai/dsh-api-session-controller/client'
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry/types'
+import type {} from '@turbo-agent/turbo-api-remotes/client'
+import type { SessionSummary } from '@turbo-agent/turbo-api-session-controller/client'
+import { createSnapshotStore, type SnapshotStore } from '@turbo-agent/turbo-client-store'
+import type {} from '@turbo-agent/turbo-agent-preset-registry/types'
 import { presetOptions, readRoster } from './settings-store.ts'
 import type { AgentPresetOption } from './settings-store.ts'
 

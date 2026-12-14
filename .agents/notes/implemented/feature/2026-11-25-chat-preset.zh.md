@@ -10,7 +10,7 @@
 
 ## 决策
 
-- `@deepseek-ai/dsh-web-app` bundle 交付第五个 preset `chat`，位于 [`presets/chat.patch.yml`](../../../../packages/bundle/web-app/presets/chat.patch.yml)：`persona` 以聊天应用的一句话系统提示词作为完整提示词并关闭可选运行时上下文，另有 `latest-reminder`、`tool-web`，以及 `minimal` 使用的 `compaction-basic` 与 `command-compact` 这一对。
+- `@turbo-agent/turbo-web-app` bundle 交付第五个 preset `chat`，位于 [`presets/chat.patch.yml`](../../../../packages/bundle/web-app/presets/chat.patch.yml)：`persona` 以聊天应用的一句话系统提示词作为完整提示词并关闭可选运行时上下文，另有 `latest-reminder`、`tool-web`，以及 `minimal` 使用的 `compaction-basic` 与 `command-compact` 这一对。
 - [`dsh-latest-reminder`](../../../../packages/context/latest-reminder/README.zh.md) 是新的 preset 行。它通过 `time-context` 使用的 `agent/pre-step` 监听器与 `<system-reminder>` 外框，在每条用户消息之后追加聊天应用的那一行 `<date>,<weekday>,<location>,<platform>,<language>`。地名为空，平台为 `Web`。
 - reminder 的语言是 Host 的事实：行配置优先，其次是 Node 进程语言，否则为英语。八种界面语言的星期名与语言名采用聊天应用自己的写法。
 - 该 preset 在列表中排第二，关闭 Coding Tools 时仍然列出。新任务默认值仍是 `standard`。

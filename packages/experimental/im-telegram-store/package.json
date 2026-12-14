@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-im-telegram-store",
+  "name": "@turbo-agent/turbo-im-telegram-store",
   "description": "Durable session storage of the Telegram IM adapter: authorization keys as credential records, update cursors and caches in a storage domain",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ItzRandom23/deepseek-harness.git",
     "directory": "packages/experimental/im-telegram-store"
   },
   "type": "module",
@@ -33,17 +33,17 @@
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-storage-domain": "workspace:*"
+    "@turbo-agent/turbo-credentials": "workspace:*",
+    "@turbo-agent/turbo-storage-domain": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
     "@deepseek-ai/cordis-plugin-im-adapter-telegram": "workspace:~",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-credentials-local": "workspace:*",
-    "@deepseek-ai/dsh-storage": "workspace:*",
-    "@deepseek-ai/dsh-storage-domain": "workspace:*",
-    "@deepseek-ai/dsh-storage-json": "workspace:*"
+    "@turbo-agent/turbo-credentials": "workspace:*",
+    "@turbo-agent/turbo-credentials-local": "workspace:*",
+    "@turbo-agent/turbo-storage": "workspace:*",
+    "@turbo-agent/turbo-storage-domain": "workspace:*",
+    "@turbo-agent/turbo-storage-json": "workspace:*"
   },
   "dependencies": {
     "@deepseek-ai/schemastery": "workspace:~",

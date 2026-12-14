@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import type { Session } from '@deepseek-ai/dsh-session-store'
-import type { TurnEndReason } from '@deepseek-ai/dsh-session'
-import { foldConsumedWork, foldConsumedWorkForEvent } from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { createUserMessage } from '@turbo-agent/turbo-llm'
+import { type SessionId } from '@turbo-agent/turbo-session'
+import type { Session } from '@turbo-agent/turbo-session-store'
+import type { TurnEndReason } from '@turbo-agent/turbo-session'
+import { foldConsumedWork, foldConsumedWorkForEvent } from '@turbo-agent/turbo-agent'
+import { brandString } from '@turbo-agent/turbo-brand'
+import { createUnpublishedSession, MemorySessionDataService } from '@turbo-agent/turbo-agent-loop-testkit'
 
 /** One pending message, as the inbox records it. */
 function message(text: string) {

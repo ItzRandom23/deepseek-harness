@@ -13,26 +13,26 @@
  *
  * TODO(permissions): deployment policy belongs in `tools/pre-execute` and
  * sandboxing executors; see docs/architecture.md § Where new behavior goes.
- * @module @deepseek-ai/dsh-tool-bash
+ * @module @turbo-agent/turbo-tool-bash
  */
 
-import type {} from '@deepseek-ai/dsh-working-directory'
+import type {} from '@turbo-agent/turbo-working-directory'
 import { FiberState } from '@deepseek-ai/cordis'
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
 import { isAbsolute, sep } from 'node:path'
-import { defineTool, TOOL_ABORTED, ToolArgsError, ToolContextUnavailableError } from '@deepseek-ai/dsh-tools'
-import type { GenericCallView, TerminalCallView, ToolDefinition, ToolHostTarget, ToolExecution, ToolResult, ToolResultView } from '@deepseek-ai/dsh-tools'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
-import type { JobId, JobRegistry, JobSpec, JobView } from '@deepseek-ai/dsh-jobs'
-import type {} from '@deepseek-ai/dsh-user-approval'
-import type {} from '@deepseek-ai/dsh-shell-env'
-import type { EscalationHost, SandboxExecutionPolicy, SandboxMode } from '@deepseek-ai/dsh-sandbox'
-import { ESCALATION_TARGETS, approveEscalation, sandboxPermissionsDescription, validateEscalationArgs } from '@deepseek-ai/dsh-sandbox'
-import { subprocessSpawnFailure } from '@deepseek-ai/dsh-subprocess'
-import type { SandboxPolicyService } from '@deepseek-ai/dsh-sandbox-policy'
-import { DSH_ENV_PREFIX } from '@deepseek-ai/dsh-shell'
-import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellRunResult } from '@deepseek-ai/dsh-shell'
+import { defineTool, TOOL_ABORTED, ToolArgsError, ToolContextUnavailableError } from '@turbo-agent/turbo-tools'
+import type { GenericCallView, TerminalCallView, ToolDefinition, ToolHostTarget, ToolExecution, ToolResult, ToolResultView } from '@turbo-agent/turbo-tools'
+import { HarnessError } from '@turbo-agent/turbo-llm'
+import type { JobId, JobRegistry, JobSpec, JobView } from '@turbo-agent/turbo-jobs'
+import type {} from '@turbo-agent/turbo-user-approval'
+import type {} from '@turbo-agent/turbo-shell-env'
+import type { EscalationHost, SandboxExecutionPolicy, SandboxMode } from '@turbo-agent/turbo-sandbox'
+import { ESCALATION_TARGETS, approveEscalation, sandboxPermissionsDescription, validateEscalationArgs } from '@turbo-agent/turbo-sandbox'
+import { subprocessSpawnFailure } from '@turbo-agent/turbo-subprocess'
+import type { SandboxPolicyService } from '@turbo-agent/turbo-sandbox-policy'
+import { DSH_ENV_PREFIX } from '@turbo-agent/turbo-shell'
+import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellRunResult } from '@turbo-agent/turbo-shell'
 import { processJob, processOutcome, processSources, ringDelta } from './background.ts'
 import type { ProcessJobHooks } from './background.ts'
 import { parseExitStatus, renderJobRead, renderPromoted, renderResult } from './render.ts'
@@ -239,7 +239,7 @@ function launchFailure(error: unknown, signal: AbortSignal): unknown {
 }
 
 /** The failure of a background call in a composition without a job registry. */
-const BACKGROUND_UNAVAILABLE = 'background jobs unavailable: load @deepseek-ai/dsh-jobs and @deepseek-ai/dsh-tool-jobs'
+const BACKGROUND_UNAVAILABLE = 'background jobs unavailable: load @turbo-agent/turbo-jobs and @turbo-agent/turbo-tool-jobs'
 
 /**
  * The registration fields of a call's job, local or on an exec host: the command as its label, the call that created

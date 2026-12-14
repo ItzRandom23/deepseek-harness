@@ -5,28 +5,28 @@ import { join } from 'node:path'
 import { PassThrough } from 'node:stream'
 import { WindowsNativeRuntime } from '../src/native-runtime.ts'
 import { watchWindowActivity } from '../src/recent-activity.ts'
-import { StateResult } from '@deepseek-ai/dsh-cua/protocol'
+import { StateResult } from '@turbo-agent/turbo-cua/protocol'
 import { pathToFileURL } from 'node:url'
 import { Context } from '@deepseek-ai/cordis'
 import Include from '@deepseek-ai/cordis-plugin-include'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { CuaOperation } from '@deepseek-ai/dsh-cua/api'
-import UserQuestions from '@deepseek-ai/dsh-user-questions'
-import ComputerUseRegistry from '@deepseek-ai/dsh-computer-use'
-import { NativeError, NativeClient, type NativeChannel } from '@deepseek-ai/dsh-cua/native-client'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import SubprocessLocal from '@deepseek-ai/dsh-subprocess-local'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@turbo-agent/turbo-agent-loop-testkit'
+import type { CuaOperation } from '@turbo-agent/turbo-cua/api'
+import UserQuestions from '@turbo-agent/turbo-user-questions'
+import ComputerUseRegistry from '@turbo-agent/turbo-computer-use'
+import { NativeError, NativeClient, type NativeChannel } from '@turbo-agent/turbo-cua/native-client'
+import type { ToolCallId } from '@turbo-agent/turbo-llm'
+import type { SessionId } from '@turbo-agent/turbo-session'
+import SubprocessLocal from '@turbo-agent/turbo-subprocess-local'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import * as WindowsProvider from '../src/index.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@turbo-agent/turbo-brand'
 
 const native = vi.hoisted(() => ({ connect: vi.fn<WindowsNativeRuntime['connect']>(), request: vi.fn<NativeClient['request']>(),
   cleanup: vi.fn<NativeClient['requestCleanup']>(), clients: [] as { disposed: boolean }[],
 }))
-vi.mock('@deepseek-ai/dsh-cua/native-client', async original => ({
-  ...await original<typeof import('@deepseek-ai/dsh-cua/native-client')>(),
+vi.mock('@turbo-agent/turbo-cua/native-client', async original => ({
+  ...await original<typeof import('@turbo-agent/turbo-cua/native-client')>(),
   NativeClient: class {
     private channel: NativeChannel
     constructor(...args: ConstructorParameters<typeof NativeClient>) {

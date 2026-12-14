@@ -1,11 +1,11 @@
 - insert:
     - id: text-to-speech
-      name: '@deepseek-ai/dsh-text-to-speech'
+      name: '@turbo-agent/turbo-text-to-speech'
       config:
         defaultProvider: deepseek-tts
     - id: text-to-speech-deepseek
-      name: '@deepseek-ai/dsh-text-to-speech-deepseek'
+      name: '@turbo-agent/turbo-text-to-speech-deepseek'
     - id: read-aloud
-      name: '@deepseek-ai/dsh-read-aloud'
+      name: '@turbo-agent/turbo-read-aloud'
     - id: ui-read-aloud
-      name: '@deepseek-ai/dsh-client-ui-read-aloud'
+      name: '@turbo-agent/turbo-client-ui-read-aloud'

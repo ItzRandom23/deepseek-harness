@@ -1,20 +1,20 @@
 /**
  * Persistent shell PTY backend over the subprocess terminal primitive, shared
  * sandbox policy, bounded output, and provider-owned session cleanup.
- * @module @deepseek-ai/dsh-terminal-bash
+ * @module @turbo-agent/turbo-terminal-bash
  */
 
-import type {} from '@deepseek-ai/dsh-working-directory'
+import type {} from '@turbo-agent/turbo-working-directory'
 import { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { Session, SessionEvent } from '@deepseek-ai/dsh-session'
-import { TerminalBackendCleanupError, TerminalError } from '@deepseek-ai/dsh-terminal'
-import type { TerminalBackend, TerminalBackendSpawnSpec, TerminalSendOperation } from '@deepseek-ai/dsh-terminal'
-import { SubprocessError } from '@deepseek-ai/dsh-subprocess'
-import type { SubprocessTerminalHandle, SubprocessTerminalSpawnSpec } from '@deepseek-ai/dsh-subprocess'
-import type { SandboxExecutionPolicy } from '@deepseek-ai/dsh-sandbox'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
-import { ENCODING_PREAMBLE } from '@deepseek-ai/dsh-pwsh-local'
+import type { Agent } from '@turbo-agent/turbo-agent'
+import type { Session, SessionEvent } from '@turbo-agent/turbo-session'
+import { TerminalBackendCleanupError, TerminalError } from '@turbo-agent/turbo-terminal'
+import type { TerminalBackend, TerminalBackendSpawnSpec, TerminalSendOperation } from '@turbo-agent/turbo-terminal'
+import { SubprocessError } from '@turbo-agent/turbo-subprocess'
+import type { SubprocessTerminalHandle, SubprocessTerminalSpawnSpec } from '@turbo-agent/turbo-subprocess'
+import type { SandboxExecutionPolicy } from '@turbo-agent/turbo-sandbox'
+import type {} from '@turbo-agent/turbo-sandbox-policy'
+import { ENCODING_PREAMBLE } from '@turbo-agent/turbo-pwsh-local'
 import { type Config, type ResolvedConfig, resolveConfig, type ShellDialect, validateConfig } from './config.ts'
 import { LocalPtySession } from './session.ts'
 import { CONTROLLED_PROMPT } from './sanitize.ts'

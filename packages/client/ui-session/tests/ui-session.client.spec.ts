@@ -7,12 +7,12 @@ import type {
   SessionReference,
   SessionRetainInfo,
   SessionSnapshot,
-} from '@deepseek-ai/dsh-api-session-controller/client'
-import { MutableSessionEventSource } from '@deepseek-ai/dsh-api-session-controller/client'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { StaticRemoteAccess } from '@deepseek-ai/dsh-client-test-runtime'
-import type { HostObservable, RootStandardSourceContribution } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+} from '@turbo-agent/turbo-api-session-controller/client'
+import { MutableSessionEventSource } from '@turbo-agent/turbo-api-session-controller/client'
+import { createSnapshotStore } from '@turbo-agent/turbo-client-store'
+import { StaticRemoteAccess } from '@turbo-agent/turbo-client-test-runtime'
+import type { HostObservable, RootStandardSourceContribution } from '@turbo-agent/turbo-client-ui-slots/client'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   apply,

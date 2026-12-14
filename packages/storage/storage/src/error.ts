@@ -1,6 +1,6 @@
 /**
  * Error vocabulary for the storage hub and its backends.
- * @module @deepseek-ai/dsh-storage/src/error
+ * @module @turbo-agent/turbo-storage/src/error
  */
 
 /** Discriminant codes carried by every {@link StorageError}. */

@@ -1,7 +1,7 @@
 /**
  * Content identity for workspace instruction duplicate suppression.
  *
- * @module @deepseek-ai/dsh-agent-instructions/digest
+ * @module @turbo-agent/turbo-agent-instructions/digest
  */
 
 import { createHash } from 'node:crypto'

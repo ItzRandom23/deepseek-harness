@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-frame-forwarding",
+  "name": "@turbo-agent/turbo-frame-forwarding",
   "description": "Experimental native frame forwarding: transferable channels whose producer processes present frames through Desktop shared textures",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ItzRandom23/deepseek-harness.git",
     "directory": "packages/experimental/frame-forwarding"
   },
   "license": "MIT",
@@ -58,8 +58,8 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-remotes",
-        "@deepseek-ai/dsh-shared-texture"
+        "@turbo-agent/turbo-api-remotes",
+        "@turbo-agent/turbo-shared-texture"
       ],
       "platform": "web"
     }
@@ -69,15 +69,15 @@
   },
   "dependencies": {
     "@deepseek-ai/schemastery": "workspace:~",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
+    "@turbo-agent/turbo-brand": "workspace:*",
+    "@turbo-agent/turbo-typert-protocol": "workspace:*",
+    "@turbo-agent/turbo-util-values": "workspace:*",
     "zod": "4.6.6"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-api-remotes": "workspace:*",
-    "@deepseek-ai/dsh-shared-texture": "workspace:*",
+    "@turbo-agent/turbo-api-remotes": "workspace:*",
+    "@turbo-agent/turbo-shared-texture": "workspace:*",
     "@deepseek-ai/libreoffice-kit": "0.2.5",
     "node-api-headers": "1.9.0"
   }

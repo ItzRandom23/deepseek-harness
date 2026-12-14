@@ -10,10 +10,10 @@ import {
   IconFlatListOutlineRegular, IconFolderCloseRegular,
   IconLayersOutlineRegular, IconSearchOutlineRegular, IconSlidersTwoOutlineRegular, IconUserOutlineRegular, IconUsersOutlineRegular,
   Input, MarqueeText, Menu, Tooltip, useHoverMarquee, type MenuEntry,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { TextSearchIndex } from '@deepseek-ai/dsh-util-text-search'
-import type { ChangeRequestState, ForgeViewerFilter, ForgeViewerOrder } from '@deepseek-ai/dsh-experimental-forge/types'
+} from '@turbo-agent/turbo-client-ui-primitives/client'
+import type { PropsLocale } from '@turbo-agent/turbo-client-ui-slots/client'
+import { TextSearchIndex } from '@turbo-agent/turbo-util-text-search'
+import type { ChangeRequestState, ForgeViewerFilter, ForgeViewerOrder } from '@turbo-agent/turbo-experimental-forge/types'
 import type { ForgeReviewFrame } from '../../types.ts'
 import { formatAgo, formatShortAgo } from '../format.ts'
 import { ChangeRequestGlyph } from '../glyphs.tsx'

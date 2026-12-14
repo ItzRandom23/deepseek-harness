@@ -5,15 +5,15 @@
  * with the same `remoteAccess/follow` frames the owner's Gateway sends a share reader; `connection`
  * carries only the recovery state the viewer page reads.
  *
- * @module @deepseek-ai/dsh-experimental-liveshare/tests/viewer-plugin-services
+ * @module @turbo-agent/turbo-experimental-liveshare/tests/viewer-plugin-services
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { ConnectionState } from '@deepseek-ai/dsh-client-connection/client'
-import type { RemoteAccessFrame, TypertResourceKind } from '@deepseek-ai/dsh-api-remote-access/client'
-import { ClientAccessState } from '@deepseek-ai/dsh-api-remote-access/src/client/state.ts'
+import { LocaleRuntime } from '@turbo-agent/turbo-client-locale/client'
+import { createSnapshotStore, type SnapshotStore } from '@turbo-agent/turbo-client-store'
+import type { ConnectionState } from '@turbo-agent/turbo-client-connection/client'
+import type { RemoteAccessFrame, TypertResourceKind } from '@turbo-agent/turbo-api-remote-access/client'
+import { ClientAccessState } from '@turbo-agent/turbo-api-remote-access/src/client/state.ts'
 import { en, NS, zh } from '../src/client/locales.ts'
 
 /** Scripted access snapshot of one viewer page. */

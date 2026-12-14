@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from 'vitest'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
+import { createSnapshotStore } from '@turbo-agent/turbo-client-store'
 import type {
   ISessions, SessionListState, SessionReference, SessionSummary,
-} from '@deepseek-ai/dsh-api-session-controller/client'
-import type { IWorkspaces, WorkspaceSnapshot } from '@deepseek-ai/dsh-api-workspace-controller/client'
-import type { SessionStatus, SessionStatusSnapshot } from '@deepseek-ai/dsh-client-ui-session-status/client'
-import type { SessionPendingInteraction } from '@deepseek-ai/dsh-client-ui-session/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { brandString } from '@deepseek-ai/dsh-brand'
+} from '@turbo-agent/turbo-api-session-controller/client'
+import type { IWorkspaces, WorkspaceSnapshot } from '@turbo-agent/turbo-api-workspace-controller/client'
+import type { SessionStatus, SessionStatusSnapshot } from '@turbo-agent/turbo-client-ui-session-status/client'
+import type { SessionPendingInteraction } from '@turbo-agent/turbo-client-ui-session/client'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
+import { brandString } from '@turbo-agent/turbo-brand'
 import { RecentSessionViews } from '../src/client/recent-views.ts'
 
 const sid = (id: string): SessionId => brandString<SessionId>(id)

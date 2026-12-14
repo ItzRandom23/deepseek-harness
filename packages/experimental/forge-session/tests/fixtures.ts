@@ -1,19 +1,19 @@
 import { Context } from '@deepseek-ai/cordis'
-import ForgeService, { changeRequestKey } from '@deepseek-ai/dsh-experimental-forge'
+import ForgeService, { changeRequestKey } from '@turbo-agent/turbo-experimental-forge'
 import type {
   ChangeRequestKey, ChangeRequestRef, ChangeRequestSnapshot, ForgeActionFailure, ForgeFailure, ForgeProvider, ForgeReadiness,
   ForgeRepository,
-} from '@deepseek-ai/dsh-experimental-forge'
-import { createAssistantMessage, createToolResultMessage, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import type { Session, SessionId } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { GH_COMMANDS } from '@deepseek-ai/dsh-experimental-forge-github/src/commands.ts'
-import type {} from '@deepseek-ai/dsh-tool-registry-ptc/types'
+} from '@turbo-agent/turbo-experimental-forge'
+import { createAssistantMessage, createToolResultMessage, type ToolCallId } from '@turbo-agent/turbo-llm'
+import SessionStore from '@turbo-agent/turbo-session-store'
+import type { Session, SessionId } from '@turbo-agent/turbo-session'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import { GH_COMMANDS } from '@turbo-agent/turbo-experimental-forge-github/src/commands.ts'
+import type {} from '@turbo-agent/turbo-tool-registry-ptc/types'
 import ForgeSessionService from '../src/index.ts'
 import type { Config, ForgeCommandRule } from '../src/index.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createLiveSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { brandString } from '@turbo-agent/turbo-brand'
+import { createLiveSession, MemorySessionDataService } from '@turbo-agent/turbo-agent-loop-testkit'
 
 /**
  * A rule with reference commands only, no JSON URL members, and no options: `tea pulls checkout <url>` names the pull

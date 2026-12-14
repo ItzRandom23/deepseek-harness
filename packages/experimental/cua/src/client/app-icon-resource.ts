@@ -1,13 +1,13 @@
 /** The `cua-app-icon` resource: one selected application's native icon, read from the Host by address. */
 import type { Context } from '@deepseek-ai/cordis'
-import type { ResourceProvider } from '@deepseek-ai/dsh-client-resources/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { RemoteError, remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
-import type {} from '@deepseek-ai/dsh-cua/remote'
+import type { ResourceProvider } from '@turbo-agent/turbo-client-resources/client'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
+import { RemoteError, remoteErrorOf } from '@turbo-agent/turbo-typert-protocol'
+import type { RemoteResult } from '@turbo-agent/turbo-typert-protocol'
+import type {} from '@turbo-agent/turbo-cua/remote'
 import type { CuaApplicationId } from '../access-types.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@turbo-agent/turbo-client-ui-slots/client' {
   interface ResourceProtocolMap {
     /**
      * Native PNG data URL of one application a Session selected with Computer Use, or null when the Host has

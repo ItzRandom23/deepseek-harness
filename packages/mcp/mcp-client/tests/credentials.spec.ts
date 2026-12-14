@@ -2,10 +2,10 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Context, type Fiber } from '@deepseek-ai/cordis'
-import { credentialRef } from '@deepseek-ai/dsh-credentials'
-import { Config } from '@deepseek-ai/dsh-mcp-client'
-import { probeServer } from '@deepseek-ai/dsh-mcp-client/src/probe.ts'
-import { McpTemplateBinding } from '@deepseek-ai/dsh-mcp-client/src/credentials.ts'
+import { credentialRef } from '@turbo-agent/turbo-credentials'
+import { Config } from '@turbo-agent/turbo-mcp-client'
+import { probeServer } from '@turbo-agent/turbo-mcp-client/src/probe.ts'
+import { McpTemplateBinding } from '@turbo-agent/turbo-mcp-client/src/credentials.ts'
 import { TestCredentials } from './credential-fixture.ts'
 import { startHttpMcpFixture } from './http-fixture.ts'
 

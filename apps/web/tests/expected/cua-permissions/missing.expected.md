@@ -16,7 +16,7 @@
 - region "Preferences":
   - heading "Preferences" [level=3]
   - strong: Show live previews
-  - paragraph: Show live previews of automated app windows inside DeepSeek Harness.
+  - paragraph: Show live previews of automated app windows inside Turbo Agent.
   - switch "Show live previews" [checked]
   - strong: Show operation animations
   - paragraph: Animate the virtual cursor during actions. Adds a brief delay to pointer actions and uses extra resources; turn off for better performance.

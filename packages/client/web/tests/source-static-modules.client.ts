@@ -10,9 +10,9 @@
  */
 import * as Cordis from '@deepseek-ai/cordis'
 import * as Zod from 'zod'
-import * as ClientStore from '@deepseek-ai/dsh-client-store'
-import type { ClientModuleCreateOptions } from '@deepseek-ai/dsh-client-modules/client'
-import type { PlatformModule } from '@deepseek-ai/dsh-client-web/src/platform.ts'
+import * as ClientStore from '@turbo-agent/turbo-client-store'
+import type { ClientModuleCreateOptions } from '@turbo-agent/turbo-client-modules/client'
+import type { PlatformModule } from '@turbo-agent/turbo-client-web/src/platform.ts'
 
 /**
  * Adapt source namespaces to the module registration protocol without compiled metadata.
@@ -22,7 +22,7 @@ export function getStaticModules(): ClientModuleCreateOptions['staticModules'] {
   const sources = {
     '@deepseek-ai/cordis': Cordis,
     'zod': Zod,
-    '@deepseek-ai/dsh-client-store': ClientStore,
+    '@turbo-agent/turbo-client-store': ClientStore,
   } satisfies Partial<Record<PlatformModule, Record<string, unknown>>>
   return Object.entries(sources).map(([id, exports]) => ({ id, factory: () => exports }))
 }

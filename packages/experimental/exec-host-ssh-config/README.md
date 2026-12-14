@@ -3,7 +3,7 @@ description: "Discover concrete OpenSSH aliases and contribute lazy SSH executio
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-exec-host-ssh-config
+# @turbo-agent/turbo-exec-host-ssh-config
 
 English | [中文](README.zh.md)
 
@@ -28,8 +28,8 @@ Make concrete aliases from a local OpenSSH configuration available as execution 
 Mount the registry and discovery provider. The [Execution host bundle](../client-ui-exec-host/README.md) mounts both, reading `~/.ssh/config` with default settings; a profile patch on its `exec-host-ssh-config` row changes them. Each selected destination needs an SSH server and a supported login shell. The [single SSH provider](../exec-host-ssh/README.md#node-runtime) installs Node for recognized targets by default. Set `ssh.node: node` to use a Node executable already on the destination's `PATH`. Each remote user's default daemon path is `~/.cache/dsh/daemon/daemon-<protocol major>.js`, which is `daemon-1.js` for protocol major 1. Set `ssh.daemonPath` to override this with a common absolute path; the single-SSH provider owns verification and replacement rules.
 
 ```yaml
-- name: '@deepseek-ai/dsh-exec-host'
-- name: '@deepseek-ai/dsh-exec-host-ssh-config'
+- name: '@turbo-agent/turbo-exec-host'
+- name: '@turbo-agent/turbo-exec-host-ssh-config'
   config:
     file: ~/.ssh/config
     handlePrefix: ssh-

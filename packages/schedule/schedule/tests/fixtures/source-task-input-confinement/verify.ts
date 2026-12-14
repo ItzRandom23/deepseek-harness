@@ -4,9 +4,9 @@ import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { z } from 'zod'
-import type {} from '@deepseek-ai/dsh-agent'
-import { parseSessionLog } from '@deepseek-ai/dsh-llm-replay'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+import type {} from '@turbo-agent/turbo-agent'
+import { parseSessionLog } from '@turbo-agent/turbo-llm-replay'
+import type { SessionId } from '@turbo-agent/turbo-session'
 
 /** Result of the causally matched real write and its independent filesystem observation. */
 export interface SourceWriteObservation {

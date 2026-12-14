@@ -7,8 +7,8 @@
  */
 
 import z from '@deepseek-ai/schemastery'
-import { MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
-import type { McpOAuthConfigInput, ReconnectConfig } from '@deepseek-ai/dsh-mcp-client'
+import { MAX_TIMER_DELAY_MS } from '@turbo-agent/turbo-timeout'
+import type { McpOAuthConfigInput, ReconnectConfig } from '@turbo-agent/turbo-mcp-client'
 
 /**
  * One managed server entry. Deliberately flat rather than a per-transport

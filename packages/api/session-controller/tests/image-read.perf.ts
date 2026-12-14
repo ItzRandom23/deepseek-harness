@@ -12,15 +12,15 @@ import { performance } from 'node:perf_hooks'
 import { fileURLToPath } from 'node:url'
 import { crc32, deflateSync } from 'node:zlib'
 import { Context } from '@deepseek-ai/cordis'
-import { createLiveSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { LocalAttachmentStore } from '@deepseek-ai/dsh-attachment-local'
-import type { ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { MessageId, ToolCallId } from '@deepseek-ai/dsh-llm'
-import { AssistantStreamAccumulator } from '@deepseek-ai/dsh-llm/assistant-stream'
-import { type SessionId, type Session } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import SessionQueryEngine from '@deepseek-ai/dsh-session-query'
+import { createLiveSession, MemorySessionDataService } from '@turbo-agent/turbo-agent-loop-testkit'
+import { LocalAttachmentStore } from '@turbo-agent/turbo-attachment-local'
+import type { ImageAttachmentRef } from '@turbo-agent/turbo-attachment'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { MessageId, ToolCallId } from '@turbo-agent/turbo-llm'
+import { AssistantStreamAccumulator } from '@turbo-agent/turbo-llm/assistant-stream'
+import { type SessionId, type Session } from '@turbo-agent/turbo-session'
+import SessionStore from '@turbo-agent/turbo-session-store'
+import SessionQueryEngine from '@turbo-agent/turbo-session-query'
 import { ApiSessionAgentController } from '../src/agent.ts'
 import { SessionCommandController } from '../src/commands.ts'
 import type { SessionAttachmentValue } from '../src/types.ts'
@@ -303,7 +303,7 @@ async function measure(workload: keyof typeof WORKLOADS) {
 }
 
 for (const specifier of [
-  '@deepseek-ai/cordis', '@deepseek-ai/dsh-attachment-local', '@deepseek-ai/dsh-session-store', '@deepseek-ai/dsh-session-query',
+  '@deepseek-ai/cordis', '@turbo-agent/turbo-attachment-local', '@turbo-agent/turbo-session-store', '@turbo-agent/turbo-session-query',
 ]) {
   assert.match(import.meta.resolve(specifier), /\/lib\/.*\.js$/, `${specifier} must resolve to built JavaScript`)
 }

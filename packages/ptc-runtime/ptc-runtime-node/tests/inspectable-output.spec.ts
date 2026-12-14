@@ -1,7 +1,7 @@
 import { Context } from '@deepseek-ai/cordis'
-import { PtcImage, PtcInspectableValue, type PtcBindingNamespace, type PtcJsonValue } from '@deepseek-ai/dsh-ptc-runtime'
-import type { AttachmentId } from '@deepseek-ai/dsh-attachment'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { PtcImage, PtcInspectableValue, type PtcBindingNamespace, type PtcJsonValue } from '@turbo-agent/turbo-ptc-runtime'
+import type { AttachmentId } from '@turbo-agent/turbo-attachment'
+import { brandString } from '@turbo-agent/turbo-brand'
 import { describe, expect, it } from 'vitest'
 import { mountRuntime } from './setup.ts'
 

@@ -5,12 +5,12 @@ import {
   IconCloseOutlineRegular,
   IconRightUpOutlineRegular,
   Tooltip,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { ObservableSnapshot, PropsStore } from '@deepseek-ai/dsh-client-store'
-import type { ConfigFormSnapshot } from '@deepseek-ai/dsh-client-ui-settings/client'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type {} from '@deepseek-ai/dsh-client-ui-session/client'
+} from '@turbo-agent/turbo-client-ui-primitives/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@turbo-agent/turbo-client-ui-slots/client'
+import type { ObservableSnapshot, PropsStore } from '@turbo-agent/turbo-client-store'
+import type { ConfigFormSnapshot } from '@turbo-agent/turbo-client-ui-settings/client'
+import type {} from '@turbo-agent/turbo-client-ui-conversation/client'
+import type {} from '@turbo-agent/turbo-client-ui-session/client'
 import type { Config } from '../config.ts'
 import type { Tree } from '../records.ts'
 import { measureAll } from '../tasks.ts'

@@ -1,25 +1,25 @@
 // @vitest-environment jsdom
-import { syncedConfig } from '@deepseek-ai/dsh-client-test-runtime'
-import { apply as applyMenus, inject as injectMenus } from '@deepseek-ai/dsh-client-ui-context-menu/client'
+import { syncedConfig } from '@turbo-agent/turbo-client-test-runtime'
+import { apply as applyMenus, inject as injectMenus } from '@turbo-agent/turbo-client-ui-context-menu/client'
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent } from '@testing-library/react'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
+import { createSnapshotStore } from '@turbo-agent/turbo-client-store'
 import type {
   ChatSnapshot, StartedToolCall, ToolCallBlock, ToolResultNode,
-} from '@deepseek-ai/dsh-client-ui-chat/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { SlotTestRuntime, stubConfigForm } from '@deepseek-ai/dsh-client-test-runtime'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import type { PropsRenderSlots } from '@deepseek-ai/dsh-client-ui-slots/client'
+} from '@turbo-agent/turbo-client-ui-chat/client'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
+import { SlotTestRuntime, stubConfigForm } from '@turbo-agent/turbo-client-test-runtime'
+import { LocaleRuntime } from '@turbo-agent/turbo-client-locale/client'
+import type { PropsRenderSlots } from '@turbo-agent/turbo-client-ui-slots/client'
 import {
   ConversationEventRegistry, ConversationViewRegistry, EMPTY_CONVERSATION_SNAPSHOT, type ConvViewOwnerProps,
-} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import { ConversationInteractionRegistry } from '@deepseek-ai/dsh-client-ui-conversation/src/client/conversation/interaction-registry.ts'
-import { en as conversationEn, NS as CONVERSATION_NS, zh as conversationZh } from '@deepseek-ai/dsh-client-ui-conversation/src/client/locales.ts'
-import { apply as applyChat, inject as injectChat } from '@deepseek-ai/dsh-client-ui-chat/client'
-import type { ChatSettings, TranscriptViewMode } from '@deepseek-ai/dsh-client-ui-chat/src/chat-settings.ts'
-import { PartialArguments } from '@deepseek-ai/dsh-util-values'
+} from '@turbo-agent/turbo-client-ui-conversation/client'
+import { ConversationInteractionRegistry } from '@turbo-agent/turbo-client-ui-conversation/src/client/conversation/interaction-registry.ts'
+import { en as conversationEn, NS as CONVERSATION_NS, zh as conversationZh } from '@turbo-agent/turbo-client-ui-conversation/src/client/locales.ts'
+import { apply as applyChat, inject as injectChat } from '@turbo-agent/turbo-client-ui-chat/client'
+import type { ChatSettings, TranscriptViewMode } from '@turbo-agent/turbo-client-ui-chat/src/chat-settings.ts'
+import { PartialArguments } from '@turbo-agent/turbo-util-values'
 import { apply as applyTool, inject as injectTool } from '../src/client/apply.ts'
 import { toolChatSnapshot } from './tool-fixtures.client.ts'
 

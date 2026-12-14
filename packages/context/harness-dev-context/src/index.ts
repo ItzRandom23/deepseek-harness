@@ -1,25 +1,25 @@
 /**
- * @deepseek-ai/dsh-harness-dev-context — model context for an agent that can
- * inspect and extend the DeepSeek Harness serving its Web GUI. It registers
+ * @turbo-agent/turbo-harness-dev-context — model context for an agent that can
+ * inspect and extend the Turbo Agent serving its Web GUI. It registers
  * path- and URL-free prompt sections and states the current implementation
  * checkout and Web GUI URL as runtime context, so a process started from
  * another checkout, port, or installation leaves the system prompt unchanged.
  * A Session whose admitted prompt holds the paragraphs that embedded those
  * values keeps them verbatim, so resuming it never rewrites its logged prompt.
- * @module @deepseek-ai/dsh-harness-dev-context
+ * @module @turbo-agent/turbo-harness-dev-context
  */
 
 import { fileURLToPath } from 'node:url'
 import type { Context } from '@deepseek-ai/cordis'
 import { z as zod } from 'zod'
-import type {} from '@deepseek-ai/dsh-agent'
-import type { TextBlock } from '@deepseek-ai/dsh-llm'
-import type {} from '@deepseek-ai/dsh-web-app'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-session-projection'
-import type { AssembleContext } from '@deepseek-ai/dsh-system-prompt'
-import type {} from '@deepseek-ai/dsh-tool-exec-host'
-import type {} from '@deepseek-ai/dsh-working-directory'
+import type {} from '@turbo-agent/turbo-agent'
+import type { TextBlock } from '@turbo-agent/turbo-llm'
+import type {} from '@turbo-agent/turbo-web-app'
+import type { SessionEvent } from '@turbo-agent/turbo-session'
+import type {} from '@turbo-agent/turbo-session-projection'
+import type { AssembleContext } from '@turbo-agent/turbo-system-prompt'
+import type {} from '@turbo-agent/turbo-tool-exec-host'
+import type {} from '@turbo-agent/turbo-working-directory'
 
 /** Stable Cordis plugin name. */
 export const name = 'harness-dev-context'
@@ -40,7 +40,7 @@ const HARNESS_SOURCE_GUIDANCE = 'The checkout location and current working direc
   + 'never infer the working directory from the checkout path. Use pwd to determine the current working directory. '
   + 'Use this checkout only to inspect or extend DSH itself.'
 
-const HARNESS_SOURCE_PROMPT = `The runtime context names the DeepSeek Harness implementation checkout. ${HARNESS_SOURCE_GUIDANCE}`
+const HARNESS_SOURCE_PROMPT = `The runtime context names the Turbo Agent implementation checkout. ${HARNESS_SOURCE_GUIDANCE}`
 
 const WEB_SURFACE_GUIDANCE = 'When the user refers to "this page", "this GUI", or "this app" without naming another target, they mean this GUI. '
   + 'The browser provides no implicit DOM, route, or screenshot context. '
@@ -51,7 +51,7 @@ const WEB_SURFACE_GUIDANCE = 'When the user refers to "this page", "this GUI", o
   + 'The apps/web Vite entry builds the shell but is not a standalone application because only dsh web injects window.__DSH_BOOT__. '
   + 'Do not start a replacement server unless the user asks; if one is needed, use a managed background job and verify its exact URL.'
 
-const WEB_SURFACE_PROMPT = `You are interacting with the user through the DeepSeek Harness Web GUI whose URL the runtime context names. ${WEB_SURFACE_GUIDANCE}`
+const WEB_SURFACE_PROMPT = `You are interacting with the user through the Turbo Agent Web GUI whose URL the runtime context names. ${WEB_SURFACE_GUIDANCE}`
 
 /**
  * Fixed text around the value in each paragraph that embedded it, frozen as
@@ -60,7 +60,7 @@ const WEB_SURFACE_PROMPT = `You are interacting with the user through the DeepSe
  * rewrite their logged prompt.
  */
 const LEGACY_SOURCE = {
-  prefix: 'The DeepSeek Harness implementation checkout is at ',
+  prefix: 'The Turbo Agent implementation checkout is at ',
   suffix: '. The checkout location and current working directory are separate values and may differ; '
     + 'never infer the working directory from this path. Use pwd to determine the current working directory. '
     + 'Use this checkout only to inspect or extend DSH itself.',
@@ -68,7 +68,7 @@ const LEGACY_SOURCE = {
 // The frozen copy repeats today's guidance on purpose; the two may diverge.
 /* jscpd:ignore-start */
 const LEGACY_WEB_SURFACE = {
-  prefix: 'You are interacting with the user through the DeepSeek Harness Web GUI at ',
+  prefix: 'You are interacting with the user through the Turbo Agent Web GUI at ',
   suffix: '. When the user refers to "this page", "this GUI", or "this app" without naming another target, they mean this GUI. '
     + 'The browser provides no implicit DOM, route, or screenshot context. '
     + 'The client-plugin HMR receiver is active, but client-plugin changes reload without a refresh only while '
@@ -168,7 +168,7 @@ export async function apply(ctx: Context): Promise<void> {
     interpolate: false,
     text: (context) => {
       if (!onThisMachine(context)) return ''
-      return `Current DeepSeek Harness implementation checkout: ${JSON.stringify(SOURCE_ROOT)}.`
+      return `Current Turbo Agent implementation checkout: ${JSON.stringify(SOURCE_ROOT)}.`
     },
   })
   ctx.systemPrompt.section({
@@ -184,7 +184,7 @@ export async function apply(ctx: Context): Promise<void> {
     interpolate: false,
     text: (context) => {
       if (!onThisMachine(context)) return ''
-      return `Current DeepSeek Harness Web GUI URL: ${JSON.stringify(ctx.webApp.getAdvertisedUrl())}.`
+      return `Current Turbo Agent Web GUI URL: ${JSON.stringify(ctx.webApp.getAdvertisedUrl())}.`
     },
   })
 }

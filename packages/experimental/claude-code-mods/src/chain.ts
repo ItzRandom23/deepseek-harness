@@ -7,7 +7,7 @@
  * @module
  */
 
-import { deepFreeze } from '@deepseek-ai/dsh-util-values'
+import { deepFreeze } from '@turbo-agent/turbo-util-values'
 import { messageOf } from './values.ts'
 import type { AnyHook, HookFailure, HookOrigin, HookMatcher, ModsApi, HookNext, PluginOptions } from './types.ts'
 import { matcherMatches } from './matcher.ts'

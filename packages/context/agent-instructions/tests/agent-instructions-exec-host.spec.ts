@@ -12,13 +12,13 @@ import { join, sep } from 'node:path'
 import { PassThrough } from 'node:stream'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import * as AgentInstructions from '@deepseek-ai/dsh-agent-instructions'
-import { inspectProjectInstructions, snapshotFileSystem } from '@deepseek-ai/dsh-agent-instructions/src/snapshot.ts'
+import * as AgentInstructions from '@turbo-agent/turbo-agent-instructions'
+import { inspectProjectInstructions, snapshotFileSystem } from '@turbo-agent/turbo-agent-instructions/src/snapshot.ts'
 import {
   executionHostHomeFiles,
   scopeInstructionFile,
   type InstructionFileSystem,
-} from '@deepseek-ai/dsh-agent-instructions/src/files.ts'
+} from '@turbo-agent/turbo-agent-instructions/src/files.ts'
 import {
   decodeScopeKey,
   escapeProjectDisplayPath,
@@ -28,20 +28,20 @@ import {
   renderAgentInstructionSet,
   renderInstructionChanges,
   scopeForDisplayPath,
-} from '@deepseek-ai/dsh-agent-instructions/src/render.ts'
-import { resolveConfig } from '@deepseek-ai/dsh-agent-instructions/src/config.ts'
-import { instructionContentSha1 } from '@deepseek-ai/dsh-agent-instructions/src/digest.ts'
-import { agentEvents, type Agent } from '@deepseek-ai/dsh-agent'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import ExecHostRegistry, { type ExecHostTransport } from '@deepseek-ai/dsh-exec-host'
-import { serveConnection } from '@deepseek-ai/dsh-exec-host/src/daemon.ts'
-import { FsError, FsVersion } from '@deepseek-ai/dsh-fs'
-import { LocalFileSystem } from '@deepseek-ai/dsh-fs-local'
-import { createAssistantMessage, createUserMessage, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { SessionId, UserMessage } from '@deepseek-ai/dsh-session'
-import type { ToolExecHostService } from '@deepseek-ai/dsh-tool-exec-host'
-import type { ToolHostId, ToolExecution, ToolExecutionToken } from '@deepseek-ai/dsh-tools'
+} from '@turbo-agent/turbo-agent-instructions/src/render.ts'
+import { resolveConfig } from '@turbo-agent/turbo-agent-instructions/src/config.ts'
+import { instructionContentSha1 } from '@turbo-agent/turbo-agent-instructions/src/digest.ts'
+import { agentEvents, type Agent } from '@turbo-agent/turbo-agent'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@turbo-agent/turbo-agent-loop-testkit'
+import { brandString } from '@turbo-agent/turbo-brand'
+import ExecHostRegistry, { type ExecHostTransport } from '@turbo-agent/turbo-exec-host'
+import { serveConnection } from '@turbo-agent/turbo-exec-host/src/daemon.ts'
+import { FsError, FsVersion } from '@turbo-agent/turbo-fs'
+import { LocalFileSystem } from '@turbo-agent/turbo-fs-local'
+import { createAssistantMessage, createUserMessage, type ToolCallId } from '@turbo-agent/turbo-llm'
+import type { SessionId, UserMessage } from '@turbo-agent/turbo-session'
+import type { ToolExecHostService } from '@turbo-agent/turbo-tool-exec-host'
+import type { ToolHostId, ToolExecution, ToolExecutionToken } from '@turbo-agent/turbo-tools'
 
 /** Every temp dir created by this file, removed after each test. */
 const tempDirs: string[] = []

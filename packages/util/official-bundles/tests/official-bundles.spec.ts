@@ -8,7 +8,7 @@ import {
 
 describe('Official catalogs', () => {
   it('offers exactly the two native subagent integrations on demand', () => {
-    expect(ON_DEMAND_BUNDLES).toEqual(['@deepseek-ai/dsh-subagent-claude-code', '@deepseek-ai/dsh-subagent-codex'])
+    expect(ON_DEMAND_BUNDLES).toEqual(['@turbo-agent/turbo-subagent-claude-code', '@turbo-agent/turbo-subagent-codex'])
   })
 
   it.each([
@@ -29,7 +29,7 @@ describe('Official catalogs', () => {
 
 describe('Optional Office bundle', () => {
   it('ships disabled by default and appears in More with the Experimental badge', () => {
-    const office = '@deepseek-ai/dsh-office-frame-forwarding-bundle'
+    const office = '@turbo-agent/turbo-office-frame-forwarding-bundle'
     expect(OPTIONAL_BUNDLES).toContain(office)
     expect(MORE_BUNDLES).toContain(office)
     expect(EXPERIMENTAL_BUNDLES.has(office)).toBe(true)
@@ -43,12 +43,12 @@ describe('Optional Office bundle', () => {
 describe('Shipped profile templates', () => {
   it('stack each mode bundle on base except the standalone minimal SDK, and the preset roster on the SDK app', () => {
     expect(PROFILE_TEMPLATES).toEqual({
-      acp: { bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-acp-app'] },
-      web: { bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app'] },
-      headless: { bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-headless'] },
-      sdk: { bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-sdk-app'] },
-      'sdk-preset': { bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-sdk-app', '@deepseek-ai/dsh-sdk-preset'] },
-      'sdk-minimal': { bundles: ['@deepseek-ai/dsh-sdk-minimal'] },
+      acp: { bundles: ['@turbo-agent/turbo-base', '@turbo-agent/turbo-acp-app'] },
+      web: { bundles: ['@turbo-agent/turbo-base', '@turbo-agent/turbo-web-app'] },
+      headless: { bundles: ['@turbo-agent/turbo-base', '@turbo-agent/turbo-headless'] },
+      sdk: { bundles: ['@turbo-agent/turbo-base', '@turbo-agent/turbo-sdk-app'] },
+      'sdk-preset': { bundles: ['@turbo-agent/turbo-base', '@turbo-agent/turbo-sdk-app', '@turbo-agent/turbo-sdk-preset'] },
+      'sdk-minimal': { bundles: ['@turbo-agent/turbo-sdk-minimal'] },
     })
   })
 })

@@ -1,42 +1,42 @@
 /** HTTP lifecycle, routing and optional Cordis services under real composition. */
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import * as NativeToolRegistry from '@turbo-agent/turbo-tool-registry-native'
 import { accountStub } from '../../../account/deepseek-account/tests/account-stub.ts'
-import type { AnonymousUserId } from '@deepseek-ai/dsh-anonymous-user-id'
+import type { AnonymousUserId } from '@turbo-agent/turbo-anonymous-user-id'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context, LoggerLevel, Service } from '@deepseek-ai/cordis'
-import LocalAttachments from '@deepseek-ai/dsh-attachment-local'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { AttachmentId } from '@deepseek-ai/dsh-attachment/types'
+import LocalAttachments from '@turbo-agent/turbo-attachment-local'
+import AgentRegistry from '@turbo-agent/turbo-agent'
+import type { Agent } from '@turbo-agent/turbo-agent'
+import AgentLoop from '@turbo-agent/turbo-agent-loop'
+import SystemPrompt from '@turbo-agent/turbo-system-prompt'
+import ToolRuntime from '@turbo-agent/turbo-tools'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { AttachmentId } from '@turbo-agent/turbo-attachment/types'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
-import LlmRuntime, { createAssistantMessage, createDeveloperMessage, createSystemMessage, createToolResultMessage, createUserMessage, LlmError, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { Message } from '@deepseek-ai/dsh-llm'
-import { credentialRef } from '@deepseek-ai/dsh-credentials'
-import LocalCredentials from '@deepseek-ai/dsh-credentials-local'
+import LlmRuntime, { createAssistantMessage, createDeveloperMessage, createSystemMessage, createToolResultMessage, createUserMessage, LlmError, type ToolCallId } from '@turbo-agent/turbo-llm'
+import type { Message } from '@turbo-agent/turbo-llm'
+import { credentialRef } from '@turbo-agent/turbo-credentials'
+import LocalCredentials from '@turbo-agent/turbo-credentials-local'
 import { profileComposition } from '../../../settings/settings/tests/profile-composition.ts'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import DeepSeekLlmApiExtensionRegistry from '@deepseek-ai/dsh-deepseek-llm-api-extensions'
-import * as SessionLogDeepSeek from '@deepseek-ai/dsh-session-log-deepseek'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
+import { type SessionId } from '@turbo-agent/turbo-session'
+import SessionStore from '@turbo-agent/turbo-session-store'
+import DeepSeekLlmApiExtensionRegistry from '@turbo-agent/turbo-deepseek-llm-api-extensions'
+import * as SessionLogDeepSeek from '@turbo-agent/turbo-session-log-deepseek'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
 import { DeepSeekAdapter } from '../src/adapter.ts'
 import { object } from '../src/replay.ts'
 import { DeepSeekFileStore } from '../src/file-store.ts'
 import { resolveAdapterOptions } from '../src/config.ts'
-import * as Messages from '@deepseek-ai/dsh-llm-deepseek-api-key'
-import * as AccountProvider from '@deepseek-ai/dsh-llm-deepseek-account'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
-import { createLiveSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import * as Messages from '@turbo-agent/turbo-llm-deepseek-api-key'
+import * as AccountProvider from '@turbo-agent/turbo-llm-deepseek-account'
+import DeepSeekAuth from '@turbo-agent/turbo-deepseek-auth'
+import { createLiveSession, MemorySessionDataService } from '@turbo-agent/turbo-agent-loop-testkit'
 import { adapter, assemble, chunks, MODEL, options, prepareExtensions, server, sse, textEvents, user, sourceModuleLoader } from './helpers.ts'
 
 const cleanup: (() => Promise<unknown>)[] = []
@@ -66,13 +66,13 @@ async function send(agent: Agent, text: string) {
   expect(agent.session.snapshotEvents().at(-1)).toMatchObject({ type: 'turn/end', data: { reason: { kind: 'completed' } } })
 }
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@turbo-agent/turbo-llm' {
   interface MessageSourceMap {
     'saved-notice': { kind: 'saved-notice' }
   }
 }
 
-declare module '@deepseek-ai/dsh-deepseek-llm-api-extensions/types' {
+declare module '@turbo-agent/turbo-deepseek-llm-api-extensions/types' {
   interface DeepSeekLlmApiHeaderMap {
     'x-deepseek-harness-test-credential': string
   }
@@ -321,7 +321,7 @@ describe('direct Messages HTTP', () => {
       resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'fixture-key' },
         onRequestError: async () => { throw new Error('credential storage unavailable') },
       }),
-      resolveUserId: () => 'fixture-user' as import('@deepseek-ai/dsh-anonymous-user-id').AnonymousUserId,
+      resolveUserId: () => 'fixture-user' as import('@turbo-agent/turbo-anonymous-user-id').AnonymousUserId,
       prepareExtensions,
     })
     await expect(chunks(llm.stream(options()))).rejects.toMatchObject({ code: 'AUTH', failure: { status: 401 } })
@@ -392,13 +392,13 @@ describe('Cordis provider composition', () => {
     await ctx.plugin(Loader)
     ctx.loader.builtins.include = Include
     const modules = new Map<string, unknown>([
-      ['@deepseek-ai/dsh-llm', LlmRuntime], ['@deepseek-ai/dsh-llm-deepseek-api-key', Messages], ['@deepseek-ai/dsh-llm-deepseek-account', AccountProvider],
-      ['@deepseek-ai/dsh-credentials-local', LocalCredentials], ['@deepseek-ai/dsh-deepseek-auth', DeepSeekAuth],
-      ['@deepseek-ai/dsh-agent', AgentRegistry], ['@deepseek-ai/dsh-agent-loop', AgentLoop],
-      ['@deepseek-ai/dsh-session-store', SessionStore], ['@deepseek-ai/dsh-session-data-persisted', PersistedSessionDataService],
-      ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
-      ['@deepseek-ai/dsh-system-prompt', SystemPrompt], ['@deepseek-ai/dsh-tools', ToolRuntime],
-      ['@deepseek-ai/dsh-tool-registry-native', NativeToolRegistry],
+      ['@turbo-agent/turbo-llm', LlmRuntime], ['@turbo-agent/turbo-llm-deepseek-api-key', Messages], ['@turbo-agent/turbo-llm-deepseek-account', AccountProvider],
+      ['@turbo-agent/turbo-credentials-local', LocalCredentials], ['@turbo-agent/turbo-deepseek-auth', DeepSeekAuth],
+      ['@turbo-agent/turbo-agent', AgentRegistry], ['@turbo-agent/turbo-agent-loop', AgentLoop],
+      ['@turbo-agent/turbo-session-store', SessionStore], ['@turbo-agent/turbo-session-data-persisted', PersistedSessionDataService],
+      ['@turbo-agent/turbo-session-projection', SessionProjectionRegistry],
+      ['@turbo-agent/turbo-system-prompt', SystemPrompt], ['@turbo-agent/turbo-tools', ToolRuntime],
+      ['@turbo-agent/turbo-tool-registry-native', NativeToolRegistry],
     ])
     // The importer supplies source modules while Loader still owns configuration and effects.
     for (const name of modules.keys()) {

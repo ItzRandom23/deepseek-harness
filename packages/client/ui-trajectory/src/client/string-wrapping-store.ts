@@ -1,6 +1,6 @@
 import {
   createSnapshotStore, type SnapshotStore,
-} from '@deepseek-ai/dsh-client-store'
+} from '@turbo-agent/turbo-client-store'
 
 /**
  * Create the browser-wide default for expanded JSON strings.

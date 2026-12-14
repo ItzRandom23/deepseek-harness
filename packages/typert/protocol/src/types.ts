@@ -1,11 +1,11 @@
 /**
  * Compiler-independent Typert protocol shared by business packages, generated
  * Remote artifacts, the Host Gateway, and Client API implementations.
- * @module @deepseek-ai/dsh-typert-protocol/types
+ * @module @turbo-agent/turbo-typert-protocol/types
  */
 
 import type { Context, Events } from '@deepseek-ai/cordis'
-import type { Branded } from '@deepseek-ai/dsh-brand'
+import type { Branded } from '@turbo-agent/turbo-brand'
 import type { ZodType } from 'zod'
 import type { TypertOwnedValue } from './owned-value.ts'
 

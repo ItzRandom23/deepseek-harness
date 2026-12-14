@@ -4,11 +4,11 @@
  * and failing transitions.
  */
 import { Context, FiberState } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { Session, SessionEvent, SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionStateRegistration } from '@deepseek-ai/dsh-session-data'
-import SessionStore from '@deepseek-ai/dsh-session-store'
+import { brandString } from '@turbo-agent/turbo-brand'
+import { createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@turbo-agent/turbo-agent-loop-testkit'
+import type { Session, SessionEvent, SessionId } from '@turbo-agent/turbo-session'
+import type { SessionStateRegistration } from '@turbo-agent/turbo-session-data'
+import SessionStore from '@turbo-agent/turbo-session-store'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { z } from 'zod'
 

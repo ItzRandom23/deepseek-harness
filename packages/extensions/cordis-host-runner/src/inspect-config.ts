@@ -3,9 +3,9 @@
 import type { Context } from '@deepseek-ai/cordis'
 import type { Entry } from '@deepseek-ai/cordis-plugin-loader'
 // Declares `Context.pluginPackages`, the profile package lookup that resolves an entry's package directory.
-import { createConfigProjector, isNativeConfigSchema, LOADER_EXPRESSION_SCHEMA, type NativeConfigSchema } from '@deepseek-ai/dsh-app-boot'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
-import { ToolArgsError, ToolContextUnavailableError } from '@deepseek-ai/dsh-tools'
+import { createConfigProjector, isNativeConfigSchema, LOADER_EXPRESSION_SCHEMA, type NativeConfigSchema } from '@turbo-agent/turbo-app-boot'
+import type { JsonValue } from '@turbo-agent/turbo-util-values'
+import { ToolArgsError, ToolContextUnavailableError } from '@turbo-agent/turbo-tools'
 import { InspectError } from './inspect-registry.ts'
 
 /**

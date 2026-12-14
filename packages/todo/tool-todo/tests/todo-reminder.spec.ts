@@ -1,8 +1,8 @@
 import { describe, expect, it, onTestFinished } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry, { agentEvents } from '@deepseek-ai/dsh-agent'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
+import AgentRegistry, { agentEvents } from '@turbo-agent/turbo-agent'
+import type { Agent, PreStepDecision } from '@turbo-agent/turbo-agent'
+import AgentLoop from '@turbo-agent/turbo-agent-loop'
 import {
   checkpointRowsOf,
   createUnpublishedSession,
@@ -11,20 +11,20 @@ import {
   restoreCheckpoint,
   unsupportedInbox,
   unsupportedModel,
-} from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { CheckpointRows, DecodedSessionLog } from '@deepseek-ai/dsh-agent-loop-testkit'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { createAssistantMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions } from '@deepseek-ai/dsh-llm'
-import { buildSessionHeader, SessionId, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import { Session } from '@deepseek-ai/dsh-session-store'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import * as ToolTodo from '@deepseek-ai/dsh-tool-todo'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+} from '@turbo-agent/turbo-agent-loop-testkit'
+import type { CheckpointRows, DecodedSessionLog } from '@turbo-agent/turbo-agent-loop-testkit'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import { createAssistantMessage, createUserMessage } from '@turbo-agent/turbo-llm'
+import type { GenerateOptions } from '@turbo-agent/turbo-llm'
+import { buildSessionHeader, SessionId, SessionLogOffset } from '@turbo-agent/turbo-session'
+import type { Session as SessionInterface } from '@turbo-agent/turbo-session'
+import { Session } from '@turbo-agent/turbo-session-store'
+import type { SessionEvent } from '@turbo-agent/turbo-session'
+import SystemPrompt from '@turbo-agent/turbo-system-prompt'
+import * as NativeToolRegistry from '@turbo-agent/turbo-tool-registry-native'
+import * as ToolTodo from '@turbo-agent/turbo-tool-todo'
+import ToolRuntime from '@turbo-agent/turbo-tools'
+import { defineContentToolFixture } from '@turbo-agent/turbo-tool-testkit'
 import {
   MockAdapter,
   textResponse,

@@ -1,5 +1,5 @@
 /**
- * Registry tests for `@deepseek-ai/dsh-shell-env`: built-in facts, contributor
+ * Registry tests for `@turbo-agent/turbo-shell-env`: built-in facts, contributor
  * ownership and validation, collection ordering, effect-scoped disposal, and
  * the explicit disposer contract.
  */
@@ -8,13 +8,13 @@ import { homedir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
-import type { ToolExecution } from '@deepseek-ai/dsh-tools'
-import { ShellEnvRegistry } from '@deepseek-ai/dsh-shell-env'
-import * as BashEnvPlugin from '@deepseek-ai/dsh-shell-env'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import type { ToolCallId } from '@turbo-agent/turbo-llm'
+import type { Agent } from '@turbo-agent/turbo-agent'
+import { SESSION_FORMAT_VERSION } from '@turbo-agent/turbo-session'
+import type { ToolExecution } from '@turbo-agent/turbo-tools'
+import { ShellEnvRegistry } from '@turbo-agent/turbo-shell-env'
+import * as BashEnvPlugin from '@turbo-agent/turbo-shell-env'
+import { brandString } from '@turbo-agent/turbo-brand'
 
 const testToolSignal = new AbortController().signal
 

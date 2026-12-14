@@ -1,15 +1,15 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { IDisposable, IPty } from 'node-pty'
-import { LocalTerminalHandle } from '@deepseek-ai/dsh-subprocess-local/src/terminal.ts'
-import { createProcessInspector } from '@deepseek-ai/dsh-subprocess-local/src/process-inspector.ts'
+import { LocalTerminalHandle } from '@turbo-agent/turbo-subprocess-local/src/terminal.ts'
+import { createProcessInspector } from '@turbo-agent/turbo-subprocess-local/src/process-inspector.ts'
 import type {
   ProcessIdentity,
   ProcessInspector,
   ProcessInspectorInternals,
   ProcessSnapshot,
-} from '@deepseek-ai/dsh-subprocess-local/src/process-inspector.ts'
-import type { BoundProcessOwner } from '@deepseek-ai/dsh-subprocess-local/src/managed-owner.ts'
-import type { SubprocessTerminalActivity, SubprocessTerminalSignal } from '@deepseek-ai/dsh-subprocess'
+} from '@turbo-agent/turbo-subprocess-local/src/process-inspector.ts'
+import type { BoundProcessOwner } from '@turbo-agent/turbo-subprocess-local/src/managed-owner.ts'
+import type { SubprocessTerminalActivity, SubprocessTerminalSignal } from '@turbo-agent/turbo-subprocess'
 
 class FakePty {
   pid = 123

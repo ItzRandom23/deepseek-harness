@@ -5,7 +5,7 @@
  */
 
 import { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-agent-loop'
+import type {} from '@turbo-agent/turbo-agent-loop'
 
 /** Fixture plugin name. */
 export const name = 'subagent-send-message-fence'

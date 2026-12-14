@@ -2,14 +2,14 @@
 
 import { performance } from 'node:perf_hooks'
 import { Context } from '@deepseek-ai/cordis'
-import { AssistantStreamAccumulator } from '@deepseek-ai/dsh-llm/assistant-stream'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { LlmAttemptId, ToolCallId } from '@deepseek-ai/dsh-llm/types'
-import type { StreamChunk } from '@deepseek-ai/dsh-llm'
-import type { SessionEvent } from '@deepseek-ai/dsh-session/types'
-import type { ChatNode, ChatSnapshot } from '@deepseek-ai/dsh-client-ui-chat/client'
-import type { ConversationNode, ToolCallBlock } from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type { SessionEventLikeEntry } from '@deepseek-ai/dsh-api-session-controller/client'
+import { AssistantStreamAccumulator } from '@turbo-agent/turbo-llm/assistant-stream'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { LlmAttemptId, ToolCallId } from '@turbo-agent/turbo-llm/types'
+import type { StreamChunk } from '@turbo-agent/turbo-llm'
+import type { SessionEvent } from '@turbo-agent/turbo-session/types'
+import type { ChatNode, ChatSnapshot } from '@turbo-agent/turbo-client-ui-chat/client'
+import type { ConversationNode, ToolCallBlock } from '@turbo-agent/turbo-client-ui-conversation/client'
+import type { SessionEventLikeEntry } from '@turbo-agent/turbo-api-session-controller/client'
 // These Client-only fold modules have no plain-Node package export and are compiled into this worker.
 import { ConversationNodeAssembler } from '../../packages/client/ui-conversation/src/client/conversation/assembler.ts'
 import { ConversationEventRegistry } from '../../packages/client/ui-conversation/src/client/conversation/event-registry.ts'
@@ -453,12 +453,12 @@ function streamingText(assembler: ConversationNodeAssembler, blockType: Streamin
 }
 
 assertBuiltBenchmarkRuntime(import.meta.url, {
-  '@deepseek-ai/dsh-brand': import.meta.resolve('@deepseek-ai/dsh-brand'),
-  '@deepseek-ai/dsh-client-store': import.meta.resolve('@deepseek-ai/dsh-client-store'),
-  '@deepseek-ai/dsh-llm/assistant-stream': import.meta.resolve('@deepseek-ai/dsh-llm/assistant-stream'),
-  '@deepseek-ai/dsh-session/types': import.meta.resolve('@deepseek-ai/dsh-session/types'),
-  '@deepseek-ai/dsh-token-meter/client': import.meta.resolve('@deepseek-ai/dsh-token-meter/client'),
-  '@deepseek-ai/dsh-util-values': import.meta.resolve('@deepseek-ai/dsh-util-values'),
+  '@turbo-agent/turbo-brand': import.meta.resolve('@turbo-agent/turbo-brand'),
+  '@turbo-agent/turbo-client-store': import.meta.resolve('@turbo-agent/turbo-client-store'),
+  '@turbo-agent/turbo-llm/assistant-stream': import.meta.resolve('@turbo-agent/turbo-llm/assistant-stream'),
+  '@turbo-agent/turbo-session/types': import.meta.resolve('@turbo-agent/turbo-session/types'),
+  '@turbo-agent/turbo-token-meter/client': import.meta.resolve('@turbo-agent/turbo-token-meter/client'),
+  '@turbo-agent/turbo-util-values': import.meta.resolve('@turbo-agent/turbo-util-values'),
 })
 const scope = new Context()
 try {

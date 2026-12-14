@@ -3,7 +3,7 @@ description: "跨重启保留 Telegram IM 适配器的会话：授权密钥存�
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-im-telegram-store
+# @turbo-agent/turbo-im-telegram-store
 
 [English](README.md) | 中文
 
@@ -29,7 +29,7 @@ kind: "package-reference"
 
 ```yaml
 - id: im-telegram-store
-  name: '@deepseek-ai/dsh-im-telegram-store'
+  name: '@turbo-agent/turbo-im-telegram-store'
 - id: im-telegram
   name: '@deepseek-ai/cordis-plugin-im-adapter-telegram'
   config:
@@ -89,7 +89,7 @@ kind: "package-reference"
 
 <a id="known-limitations-and-deferred-work"></a>
 
-`@deepseek-ai/dsh-im-telegram-store` 当前存在以下限制：
+`@turbo-agent/turbo-im-telegram-store` 当前存在以下限制：
 
 - **每个账号只能由一个进程使用** — 两个进程共用同一 `$DSH_HOME` 与同一 Telegram 账号时，会并发推进同一组游标与授权。
 - **不保存临时密钥** — 前向保密的临时密钥与服务器 salt 在重启后重新协商。

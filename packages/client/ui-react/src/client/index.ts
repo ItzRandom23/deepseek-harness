@@ -1,7 +1,7 @@
 /**
- * Browser entry of `@deepseek-ai/dsh-client-ui-react`. The package's behavior is the `provides` field that its build
+ * Browser entry of `@turbo-agent/turbo-client-ui-react`. The package's behavior is the `provides` field that its build
  * writes on this entry's registration; the entry itself exports only the empty plugin body.
- * @module @deepseek-ai/dsh-client-ui-react/client
+ * @module @turbo-agent/turbo-client-ui-react/client
  */
 
 /** Browser plugin body; the row only provides modules. */

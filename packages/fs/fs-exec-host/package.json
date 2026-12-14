@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-fs-exec-host",
-  "description": "Filesystem operations of a registered execution host for DeepSeek Harness — the ctx.fs rules applied where the file lives",
+  "name": "@turbo-agent/turbo-fs-exec-host",
+  "description": "Filesystem operations of a registered execution host for Turbo Agent — the ctx.fs rules applied where the file lives",
   "version": "0.3.0-rc.1",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ItzRandom23/deepseek-harness.git",
     "directory": "packages/fs/fs-exec-host"
   },
   "type": "module",
@@ -30,19 +30,19 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-fs": "workspace:*",
+    "@turbo-agent/turbo-fs": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-util-file-operations": "workspace:*",
+    "@turbo-agent/turbo-util-file-operations": "workspace:*",
     "zod": "4.6.6"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-exec-host": "workspace:*",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-fs-local": "workspace:*",
-    "@deepseek-ai/dsh-fs-patch": "workspace:*",
-    "@deepseek-ai/dsh-sandbox": "workspace:*"
+    "@turbo-agent/turbo-exec-host": "workspace:*",
+    "@turbo-agent/turbo-fs": "workspace:*",
+    "@turbo-agent/turbo-fs-local": "workspace:*",
+    "@turbo-agent/turbo-fs-patch": "workspace:*",
+    "@turbo-agent/turbo-sandbox": "workspace:*"
   }
 }

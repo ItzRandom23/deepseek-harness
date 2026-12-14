@@ -8,13 +8,13 @@
  * working folder row.
  */
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type {} from '@deepseek-ai/dsh-client-ui-chat/client'
-import type { RemoteHostFacts } from '@deepseek-ai/dsh-api-remotes/client'
-import type {} from '@deepseek-ai/dsh-client-connection/client'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
+import type { ObservableSnapshot } from '@turbo-agent/turbo-client-store'
+import type {} from '@turbo-agent/turbo-client-ui-conversation/client'
+import type {} from '@turbo-agent/turbo-client-ui-chat/client'
+import type { RemoteHostFacts } from '@turbo-agent/turbo-api-remotes/client'
+import type {} from '@turbo-agent/turbo-client-connection/client'
+import type {} from '@turbo-agent/turbo-client-locale/client'
+import type {} from '@turbo-agent/turbo-client-ui-renderer/client'
 import { SessionPanelActivityHub, type SessionPanelActivities } from './activities.ts'
 import { EnvironmentSection } from './EnvironmentSection.tsx'
 import { islandSource } from './island.ts'
@@ -30,7 +30,7 @@ import type {
 import { SessionPanelState } from './visibility.ts'
 import { de, en, es, fr, ja, NS, pt, ru, zh, type SessionPanelKey } from './locales.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@turbo-agent/turbo-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Session panel copy. */
     sessionPanel: SessionPanelKey

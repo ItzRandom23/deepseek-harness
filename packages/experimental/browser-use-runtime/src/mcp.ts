@@ -1,20 +1,20 @@
 /** Session-owned MCP browser processes and provider catalog activation. @module */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
+import type { Agent } from '@turbo-agent/turbo-agent'
 import Schema from '@deepseek-ai/schemastery'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { BrowserUseProviderName } from '@deepseek-ai/dsh-browser-use/types'
-import * as McpClient from '@deepseek-ai/dsh-mcp-client'
-import type { McpConnectionStatusHandle } from '@deepseek-ai/dsh-mcp-client'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import type { Scope } from '@deepseek-ai/dsh-scope'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { BrowserUseProviderName } from '@turbo-agent/turbo-browser-use/types'
+import * as McpClient from '@turbo-agent/turbo-mcp-client'
+import type { McpConnectionStatusHandle } from '@turbo-agent/turbo-mcp-client'
+import { createScope } from '@turbo-agent/turbo-scope'
+import type { Scope } from '@turbo-agent/turbo-scope'
 import { BrowserSessionError, SessionResources } from './index.ts'
-import type {} from '@deepseek-ai/dsh-browser-use'
-import { ToolContextUnavailableError, ToolRegistryUnavailableError } from '@deepseek-ai/dsh-tools'
-import type { ToolDefinition } from '@deepseek-ai/dsh-tools'
-import type {} from '@deepseek-ai/dsh-system-prompt'
-import type {} from '@deepseek-ai/dsh-working-directory'
+import type {} from '@turbo-agent/turbo-browser-use'
+import { ToolContextUnavailableError, ToolRegistryUnavailableError } from '@turbo-agent/turbo-tools'
+import type { ToolDefinition } from '@turbo-agent/turbo-tools'
+import type {} from '@turbo-agent/turbo-system-prompt'
+import type {} from '@turbo-agent/turbo-working-directory'
 
 /** Browser launch settings shared by the MCP integrations. */
 export interface BrowserMcpLaunchConfig {

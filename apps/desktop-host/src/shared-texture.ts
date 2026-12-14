@@ -8,7 +8,7 @@ import { createRequire } from 'node:module'
 import type { Context } from '@deepseek-ai/cordis'
 import {
   SharedTexture as SharedTextureBase, type SharedTextureCapabilities, type SharedTextureClaim, type SharedTextureNativeSink,
-} from '@deepseek-ai/dsh-shared-texture'
+} from '@turbo-agent/turbo-shared-texture'
 import type {
   SharedTextureHostMessage, SharedTextureHostRequest, SharedTextureMainCapabilities, SharedTextureMainReply,
 } from './types.ts'

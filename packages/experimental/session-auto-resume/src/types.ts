@@ -1,7 +1,7 @@
 /** Browser-safe wire types of the `sessionAutoResume` Remote namespace. */
 
-import type { Branded } from '@deepseek-ai/dsh-brand'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { Branded } from '@turbo-agent/turbo-brand'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
 
 /** Identity of one Host run's stored report. */
 export type SessionAutoResumeRunId = Branded<'SessionAutoResumeRunId'>

@@ -2,10 +2,10 @@
 import { hostname } from 'node:os'
 import { resolve } from 'node:path'
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-fs'
-import { canOpenNativePath, nativeFileManager, nativeFileApplications, openNativeFileApplication, openNativeAssociatedPath, revealNativePath } from '@deepseek-ai/dsh-native-command'
-import type { NativeFileApplication } from '@deepseek-ai/dsh-native-command/types'
-import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
+import type {} from '@turbo-agent/turbo-fs'
+import { canOpenNativePath, nativeFileManager, nativeFileApplications, openNativeFileApplication, openNativeAssociatedPath, revealNativePath } from '@turbo-agent/turbo-native-command'
+import type { NativeFileApplication } from '@turbo-agent/turbo-native-command/types'
+import { Remote, RemoteError, TypertRemoteService } from '@turbo-agent/turbo-typert-protocol'
 import type { DesktopFileOpenRequest, DesktopFileOpenValue } from './types.ts'
 
 declare module '@deepseek-ai/cordis' {

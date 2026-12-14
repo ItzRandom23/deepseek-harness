@@ -3,7 +3,7 @@ description: "Configure Desktop product analytics, identity fields, and event ti
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-client-product-analytics
+# @turbo-agent/turbo-client-product-analytics
 
 English | [中文](README.zh.md)
 
@@ -25,7 +25,7 @@ Desktop mounts Analytics and its required Telemetry exporter. The `product-analy
 
 The renderer and Electron subscribe to the Host policy through the existing authenticated stream, including reconnection. Electron also reads the initial policy before native launch reporting. Welcome obtains the current policy over IPC. The Host checks its current volatile configuration again at event intake and after environment and identity lookup. `DSH_PRODUCT_ANALYTICS_OTLP_URL` overrides the export destination for isolated collectors. The [exporter](../../host/product-telemetry-otel/README.md) owns batching, retry, and shutdown delivery.
 
-Every product event carries available `device_id`, `user_id`, and `app_version` plus one static host snapshot from the shared [`@deepseek-ai/dsh-host-environment`](../../telemetry/host-environment/README.md) package. That snapshot supplies `os_name`, `os_version`, `os_version_full`, `os_build`, `os_arch`, `app_arch`, `cpu_model`, `cpu_logical_count`, `cpu_physical_core_count`, `memory_total_bytes`, and a sorted `missing_fields` scalar when a source failed; the package owns their sources, accepted ranges, and failure reasons. Identity reuses the existing login record without creating an identifier and is read for each event through `deepseekAccount.getDeviceIdentity()`. Static environment collection is independent of identity lookup. No separate environment event is emitted; API keys, account tokens, prompts, responses, hostnames, and machine UUIDs are excluded.
+Every product event carries available `device_id`, `user_id`, and `app_version` plus one static host snapshot from the shared [`@turbo-agent/turbo-host-environment`](../../telemetry/host-environment/README.md) package. That snapshot supplies `os_name`, `os_version`, `os_version_full`, `os_build`, `os_arch`, `app_arch`, `cpu_model`, `cpu_logical_count`, `cpu_physical_core_count`, `memory_total_bytes`, and a sorted `missing_fields` scalar when a source failed; the package owns their sources, accepted ranges, and failure reasons. Identity reuses the existing login record without creating an identifier and is read for each event through `deepseekAccount.getDeviceIdentity()`. Static environment collection is independent of identity lookup. No separate environment event is emitted; API keys, account tokens, prompts, responses, hostnames, and machine UUIDs are excluded.
 
 
 The first enabled intake collects that one snapshot; concurrent and later intakes reuse its successful fields and failures until the plugin remounts or the Host restarts. Intake waits for sampling while callers submit asynchronously; startup does not await collection. Identity changes remain visible on subsequent events. Each metadata command has a configurable `environmentQueryTimeoutMillis` deadline (5,000 ms) and `environmentQueryMaxOutputBytes` bound per output stream (16,384 bytes). Disposal cancels commands and waits for child closure; disabled or disposed intake never emits late results.

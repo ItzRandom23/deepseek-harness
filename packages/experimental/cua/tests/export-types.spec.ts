@@ -2,17 +2,17 @@
 import { expect, expectTypeOf, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import * as Cua from '../src/index.ts'
-import type { CuaActionSchema, CuaApi, CuaSurface } from '@deepseek-ai/dsh-cua/api'
-import type { JsonSchemaNode, ObjectJsonSchema } from '@deepseek-ai/dsh-tools'
-import type { CuaApplicationState, CuaSystemPermissionState } from '@deepseek-ai/dsh-cua/types'
+import type { CuaActionSchema, CuaApi, CuaSurface } from '@turbo-agent/turbo-cua/api'
+import type { JsonSchemaNode, ObjectJsonSchema } from '@turbo-agent/turbo-tools'
+import type { CuaApplicationState, CuaSystemPermissionState } from '@turbo-agent/turbo-cua/types'
 // @ts-expect-error Permission payloads are not part of the platform-provider root entry.
-import type { CuaSystemPermissionState as RemovedRoot } from '@deepseek-ai/dsh-cua'
+import type { CuaSystemPermissionState as RemovedRoot } from '@turbo-agent/turbo-cua'
 // @ts-expect-error The object API does not expose permission-page state.
-import type { CuaSystemPermissionState as RemovedApi } from '@deepseek-ai/dsh-cua/api'
+import type { CuaSystemPermissionState as RemovedApi } from '@turbo-agent/turbo-cua/api'
 // @ts-expect-error Object interfaces use /api; /types is the generated Remote type entry.
-import type { CuaApi as RemovedTypes } from '@deepseek-ai/dsh-cua/types'
+import type { CuaApi as RemovedTypes } from '@turbo-agent/turbo-cua/types'
 // @ts-expect-error The nested grant structure is internal, not an independently exported type.
-import type { CuaApplicationGrant as RemovedGrant } from '@deepseek-ai/dsh-cua/types'
+import type { CuaApplicationGrant as RemovedGrant } from '@turbo-agent/turbo-cua/types'
 
 it('keeps application operations and the necessary Remote payload types available', () => {
   expectTypeOf<CuaApi>().toHaveProperty('getApp')

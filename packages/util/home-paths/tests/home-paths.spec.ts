@@ -18,7 +18,7 @@ import {
   expandHomePath,
   resolveAgentsHome,
   resolveDshHome,
-} from '@deepseek-ai/dsh-home-paths'
+} from '@turbo-agent/turbo-home-paths'
 
 afterEach(() => {
   vi.unstubAllEnvs()
@@ -26,9 +26,9 @@ afterEach(() => {
 
 describe('dsh path helpers', () => {
   it('owns the shared default DSH home directory name', () => {
-    expect(DSH_HOME_DIR_NAME).toBe('.dsh')
-    expect(DEFAULT_DSH_HOME_DISPLAY).toBe('~/.dsh')
-    expect(defaultDshHome()).toBe(join(homedir(), '.dsh'))
+    expect(DSH_HOME_DIR_NAME).toBe('.turbo')
+    expect(DEFAULT_DSH_HOME_DISPLAY).toBe('~/.turbo')
+    expect(defaultDshHome()).toBe(join(homedir(), '.turbo'))
   })
 
   it('expands tilde paths without changing non-tilde paths', () => {
@@ -47,6 +47,11 @@ describe('dsh path helpers', () => {
     expect(resolveDshHome(undefined, {})).toBe(defaultDshHome())
   })
 
+  it('prefers TURBO_HOME over the legacy DSH_HOME', () => {
+    expect(resolveDshHome(undefined, { TURBO_HOME: '~/turbo-home', DSH_HOME: '~/env-dsh' })).toBe(join(homedir(), 'turbo-home'))
+    expect(resolveDshHome(undefined, { TURBO_HOME: '  ', DSH_HOME: '~/env-dsh' })).toBe(join(homedir(), 'env-dsh'))
+  })
+
   it('treats an empty or whitespace-only DSH_HOME as unset', () => {
     expect(resolveDshHome(undefined, { DSH_HOME: '' })).toBe(defaultDshHome())
     expect(resolveDshHome(undefined, { DSH_HOME: '   ' })).toBe(defaultDshHome())
@@ -59,8 +64,8 @@ describe('dsh path helpers', () => {
   })
 
   it('labels a resolved home by whether it is the default root', () => {
-    expect(dshHomeDisplay(resolve(defaultDshHome()))).toBe('~/.dsh')
-    expect(dshHomeDisplay('/some/other/root')).toBe('$DSH_HOME')
+    expect(dshHomeDisplay(resolve(defaultDshHome()))).toBe('~/.turbo')
+    expect(dshHomeDisplay('/some/other/root')).toBe('$TURBO_HOME')
   })
 
   it('owns the shared default agents home directory name', () => {
@@ -77,6 +82,10 @@ describe('dsh path helpers', () => {
     expect(resolveAgentsHome(undefined, {})).toBe(defaultAgentsHome())
   })
 
+  it('prefers TURBO_AGENTS_HOME over the legacy DSH_AGENTS_HOME', () => {
+    expect(resolveAgentsHome(undefined, { TURBO_AGENTS_HOME: '~/turbo-agents', DSH_AGENTS_HOME: '~/env-agents' })).toBe(join(homedir(), 'turbo-agents'))
+  })
+
   it('treats an empty or whitespace-only DSH_AGENTS_HOME as unset', () => {
     expect(resolveAgentsHome(undefined, { DSH_AGENTS_HOME: '' })).toBe(defaultAgentsHome())
     expect(resolveAgentsHome(undefined, { DSH_AGENTS_HOME: '   ' })).toBe(defaultAgentsHome())
@@ -84,13 +93,13 @@ describe('dsh path helpers', () => {
 
   it('labels a resolved agents home by whether it is the default root', () => {
     expect(agentsHomeDisplay(resolve(defaultAgentsHome()))).toBe('~/.agents')
-    expect(agentsHomeDisplay('/some/other/root')).toBe('$DSH_AGENTS_HOME')
+    expect(agentsHomeDisplay('/some/other/root')).toBe('$TURBO_AGENTS_HOME')
   })
 
   it.each([
-    [undefined, join(homedir(), '.dsh')],
-    ['', join(homedir(), '.dsh')],
-    ['   ', join(homedir(), '.dsh')],
+    [undefined, join(homedir(), '.turbo')],
+    ['', join(homedir(), '.turbo')],
+    ['   ', join(homedir(), '.turbo')],
     ['~/env-dsh', join(homedir(), 'env-dsh')],
     ['./relative-dsh', resolve('./relative-dsh')],
   ] as const)('resolves cache paths with DSH_HOME=%j', (home, expectedHome) => {
@@ -116,8 +125,8 @@ describe('dsh path helpers', () => {
   })
 
   it.each([
-    [undefined, join(homedir(), '.dsh')],
-    ['', join(homedir(), '.dsh')],
+    [undefined, join(homedir(), '.turbo')],
+    ['', join(homedir(), '.turbo')],
     ['~/env-dsh', join(homedir(), 'env-dsh')],
     ['./relative-dsh', resolve('./relative-dsh')],
   ] as const)('resolves category paths with DSH_HOME=%j', (home, expectedHome) => {

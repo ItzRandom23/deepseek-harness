@@ -1,5 +1,5 @@
 /**
- * `@deepseek-ai/dsh-im` — platform-neutral IM host. The core stores admitted messages, runs the `im/message`
+ * `@turbo-agent/turbo-im` — platform-neutral IM host. The core stores admitted messages, runs the `im/message`
  * waterfall, hosts sessions, publishes outbound messages with durable receipts, tracks session turn activity, and
  * drives output renderers. It never renders platform output itself: routing strategies, session commands, and output
  * renderers are separate plugins; the dispatchers (a rule's `dispatch`) only receive what
@@ -8,11 +8,11 @@
 import { Service, type Context } from '@deepseek-ai/cordis'
 import { PlatformError, toText } from '@deepseek-ai/cordis-plugin-im-core'
 import type { Bot, Fragment, MembersPage, MessageStream, SendResult, StreamOptions } from '@deepseek-ai/cordis-plugin-im-core'
-import type { UserMessage } from '@deepseek-ai/dsh-llm'
-import type {} from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-attachment'
-import type {} from '@deepseek-ai/dsh-session-persistence'
-import type {} from '@deepseek-ai/dsh-storage-domain'
+import type { UserMessage } from '@turbo-agent/turbo-llm'
+import type {} from '@turbo-agent/turbo-agent'
+import type {} from '@turbo-agent/turbo-attachment'
+import type {} from '@turbo-agent/turbo-session-persistence'
+import type {} from '@turbo-agent/turbo-storage-domain'
 import type {
   ImApi, ImChat, ImChatKey, ImConfig, ImFormatOptions, ImHistory, ImMessage, ImMessageEvent, ImSendOptions,
   ImSendResult, ImSourceConfig, ImStatus,

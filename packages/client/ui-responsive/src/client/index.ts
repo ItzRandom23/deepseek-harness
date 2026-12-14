@@ -1,12 +1,12 @@
 /**
  * Page media-query answers and the device class, published to every Slot scope.
- * @module @deepseek-ai/dsh-client-ui-responsive/client
+ * @module @turbo-agent/turbo-client-ui-responsive/client
  */
 import { Service, type Context } from '@deepseek-ai/cordis'
-import { isMobileDevice } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { HostObservable, RootStandardSourceContribution } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { isMobileDevice } from '@turbo-agent/turbo-client-ui-primitives/client'
+import type { HostObservable, RootStandardSourceContribution } from '@turbo-agent/turbo-client-ui-slots/client'
 // Type-only: the SlotRegistry (`ctx.slots`) merge.
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
+import type {} from '@turbo-agent/turbo-client-ui-renderer/client'
 
 declare module '@deepseek-ai/cordis' {
   interface Context {
@@ -19,7 +19,7 @@ declare module '@deepseek-ai/cordis' {
   }
 }
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@turbo-agent/turbo-client-ui-slots/client' {
   interface GlobalStandardProps {
     /**
      * Whether a CSS media query currently matches in the page window; the component rerenders when the answer

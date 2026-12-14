@@ -3,7 +3,7 @@ description: "Let the model switch the host that its tool calls run on among reg
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-tool-exec-host
+# @turbo-agent/turbo-tool-exec-host
 
 English | [中文](README.zh.md)
 
@@ -30,15 +30,15 @@ Insert the execution-host registry, at least one execution-host provider, and th
 ```yaml
 - insert:
     - id: exec-host
-      name: '@deepseek-ai/dsh-exec-host'
+      name: '@turbo-agent/turbo-exec-host'
     - id: exec-host-ssh
-      name: '@deepseek-ai/dsh-exec-host-ssh'
+      name: '@turbo-agent/turbo-exec-host-ssh'
       config:
         handle: build
         displayName: Build machine
         host: build-box
     - id: tool-exec-host
-      name: '@deepseek-ai/dsh-tool-exec-host'
+      name: '@turbo-agent/turbo-tool-exec-host'
 ```
 
 Over a PTC root, the plugin offers `run_code` on the selected host, and the calls of each program inherit the host and directory of their `run_code` call. With `allowHostSwitch`, a program can call `list_host` and `change_host`. A selection applies from the next `run_code` call. The `prefix` style over a PTC root fails at load, since a prefixed `run_code` would lose its program-entry role. Unloading the plugin removes the execution-host registry, and the root's entries run locally again.
@@ -51,7 +51,7 @@ Over a PTC root, the plugin offers `run_code` on the selected host, and the call
 | `localAlias` | `local` | Host name of the machine dsh runs on |
 | `allowHostSwitch` | `false` | In the `switch` style, offer `list_host` and `change_host`, show the selected host to the model, and name the host of instruction and skill paths |
 
-Other plugins read `allowHostSwitch` and the local alias from `ctx.toolExecHosts`. Without `allowHostSwitch`, a host that a Host plugin selects is the model's only machine: the working-directory line and the `workspace-write` root in the model's context give that host's directory; workspace instructions keep this machine's user-global instructions and add the host's `~/.dsh/AGENTS.md` and `~/.agents/AGENTS.md`, named by absolute path, before that host's checkout; the skill catalog holds the host's project and home skills, and other skills whose resources are at a URL or that have no resource base, and none installed on this machine; connector CLI paths and the DeepSeek Harness checkout and Web GUI URL of this machine are left out. With `allowHostSwitch`, this machine's user-global instructions and skills stay available while another host is selected, and instruction and skill paths name their host.
+Other plugins read `allowHostSwitch` and the local alias from `ctx.toolExecHosts`. Without `allowHostSwitch`, a host that a Host plugin selects is the model's only machine: the working-directory line and the `workspace-write` root in the model's context give that host's directory; workspace instructions keep this machine's user-global instructions and add the host's `~/.dsh/AGENTS.md` and `~/.agents/AGENTS.md`, named by absolute path, before that host's checkout; the skill catalog holds the host's project and home skills, and other skills whose resources are at a URL or that have no resource base, and none installed on this machine; connector CLI paths and the Turbo Agent checkout and Web GUI URL of this machine are left out. With `allowHostSwitch`, this machine's user-global instructions and skills stay available while another host is selected, and instruction and skill paths name their host.
 
 If you restrict which tools the model can call, include `list_host` so it can discover host names before it switches.
 

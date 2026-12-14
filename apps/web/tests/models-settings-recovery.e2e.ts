@@ -66,7 +66,7 @@ describe('web e2e: repairs a stored provider after catalog drift', () => {
     // Each stored failure is followed by the guide page written in the interface language.
     const guides = dialog.getByRole('link', { name: '模型配置指南', exact: true })
     expect(await guides.count()).toBe(2)
-    expect(await guides.first().getAttribute('href')).toBe('https://deepseek-harness.github.io/deepseek-harness/guide/providers')
+    expect(await guides.first().getAttribute('href')).toBe('https://github.com/ItzRandom23/deepseek-harness/guide/providers')
     expect(await dialog.getByRole('button', { name: '添加模型提供商', exact: true }).isEnabled()).toBe(true)
     await compareOrRefreshGolden(EXPECTED, await captureStableAria(page, '[role="dialog"]', scaffold.workspaceCwd), webSnapshotMode())
 

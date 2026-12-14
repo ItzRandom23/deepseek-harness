@@ -1,6 +1,6 @@
 /** Loader composition with a real stdio child and a scripted external model. */
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import { executeToolFixture } from '@turbo-agent/turbo-tool-testkit'
+import * as NativeToolRegistry from '@turbo-agent/turbo-tool-registry-native'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -9,20 +9,20 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context, FiberState } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
-import ComputerUse from '@deepseek-ai/dsh-computer-use'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ComputerUseProviderName } from '@deepseek-ai/dsh-computer-use/types'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import LlmRuntime, { LlmAdapter, type ToolCallId, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@deepseek-ai/dsh-llm'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import LocalAttachmentStore from '@deepseek-ai/dsh-attachment-local'
+import ComputerUse from '@turbo-agent/turbo-computer-use'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { ComputerUseProviderName } from '@turbo-agent/turbo-computer-use/types'
+import SystemPrompt from '@turbo-agent/turbo-system-prompt'
+import ToolRuntime from '@turbo-agent/turbo-tools'
+import LlmRuntime, { LlmAdapter, type ToolCallId, createUserMessage } from '@turbo-agent/turbo-llm'
+import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@turbo-agent/turbo-llm'
+import { type SessionId } from '@turbo-agent/turbo-session'
+import SessionStore from '@turbo-agent/turbo-session-store'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import AgentRegistry from '@turbo-agent/turbo-agent'
+import AgentLoop from '@turbo-agent/turbo-agent-loop'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import LocalAttachmentStore from '@turbo-agent/turbo-attachment-local'
 import * as Provider from '../src/index.ts'
 
 const TOOL = 'mcp__cua-driver-mcp__screenshot'
@@ -65,35 +65,35 @@ async function load(mode?: string): Promise<{ ctx: Context; root: string; model:
   roots.push(root)
   const model = new ScreenshotModel()
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/dsh-computer-use', ComputerUse],
-    ['@deepseek-ai/dsh-system-prompt', SystemPrompt],
-    ['@deepseek-ai/dsh-tools', ToolRuntime],
-    ['@deepseek-ai/dsh-tool-registry-native', NativeToolRegistry],
-    ['@deepseek-ai/dsh-llm', LlmRuntime],
-    ['@deepseek-ai/dsh-session-store', SessionStore],
-    ['@deepseek-ai/dsh-session-data-persisted', PersistedSessionDataService],
-    ['@deepseek-ai/dsh-agent', AgentRegistry],
-    ['@deepseek-ai/dsh-agent-loop', AgentLoop],
-    ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
+    ['@turbo-agent/turbo-computer-use', ComputerUse],
+    ['@turbo-agent/turbo-system-prompt', SystemPrompt],
+    ['@turbo-agent/turbo-tools', ToolRuntime],
+    ['@turbo-agent/turbo-tool-registry-native', NativeToolRegistry],
+    ['@turbo-agent/turbo-llm', LlmRuntime],
+    ['@turbo-agent/turbo-session-store', SessionStore],
+    ['@turbo-agent/turbo-session-data-persisted', PersistedSessionDataService],
+    ['@turbo-agent/turbo-agent', AgentRegistry],
+    ['@turbo-agent/turbo-agent-loop', AgentLoop],
+    ['@turbo-agent/turbo-session-projection', SessionProjectionRegistry],
 
-    ['@deepseek-ai/dsh-attachment-local', LocalAttachmentStore],
+    ['@turbo-agent/turbo-attachment-local', LocalAttachmentStore],
     ['@fixture/model', { inject: ['llm'], apply(ctx: Context) { ctx.effect(() => ctx.llm.registerAdapter(['fixture'], model)) } }],
-    ['@deepseek-ai/dsh-experimental-computer-use-cua-driver-mcp', Provider],
+    ['@turbo-agent/turbo-experimental-computer-use-cua-driver-mcp', Provider],
   ])
   const configFor = (name: string): Record<string, unknown> => {
-    if (name === '@deepseek-ai/dsh-experimental-computer-use-cua-driver-mcp') {
+    if (name === '@turbo-agent/turbo-experimental-computer-use-cua-driver-mcp') {
       return {
         command: process.execPath,
         args: [fixture, root, ...(mode === undefined ? [] : [mode])],
         reconnect: { initialDelayMs: 20, maxDelayMs: 40, maxAttempts: 2 },
       }
     }
-    if (name === '@deepseek-ai/dsh-attachment-local') return { dshHome: root }
+    if (name === '@turbo-agent/turbo-attachment-local') return { dshHome: root }
     return {}
   }
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, JSON.stringify([...modules.keys()].map(name => ({
-    id: name === '@deepseek-ai/dsh-experimental-computer-use-cua-driver-mcp' ? 'computer-use-driver' : undefined,
+    id: name === '@turbo-agent/turbo-experimental-computer-use-cua-driver-mcp' ? 'computer-use-driver' : undefined,
     name,
     config: configFor(name),
   }))))

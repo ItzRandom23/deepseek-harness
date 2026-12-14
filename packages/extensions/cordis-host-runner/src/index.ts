@@ -2,24 +2,24 @@
  * Dynamic Cordis Plugin service: immutable package definitions, one active run
  * per Plugin, human-approved Client activation, Host/Client invocation, and the
  * runtime inspection registry with its first-party Host providers.
- * @module @deepseek-ai/dsh-cordis-host-runner
+ * @module @turbo-agent/turbo-cordis-host-runner
  */
 
 import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@turbo-agent/turbo-brand'
 import type { Fiber } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-declare module '@deepseek-ai/dsh-llm' {
+import type { Agent } from '@turbo-agent/turbo-agent'
+import type { SessionId } from '@turbo-agent/turbo-session'
+import { createUserMessage } from '@turbo-agent/turbo-llm'
+declare module '@turbo-agent/turbo-llm' {
   interface MessageSourceMap {
     'cordis-host-runner': { kind: 'cordis-host-runner' }
   }
 }
 
-import { TypertRemoteService, Remote } from '@deepseek-ai/dsh-typert-protocol'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import { TypertRemoteService, Remote } from '@turbo-agent/turbo-typert-protocol'
+import type { JsonValue } from '@turbo-agent/turbo-util-values'
 import { isPlugin, normalizeHandler } from './guard.ts'
 import { hostInspectProviders } from './inspect-providers.ts'
 import { CordisInspectRegistryService } from './inspect-registry.ts'

@@ -5,8 +5,8 @@ import * as nodePath from 'node:path'
 import {
   type ExecHostCapabilities, type ExecHostContext, type ExecHostDefineOptions, type ExecHostFunction,
   type ExecHostHandlers, type ExecHostInfo, type ExecHostRunner, type ExecHostValue,
-} from '@deepseek-ai/dsh-exec-host'
-import { HarnessError } from '@deepseek-ai/dsh-error'
+} from '@turbo-agent/turbo-exec-host'
+import { HarnessError } from '@turbo-agent/turbo-error'
 
 /** Message limits of the stand-in connection. */
 const LIMITS = { maxMessageBytes: 64 * 1024 }

@@ -12,11 +12,11 @@ import { fixtureSession } from './fixtures.ts'
 
 import { describe, expect, it } from 'vitest'
 import fc from 'fast-check'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createUserMessage, type ToolCallId , createMessage, createToolResultMessage } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionEventMap, SessionEventType, SurfaceIntent } from '@deepseek-ai/dsh-session'
-import { Session } from '@deepseek-ai/dsh-session-store'
+import { brandString } from '@turbo-agent/turbo-brand'
+import { createUserMessage, type ToolCallId , createMessage, createToolResultMessage } from '@turbo-agent/turbo-llm'
+import type { SessionId } from '@turbo-agent/turbo-session'
+import type { SessionEventMap, SessionEventType, SurfaceIntent } from '@turbo-agent/turbo-session'
+import { Session } from '@turbo-agent/turbo-session-store'
 
 // Each arbitrary supplies its own surface intent; `build` must not synthesize
 // one or the property would fail to exercise malformed fixture choices.

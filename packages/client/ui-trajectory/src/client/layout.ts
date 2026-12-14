@@ -12,8 +12,8 @@ import type {
   RequestView,
   ToolCallBlock,
   ToolResultNode,
-} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type { FileAttachmentRef, ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
+} from '@turbo-agent/turbo-client-ui-conversation/client'
+import type { FileAttachmentRef, ImageAttachmentRef } from '@turbo-agent/turbo-attachment'
 import type {
   TrajectoryCellProps,
   TrajectorySourceBlock,

@@ -1,12 +1,12 @@
 import { createHash } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { AttachmentId } from '@deepseek-ai/dsh-attachment'
-import type { FileAttachmentRef, ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
-import { SESSION_FORMAT_VERSION, SessionId } from '@deepseek-ai/dsh-session'
-import { createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
+import { AttachmentId } from '@turbo-agent/turbo-attachment'
+import type { FileAttachmentRef, ImageAttachmentRef } from '@turbo-agent/turbo-attachment'
+import { SESSION_FORMAT_VERSION, SessionId } from '@turbo-agent/turbo-session'
+import { createUnpublishedSession, MemorySessionDataService } from '@turbo-agent/turbo-agent-loop-testkit'
+import type { ContentBlock } from '@turbo-agent/turbo-llm'
+import type { SessionEvent } from '@turbo-agent/turbo-session'
 import {
   convertConversation, ExportConversationError, IMPORTED_MODEL_SOURCE, messageTime, selectBranch,
 } from '../src/conversation.ts'

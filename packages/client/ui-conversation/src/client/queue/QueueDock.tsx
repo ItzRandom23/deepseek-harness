@@ -1,17 +1,17 @@
-import { extractTextContent } from '@deepseek-ai/dsh-llm/message'
+import { extractTextContent } from '@turbo-agent/turbo-llm/message'
 import type { Context } from '@deepseek-ai/cordis'
 import { useCallback, useEffect, useId, useMemo, useState } from 'react'
-import type { FileAttachmentRef, ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
-import type { PropsLocale, PropsRenderFactories, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { FileAttachmentRef, ImageAttachmentRef } from '@turbo-agent/turbo-attachment'
+import type { PropsLocale, PropsRenderFactories, PropsRuntime } from '@turbo-agent/turbo-client-ui-slots/client'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
 import {
   IconCheckOutlineRegular, IconChevronDownOutlineRegular, IconChevronUpOutlineRegular, IconCloseOutlineRegular,
   FileTypeIcon, fileSizeText, IconEditOutlineRegular, InlineEditor, IconQueueOutlineRegular, IconSendOutlineRegular,
   IconTrashOutlineRegular, Tooltip,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InboxState } from '@deepseek-ai/dsh-agent/types'
-import type { QueueAction } from '@deepseek-ai/dsh-api-session-controller/types'
-import type { MessageId } from '@deepseek-ai/dsh-llm/types'
+} from '@turbo-agent/turbo-client-ui-primitives/client'
+import type { InboxState } from '@turbo-agent/turbo-agent/types'
+import type { QueueAction } from '@turbo-agent/turbo-api-session-controller/types'
+import type { MessageId } from '@turbo-agent/turbo-llm/types'
 import type { UserTextFacts } from '../index.ts'
 import { NS } from '../locales.ts'
 import css from './QueueDock.module.css'

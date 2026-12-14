@@ -1,9 +1,9 @@
 /** The animator process as this Host runs it: a child process that reads instructions on standard input. */
 import assert from 'node:assert/strict'
 import { dirname, resolve } from 'node:path'
-import type { CuaOperationInput } from '@deepseek-ai/dsh-cua'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import type { SubprocessHandle, SubprocessRuntime } from '@deepseek-ai/dsh-subprocess'
+import type { CuaOperationInput } from '@turbo-agent/turbo-cua'
+import { HarnessError } from '@turbo-agent/turbo-error'
+import type { SubprocessHandle, SubprocessRuntime } from '@turbo-agent/turbo-subprocess'
 import { z } from 'zod'
 
 const Reply = z.object({ id: z.number().int(), error: z.string().optional() }).strict()

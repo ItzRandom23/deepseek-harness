@@ -1,9 +1,9 @@
 /** One reconnecting Host readiness mirror shared by every voice UI occurrence. */
 import type { Context } from '@deepseek-ai/cordis'
-import { RemoteStreamCarrierError } from '@deepseek-ai/dsh-api-gateway/client'
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { SpeechCatalog } from '@deepseek-ai/dsh-experimental-api-speech-to-text/types'
-import type {} from '@deepseek-ai/dsh-experimental-api-speech-to-text/remote'
+import { RemoteStreamCarrierError } from '@turbo-agent/turbo-api-gateway/client'
+import { createSnapshotStore, type SnapshotStore } from '@turbo-agent/turbo-client-store'
+import type { SpeechCatalog } from '@turbo-agent/turbo-experimental-api-speech-to-text/types'
+import type {} from '@turbo-agent/turbo-experimental-api-speech-to-text/remote'
 
 /** Complete provider state, with a separate transport failure that never rewrites Host readiness. */
 export interface SpeechReadiness {

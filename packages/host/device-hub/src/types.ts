@@ -1,7 +1,7 @@
 /** Device identity and status shared by Host providers and directory consumers. */
-import type { Branded } from '@deepseek-ai/dsh-brand'
-import type { PeerId, PeerScope } from '@deepseek-ai/dsh-typert-protocol'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { Branded } from '@turbo-agent/turbo-brand'
+import type { PeerId, PeerScope } from '@turbo-agent/turbo-typert-protocol'
+import type { JsonValue } from '@turbo-agent/turbo-util-values'
 
 export type * from './login-types.ts'
 
@@ -191,7 +191,7 @@ export interface DeviceList {
   readonly pollIntervalMs: number
 }
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@turbo-agent/turbo-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** The authenticated Peer has not established a directory device identity. */
     'device-hub/device-required': Record<string, never>

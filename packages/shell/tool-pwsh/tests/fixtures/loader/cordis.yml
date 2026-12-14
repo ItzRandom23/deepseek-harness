@@ -1,42 +1,42 @@
 # Minimal tool-pwsh composition: real app boot path, real pwsh executor, real
 # foreground + background tool calls; driven by the package's loader.spec.ts.
 - id: system-prompt
-  name: '@deepseek-ai/dsh-system-prompt'
+  name: '@turbo-agent/turbo-system-prompt'
 
 - id: fs
-  name: '@deepseek-ai/dsh-fs-local'
+  name: '@turbo-agent/turbo-fs-local'
 
 - id: session-data-persisted
-  name: '@deepseek-ai/dsh-session-data-persisted'
+  name: '@turbo-agent/turbo-session-data-persisted'
 
 - id: session-projections
-  name: '@deepseek-ai/dsh-session-projection'
+  name: '@turbo-agent/turbo-session-projection'
 
 - id: working-directory
-  name: '@deepseek-ai/dsh-working-directory'
+  name: '@turbo-agent/turbo-working-directory'
 
 - id: tools
-  name: '@deepseek-ai/dsh-tools'
+  name: '@turbo-agent/turbo-tools'
 
 - id: tool-registry-native
-  name: '@deepseek-ai/dsh-tool-registry-native'
+  name: '@turbo-agent/turbo-tool-registry-native'
 
 - id: subprocess
-  name: '@deepseek-ai/dsh-subprocess-local'
+  name: '@turbo-agent/turbo-subprocess-local'
 
 - id: bash
-  name: '@deepseek-ai/dsh-pwsh-local'
+  name: '@turbo-agent/turbo-pwsh-local'
   config:
     graceMs: 200
 
 - id: shell-env
-  name: '@deepseek-ai/dsh-shell-env'
+  name: '@turbo-agent/turbo-shell-env'
 
 - id: tasks
-  name: '@deepseek-ai/dsh-jobs-local'
+  name: '@turbo-agent/turbo-jobs-local'
 
 - id: tool-jobs
-  name: '@deepseek-ai/dsh-tool-jobs'
+  name: '@turbo-agent/turbo-tool-jobs'
 
 - id: tool-pwsh
-  name: '@deepseek-ai/dsh-tool-pwsh'
+  name: '@turbo-agent/turbo-tool-pwsh'

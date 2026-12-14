@@ -1,12 +1,12 @@
-import { MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { MemorySessionDataService } from '@turbo-agent/turbo-agent-loop-testkit'
 import { fixtureLive, fixturePrepared } from './fixtures.ts'
 import { describe, expect, it, onTestFinished } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createScope, scopeOf } from '@deepseek-ai/dsh-scope'
-import type { Scope, ScopeKey } from '@deepseek-ai/dsh-scope'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import type { Session, SessionId } from '@deepseek-ai/dsh-session'
+import { brandString } from '@turbo-agent/turbo-brand'
+import { createScope, scopeOf } from '@turbo-agent/turbo-scope'
+import type { Scope, ScopeKey } from '@turbo-agent/turbo-scope'
+import SessionStore from '@turbo-agent/turbo-session-store'
+import type { Session, SessionId } from '@turbo-agent/turbo-session'
 
 const testId = (value: string): SessionId => brandString<SessionId>(value)
 

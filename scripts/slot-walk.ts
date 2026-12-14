@@ -13,7 +13,7 @@ import ts from 'typescript'
  * The module names under which slot owners merge into the `SlotMap` / standard-kit interfaces: the package root and
  * its `/client` subpath, which publish one declaration file.
  */
-const SLOTS_MODULES: ReadonlySet<string> = new Set(['@deepseek-ai/dsh-client-ui-slots', '@deepseek-ai/dsh-client-ui-slots/client'])
+const SLOTS_MODULES: ReadonlySet<string> = new Set(['@turbo-agent/turbo-client-ui-slots', '@turbo-agent/turbo-client-ui-slots/client'])
 
 /** Cheap textual prefilter for a slot-contract merge, quote-style agnostic. */
 const MERGE_HEAD = /declare module ['"]@deepseek-ai\/dsh-client-ui-slots(?:\/client)?['"]/

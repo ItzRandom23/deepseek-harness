@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { Context } from '@deepseek-ai/cordis'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { AgentContext, SessionBinding, SessionListState } from '@deepseek-ai/dsh-api-session-controller/client'
-import { FixtureSession, type SessionFixtureSnapshot } from '@deepseek-ai/dsh-client-test-runtime'
-import { SessionId, SessionSeq } from '@deepseek-ai/dsh-session/types'
+import { createSnapshotStore } from '@turbo-agent/turbo-client-store'
+import type { AgentContext, SessionBinding, SessionListState } from '@turbo-agent/turbo-api-session-controller/client'
+import { FixtureSession, type SessionFixtureSnapshot } from '@turbo-agent/turbo-client-test-runtime'
+import { SessionId, SessionSeq } from '@turbo-agent/turbo-session/types'
 import { afterEach, expect, it, vi } from 'vitest'
 import { installReadingAcknowledgements } from '../src/client/acknowledge.ts'
 import type { SessionReadSnapshot } from '../src/client/model.ts'

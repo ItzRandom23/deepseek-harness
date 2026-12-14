@@ -5,9 +5,9 @@ import { homedir, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import type { SandboxPolicy } from '@deepseek-ai/dsh-sandbox'
-import { LocalSandboxProvider } from '@deepseek-ai/dsh-sandbox-local'
-import { bwrapProfileArgs } from '@deepseek-ai/dsh-util-bwrap'
+import type { SandboxPolicy } from '@turbo-agent/turbo-sandbox'
+import { LocalSandboxProvider } from '@turbo-agent/turbo-sandbox-local'
+import { bwrapProfileArgs } from '@turbo-agent/turbo-util-bwrap'
 import { checkExtraWrites, checkRedirectedRoot } from './extra-roots.ts'
 
 /**

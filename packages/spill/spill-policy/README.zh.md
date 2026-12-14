@@ -3,7 +3,7 @@ description: "工具结果保留：文字和图片共享 token 预算，并通�
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-spill-policy
+# @turbo-agent/turbo-spill-policy
 
 [English](README.md) | 中文
 
@@ -32,8 +32,8 @@ kind: "package-reference"
 挂载 spill 后端，并以估算 token 数设置 `maxInlineTokens`：
 
 ```yaml
-- name: '@deepseek-ai/dsh-spill-local'
-- name: '@deepseek-ai/dsh-spill-policy'
+- name: '@turbo-agent/turbo-spill-local'
+- name: '@turbo-agent/turbo-spill-policy'
   config:
     maxInlineTokens: 12500
 ```

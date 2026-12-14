@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-text-to-speech-deepseek",
+  "name": "@turbo-agent/turbo-text-to-speech-deepseek",
   "description": "DeepSeek speech synthesis through the /v1/tools/tts API, authenticated by the DeepSeek account or API key",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ItzRandom23/deepseek-harness.git",
     "directory": "packages/experimental/text-to-speech-deepseek"
   },
   "type": "module",
@@ -33,21 +33,21 @@
   "license": "MIT",
   "dependencies": {
     "@deepseek-ai/schemastery": "workspace:~",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
+    "@turbo-agent/turbo-timeout": "workspace:*",
+    "@turbo-agent/turbo-util-values": "workspace:*",
     "zod": "4.6.6"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-auth": "workspace:*",
-    "@deepseek-ai/dsh-text-to-speech": "workspace:*"
+    "@turbo-agent/turbo-credentials": "workspace:*",
+    "@turbo-agent/turbo-deepseek-auth": "workspace:*",
+    "@turbo-agent/turbo-text-to-speech": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-auth": "workspace:*",
-    "@deepseek-ai/dsh-text-to-speech": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-account": "workspace:*"
+    "@turbo-agent/turbo-credentials": "workspace:*",
+    "@turbo-agent/turbo-deepseek-auth": "workspace:*",
+    "@turbo-agent/turbo-text-to-speech": "workspace:*",
+    "@turbo-agent/turbo-deepseek-account": "workspace:*"
   }
 }

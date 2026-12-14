@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-read-aloud-bundle",
+  "name": "@turbo-agent/turbo-read-aloud-bundle",
   "description": "Experimental read-aloud of assistant replies with DeepSeek cloud speech synthesis",
   "version": "0.3.0-rc.1",
   "icon": "./icon.svg",
@@ -8,7 +8,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ItzRandom23/deepseek-harness.git",
     "directory": "packages/experimental/read-aloud-bundle"
   },
   "type": "module",
@@ -37,10 +37,10 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-text-to-speech": "workspace:*",
-    "@deepseek-ai/dsh-text-to-speech-deepseek": "workspace:*",
-    "@deepseek-ai/dsh-read-aloud": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-read-aloud": "workspace:*"
+    "@turbo-agent/turbo-text-to-speech": "workspace:*",
+    "@turbo-agent/turbo-text-to-speech-deepseek": "workspace:*",
+    "@turbo-agent/turbo-read-aloud": "workspace:*",
+    "@turbo-agent/turbo-client-ui-read-aloud": "workspace:*"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"

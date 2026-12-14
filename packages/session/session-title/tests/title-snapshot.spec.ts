@@ -1,20 +1,20 @@
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { type Session, type SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SessionTitleService from '@deepseek-ai/dsh-session-title'
-import type { SessionTitleProviderId } from '@deepseek-ai/dsh-session-title/types'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { createUserMessage } from '@turbo-agent/turbo-llm'
+import { type Session, type SessionId, SessionSeq } from '@turbo-agent/turbo-session'
+import AgentRegistry from '@turbo-agent/turbo-agent'
+import SessionStore from '@turbo-agent/turbo-session-store'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import SessionTitleService from '@turbo-agent/turbo-session-title'
+import type { SessionTitleProviderId } from '@turbo-agent/turbo-session-title/types'
+import { brandString } from '@turbo-agent/turbo-brand'
 import {
   checkpointRowsOf,
   createLiveSession,
   MemorySessionDataService,
   restoreCheckpoint,
-} from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { DecodedSessionLog } from '@deepseek-ai/dsh-agent-loop-testkit'
+} from '@turbo-agent/turbo-agent-loop-testkit'
+import type { DecodedSessionLog } from '@turbo-agent/turbo-agent-loop-testkit'
 
 const CONFIG = { fallbackMaxWords: 8, fallbackMaxBytes: 64, maxTitleBytes: 256 }
 

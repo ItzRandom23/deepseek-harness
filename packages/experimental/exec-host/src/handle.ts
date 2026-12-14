@@ -1,5 +1,5 @@
 /** Provider-owned identifiers for registered execution hosts. */
-import { brandString, type Branded } from '@deepseek-ai/dsh-brand'
+import { brandString, type Branded } from '@turbo-agent/turbo-brand'
 import { z } from 'zod'
 
 /** Stable provider-owned registry key; display names do not identify an execution host. */

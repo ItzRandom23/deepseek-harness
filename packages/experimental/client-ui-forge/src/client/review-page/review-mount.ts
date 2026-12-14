@@ -4,21 +4,21 @@
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-api-remote-access/client'
-import type {} from '@deepseek-ai/dsh-api-session-controller/client'
-import type {} from '@deepseek-ai/dsh-api-workspace-controller/client'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
-import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
-import type { MainPanelId } from '@deepseek-ai/dsh-client-ui-layout/client'
-import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
-import type {} from '@deepseek-ai/dsh-experimental-client-ui-forge/remote'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import type {} from '@turbo-agent/turbo-api-remote-access/client'
+import type {} from '@turbo-agent/turbo-api-session-controller/client'
+import type {} from '@turbo-agent/turbo-api-workspace-controller/client'
+import { createSnapshotStore } from '@turbo-agent/turbo-client-store'
+import type {} from '@turbo-agent/turbo-client-ui-conversation/client'
+import type {} from '@turbo-agent/turbo-client-ui-plugin-manager/client'
+import type {} from '@turbo-agent/turbo-client-ui-workspace/client'
+import type { MainPanelId } from '@turbo-agent/turbo-client-ui-layout/client'
+import type { HostObservable } from '@turbo-agent/turbo-client-ui-slots/client'
+import type {} from '@turbo-agent/turbo-client-ui-sidebar/client'
+import type {} from '@turbo-agent/turbo-experimental-client-ui-forge/remote'
+import type { RemoteResult } from '@turbo-agent/turbo-typert-protocol'
 import type { ChangeRequestActions } from '../ChangeRequestCard.tsx'
 import type { ForgePanelKey } from '../locales.ts'
-import type { ChangeRequestStateChange } from '@deepseek-ai/dsh-experimental-forge/types'
+import type { ChangeRequestStateChange } from '@turbo-agent/turbo-experimental-forge/types'
 import { actionReporter, type ActionNoticeKeys } from '../action-notices.ts'
 import { NS } from '../locales.ts'
 import { ReviewQueue } from '../review-queue.ts'
@@ -34,7 +34,7 @@ import type { ChangeRequestEntry } from '../status.ts'
 import { ViewedFiles } from '../viewed-files.ts'
 import type { ForgeReviewCountFrame } from '../../types.ts'
 
-declare module '@deepseek-ai/dsh-api-session-controller/client' {
+declare module '@turbo-agent/turbo-api-session-controller/client' {
   interface SessionReferenceSourceMap {
     /** The review page's conversation about a change request. */
     forgeReview: unknown

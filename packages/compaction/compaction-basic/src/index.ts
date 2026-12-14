@@ -1,22 +1,22 @@
 /**
  * Basic replay-aware compaction backend.
  *
- * @module @deepseek-ai/dsh-compaction-basic
+ * @module @turbo-agent/turbo-compaction-basic
  */
 
 import { Context, Service } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import { CompactionEngine, ManualCompactionError } from '@deepseek-ai/dsh-compaction'
-import type { CompactionResult, CompactionTrigger } from '@deepseek-ai/dsh-compaction'
-import type { EpochHeader, Session, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import { CONTEXT_WINDOW_EXCEEDED_CODE, LlmError } from '@deepseek-ai/dsh-llm'
-import type { LlmCallConfig } from '@deepseek-ai/dsh-llm'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
-import type { Agent, ModelSelection, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import type { CommandId } from '@deepseek-ai/dsh-commands/types'
+import { CompactionEngine, ManualCompactionError } from '@turbo-agent/turbo-compaction'
+import type { CompactionResult, CompactionTrigger } from '@turbo-agent/turbo-compaction'
+import type { EpochHeader, Session, SessionSeq } from '@turbo-agent/turbo-session'
+import type { ProjectionHandle } from '@turbo-agent/turbo-session-projection'
+import { CONTEXT_WINDOW_EXCEEDED_CODE, LlmError } from '@turbo-agent/turbo-llm'
+import type { LlmCallConfig } from '@turbo-agent/turbo-llm'
+import { assertNever } from '@turbo-agent/turbo-util-values'
+import type { Agent, ModelSelection, PreStepDecision } from '@turbo-agent/turbo-agent'
+import type { CommandId } from '@turbo-agent/turbo-commands/types'
 // Type-only: makes the optional sibling service available to `ctx.get()`.
-import type {} from '@deepseek-ai/dsh-compaction-tool-result-pruner'
+import type {} from '@turbo-agent/turbo-compaction-tool-result-pruner'
 import { answeredRouteProjectionDefinition } from './answered-route.ts'
 import type { AnsweredRoute } from './answered-route.ts'
 import {

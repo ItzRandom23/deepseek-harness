@@ -4,11 +4,11 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-store'
-import type { FactoryComponentPropsOf, HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-responsive/client'
-import type { ForgeReviewThread } from '@deepseek-ai/dsh-experimental-forge/types'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { SnapshotSelectorHook } from '@turbo-agent/turbo-client-store'
+import type { FactoryComponentPropsOf, HostObservable } from '@turbo-agent/turbo-client-ui-slots/client'
+import type {} from '@turbo-agent/turbo-client-ui-responsive/client'
+import type { ForgeReviewThread } from '@turbo-agent/turbo-experimental-forge/types'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
 import type { ForgeExtensionState, ForgeReviewChangeRequest } from '../../types.ts'
 import type { ChangeRequestActions } from '../ChangeRequestCard.tsx'
 import type { ForgeLensDescription } from '../changes-service.ts'

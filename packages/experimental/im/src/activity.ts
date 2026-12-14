@@ -10,9 +10,9 @@
  * ignored here, and renderers see them through the session log instead.
  */
 import type { Context } from '@deepseek-ai/cordis'
-import type { Agent, AssistantStreamFrame } from '@deepseek-ai/dsh-agent'
-import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import type { Session, SessionEvent, SessionId, TurnEndReason } from '@deepseek-ai/dsh-session'
+import type { Agent, AssistantStreamFrame } from '@turbo-agent/turbo-agent'
+import type { ContentBlock } from '@turbo-agent/turbo-llm'
+import type { Session, SessionEvent, SessionId, TurnEndReason } from '@turbo-agent/turbo-session'
 import type { ImActivity, ImActivityChange, ImMessage, ImSegment, ImSessionRecord } from './api.ts'
 
 /**

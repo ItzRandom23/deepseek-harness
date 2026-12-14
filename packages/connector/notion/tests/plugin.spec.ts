@@ -2,17 +2,17 @@
 
 import { expect, it, vi } from 'vitest'
 import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import ConnectorAccounts from '@deepseek-ai/dsh-client-ui-connector-account'
-import type { ConnectorAccountsView } from '@deepseek-ai/dsh-client-ui-connector-account/types'
-import McpAccounts from '@deepseek-ai/dsh-mcp-account'
-import { parseCredentialKey } from '@deepseek-ai/dsh-credentials'
-import { ToolCallId } from '@deepseek-ai/dsh-llm'
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import type { McpManagedServerStatus } from '@deepseek-ai/dsh-mcp-manager'
-import McpResources from '@deepseek-ai/dsh-mcp-resources'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import { renderPrompt } from '@deepseek-ai/dsh-system-prompt'
+import type { Agent } from '@turbo-agent/turbo-agent'
+import ConnectorAccounts from '@turbo-agent/turbo-client-ui-connector-account'
+import type { ConnectorAccountsView } from '@turbo-agent/turbo-client-ui-connector-account/types'
+import McpAccounts from '@turbo-agent/turbo-mcp-account'
+import { parseCredentialKey } from '@turbo-agent/turbo-credentials'
+import { ToolCallId } from '@turbo-agent/turbo-llm'
+import { executeToolFixture } from '@turbo-agent/turbo-tool-testkit'
+import type { McpManagedServerStatus } from '@turbo-agent/turbo-mcp-manager'
+import McpResources from '@turbo-agent/turbo-mcp-resources'
+import { createScope } from '@turbo-agent/turbo-scope'
+import { renderPrompt } from '@turbo-agent/turbo-system-prompt'
 import { callback, oauthWorld, phase } from '../../../mcp/mcp-client/tests/oauth-fixture.ts'
 import { managerProfile } from '../../../mcp/mcp-manager/tests/profile-fixture.ts'
 import { COPY } from '../src/locales.ts'
@@ -125,7 +125,7 @@ it('shows the Notion account on the Plugins page while the account registry runs
   const shown = await until(stream, view => view.accounts[0]?.display.phase === 'disconnected')
   expect(shown.accounts).toHaveLength(1)
   expect(shown.accounts[0]).toMatchObject({
-    key: 'mcp:notion', packageName: '@deepseek-ai/dsh-notion',
+    key: 'mcp:notion', packageName: '@turbo-agent/turbo-notion',
     copy: { title: COPY.title, activation: { connect: COPY.connect } }, display: { phase: 'disconnected' },
   })
   await plugin.dispose()

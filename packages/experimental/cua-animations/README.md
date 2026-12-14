@@ -3,7 +3,7 @@ description: "Border and virtual pointer that Computer Use draws on the windows 
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-cua-animations
+# @turbo-agent/turbo-cua-animations
 
 English | [中文](README.zh.md)
 

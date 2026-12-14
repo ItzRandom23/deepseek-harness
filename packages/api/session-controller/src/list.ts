@@ -3,12 +3,12 @@
 import { performance } from 'node:perf_hooks'
 import { scheduler } from 'node:timers/promises'
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry'
-import type { ImageAttachmentLimits } from '@deepseek-ai/dsh-attachment'
-import type { Session, SessionHeader, SessionId, SessionOrigin } from '@deepseek-ai/dsh-session'
-import type { ProjectionSnapshot } from '@deepseek-ai/dsh-session-projection'
-import { SessionQueryError, type SessionRecord, type SessionSearchCursor } from '@deepseek-ai/dsh-session-query'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
+import type {} from '@turbo-agent/turbo-agent-preset-registry'
+import type { ImageAttachmentLimits } from '@turbo-agent/turbo-attachment'
+import type { Session, SessionHeader, SessionId, SessionOrigin } from '@turbo-agent/turbo-session'
+import type { ProjectionSnapshot } from '@turbo-agent/turbo-session-projection'
+import { SessionQueryError, type SessionRecord, type SessionSearchCursor } from '@turbo-agent/turbo-session-query'
+import { RemoteError } from '@turbo-agent/turbo-typert-protocol'
 import { z } from 'zod'
 import {
   SESSION_SEARCH_RESULT_LIMIT,
@@ -171,7 +171,7 @@ export class ApiSessionList {
     if (provider === undefined) {
       throw new RemoteError(
         'gateway/internal',
-        'session search is unavailable: this deployment does not mount @deepseek-ai/dsh-session-query',
+        'session search is unavailable: this deployment does not mount @turbo-agent/turbo-session-query',
         {},
       )
     }

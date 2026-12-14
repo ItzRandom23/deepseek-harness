@@ -2,9 +2,9 @@
 import { Service } from '@deepseek-ai/cordis'
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import { AnonymousEntries, NamedEntries, ScopedLayers, scopeOf, scopeChainOf } from '@deepseek-ai/dsh-scope'
-import type { ScopeKey, ScopeLayer } from '@deepseek-ai/dsh-scope'
-import type { AssembleContext } from '@deepseek-ai/dsh-system-prompt'
+import { AnonymousEntries, NamedEntries, ScopedLayers, scopeOf, scopeChainOf } from '@turbo-agent/turbo-scope'
+import type { ScopeKey, ScopeLayer } from '@turbo-agent/turbo-scope'
+import type { AssembleContext } from '@turbo-agent/turbo-system-prompt'
 import { ToolRegistryUnavailableError } from './registry.ts'
 import type { ToolRegistry, ToolBatchInput, ToolBatchResult } from './registry.ts'
 import './events.ts'
@@ -17,14 +17,14 @@ import type { ToolStep } from './step.ts'
 import { ToolExecutionPipeline } from './pipeline.ts'
 import { executeToolBatch } from './batch.ts'
 
-declare module '@deepseek-ai/dsh-system-prompt' {
+declare module '@turbo-agent/turbo-system-prompt' {
   interface AssembleContext {
     /** Model step whose declared entries the assembly lists; absent when inspecting the root's current entries. */
     toolStep?: ToolStep
   }
 }
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@turbo-agent/turbo-llm' {
   interface MessageSourceMap {
     /** Tool availability changes supplied by the tool registry. */
     'tool-registry': { kind: 'tool-registry' }

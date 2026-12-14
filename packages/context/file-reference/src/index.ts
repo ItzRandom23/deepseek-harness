@@ -1,12 +1,12 @@
 /**
  * File-reference discovery seam shared by host-backed user interfaces.
  *
- * @module @deepseek-ai/dsh-file-reference
+ * @module @turbo-agent/turbo-file-reference
  */
 
 import { type Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
+import type { Agent } from '@turbo-agent/turbo-agent'
+import { Remote, TypertRemoteService } from '@turbo-agent/turbo-typert-protocol'
 
 import type { FileReferenceCandidate } from './types.ts'
 

@@ -4,7 +4,7 @@
  * entries, which Settings exposes under the owning Loader entry id with profile
  * inheritance and revision checks; plugins contribute registered entries for
  * their own lifetime through `register()`, among them a
- * `@deepseek-ai/dsh-mcp-manager/server` row, which registers the server its
+ * `@turbo-agent/turbo-mcp-manager/server` row, which registers the server its
  * config declares. Every change to either source
  * reconciles the live instance set: new entries mount, removed or disabled
  * entries unmount, and a changed entry is rebuilt. Connection handling stays
@@ -18,23 +18,23 @@
  * mount under the manager's fiber, so disposing the manager unwinds every
  * instance and its registered tools.
  *
- * @module @deepseek-ai/dsh-mcp-manager
+ * @module @turbo-agent/turbo-mcp-manager
  */
 
 import { Context, Service } from '@deepseek-ai/cordis'
-import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
+import { Remote, TypertRemoteService } from '@turbo-agent/turbo-typert-protocol'
 import type { Volatile, VolatileSnapshot } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import { parseCredentialKey } from '@deepseek-ai/dsh-credentials'
-import { McpClientHost } from '@deepseek-ai/dsh-mcp-client'
-import type { McpCloseResult, McpOAuthAuthorization, McpProbeOptions, McpProbeResult, McpServerInstance } from '@deepseek-ai/dsh-mcp-client'
-import type { Config as McpClientConfig, McpOAuthAttemptId, McpOAuthAttemptView } from '@deepseek-ai/dsh-mcp-client'
-import { deepEqualJson } from '@deepseek-ai/dsh-util-values'
+import { parseCredentialKey } from '@turbo-agent/turbo-credentials'
+import { McpClientHost } from '@turbo-agent/turbo-mcp-client'
+import type { McpCloseResult, McpOAuthAuthorization, McpProbeOptions, McpProbeResult, McpServerInstance } from '@turbo-agent/turbo-mcp-client'
+import type { Config as McpClientConfig, McpOAuthAttemptId, McpOAuthAttemptView } from '@turbo-agent/turbo-mcp-client'
+import { deepEqualJson } from '@turbo-agent/turbo-util-values'
 import { ServerEntrySchema } from './entry.ts'
 import type { McpManagedServerEntry, McpServerRegistration } from './entry.ts'
 import type { McpManagedServerStatus, McpManagedServerView } from './types.ts'
 // Side-effect type imports: declare the tool service and Loader's volatile events.
-import type {} from '@deepseek-ai/dsh-tools'
+import type {} from '@turbo-agent/turbo-tools'
 import type {} from '@deepseek-ai/cordis-plugin-loader'
 
 export type { McpManagedServerEntry, McpServerRegistration } from './entry.ts'

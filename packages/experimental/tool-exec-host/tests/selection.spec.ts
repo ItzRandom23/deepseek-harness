@@ -1,22 +1,22 @@
 /** Recovery of the per-Session selection from the `host` of `workspace-root/change` events. */
 import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { buildForkSeed, SessionLogOffset, type Session, type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore, { appendPluginRecord } from '@deepseek-ai/dsh-session-store'
-import { checkpointRowsOf, createLiveSession, MemorySessionDataService, restoreCheckpoint } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type {} from '@deepseek-ai/dsh-experimental-worktree'
+import { brandString } from '@turbo-agent/turbo-brand'
+import { buildForkSeed, SessionLogOffset, type Session, type SessionId } from '@turbo-agent/turbo-session'
+import SessionStore, { appendPluginRecord } from '@turbo-agent/turbo-session-store'
+import { checkpointRowsOf, createLiveSession, MemorySessionDataService, restoreCheckpoint } from '@turbo-agent/turbo-agent-loop-testkit'
+import type {} from '@turbo-agent/turbo-experimental-worktree'
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@turbo-agent/turbo-session/types' {
   interface PluginRecordMap {
     /** A record of another plugin, which the selection ignores. */
     'plugin:tool-exec-host-test/other': { readonly note: string }
   }
 }
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import WorkingDirectory from '@deepseek-ai/dsh-working-directory'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import LocalFileSystem from '@turbo-agent/turbo-fs-local'
+import SystemPrompt from '@turbo-agent/turbo-system-prompt'
+import WorkingDirectory from '@turbo-agent/turbo-working-directory'
 import { ExecHostSelection } from '../src/selection.ts'
 
 async function setup(): Promise<{ ctx: Context; session: Session }> {

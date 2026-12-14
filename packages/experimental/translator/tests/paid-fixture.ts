@@ -1,28 +1,28 @@
 /** Real Loader/native adapters with fixture-owned credentials and a bounded loopback wire. */
-import { prepareStoredSession, createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { prepareStoredSession, createLiveSession } from '@turbo-agent/turbo-agent-loop-testkit'
 import { mockDeepSeekDomain } from '../../../test-support/llm-mock-server/tests/deepseek-domain.ts'
 import type { ModuleLoaderV2 } from '@deepseek-ai/cordis-plugin-loader'
-import { boot } from '@deepseek-ai/dsh-app-boot'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
-import { SESSION_FORMAT_VERSION, type SessionId, SessionSeq, type Session, type SessionEvent, type SessionHeader } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import * as JsonlPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SqliteSessionQuery from '@deepseek-ai/dsh-session-query-sqlite'
-import * as Official from '@deepseek-ai/dsh-llm-deepseek-api-key'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
-import * as Account from '@deepseek-ai/dsh-llm-deepseek-account'
-import DeepSeekLlmApiExtensionRegistry from '@deepseek-ai/dsh-deepseek-llm-api-extensions'
-import * as SessionLogDeepSeek from '@deepseek-ai/dsh-session-log-deepseek'
-import { createLaunchEnvironmentSnapshot } from '@deepseek-ai/dsh-launch-environment'
+import { boot } from '@turbo-agent/turbo-app-boot'
+import LlmRuntime from '@turbo-agent/turbo-llm'
+import { SESSION_FORMAT_VERSION, type SessionId, SessionSeq, type Session, type SessionEvent, type SessionHeader } from '@turbo-agent/turbo-session'
+import SessionStore from '@turbo-agent/turbo-session-store'
+import * as JsonlPersistence from '@turbo-agent/turbo-session-persistence-jsonl'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import SqliteSessionQuery from '@turbo-agent/turbo-session-query-sqlite'
+import * as Official from '@turbo-agent/turbo-llm-deepseek-api-key'
+import DeepSeekAuth from '@turbo-agent/turbo-deepseek-auth'
+import * as Account from '@turbo-agent/turbo-llm-deepseek-account'
+import DeepSeekLlmApiExtensionRegistry from '@turbo-agent/turbo-deepseek-llm-api-extensions'
+import * as SessionLogDeepSeek from '@turbo-agent/turbo-session-log-deepseek'
+import { createLaunchEnvironmentSnapshot } from '@turbo-agent/turbo-launch-environment'
 import { once } from 'node:events'
 import { createServer, type ServerResponse } from 'node:http'
 import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import Translator, { type Config } from '../src/index.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@turbo-agent/turbo-brand'
 import { accountStub } from '../../../account/deepseek-account/tests/account-stub.ts'
 
 /** Provider-visible request, without credential values. */
@@ -135,40 +135,40 @@ export async function paidFixture(cleanups: Array<() => Promise<void>>, options:
   let translator = options.translator ?? {}, withNativeOwners = true
   const rows = () => {
     const queryRows = options.withSessionQuery === true ? [
-      { id: 'projections', name: '@deepseek-ai/dsh-session-projection' },
-      { id: 'query', name: '@deepseek-ai/dsh-session-query-sqlite', config: { path: join(root, 'query.sqlite'), openAt: 'never' } },
+      { id: 'projections', name: '@turbo-agent/turbo-session-projection' },
+      { id: 'query', name: '@turbo-agent/turbo-session-query-sqlite', config: { path: join(root, 'query.sqlite'), openAt: 'never' } },
     ] : []
     const sessionRows = options.withSession !== false || options.withSessionQuery === true
-      ? [{ id: 'session-data', name: '@deepseek-ai/dsh-session-data-persisted' }, ...queryRows]
+      ? [{ id: 'session-data', name: '@turbo-agent/turbo-session-data-persisted' }, ...queryRows]
       : []
     return [
-      { id: 'llm', name: '@deepseek-ai/dsh-llm' },
-      { id: 'session', name: '@deepseek-ai/dsh-session-store' },
-      { id: 'storage', name: '@deepseek-ai/dsh-session-persistence-jsonl', config: { root: storedRoot, compression: 'none' } },
-      { id: 'deepseek-auth', name: '@deepseek-ai/dsh-deepseek-auth' },
-      { id: 'official-custom-id', name: options.officialName ?? '@deepseek-ai/dsh-llm-deepseek-api-key', disabled: !withNativeOwners, config: {
+      { id: 'llm', name: '@turbo-agent/turbo-llm' },
+      { id: 'session', name: '@turbo-agent/turbo-session-store' },
+      { id: 'storage', name: '@turbo-agent/turbo-session-persistence-jsonl', config: { root: storedRoot, compression: 'none' } },
+      { id: 'deepseek-auth', name: '@turbo-agent/turbo-deepseek-auth' },
+      { id: 'official-custom-id', name: options.officialName ?? '@turbo-agent/turbo-llm-deepseek-api-key', disabled: !withNativeOwners, config: {
         baseURL, apiKeyEnv: 'PAID_TRANSLATION_FIXTURE_KEY', models: options.officialModels ?? [{ id: 'deepseek-flash', name: 'Flash version-independent name' }],
       } },
-      { id: 'account-custom-id', name: '@deepseek-ai/dsh-llm-deepseek-account', disabled: !withNativeOwners, config: { baseURL } },
-      { id: 'translator', name: '@deepseek-ai/dsh-experimental-translator', config: translator },
+      { id: 'account-custom-id', name: '@turbo-agent/turbo-llm-deepseek-account', disabled: !withNativeOwners, config: { baseURL } },
+      { id: 'translator', name: '@turbo-agent/turbo-experimental-translator', config: translator },
       ...sessionRows,
       ...options.withSessionLog === true ? [
-        { id: 'deepseek-llm-api-extensions', name: '@deepseek-ai/dsh-deepseek-llm-api-extensions' },
-        { id: 'session-log-deepseek', name: '@deepseek-ai/dsh-session-log-deepseek' },
+        { id: 'deepseek-llm-api-extensions', name: '@turbo-agent/turbo-deepseek-llm-api-extensions' },
+        { id: 'session-log-deepseek', name: '@turbo-agent/turbo-session-log-deepseek' },
       ] : [],
     ]
   }
   await writeFile(configPath, JSON.stringify(rows()))
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/dsh-llm', LlmRuntime], ['@deepseek-ai/dsh-session-store', SessionStore],
-    ['@deepseek-ai/dsh-session-persistence-jsonl', JsonlPersistence], ['@deepseek-ai/dsh-session-query-sqlite', SqliteSessionQuery],
-    ['@deepseek-ai/dsh-deepseek-auth', DeepSeekAuth],
-    ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
-    ['@deepseek-ai/dsh-session-data-persisted', PersistedSessionDataService],
-    [options.officialName ?? '@deepseek-ai/dsh-llm-deepseek-api-key', Official],
-    ['@deepseek-ai/dsh-llm-deepseek-account', Account], ['@deepseek-ai/dsh-experimental-translator', Translator],
-    ['@deepseek-ai/dsh-deepseek-llm-api-extensions', DeepSeekLlmApiExtensionRegistry],
-    ['@deepseek-ai/dsh-session-log-deepseek', SessionLogDeepSeek],
+    ['@turbo-agent/turbo-llm', LlmRuntime], ['@turbo-agent/turbo-session-store', SessionStore],
+    ['@turbo-agent/turbo-session-persistence-jsonl', JsonlPersistence], ['@turbo-agent/turbo-session-query-sqlite', SqliteSessionQuery],
+    ['@turbo-agent/turbo-deepseek-auth', DeepSeekAuth],
+    ['@turbo-agent/turbo-session-projection', SessionProjectionRegistry],
+    ['@turbo-agent/turbo-session-data-persisted', PersistedSessionDataService],
+    [options.officialName ?? '@turbo-agent/turbo-llm-deepseek-api-key', Official],
+    ['@turbo-agent/turbo-llm-deepseek-account', Account], ['@turbo-agent/turbo-experimental-translator', Translator],
+    ['@turbo-agent/turbo-deepseek-llm-api-extensions', DeepSeekLlmApiExtensionRegistry],
+    ['@turbo-agent/turbo-session-log-deepseek', SessionLogDeepSeek],
   ])
   const start = () => boot('paid-translator-composition', configPath, [], (host) => {
     const sourceModules: ModuleLoaderV2 = {

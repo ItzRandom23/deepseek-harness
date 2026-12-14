@@ -1,11 +1,11 @@
 /** Experimental Developer tools tab that inspects the live Slot composition. */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-experimental-inspector/client'
+import type {} from '@turbo-agent/turbo-client-locale/client'
+import type {} from '@turbo-agent/turbo-client-ui-layout/client'
+import type {} from '@turbo-agent/turbo-client-ui-renderer/client'
+import type {} from '@turbo-agent/turbo-client-ui-slots/client'
+import type {} from '@turbo-agent/turbo-experimental-inspector/client'
 import { en, ja, es, fr, de, ru, pt, NS, zh } from './locales.ts'
 import { createSlotTreeSource } from './sources.ts'
 import { SlotInspectorView } from './SlotInspector.tsx'

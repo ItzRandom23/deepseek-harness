@@ -8,33 +8,33 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
-import * as AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent, AgentHandle, CreateAgentFromDataOptions } from '@deepseek-ai/dsh-agent'
-import type { ImageAttachmentRef, SaveImageAttachment } from '@deepseek-ai/dsh-attachment'
-import { AttachmentId } from '@deepseek-ai/dsh-attachment'
-import type { ConnectionFetchRoute } from '@deepseek-ai/dsh-client-connection'
-import * as SessionStore from '@deepseek-ai/dsh-session-store'
-import type { SessionData } from '@deepseek-ai/dsh-session-data'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import * as JsonlPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import * as SessionDataPersisted from '@deepseek-ai/dsh-session-data-persisted'
-import * as SessionProjection from '@deepseek-ai/dsh-session-projection'
-import * as SessionProjectionCache from '@deepseek-ai/dsh-session-projection-cache'
-import * as SessionTitle from '@deepseek-ai/dsh-session-title'
-import * as Storage from '@deepseek-ai/dsh-storage'
-import * as StorageDomain from '@deepseek-ai/dsh-storage-domain'
-import * as StorageJson from '@deepseek-ai/dsh-storage-json'
-import * as TypertRegistry from '@deepseek-ai/dsh-typert-registry'
-import * as Workspace from '@deepseek-ai/dsh-workspace'
+import * as AgentRegistry from '@turbo-agent/turbo-agent'
+import type { Agent, AgentHandle, CreateAgentFromDataOptions } from '@turbo-agent/turbo-agent'
+import type { ImageAttachmentRef, SaveImageAttachment } from '@turbo-agent/turbo-attachment'
+import { AttachmentId } from '@turbo-agent/turbo-attachment'
+import type { ConnectionFetchRoute } from '@turbo-agent/turbo-client-connection'
+import * as SessionStore from '@turbo-agent/turbo-session-store'
+import type { SessionData } from '@turbo-agent/turbo-session-data'
+import { SessionId } from '@turbo-agent/turbo-session'
+import * as JsonlPersistence from '@turbo-agent/turbo-session-persistence-jsonl'
+import * as SessionDataPersisted from '@turbo-agent/turbo-session-data-persisted'
+import * as SessionProjection from '@turbo-agent/turbo-session-projection'
+import * as SessionProjectionCache from '@turbo-agent/turbo-session-projection-cache'
+import * as SessionTitle from '@turbo-agent/turbo-session-title'
+import * as Storage from '@turbo-agent/turbo-storage'
+import * as StorageDomain from '@turbo-agent/turbo-storage-domain'
+import * as StorageJson from '@turbo-agent/turbo-storage-json'
+import * as TypertRegistry from '@turbo-agent/turbo-typert-registry'
+import * as Workspace from '@turbo-agent/turbo-workspace'
 import * as DeepseekChatImport from '../src/index.ts'
 import type { AccountExportSource } from '../src/account-export.ts'
 import { ACCOUNT_PATH, UPLOAD_PATH } from '../src/protocol.ts'
 import { CLIENT, fileHost, finishedTask, scriptedAccount } from './helpers/account-source.ts'
 import type { ExportSessionFile } from '../src/format.ts'
 import type { DeepseekChatImportLine } from '../src/types.ts'
-import type { PeerId, Principal, RemoteInvocation } from '@deepseek-ai/dsh-typert-protocol'
+import type { PeerId, Principal, RemoteInvocation } from '@turbo-agent/turbo-typert-protocol'
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@turbo-agent/turbo-typert-protocol' {
   interface PrincipalMap {
     /** Test-only non-owner caller shared by the access specs. */
     'test-guest': { readonly kind: 'test-guest'; readonly guest: string }
@@ -80,33 +80,33 @@ async function boot(
   await mkdir(workspacePath)
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, [
-    "- name: '@deepseek-ai/dsh-session-store'",
-    "- name: '@deepseek-ai/dsh-session-persistence-jsonl'",
+    "- name: '@turbo-agent/turbo-session-store'",
+    "- name: '@turbo-agent/turbo-session-persistence-jsonl'",
     '  config:',
     `    root: ${JSON.stringify(join(root, 'sessions'))}`,
-    "- name: '@deepseek-ai/dsh-storage'",
-    "- name: '@deepseek-ai/dsh-storage-json'",
+    "- name: '@turbo-agent/turbo-storage'",
+    "- name: '@turbo-agent/turbo-storage-json'",
     '  config:',
     `    root: ${JSON.stringify(join(root, 'storage'))}`,
-    "- name: '@deepseek-ai/dsh-storage-domain'",
+    "- name: '@turbo-agent/turbo-storage-domain'",
     '  config:',
     '    backend: json',
-    "- name: '@deepseek-ai/dsh-workspace'",
-    "- name: '@deepseek-ai/dsh-session-data-persisted'",
-    "- name: '@deepseek-ai/dsh-agent'",
-    "- name: '@deepseek-ai/dsh-session-projection'",
-    "- name: '@deepseek-ai/dsh-session-title'",
+    "- name: '@turbo-agent/turbo-workspace'",
+    "- name: '@turbo-agent/turbo-session-data-persisted'",
+    "- name: '@turbo-agent/turbo-agent'",
+    "- name: '@turbo-agent/turbo-session-projection'",
+    "- name: '@turbo-agent/turbo-session-title'",
     '  config:',
     '    fallbackMaxWords: 8',
     '    fallbackMaxBytes: 80',
     '    maxTitleBytes: 80',
-    "- name: '@deepseek-ai/dsh-session-projection-cache'",
+    "- name: '@turbo-agent/turbo-session-projection-cache'",
     '  config:',
     '    writeEveryEvents: 1',
     '    writeIntervalMs: 1000',
-    "- name: '@deepseek-ai/dsh-typert-registry'",
+    "- name: '@turbo-agent/turbo-typert-registry'",
     '- id: deepseek-chat-import',
-    "  name: '@deepseek-ai/dsh-deepseek-chat-import'",
+    "  name: '@turbo-agent/turbo-deepseek-chat-import'",
     '  config:',
     '    maxSessions: 1',
     '    maxUploadBytes: 4096',
@@ -132,19 +132,19 @@ async function boot(
   await context.plugin(Loader)
   context.loader.builtins.include = Include
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/dsh-session-store', SessionStore],
-    ['@deepseek-ai/dsh-session-persistence-jsonl', JsonlPersistence],
-    ['@deepseek-ai/dsh-storage', Storage],
-    ['@deepseek-ai/dsh-storage-json', StorageJson],
-    ['@deepseek-ai/dsh-storage-domain', StorageDomain],
-    ['@deepseek-ai/dsh-workspace', Workspace],
-    ['@deepseek-ai/dsh-session-data-persisted', SessionDataPersisted],
-    ['@deepseek-ai/dsh-agent', AgentRegistry],
-    ['@deepseek-ai/dsh-session-projection', SessionProjection],
-    ['@deepseek-ai/dsh-session-title', SessionTitle],
-    ['@deepseek-ai/dsh-session-projection-cache', SessionProjectionCache],
-    ['@deepseek-ai/dsh-typert-registry', TypertRegistry],
-    ['@deepseek-ai/dsh-deepseek-chat-import', DeepseekChatImport],
+    ['@turbo-agent/turbo-session-store', SessionStore],
+    ['@turbo-agent/turbo-session-persistence-jsonl', JsonlPersistence],
+    ['@turbo-agent/turbo-storage', Storage],
+    ['@turbo-agent/turbo-storage-json', StorageJson],
+    ['@turbo-agent/turbo-storage-domain', StorageDomain],
+    ['@turbo-agent/turbo-workspace', Workspace],
+    ['@turbo-agent/turbo-session-data-persisted', SessionDataPersisted],
+    ['@turbo-agent/turbo-agent', AgentRegistry],
+    ['@turbo-agent/turbo-session-projection', SessionProjection],
+    ['@turbo-agent/turbo-session-title', SessionTitle],
+    ['@turbo-agent/turbo-session-projection-cache', SessionProjectionCache],
+    ['@turbo-agent/turbo-typert-registry', TypertRegistry],
+    ['@turbo-agent/turbo-deepseek-chat-import', DeepseekChatImport],
   ])
   context.loader.internal = {
     version: 'v2',

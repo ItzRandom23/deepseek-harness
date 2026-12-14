@@ -25,13 +25,13 @@ import { Zip, ZipDeflate } from 'fflate'
 import type { Context } from '@deepseek-ai/cordis'
 import type {
   AttachmentStore, FileAttachmentRef, ImageAttachmentRef,
-} from '@deepseek-ai/dsh-attachment'
-import type { SessionLineageNode, SessionQueryEngine } from '@deepseek-ai/dsh-session-query'
-import { SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
-import { sessionFormatLogFilename } from '@deepseek-ai/dsh-session-format'
-import type { SessionEvent, SessionHeader, SessionId, SessionStore } from '@deepseek-ai/dsh-session'
-import type { SessionHandle, SessionPersistence } from '@deepseek-ai/dsh-session-persistence'
-import { SessionPersistenceNotFoundError } from '@deepseek-ai/dsh-session-persistence'
+} from '@turbo-agent/turbo-attachment'
+import type { SessionLineageNode, SessionQueryEngine } from '@turbo-agent/turbo-session-query'
+import { SESSION_FORMAT_VERSION } from '@turbo-agent/turbo-session'
+import { sessionFormatLogFilename } from '@turbo-agent/turbo-session-format'
+import type { SessionEvent, SessionHeader, SessionId, SessionStore } from '@turbo-agent/turbo-session'
+import type { SessionHandle, SessionPersistence } from '@turbo-agent/turbo-session-persistence'
+import { SessionPersistenceNotFoundError } from '@turbo-agent/turbo-session-persistence'
 
 /** Valid fflate DEFLATE levels accepted by session-log export. */
 export type SessionLogCompressionLevel = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9

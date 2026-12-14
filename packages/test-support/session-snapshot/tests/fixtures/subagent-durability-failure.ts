@@ -1,7 +1,7 @@
 import type { Context } from '@deepseek-ai/cordis'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { SubagentPromptRequestId } from '@deepseek-ai/dsh-subagent'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import type { SessionId } from '@turbo-agent/turbo-session'
+import type { SubagentPromptRequestId } from '@turbo-agent/turbo-subagent'
+import { brandString } from '@turbo-agent/turbo-brand'
 
 export const name = 'subagent-durability-failure'
 export const inject = ['agents', 'sessionPersistence', 'subagents']
