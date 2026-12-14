@@ -72,7 +72,7 @@ function world() {
   roots.push(root)
   const installDir = join(root, 'install')
   const installAnchor = pkg(installDir, '@turbo-agent/turbo', 0, { dependencies: { '@turbo-agent/turbo-base': '*' } })
-  const baseDir = join(installDir, 'node_modules', '@deepseek-ai', 'dsh-base')
+  const baseDir = join(installDir, 'node_modules', '@turbo-agent', 'turbo-base')
   pkg(baseDir, '@turbo-agent/turbo-base', 1, { dependencies: { storage: '*' } })
   const installedStorage = join(installDir, 'node_modules', 'storage')
   pkg(installedStorage, 'storage', 1)

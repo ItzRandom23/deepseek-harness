@@ -4,6 +4,7 @@
  */
 
 import { spawn, spawnSync } from 'node:child_process'
+import { statSync } from 'node:fs'
 import { relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
@@ -45,8 +46,13 @@ export function runPnpmCommand(root: string, args: readonly string[]): void {
   }
 }
 
+/** Parsed aggregate references by config path and mode, keyed to the config's size and modification time. */
+const referencedProjectsArgsCache = new Map<string, { readonly identity: string; readonly args: readonly string[] }>()
+
 /**
  * Resolve the compiler arguments that compile one aggregate's project references in build mode.
+ * Parsing an aggregate walks its hundreds of references and include patterns, so a result is
+ * reused within the process while the config file keeps the identity it was parsed from.
  * @param root - Repository root containing the aggregate tsconfig.
  * @param face - Independent compiler face whose package projects are emitted.
  * @param mode - Check package types by default; benchmark emission defers diagnostics to required full builds.
@@ -59,6 +65,13 @@ export function referencedProjectsArgs(
   mode: CompilationMode = 'checked',
 ): string[] {
   const configPath = resolve(root, `tsconfig.${face}.json`)
+  const stat = ts.sys.fileExists(configPath) ? statSync(configPath) : undefined
+  const identity = stat === undefined ? undefined : `${stat.mtimeMs}:${stat.size}`
+  const cacheKey = `${mode}\0${configPath}`
+  if (identity !== undefined) {
+    const cached = referencedProjectsArgsCache.get(cacheKey)
+    if (cached?.identity === identity) return [...cached.args]
+  }
   const config = ts.getParsedCommandLineOfConfigFile(configPath, {}, {
     ...ts.sys,
     onUnRecoverableConfigFileDiagnostic(diagnostic) {
@@ -78,12 +91,14 @@ export function referencedProjectsArgs(
   if (config.options.noEmit !== true) {
     throw new Error(`compile-referenced-projects: ${configPath} requires noEmit: true to exclude its aggregate program`)
   }
-  return [
+  const args = [
     '-b',
     ...mode === 'benchmark-emit' ? ['--noCheck'] : [],
     // Relative arguments keep the complete workspace graph below Windows' command-line limit.
     ...references.map(reference => relative(root, reference.path)),
   ]
+  if (identity !== undefined) referencedProjectsArgsCache.set(cacheKey, { identity, args: [...args] })
+  return args
 }
 
 /**

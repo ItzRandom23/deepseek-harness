@@ -403,7 +403,7 @@ export function apply() {
     write(join(install, 'package.json'), JSON.stringify({
       name: '@turbo-agent/turbo', version: '1.0.0', dependencies: { '@turbo-agent/turbo-base': '*', tool: '*' },
     }))
-    bundle(join(install, 'node_modules', '@deepseek-ai', 'dsh-base'), '@turbo-agent/turbo-base', ['storage-domain'], { 'storage-domain': '*' })
+    bundle(join(install, 'node_modules', '@turbo-agent', 'turbo-base'), '@turbo-agent/turbo-base', ['storage-domain'], { 'storage-domain': '*' })
     plugin(join(install, 'node_modules', 'storage-domain'), 'storage-domain', 'installed')
     plugin(join(install, 'node_modules', 'tool'), 'tool', 'installed')
     write(join(profileDir, 'cordis.yml'), '[]\n')
@@ -637,7 +637,7 @@ export function apply() {
       'the base row inside a group that is named without the group marker, beside an incompatible hoisted copy',
       (f) => {
         f.plugin(hoisted(f, 'storage-domain'), 'storage-domain', 'pinned', { peer: '^9.0.0' })
-        writeFileSync(join(f.install, 'node_modules', '@deepseek-ai', 'dsh-base', 'cordis.patch.yml'), JSON.stringify([
+        writeFileSync(join(f.install, 'node_modules', '@turbo-agent', 'turbo-base', 'cordis.patch.yml'), JSON.stringify([
           { insert: [{ id: 'grouped', name: 'cordis:group', config: [{ id: 'inner-row', name: 'storage-domain' }] }] },
         ]))
       },

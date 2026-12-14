@@ -122,7 +122,8 @@ describe.each([
       { outcome: 'terminating signal', marker: '\n[killed by signal: SIGTERM]' },
       { outcome: 'markerless output', marker: '' },
     ])('replaces a spilled $outcome result with a bounded preview and saves the original', async ({ marker }) => {
-      const original = 'HEAD 雪\n'.repeat(200) + marker
+      // Distinct lines: identical consecutive lines are shaped away before retention and would never spill.
+      const original = Array.from({ length: 200 }, (_, index) => `HEAD 雪 ${index}\n`).join('') + marker
       const { content, callId: spilledCallId, saves } = await executeShell(original, nested, name)
       expect(saves).toHaveLength(1)
       expect(saves[0]!.input).toMatchObject({
