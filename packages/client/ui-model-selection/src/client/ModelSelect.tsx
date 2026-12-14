@@ -83,7 +83,8 @@ interface EffortChoice {
  */
 export function ModelSelect(
   { locked, available, directory, load, select, resolveText, t, renderSlot, useMobile, useDocumentPortal, useProjection }:
-  ModelSelectInjected & Pick<PropsRuntime<'conversation.input.model'>, 'locked' | 'useMobile' | 'useDocumentPortal' | 'useProjection'> & PropsLocale<'model'>
+  ModelSelectInjected & Pick<PropsRuntime<'conversation.input.model'>, 'locked' | 'useMobile' | 'useDocumentPortal'>
+  & { useProjection?: PropsRuntime<'conversation.input.model'>['useProjection'] } & PropsLocale<'model'>
     & Omit<PropsRenderSlots<'conversation.input.model.label' | 'conversation.input.model.options' | 'conversation.input.model.pane'>, 'SessionProvider'>,
 ) {
   const state = useSyncExternalStore(
@@ -152,7 +153,6 @@ export function ModelSelect(
     ? -1
     : choices.findIndex(c => c.selection.provider === state.current?.provider && c.selection.model === state.current.model)
   const currentChoice = choices[selectedIndex]
-  // oxlint-disable-next-line typescript/no-unnecessary-condition -- compositions without a projection reader render no cost line
   const tokenUsage = (useProjection ?? (() => undefined))('tokenUsage')
   const estimatedCost = estimateSessionCost(tokenUsage, currentChoice?.model.pricing)
   const reasoning = currentChoice?.model.reasoning
