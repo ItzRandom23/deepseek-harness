@@ -80,7 +80,7 @@ describe('SessionMarkdownCopyController', () => {
   })
 
   it('asks the host to redact when the redacted copy is requested', async () => {
-    const fetcher = vi.fn(async () => new Response('markdown'))
+    const fetcher = vi.fn(async (_input: string | URL, _init?: RequestInit) => new Response('markdown'))
     const controller = new SessionMarkdownCopyController(fetcher, {
       supportsDeferredWrite: () => false,
       writeDeferred: async () => {},
