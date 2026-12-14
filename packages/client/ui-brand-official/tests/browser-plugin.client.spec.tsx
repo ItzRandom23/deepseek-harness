@@ -14,12 +14,13 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
+const HERO_HOLE = 'conversation.hero.brand.mark'
+
 const HOLES = [
   'sidebar.brand.mark',
   'sidebar.brand.name',
+  HERO_HOLE,
 ] as const
-
-const HERO_HOLE = 'conversation.hero.brand.mark'
 
 async function bench(declare = true) {
   const ctx = new Context()
@@ -27,7 +28,7 @@ async function bench(declare = true) {
   const slots = ctx.get('slots') as SlotRegistry
   const declareHoles = () => slots.register({
     name: 'root',
-    children: Object.fromEntries([...HOLES, HERO_HOLE].map(name => [name, {
+    children: Object.fromEntries(HOLES.map(name => [name, {
       kind: 'single',
       scope: 'root',
     }])),
@@ -77,14 +78,14 @@ describe('official browser-brand plugin', () => {
     for (const hole of HOLES) expect(after.slots.entries(hole)).toHaveLength(1)
   })
 
-  it('leaves the conversation hero on its declaring fallback even in official builds', async () => {
+  it('fills the conversation hero mark instead of leaving the declaring fallback', async () => {
     vi.stubEnv('DSH_CLIENT_BUILD_PROFILE', 'official')
     const subject = await bench()
     await subject.ctx.plugin({ inject: [...inject], apply }).await()
-    expect(subject.slots.entries(HERO_HOLE)).toHaveLength(0)
+    expect(subject.slots.entries(HERO_HOLE)).toHaveLength(1)
   })
 
-  it('registers only the sidebar occupants', async () => {
+  it('registers the sidebar and hero occupants', async () => {
     vi.stubEnv('DSH_CLIENT_BUILD_PROFILE', 'official')
     const subject = await bench()
     const fiber = subject.ctx.plugin({ inject: [...inject], apply })
@@ -92,7 +93,7 @@ describe('official browser-brand plugin', () => {
       await fiber.await()
       expect(subject.slots.entries('sidebar.brand.mark')).toHaveLength(1)
       expect(subject.slots.entries('sidebar.brand.name')).toHaveLength(1)
-      expect(subject.slots.entries(HERO_HOLE)).toHaveLength(0)
+      expect(subject.slots.entries(HERO_HOLE)).toHaveLength(1)
     } finally {
       await fiber.dispose()
     }
