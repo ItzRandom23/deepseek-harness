@@ -60,6 +60,10 @@ Keyless suites run for this fork pass (all passing): token-meter (149 with the c
 
 Not run: a live provider benchmark (no API key in the environment), the full repository build/typecheck gates (local Node 24.15 is below the repository's 24.22.3 floor; CI owns those lanes), and browser snapshot recording (needs a key). `verify-cordis-config` reports one pre-existing failure on an ACP test profile file that is byte-identical at the upstream base commit; it is unrelated to this fork's changes.
 
+## Defaults decision (Phase 9)
+
+The live A/B (Phase 8) could not run in this environment because no provider API key was available, so no opt-in feature earned promotion on live evidence. Defaults therefore stay exactly as shipped: output shaping and compaction dedupe remain enabled in the base bundle on their keyless evidence (deterministic transforms with replay-safe protocols and passing suites), while block mode, the lazy loader's defer list, and the cheap subagent route remain opt-in. Revisit each opt-in only after a live run shows equal-or-better task success with a measurable token or cost reduction.
+
 ## Decisions to revisit with live data
 
 - Enable `tool-lazy-loader` defer lists and `subagent_cheap` per deployment once live task mix shows which tools are actually cold.
