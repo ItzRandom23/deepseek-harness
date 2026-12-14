@@ -427,6 +427,24 @@
         provider: fork
         toolName: subagent_fork
 
+    # Opt-in cheap delegation route for search/read/summarize-style child
+    # tasks. Disabled in the shipped bundle (its schema would otherwise cost
+    # tokens on every request); enable in a profile patch by restating this
+    # row with `disabled: false`, adjusting agentOptions to a route the
+    # deployment actually serves (provider, model, reasoning effort ids are
+    # route-owned). Children started here run on agentOptions instead of
+    # inheriting the parent route.
+    - id: tool-subagent-cheap
+      name: '@turbo-agent/turbo-tool-subagent'
+      disabled: true
+      config:
+        provider: spawn
+        toolName: subagent_cheap
+        agentOptions:
+          provider: deepseek-official
+          model: deepseek-flash
+          reasoningEffort: low
+
     - id: ptc-runtime
       name: '@turbo-agent/turbo-ptc-runtime-node'
 
