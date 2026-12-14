@@ -1,6 +1,5 @@
 // @vitest-environment jsdom
 import type { ChatSnapshot, UseChat } from '@turbo-agent/turbo-client-ui-chat/client'
-import type { PropsRuntime } from '@turbo-agent/turbo-client-ui-slots/client'
 import { PartialArguments } from '@turbo-agent/turbo-util-values'
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
@@ -10,12 +9,12 @@ import { en } from '../src/client/locale.ts'
 function props(
   nodes: readonly unknown[],
   callId = 'call-1',
-): PropsRuntime<'conversation.approval.detail'> {
+): Parameters<typeof ApprovalCommand>[0] {
   const snapshot = {
     nodes: { values: () => nodes },
   } as unknown as ChatSnapshot
   const useChat = ((selector: (value: ChatSnapshot) => unknown) => selector(snapshot)) as UseChat
-  return { callId, useChat, t: (key: keyof typeof en) => en[key] } as PropsRuntime<'conversation.approval.detail'>
+  return { callId, useChat, t: (key: keyof typeof en) => en[key] } as unknown as Parameters<typeof ApprovalCommand>[0]
 }
 
 describe('commandOf', () => {
