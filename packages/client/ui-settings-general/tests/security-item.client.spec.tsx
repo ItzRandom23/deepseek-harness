@@ -16,7 +16,7 @@ const usePanelInfo: GlobalStandardProps['usePanelInfo'] = selector => selector({
 const unusedHook = (() => { throw new Error('unused by SecurityItem') }) as never
 const kit = {
   useSessions: unusedHook,
-  useSessionStatus: ((selector: (value: Map<string, never>) => unknown) => selector(new Map())) as never,
+  useSessionStatus: ((selector: (value: Map<string, never>) => unknown) => selector(new Map<string, never>())) as never,
   usePanelInfo, useSessionRetainInfo: () => undefined, useResource, useWorkspaces: unusedHook,
   ...allowAllAccess,
   useContextMenu: contextMenuHook(),
