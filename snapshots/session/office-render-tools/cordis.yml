@@ -1,14 +1,14 @@
 - insert:
     - id: office-kit
-      name: '@deepseek-ai/dsh-office-kit'
+      name: '@turbo-agent/turbo-office-kit'
       config:
         outputDirectory: !!js dshHomePath('office-kit', 'outputs')
 
     - id: tool-document
-      name: '@deepseek-ai/dsh-tool-document'
+      name: '@turbo-agent/turbo-tool-document'
 
     - id: skill-office
-      name: '@deepseek-ai/dsh-skill-office'
+      name: '@turbo-agent/turbo-skill-office'
       config:
         assetRoot: !!js process.cwd() + '/office-skills'
         pythonEnvironment: user

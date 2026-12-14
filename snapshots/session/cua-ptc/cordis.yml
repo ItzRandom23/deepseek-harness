@@ -1,11 +1,11 @@
 - id: agent-default-model
-  name: '@deepseek-ai/dsh-agent-default-model'
+  name: '@turbo-agent/turbo-agent-default-model'
   config:
     provider: deepseek-official
     model: deepseek-v4-flash-vision-exp
 
 - id: session-persistence-jsonl
-  name: '@deepseek-ai/dsh-session-persistence-jsonl'
+  name: '@turbo-agent/turbo-session-persistence-jsonl'
   config:
     root: !!js dshHomePath('sessions')
     compression: none
@@ -23,7 +23,7 @@
     maxOutputBytes: 4096
 
 - id: system-prompt
-  name: '@deepseek-ai/dsh-system-prompt'
+  name: '@turbo-agent/turbo-system-prompt'
   config:
     personaPrefix: |
       You are a coding assistant powered by the {{model}} model.
@@ -31,20 +31,20 @@
       Verify your work by running the code or tests. Keep answers brief and factual.
 
 - id: attachment-local
-  name: '@deepseek-ai/dsh-attachment-local'
+  name: '@turbo-agent/turbo-attachment-local'
 
 - insert:
     - id: computer-use
-      name: '@deepseek-ai/dsh-computer-use'
+      name: '@turbo-agent/turbo-computer-use'
     - id: cua-native
-      name: '@deepseek-ai/dsh-cua-macos'
+      name: '@turbo-agent/turbo-cua-macos'
       config:
         agentPreset: false
         blockSystemInput: false
         helperPath: !!js process.cwd() + '/native-helper.mjs'
 
 - id: user-questions
-  name: '@deepseek-ai/dsh-user-questions'
+  name: '@turbo-agent/turbo-user-questions'
 
 - insert:
     - id: cua-consent-fixture

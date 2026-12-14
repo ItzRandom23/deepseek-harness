@@ -1,0 +1,10 @@
+# Bilingual-pair consistency record for known-issues.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/turbo/known-issues.md
+/turbo-agent-known-issues:
+  en: a92de1e2d51b691b
+  zh: cc3fddbf251d3038
+/turbo-agent-known-issues/verify-cordis-config-fails-on-apps-cli-tests-profiles-acp-cordis-yml-windows-only-pre-existing:
+  en: 75866910b783ba03
+  zh: 66554edd58a5a8c2
