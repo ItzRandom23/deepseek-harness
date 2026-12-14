@@ -392,3 +392,10 @@
   height: 12px;
   color: var(--dsw-alias-label-tertiary);
 }
+
+.costLine {
+  padding: 6px 12px 10px;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}

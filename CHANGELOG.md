@@ -30,6 +30,7 @@ First Turbo Agent release. Turbo Agent is an independent fork of DeepSeek Harnes
 - Provider connection test in the Models editor: interrogates the endpoint exactly as the form shows it (including an unsaved key) and reports latency and model count, or the refusal message — without changing the drafted model list.
 - Approval command previews are structured: the requested working directory is shown explicitly and conservative risk hints (destructive flags, download-and-run pipes, privilege escalation) appear as warning chips beside the command. Hints are presentation-only and never decide permission.
 - Redacted session exports: the session header menu gains “Copy Markdown (secrets redacted)” and “Download session log (secrets redacted)” actions. Both Host routes accept `?redact=true`, scrubbing known key prefixes, JWTs, authorization/bearer values, URL passwords, and `key = value` assignments to `[REDACTED]` (quoting preserved so JSONL stays parseable). Attachments are not scrubbed.
+- Estimated session cost in the model menu: pi-ai catalog pricing (USD per million tokens) now surfaces through the model catalog, and the composer model menu shows the session's estimated cost from cumulative usage at current-model rates. Models without declared rates (including the DeepSeek route) show no estimate.
 
 ### Removed
 

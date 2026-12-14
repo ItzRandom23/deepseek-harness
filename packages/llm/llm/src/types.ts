@@ -375,6 +375,11 @@ export interface LlmModelInfo {
   name: string
   /** Optional user-facing distinction from otherwise similar models. */
   description?: string
+  /**
+   * Catalog token pricing in USD per million tokens, when the adapter's
+   * catalog declares rates. Display estimates only; absent means unknown.
+   */
+  pricing?: LlmModelPricing
   /** Accepted request modalities; absent means unknown, while an explicit omission is negative capability. */
   inputModalities?: readonly ModelModality[]
   /**
@@ -382,6 +387,18 @@ export interface LlmModelInfo {
    * omits it, and no model request or Session event carries it.
    */
   badge?: LlmModelBadge
+}
+
+/** Catalog token pricing for one model, in USD per million tokens. */
+export interface LlmModelPricing {
+  /** Uncached input rate. */
+  readonly inputPer1M: number
+  /** Output rate. */
+  readonly outputPer1M: number
+  /** Prompt-cache read rate. */
+  readonly cacheReadPer1M: number
+  /** Prompt-cache write rate. */
+  readonly cacheWritePer1M: number
 }
 
 /** Provider-owned context capacity for one exact provider/model route. */

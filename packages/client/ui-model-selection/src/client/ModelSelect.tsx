@@ -42,6 +42,9 @@ import {
 import type { PropsLocale, PropsRenderSlots, PropsRuntime } from '@turbo-agent/turbo-client-ui-slots/client'
 // Type-only: the `useMobile` standard prop merge.
 import type {} from '@turbo-agent/turbo-client-ui-responsive/client'
+// Type-only: the `tokenUsage` projection key merge.
+import type {} from '@turbo-agent/turbo-token-meter/client'
+import { estimateSessionCost, formatEstimatedCost } from './cost-estimate.ts'
 import type { ModelLabelOwner, ModelMenuControls, ModelMenuPaneRef, ModelSelectInjected } from './slots.ts'
 import css from './ModelSelect.module.css'
 import { TextSearchIndex } from '@turbo-agent/turbo-util-text-search'
@@ -79,8 +82,8 @@ interface EffortChoice {
  * @returns the trigger and, while open, the two-level menu.
  */
 export function ModelSelect(
-  { locked, available, directory, load, select, resolveText, t, renderSlot, useMobile, useDocumentPortal }:
-  ModelSelectInjected & Pick<PropsRuntime<'conversation.input.model'>, 'locked' | 'useMobile' | 'useDocumentPortal'> & PropsLocale<'model'>
+  { locked, available, directory, load, select, resolveText, t, renderSlot, useMobile, useDocumentPortal, useProjection }:
+  ModelSelectInjected & Pick<PropsRuntime<'conversation.input.model'>, 'locked' | 'useMobile' | 'useDocumentPortal' | 'useProjection'> & PropsLocale<'model'>
     & Omit<PropsRenderSlots<'conversation.input.model.label' | 'conversation.input.model.options' | 'conversation.input.model.pane'>, 'SessionProvider'>,
 ) {
   const state = useSyncExternalStore(
@@ -149,6 +152,9 @@ export function ModelSelect(
     ? -1
     : choices.findIndex(c => c.selection.provider === state.current?.provider && c.selection.model === state.current.model)
   const currentChoice = choices[selectedIndex]
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- compositions without a projection reader render no cost line
+  const tokenUsage = (useProjection ?? (() => undefined))('tokenUsage')
+  const estimatedCost = estimateSessionCost(tokenUsage, currentChoice?.model.pricing)
   const reasoning = currentChoice?.model.reasoning
   const effectiveEffort = state.current?.reasoningEffort ?? reasoning?.defaultEffort
   const effortLabel = currentChoice === undefined
@@ -578,6 +584,9 @@ export function ModelSelect(
                 </button>
               )}
               {renderSlot('conversation.input.model.options', { ...controls, openPane: (pane) => { drill({ kind: 'detail', pane }) } })}
+              {estimatedCost !== undefined && (
+                <div className={css.costLine}>{t('cost.estimate', { cost: formatEstimatedCost(estimatedCost) })}</div>
+              )}
             </>
           )}
 

@@ -400,6 +400,18 @@ export class PiAiAdapter extends LlmAdapter {
         id: model.id,
         name: model.name,
         inputModalities: [...model.input],
+        // Catalog rates surface only when some rate is priced; a hand-declared
+        // route's zero rates would otherwise display as a false $0 estimate.
+        ...model.cost.input + model.cost.output + model.cost.cacheRead + model.cost.cacheWrite > 0
+          ? {
+            pricing: {
+              inputPer1M: model.cost.input,
+              outputPer1M: model.cost.output,
+              cacheReadPer1M: model.cost.cacheRead,
+              cacheWritePer1M: model.cost.cacheWrite,
+            },
+          }
+          : {},
       }))
     })
   }

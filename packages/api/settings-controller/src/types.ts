@@ -7,7 +7,7 @@
  * @module @turbo-agent/turbo-api-settings-controller/types
  */
 
-import type { LlmModelBadge } from '@turbo-agent/turbo-llm/types'
+import type { LlmModelBadge, LlmModelPricing } from '@turbo-agent/turbo-llm/types'
 
 declare module '@turbo-agent/turbo-typert-protocol' {
   interface RemoteErrorDetailsMap {
@@ -60,6 +60,8 @@ export interface ModelCatalogModel {
   readonly reasoning?: ModelReasoning
   /** Provider-authored label shown beside the name; display data only. */
   readonly badge?: LlmModelBadge
+  /** Catalog token pricing (USD per million) for cost estimates, when declared. */
+  readonly pricing?: LlmModelPricing
 }
 
 /** One provider and its successfully loaded model catalog. */

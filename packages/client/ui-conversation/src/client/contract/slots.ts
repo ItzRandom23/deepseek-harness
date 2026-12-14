@@ -1,7 +1,7 @@
 /** Target-neutral Conversation slot declarations and composed component props. */
 import type { ReactNode, RefObject } from 'react'
 import type { FileAttachmentRef, ImageAttachmentRef } from '@turbo-agent/turbo-attachment'
-import type { SessionSnapshot } from '@turbo-agent/turbo-api-session-controller/client'
+import type { SessionSnapshot, UseProjection } from '@turbo-agent/turbo-api-session-controller/client'
 import type { FileUploadReceiptId } from '@turbo-agent/turbo-client-file-upload/client'
 import type { FileDragActions, ImageLightboxLabels } from '@turbo-agent/turbo-client-ui-primitives/client'
 import type { WorkspaceSnapshot } from '@turbo-agent/turbo-api-workspace-controller/client'
@@ -666,6 +666,8 @@ export interface ComposerBarInjected {
 export interface InputControlOwnerProps {
   /** Whether the composer currently refuses interaction. */
   locked: boolean
+  /** Session projection reader, supplied by the composer owner where available. */
+  useProjection?: UseProjection
 }
 
 /** A toolbar activity hides ordinary accessory controls while expanded; its occupant must release expansion on unmount. */

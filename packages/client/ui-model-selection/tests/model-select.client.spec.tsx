@@ -9,6 +9,7 @@ import type { ComponentProps } from 'react'
 import type { OwnerOf } from '@turbo-agent/turbo-client-ui-slots/client'
 import type { ModelDirectoryState } from '../src/client/directory.ts'
 import { ModelSelect } from '../src/client/ModelSelect.tsx'
+import { estimateSessionCost, formatEstimatedCost } from '../src/client/cost-estimate.ts'
 import { en, zh } from '../src/client/locales.ts'
 import { zh as commonZh } from '@turbo-agent/turbo-client-locale/src/locales/zh.ts'
 import { brandString } from '@turbo-agent/turbo-brand'
@@ -510,6 +511,30 @@ describe('ModelSelect reasoning effort', () => {
     expect(screen.getAllByRole('menuitemradio')
       .filter(row => row.querySelector('[data-state="ongoing"]') !== null)
       .map(row => row.textContent)).toEqual(['Max'])
+  })
+
+  it('shows the estimated session cost only when the current model declares pricing', () => {
+    const pricing = { inputPer1M: 1, outputPer1M: 2, cacheReadPer1M: 0.25, cacheWritePer1M: 1.25 }
+    const usage = { uncachedInputTokens: 1_000_000, outputTokens: 500_000, cacheReadTokens: 2_000_000, cacheWriteTokens: 0 }
+    expect(estimateSessionCost(usage, pricing)).toBe(2.5)
+    expect(estimateSessionCost(undefined, pricing)).toBeUndefined()
+    expect(estimateSessionCost(usage, undefined)).toBeUndefined()
+    const priced = state({ groups: [{
+      id: 'deepseek-official', name: 'DeepSeek',
+      models: [{ id: 'deepseek-v4-flash', name: 'DeepSeek-V4-Flash', reasoning, pricing }],
+    }] })
+    const useProjection = ((key: string) => key === 'tokenUsage' ? usage : undefined) as never
+    const view = render(<ModelSelect {...responsiveHooks()} renderSlot={renderLabel} locked={false} available
+      directory={createSnapshotStore(priced)} load={vi.fn()} resolveText={resolveText}
+      select={vi.fn().mockResolvedValue({ ok: true, value: undefined })} t={t} useProjection={useProjection} />)
+    fireEvent.click(screen.getByRole('button', { name: /选择模型|当前/ }))
+    expect(screen.getByText(zh['cost.estimate'].replace('{cost}', formatEstimatedCost(2.5)))).toBeTruthy()
+    view.unmount()
+    render(<ModelSelect {...responsiveHooks()} renderSlot={renderLabel} locked={false} available
+      directory={createSnapshotStore(state())} load={vi.fn()} resolveText={resolveText}
+      select={vi.fn().mockResolvedValue({ ok: true, value: undefined })} t={t} useProjection={useProjection} />)
+    fireEvent.click(screen.getByRole('button', { name: /选择模型|当前/ }))
+    expect(screen.queryByText(/会话预计费用/)).toBeNull()
   })
 
   it('anchors the body portal with CSS and closes only on truly-outside mousedown', () => {
