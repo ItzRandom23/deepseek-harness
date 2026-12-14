@@ -23,7 +23,7 @@ Turbo Agent 处于 _开发者预览_ 阶段，正在快速迭代。**未来将�
 安装 `Node.js`，然后运行：
 
 ```sh
-npx @turbo-agent/turbo web
+npx --package=@turbo-agent/turbo turbo-agent web
 ```
 
 该命令默认会在 `http://127.0.0.1:3080` 启动 Web UI，本机启动时还会用默认浏览器打开页面。通过 SSH 启动时只打印宿主机 URL，因为本地转发地址由 SSH 客户端或编辑器持有。传入 `--no-open` 可仅运行服务器而不打开浏览器。详见 [Web UI 指南](docs/user/guide/index.zh.md)。
@@ -39,10 +39,10 @@ git clone https://github.com/ItzRandom23/deepseek-harness.git
 cd deepseek-harness
 pnpm install
 pnpm run build
-pnpm turbo web
+pnpm turbo-agent web
 ```
 
-`pnpm run build` 会准备仓库产物。`pnpm turbo web` 会直接使用这些已构建产物，不会重新构建。
+`pnpm run build` 会准备仓库产物。`pnpm turbo-agent web` 会直接使用这些已构建产物，不会重新构建。
 
 ## 社区与支持
 

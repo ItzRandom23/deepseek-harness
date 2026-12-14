@@ -679,7 +679,7 @@ describe.skipIf(!existsSync(dshBin))('dsh BUILT bin (node lib/bin.js, no tsx)', 
 
   it.skipIf(process.platform === 'win32')('runs through an installed-style symlink', async () => {
     const installation = mkdtempSync(join(tmpdir(), 'dsh-bin-link-'))
-    const installedBin = join(installation, 'turbo')
+    const installedBin = join(installation, 'turbo-agent')
     symlinkSync(dshBin, installedBin)
     try {
       const result = await execa(process.execPath, [installedBin, '--version'], {

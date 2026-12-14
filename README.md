@@ -21,7 +21,7 @@ Review the [safety notice](SAFETY.md) before running the project.
 Install `Node.js`, then run:
 
 ```sh
-npx @turbo-agent/turbo web
+npx --package=@turbo-agent/turbo turbo-agent web
 ```
 
 The command starts the Web UI at `http://127.0.0.1:3080` by default and opens it in the default browser for a local launch. An SSH launch only prints the host URL because the SSH client or editor owns the local forwarded address. Pass `--no-open` to run the server without opening a browser. See [Web UI guide](docs/user/guide/index.md).
@@ -35,10 +35,10 @@ git clone https://github.com/ItzRandom23/deepseek-harness.git
 cd deepseek-harness
 pnpm install
 pnpm run build
-pnpm turbo web
+pnpm turbo-agent web
 ```
 
-`pnpm run build` prepares the repository artifacts. `pnpm turbo web` uses those built artifacts without rebuilding.
+`pnpm run build` prepares the repository artifacts. `pnpm turbo-agent web` uses those built artifacts without rebuilding.
 
 ## Community and support
 

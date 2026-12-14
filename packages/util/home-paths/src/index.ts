@@ -4,12 +4,16 @@
  * @module @turbo-agent/turbo-home-paths
  */
 
+import { existsSync } from 'node:fs'
 import { opendir, realpath } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
 
 /** Directory name for the default Turbo Agent home under the OS home. */
 export const DSH_HOME_DIR_NAME = '.turbo'
+
+/** Legacy upstream directory name honored when the default Turbo Agent home does not exist yet. */
+const LEGACY_DSH_HOME_DIR_NAME = '.dsh'
 
 /** Stable user-facing display form for the default Turbo Agent home. */
 export const DEFAULT_DSH_HOME_DISPLAY = `~/${DSH_HOME_DIR_NAME}`
@@ -71,10 +75,17 @@ export async function canonicalizeWatchPath(path: string): Promise<string> {
 
 /**
  * Resolve the default Turbo Agent home using Node's platform path rules.
+ * When `~/.turbo` does not exist yet but a legacy upstream `~/.dsh` home is
+ * present, the legacy home is the default, so an upstream user's sessions
+ * and profiles are not stranded behind an empty new home.
  * @returns the absolute default harness home path.
  */
 export function defaultDshHome(): string {
-  return join(homedir(), DSH_HOME_DIR_NAME)
+  const homeDirectory = homedir()
+  const turboHome = join(homeDirectory, DSH_HOME_DIR_NAME)
+  if (existsSync(turboHome)) return turboHome
+  const legacyHome = join(homeDirectory, LEGACY_DSH_HOME_DIR_NAME)
+  return existsSync(legacyHome) ? legacyHome : turboHome
 }
 
 /**
@@ -131,7 +142,8 @@ function rootDisplay(resolvedRoot: string, defaultRoot: string, defaultLabel: st
  * Resolve the single-root Turbo Agent home.
  *
  * Precedence, highest first: an explicit configured path, `$TURBO_HOME`, the
- * legacy `$DSH_HOME`, then the default home. The harness keeps all user data
+ * legacy `$DSH_HOME`, an existing legacy `~/.dsh` when `~/.turbo` does not
+ * exist, then `~/.turbo`. The harness keeps all user data
  * under one root. An empty or whitespace-only override is treated as unset,
  * so a blank override never resolves the home to the current working directory.
  * @param configured - explicit harness-home override, which has highest precedence.
@@ -209,7 +221,11 @@ export type DshHomeCategory = 'config' | 'data' | 'state' | 'cache' | 'backup'
 export interface DshPathLocation {
   /** Category directory to join under. */
   category: DshHomeCategory
-  /** Explicit harness-home override, resolved by {@link resolveDshHome}; omission uses `$TURBO_HOME`, then the legacy `$DSH_HOME`, then `~/.turbo`. */
+  /**
+   * Explicit harness-home override, resolved by {@link resolveDshHome};
+   * omission uses `$TURBO_HOME`, then the legacy `$DSH_HOME`, then an existing
+   * legacy `~/.dsh`, then `~/.turbo`.
+   */
   dshHome?: string | undefined
 }
 
@@ -230,11 +246,14 @@ export function dshPath(location: DshHomeCategory | DshPathLocation, ...segments
  * Describe a resolved harness home symbolically for user-facing display.
  *
  * It never returns an absolute machine path: the default home is labelled
- * `~/.turbo`, and any configured home is labelled `$TURBO_HOME`.
+ * `~/.turbo`, a legacy `~/.dsh` home is labelled `~/.dsh`, and any other
+ * configured home is labelled `$TURBO_HOME`.
  * @param resolvedHome - the absolute path returned by {@link resolveDshHome}.
- * @returns `~/.turbo` for the default home, otherwise `$TURBO_HOME`.
+ * @returns `~/.turbo` for the default home, `~/.dsh` for the legacy home,
+ * otherwise `$TURBO_HOME`.
  */
 export function dshHomeDisplay(resolvedHome: string): string {
+  if (resolve(resolvedHome) === resolve(join(homedir(), LEGACY_DSH_HOME_DIR_NAME))) return `~/${LEGACY_DSH_HOME_DIR_NAME}`
   return rootDisplay(resolvedHome, defaultDshHome(), DEFAULT_DSH_HOME_DISPLAY, TURBO_HOME_ENV)
 }
 

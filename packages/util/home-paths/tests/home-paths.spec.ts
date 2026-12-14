@@ -20,9 +20,26 @@ import {
   resolveDshHome,
 } from '@turbo-agent/turbo-home-paths'
 
+const fakeHome = vi.hoisted(() => ({ root: '', real: '' }))
+
+vi.mock('node:os', async (original) => {
+  const actual = await original<typeof import('node:os')>()
+  fakeHome.real = actual.homedir()
+  return { ...actual, homedir: () => fakeHome.root || fakeHome.real }
+})
+
 afterEach(() => {
   vi.unstubAllEnvs()
+  fakeHome.root = ''
 })
+
+// Point homedir() at a fresh temporary home holding the given subdirectories.
+async function useFakeHome(...directories: string[]): Promise<string> {
+  const root = await mkdtemp(join(tmpdir(), 'dsh-home-paths-'))
+  fakeHome.root = root
+  for (const directory of directories) await mkdir(join(root, directory))
+  return root
+}
 
 describe('dsh path helpers', () => {
   it('owns the shared default DSH home directory name', () => {
@@ -55,6 +72,50 @@ describe('dsh path helpers', () => {
   it('treats an empty or whitespace-only DSH_HOME as unset', () => {
     expect(resolveDshHome(undefined, { DSH_HOME: '' })).toBe(defaultDshHome())
     expect(resolveDshHome(undefined, { DSH_HOME: '   ' })).toBe(defaultDshHome())
+  })
+
+  it('falls back to an existing legacy ~/.dsh home when ~/.turbo is absent', async () => {
+    const root = await useFakeHome('.dsh')
+    try {
+      expect(defaultDshHome()).toBe(join(root, '.dsh'))
+      expect(resolveDshHome(undefined, {})).toBe(join(root, '.dsh'))
+      expect(resolveDshHome(undefined, { DSH_HOME: '   ' })).toBe(join(root, '.dsh'))
+      expect(dshHomeDisplay(join(root, '.dsh'))).toBe('~/.dsh')
+    } finally {
+      await rm(root, { recursive: true, force: true })
+    }
+  })
+
+  it('prefers ~/.turbo when both homes exist', async () => {
+    const root = await useFakeHome('.turbo', '.dsh')
+    try {
+      expect(defaultDshHome()).toBe(join(root, '.turbo'))
+      expect(resolveDshHome(undefined, {})).toBe(join(root, '.turbo'))
+      expect(dshHomeDisplay(join(root, '.turbo'))).toBe('~/.turbo')
+    } finally {
+      await rm(root, { recursive: true, force: true })
+    }
+  })
+
+  it('keeps explicit and environment homes ahead of the legacy fallback', async () => {
+    const root = await useFakeHome('.dsh')
+    try {
+      expect(resolveDshHome('/tmp/explicit-dsh', {})).toBe(resolve('/tmp/explicit-dsh'))
+      expect(resolveDshHome(undefined, { TURBO_HOME: '~/turbo-home' })).toBe(join(root, 'turbo-home'))
+      expect(resolveDshHome(undefined, { DSH_HOME: '~/env-dsh' })).toBe(join(root, 'env-dsh'))
+    } finally {
+      await rm(root, { recursive: true, force: true })
+    }
+  })
+
+  it('defaults to ~/.turbo when neither home exists', async () => {
+    const root = await useFakeHome()
+    try {
+      expect(defaultDshHome()).toBe(join(root, '.turbo'))
+      expect(resolveDshHome(undefined, {})).toBe(join(root, '.turbo'))
+    } finally {
+      await rm(root, { recursive: true, force: true })
+    }
   })
 
   it('joins child segments onto the resolved DSH_HOME', () => {

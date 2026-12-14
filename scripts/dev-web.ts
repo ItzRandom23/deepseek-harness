@@ -487,7 +487,7 @@ if (isMain) {
     // from which it resolves `public/` and `dist/`.
     spawnStage(supervisor, 'vite build --watch', 'pnpm', ['--filter', SHELL_PACKAGE, 'run', 'watch'], false)
     // The same launch vector as the root `dsh` script, so the served Host runs
-    // from source exactly as `pnpm turbo web` would.
+    // from source exactly as `pnpm turbo-agent web` would.
     if (options.serve) {
       const isolationArgs: string[] = []
       if (options.isolate.length > 0) {

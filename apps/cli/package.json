@@ -12,7 +12,8 @@
   },
   "type": "module",
   "bin": {
-    "turbo": "lib/bin.js"
+    "turbo-agent": "lib/bin.js",
+    "tbagent": "lib/bin.js"
   },
   "files": [
     "lib/*.js",
