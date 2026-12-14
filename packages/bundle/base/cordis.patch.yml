@@ -90,12 +90,11 @@
       name: '@turbo-agent/turbo-plugin-package-inventory-deepseek'
 
     # The transport-independent default for Agents created by entry points.
-    # Settings may supply a saved selection; consumers read it at creation time.
+    # No model is preselected: add a provider endpoint and API key in
+    # Settings → Models, pick a model there (saved as the default), or set
+    # provider/model on this row in a profile patch.
     - id: agent-default-model
       name: '@turbo-agent/turbo-agent-default-model'
-      config:
-        provider: deepseek-official
-        model: deepseek-flash
 
     - id: jobs
       name: '@turbo-agent/turbo-jobs-local'

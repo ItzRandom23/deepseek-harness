@@ -331,10 +331,16 @@ async function run(ctx: Context, config: Config, io: HeadlessIo): Promise<void> 
     ? await internals.readStdin()
     : config.task
   if (task.trim() === '') {
-    throw new Error('a task is required, for example: dsh --profile headless "run the tests"')
+    throw new Error('a task is required, for example: turbo-agent --profile headless "run the tests"')
   }
 
   const selection = defaultModel.currentSelection()
+  if (selection === undefined) {
+    throw new Error(
+      'headless: no default model is configured; add a provider endpoint and API key, '
+      + 'select a model in Settings → Models, or set provider/model on the agent-default-model row in your profile patch',
+    )
+  }
   const agentOptions: AgentOptions = { ...selection }
   // This bundle composes no preset roster, so the model-facing rows sit in the
   // host plane and the agent reads them from the global layer. A deployment

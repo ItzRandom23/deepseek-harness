@@ -19,6 +19,16 @@ it('reads complete selections from volatile config and clears omitted reasoning 
   expect(consumer.currentSelection()).toEqual({ provider: 'p', model: 'm' })
 })
 
+it('reports no default selection until provider and model are both configured', async () => {
+  const standalone = new Context()
+  onTestFinished(() => standalone.fiber.dispose())
+  await standalone.plugin(DefaultModel, {})
+  expect(standalone.agentDefaultModel.currentSelection()).toBeUndefined()
+  await standalone.agentDefaultModel.saveSelection({ provider: 'test', model: 'ignored' })
+  // Without a configuration editor the save is a no-op, so still no default.
+  expect(standalone.agentDefaultModel.currentSelection()).toBeUndefined()
+})
+
 it('persists complete selections through its owning profile entry', async () => {
   const { configurationFixture } = await import('../../../settings/settings/tests/configuration-fixture.ts')
   const { ctx } = await configurationFixture({ hmr: false })

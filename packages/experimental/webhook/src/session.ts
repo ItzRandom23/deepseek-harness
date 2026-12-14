@@ -55,7 +55,11 @@ function resolveRequest(ctx: Context, input: WebhookSessionRequest): ResolvedWeb
   }
   let agentOptions: AgentOptions
   if (model === undefined) {
-    agentOptions = { ...ctx.agentDefaultModel.currentSelection() }
+    const selection = ctx.agentDefaultModel.currentSelection()
+    if (selection === undefined) {
+      throw new TypeError('webhook Session request requires a model: set model in the request or configure a default model selection')
+    }
+    agentOptions = { ...selection }
   } else {
     const modelRecord = model as Record<string, unknown>
     const provider = requiredString(modelRecord, 'provider')

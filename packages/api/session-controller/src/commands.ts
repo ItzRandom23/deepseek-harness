@@ -298,7 +298,7 @@ export class SessionCommandController {
     const childId = brandString<SessionId>(`session-${randomUUID()}`)
     const composition = await this.agents.composeAgent(this.agents.presetForObservation(source))
     try {
-      const { provider, model } = this.ctx.agentDefaultModel.currentSelection()
+      const selection = this.ctx.agentDefaultModel.currentSelection()
       const agents = this.ctx.agents
       const child = await source.data.fork(childId, {
         at: boundary,
@@ -312,7 +312,7 @@ export class SessionCommandController {
       })
       await agents.createFromData(child, {
         mode: 'create',
-        agentOptions: { provider, model },
+        agentOptions: selection === undefined ? {} : { provider: selection.provider, model: selection.model },
         setup: composition.setup,
       })
     } catch (error) {
