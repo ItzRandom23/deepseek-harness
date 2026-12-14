@@ -9,7 +9,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-Keep oversized text and image results within a shared estimated token budget. The model receives ordered head/tail content and a path to the complete result. Images remain in attachment storage; the result file records their readable paths. Omitting `maxInlineTokens` disables retention, and recovery failures leave the original content visible.
+Keep oversized text and image results within a shared estimated token budget. The model receives ordered head/tail content and a path to the complete result. Images remain in attachment storage; the result file records their readable paths. Omitting `maxInlineTokens` disables retention and shaping, and recovery failures leave the original content visible.
 
 ## Table of Contents
 
@@ -40,7 +40,9 @@ Load a spill backend and set `maxInlineTokens` in estimated tokens:
 
 | Field | Default | Meaning |
 |---|---|---|
-| `maxInlineTokens` | omitted | Estimated token cap for retained text, images, image descriptions, and notices; omission disables retention |
+| `maxInlineTokens` | omitted | Estimated token cap for retained text, images, image descriptions, and notices; omission disables retention and shaping |
+| `stripAnsi` | `true` | Strip ANSI escape sequences and carriage-return progress updates from text results before pricing; `read` results are exempt |
+| `collapseDuplicateLines` | `true` | Collapse runs of identical consecutive non-empty lines behind an omission marker before pricing |
 
 The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-spill-policy) is the exhaustive source for every accepted field. A negative or fractional cap fails plugin load rather than corrupting per-call behavior.
 

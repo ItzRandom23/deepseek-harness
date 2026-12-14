@@ -148,6 +148,41 @@ describe('disabled mode', () => {
   })
 })
 
+describe('output shaping', () => {
+  const noisy = '\u001B[31mred\u001B[0m\nprogress 10%\rprogress 20%\nsame\nsame\nsame\n\ndone\n'
+  const shaped = 'red\nprogress 20%\nsame\n[... 2 identical lines omitted]\n\ndone\n'
+
+  it('strips ANSI and progress updates and collapses duplicate lines under the cap, without spilling', async () => {
+    const { ctx, spill } = await setup({ maxInlineTokens: 100_000 })
+    ctx.tools.register(textTool('noisy', noisy))
+    const result = await executeToolFixture(ctx, exec('noisy'))
+    expect(textOf(result.content)).toBe(shaped)
+    expect(spill?.saves).toHaveLength(0)
+  })
+
+  it('preserves the original text when both shaping passes are disabled', async () => {
+    const { ctx } = await setup({ maxInlineTokens: 100_000, stripAnsi: false, collapseDuplicateLines: false })
+    ctx.tools.register(textTool('noisy', noisy))
+    const result = await executeToolFixture(ctx, exec('noisy'))
+    expect(textOf(result.content)).toBe(noisy)
+  })
+
+  it('applies each pass independently', async () => {
+    const { ctx } = await setup({ maxInlineTokens: 100_000, stripAnsi: false })
+    ctx.tools.register(textTool('noisy', noisy))
+    const result = await executeToolFixture(ctx, exec('noisy'))
+    expect(textOf(result.content)).toContain('\u001B[31mred\u001B[0m')
+    expect(textOf(result.content)).toContain('[... 2 identical lines omitted]')
+  })
+
+  it('never shapes read results', async () => {
+    const { ctx } = await setup({ maxInlineTokens: 100_000 })
+    ctx.tools.register(textTool('read', noisy))
+    const result = await executeToolFixture(ctx, exec('read'))
+    expect(textOf(result.content)).toBe(noisy)
+  })
+})
+
 describe('loader export shape', () => {
   it('has no default export and keeps name/inject/Config through unwrapExports', () => {
     expect('default' in SpillPolicy).toBe(false)

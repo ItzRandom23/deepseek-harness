@@ -12,7 +12,7 @@
 每个包的条目用三个标识符标注：`inject` 列出插件注入的服务键，其 `cordis.yml` 树还必须加载这些服务的提供者；`refs` 列出声明引用、但未粘贴在此处的类型；`source` 链接到声明配置的源文件。范围限定为 harness 层级（`packages/`）；配置树还可能加载的 vendored cordis 插件（控制台日志记录器等）固定为上游源代码（参见 [vendoring policy](../vendor/README.md)），未收录于此目录。
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-acp -->
-<a id="deepseek-aidsh-acp"></a>
+<a id="turbo-agentturbo-acp"></a>
 
 ## `@turbo-agent/turbo-acp`
 
@@ -36,7 +36,7 @@ export interface AcpConfig {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-acp -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-action-cards -->
-<a id="deepseek-aidsh-action-cards"></a>
+<a id="turbo-agentturbo-action-cards"></a>
 
 ## `@turbo-agent/turbo-action-cards`
 
@@ -58,7 +58,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-action-cards -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-agent-default-model -->
-<a id="deepseek-aidsh-agent-default-model"></a>
+<a id="turbo-agentturbo-agent-default-model"></a>
 
 ## `@turbo-agent/turbo-agent-default-model`
 
@@ -79,7 +79,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-agent-default-model -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-agent-instructions -->
-<a id="deepseek-aidsh-agent-instructions"></a>
+<a id="turbo-agentturbo-agent-instructions"></a>
 
 ## `@turbo-agent/turbo-agent-instructions`
 
@@ -114,7 +114,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-agent-instructions -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-agent-loop -->
-<a id="deepseek-aidsh-agent-loop"></a>
+<a id="turbo-agentturbo-agent-loop"></a>
 
 ## `@turbo-agent/turbo-agent-loop`
 
@@ -140,7 +140,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-agent-loop -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-agent-preset -->
-<a id="deepseek-aidsh-agent-preset"></a>
+<a id="turbo-agentturbo-agent-preset"></a>
 
 ## `@turbo-agent/turbo-agent-preset`
 
@@ -155,7 +155,7 @@ export type Config = PresetDefinition
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-agent-preset -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-agent-preset-registry -->
-<a id="deepseek-aidsh-agent-preset-registry"></a>
+<a id="turbo-agentturbo-agent-preset-registry"></a>
 
 ## `@turbo-agent/turbo-agent-preset-registry`
 
@@ -175,7 +175,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-agent-preset-registry -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-agent-team -->
-<a id="deepseek-aidsh-agent-team"></a>
+<a id="turbo-agentturbo-agent-team"></a>
 
 ## `@turbo-agent/turbo-agent-team`
 
@@ -194,7 +194,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-agent-team -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-agent-tool-presentation -->
-<a id="deepseek-aidsh-agent-tool-presentation"></a>
+<a id="turbo-agentturbo-agent-tool-presentation"></a>
 
 ## `@turbo-agent/turbo-agent-tool-presentation`
 
@@ -220,7 +220,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-agent-tool-presentation -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-api-gateway -->
-<a id="deepseek-aidsh-api-gateway"></a>
+<a id="turbo-agentturbo-api-gateway"></a>
 
 ## `@turbo-agent/turbo-api-gateway`
 
@@ -246,7 +246,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-api-gateway -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-api-job-controller -->
-<a id="deepseek-aidsh-api-job-controller"></a>
+<a id="turbo-agentturbo-api-job-controller"></a>
 
 ## `@turbo-agent/turbo-api-job-controller`
 
@@ -265,7 +265,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-api-job-controller -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-api-session-controller -->
-<a id="deepseek-aidsh-api-session-controller"></a>
+<a id="turbo-agentturbo-api-session-controller"></a>
 
 ## `@turbo-agent/turbo-api-session-controller`
 
@@ -284,7 +284,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-api-session-controller -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-api-settings-controller -->
-<a id="deepseek-aidsh-api-settings-controller"></a>
+<a id="turbo-agentturbo-api-settings-controller"></a>
 
 ## `@turbo-agent/turbo-api-settings-controller`
 
@@ -300,7 +300,7 @@ export interface SettingsControllerInternals {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-api-settings-controller -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-api-terminal-controller -->
-<a id="deepseek-aidsh-api-terminal-controller"></a>
+<a id="turbo-agentturbo-api-terminal-controller"></a>
 
 ## `@turbo-agent/turbo-api-terminal-controller`
 
@@ -351,7 +351,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-api-terminal-controller -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-api-workspace-controller -->
-<a id="deepseek-aidsh-api-workspace-controller"></a>
+<a id="turbo-agentturbo-api-workspace-controller"></a>
 
 ## `@turbo-agent/turbo-api-workspace-controller`
 
@@ -370,7 +370,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-api-workspace-controller -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-api-workspace-files -->
-<a id="deepseek-aidsh-api-workspace-files"></a>
+<a id="turbo-agentturbo-api-workspace-files"></a>
 
 ## `@turbo-agent/turbo-api-workspace-files`
 
@@ -420,7 +420,7 @@ export interface SearchLimits {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-api-workspace-files -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-app-cast -->
-<a id="deepseek-aidsh-app-cast"></a>
+<a id="turbo-agentturbo-app-cast"></a>
 
 ## `@turbo-agent/turbo-app-cast`
 
@@ -460,7 +460,7 @@ export interface AppCastClientConfig {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-app-cast -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-attachment-local -->
-<a id="deepseek-aidsh-attachment-local"></a>
+<a id="turbo-agentturbo-attachment-local"></a>
 
 ## `@turbo-agent/turbo-attachment-local`
 
@@ -501,7 +501,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-attachment-local -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-bash-local -->
-<a id="deepseek-aidsh-bash-local"></a>
+<a id="turbo-agentturbo-bash-local"></a>
 
 ## `@turbo-agent/turbo-bash-local`
 
@@ -529,12 +529,12 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-bash-local -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-bash-sandbox -->
-<a id="deepseek-aidsh-bash-sandbox"></a>
+<a id="turbo-agentturbo-bash-sandbox"></a>
 
 ## `@turbo-agent/turbo-bash-sandbox`
 
 - `inject`: `subprocess` · `sandbox` · `sandboxPolicy`
-- `refs`: [`LocalConfig`](#deepseek-aidsh-bash-local)
+- `refs`: [`LocalConfig`](#turbo-agentturbo-bash-local)
 - `source`: [`packages/shell/bash-sandbox/src/index.ts:36`](../packages/shell/bash-sandbox/src/index.ts)
 
 ```ts config-catalog
@@ -550,7 +550,7 @@ export type Config = LocalConfig
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-bash-sandbox -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-cli-account -->
-<a id="deepseek-aidsh-cli-account"></a>
+<a id="turbo-agentturbo-cli-account"></a>
 
 ## `@turbo-agent/turbo-cli-account`
 
@@ -567,7 +567,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-cli-account -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-client-connection -->
-<a id="deepseek-aidsh-client-connection"></a>
+<a id="turbo-agentturbo-client-connection"></a>
 
 ## `@turbo-agent/turbo-client-connection`
 
@@ -616,7 +616,7 @@ export interface ConnectionRecoveryConfig {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-client-connection -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-client-hmr -->
-<a id="deepseek-aidsh-client-hmr"></a>
+<a id="turbo-agentturbo-client-hmr"></a>
 
 ## `@turbo-agent/turbo-client-hmr`
 
@@ -633,7 +633,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-client-hmr -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-client-product-analytics -->
-<a id="deepseek-aidsh-client-product-analytics"></a>
+<a id="turbo-agentturbo-client-product-analytics"></a>
 
 ## `@turbo-agent/turbo-client-product-analytics`
 
@@ -657,7 +657,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-client-product-analytics -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-client-remote-connection -->
-<a id="deepseek-aidsh-client-remote-connection"></a>
+<a id="turbo-agentturbo-client-remote-connection"></a>
 
 ## `@turbo-agent/turbo-client-remote-connection`
 
@@ -702,7 +702,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-client-remote-connection -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-client-shortcuts -->
-<a id="deepseek-aidsh-client-shortcuts"></a>
+<a id="turbo-agentturbo-client-shortcuts"></a>
 
 ## `@turbo-agent/turbo-client-shortcuts`
 
@@ -722,7 +722,7 @@ export interface ShortcutsConfig {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-client-shortcuts -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-client-ui-account-notifications -->
-<a id="deepseek-aidsh-client-ui-account-notifications"></a>
+<a id="turbo-agentturbo-client-ui-account-notifications"></a>
 
 ## `@turbo-agent/turbo-client-ui-account-notifications`
 
@@ -742,7 +742,7 @@ export interface AccountNotificationsConfig {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-client-ui-account-notifications -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-client-ui-context-menu -->
-<a id="deepseek-aidsh-client-ui-context-menu"></a>
+<a id="turbo-agentturbo-client-ui-context-menu"></a>
 
 ## `@turbo-agent/turbo-client-ui-context-menu`
 
@@ -762,7 +762,7 @@ export interface ContextMenuConfig {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-client-ui-context-menu -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-client-ui-office-frame-forwarding -->
-<a id="deepseek-aidsh-client-ui-office-frame-forwarding"></a>
+<a id="turbo-agentturbo-client-ui-office-frame-forwarding"></a>
 
 ## `@turbo-agent/turbo-client-ui-office-frame-forwarding`
 
@@ -823,7 +823,7 @@ export type OfficeRenderBackend = 'ganesh' | 'graphite'
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-client-ui-office-frame-forwarding -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-client-ui-plugin-manager -->
-<a id="deepseek-aidsh-client-ui-plugin-manager"></a>
+<a id="turbo-agentturbo-client-ui-plugin-manager"></a>
 
 ## `@turbo-agent/turbo-client-ui-plugin-manager`
 
@@ -843,7 +843,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-client-ui-plugin-manager -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-client-ui-settings-account -->
-<a id="deepseek-aidsh-client-ui-settings-account"></a>
+<a id="turbo-agentturbo-client-ui-settings-account"></a>
 
 ## `@turbo-agent/turbo-client-ui-settings-account`
 
@@ -889,7 +889,7 @@ export type OnboardingProcess = 'compact' | 'standard' | 'detailed'
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-client-ui-settings-account -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-client-ui-settings-models -->
-<a id="deepseek-aidsh-client-ui-settings-models"></a>
+<a id="turbo-agentturbo-client-ui-settings-models"></a>
 
 ## `@turbo-agent/turbo-client-ui-settings-models`
 
@@ -909,7 +909,7 @@ export interface ModelsConfig {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-client-ui-settings-models -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-client-ui-sidebar-documentpreview -->
-<a id="deepseek-aidsh-client-ui-sidebar-documentpreview"></a>
+<a id="turbo-agentturbo-client-ui-sidebar-documentpreview"></a>
 
 ## `@turbo-agent/turbo-client-ui-sidebar-documentpreview`
 
@@ -955,7 +955,7 @@ export interface ExcelLimits {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-client-ui-sidebar-documentpreview -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-client-ui-theme -->
-<a id="deepseek-aidsh-client-ui-theme"></a>
+<a id="turbo-agentturbo-client-ui-theme"></a>
 
 ## `@turbo-agent/turbo-client-ui-theme`
 
@@ -987,7 +987,7 @@ export type ThemePreference = typeof THEME_PREFERENCES[number]
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-client-ui-theme -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-client-ui-trajectory -->
-<a id="deepseek-aidsh-client-ui-trajectory"></a>
+<a id="turbo-agentturbo-client-ui-trajectory"></a>
 
 ## `@turbo-agent/turbo-client-ui-trajectory`
 
@@ -1004,7 +1004,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-client-ui-trajectory -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-compaction-basic -->
-<a id="deepseek-aidsh-compaction-basic"></a>
+<a id="turbo-agentturbo-compaction-basic"></a>
 
 ## `@turbo-agent/turbo-compaction-basic`
 
@@ -1053,7 +1053,7 @@ export interface ModelCompactPolicyConfig extends CompactionPolicyConfig {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-compaction-basic -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-compaction-tool-result-pruner -->
-<a id="deepseek-aidsh-compaction-tool-result-pruner"></a>
+<a id="turbo-agentturbo-compaction-tool-result-pruner"></a>
 
 ## `@turbo-agent/turbo-compaction-tool-result-pruner`
 
@@ -1074,7 +1074,7 @@ export interface ToolResultPruneConfig {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-compaction-tool-result-pruner -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-cordis-host-runner -->
-<a id="deepseek-aidsh-cordis-host-runner"></a>
+<a id="turbo-agentturbo-cordis-host-runner"></a>
 
 ## `@turbo-agent/turbo-cordis-host-runner`
 
@@ -1093,7 +1093,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-cordis-host-runner -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-credentials-local -->
-<a id="deepseek-aidsh-credentials-local"></a>
+<a id="turbo-agentturbo-credentials-local"></a>
 
 ## `@turbo-agent/turbo-credentials-local`
 
@@ -1115,7 +1115,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-credentials-local -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-cua -->
-<a id="deepseek-aidsh-cua"></a>
+<a id="turbo-agentturbo-cua"></a>
 
 ## `@turbo-agent/turbo-cua`
 
@@ -1136,7 +1136,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-cua -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-cua-animations -->
-<a id="deepseek-aidsh-cua-animations"></a>
+<a id="turbo-agentturbo-cua-animations"></a>
 
 ## `@turbo-agent/turbo-cua-animations`
 
@@ -1156,7 +1156,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-cua-animations -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-cua-macos -->
-<a id="deepseek-aidsh-cua-macos"></a>
+<a id="turbo-agentturbo-cua-macos"></a>
 
 ## `@turbo-agent/turbo-cua-macos`
 
@@ -1208,7 +1208,7 @@ export type SourceSigning = 'ad-hoc' | {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-cua-macos -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-cua-mcp -->
-<a id="deepseek-aidsh-cua-mcp"></a>
+<a id="turbo-agentturbo-cua-mcp"></a>
 
 ## `@turbo-agent/turbo-cua-mcp`
 
@@ -1237,7 +1237,7 @@ export type ConsentMode = 'allow' | 'elicit'
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-cua-mcp -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-cua-windows -->
-<a id="deepseek-aidsh-cua-windows"></a>
+<a id="turbo-agentturbo-cua-windows"></a>
 
 ## `@turbo-agent/turbo-cua-windows`
 
@@ -1263,7 +1263,7 @@ export interface Config extends CuaConfig {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-cua-windows -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-deepseek-account -->
-<a id="deepseek-aidsh-deepseek-account"></a>
+<a id="turbo-agentturbo-deepseek-account"></a>
 
 ## `@turbo-agent/turbo-deepseek-account`
 
@@ -1308,7 +1308,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-deepseek-account -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-deepseek-chat-import -->
-<a id="deepseek-aidsh-deepseek-chat-import"></a>
+<a id="turbo-agentturbo-deepseek-chat-import"></a>
 
 ## `@turbo-agent/turbo-deepseek-chat-import`
 
@@ -1340,7 +1340,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-deepseek-chat-import -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-device-hub -->
-<a id="deepseek-aidsh-device-hub"></a>
+<a id="turbo-agentturbo-device-hub"></a>
 
 ## `@turbo-agent/turbo-device-hub`
 
@@ -1361,7 +1361,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-device-hub -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-dingtalk -->
-<a id="deepseek-aidsh-dingtalk"></a>
+<a id="turbo-agentturbo-dingtalk"></a>
 
 ## `@turbo-agent/turbo-dingtalk`
 
@@ -1384,7 +1384,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-dingtalk -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-exec-host -->
-<a id="deepseek-aidsh-exec-host"></a>
+<a id="turbo-agentturbo-exec-host"></a>
 
 ## `@turbo-agent/turbo-exec-host`
 
@@ -1418,7 +1418,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-exec-host -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-exec-host-local -->
-<a id="deepseek-aidsh-exec-host-local"></a>
+<a id="turbo-agentturbo-exec-host-local"></a>
 
 ## `@turbo-agent/turbo-exec-host-local`
 
@@ -1447,7 +1447,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-exec-host-local -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-exec-host-ssh -->
-<a id="deepseek-aidsh-exec-host-ssh"></a>
+<a id="turbo-agentturbo-exec-host-ssh"></a>
 
 ## `@turbo-agent/turbo-exec-host-ssh`
 
@@ -1522,7 +1522,7 @@ interface BinaryBootstrapConfig {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-exec-host-ssh -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-exec-host-ssh-config -->
-<a id="deepseek-aidsh-exec-host-ssh-config"></a>
+<a id="turbo-agentturbo-exec-host-ssh-config"></a>
 
 ## `@turbo-agent/turbo-exec-host-ssh-config`
 
@@ -1548,7 +1548,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-exec-host-ssh-config -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-experimental-api-speech-to-text -->
-<a id="deepseek-aidsh-experimental-api-speech-to-text"></a>
+<a id="turbo-agentturbo-experimental-api-speech-to-text"></a>
 
 ## `@turbo-agent/turbo-experimental-api-speech-to-text`
 
@@ -1567,7 +1567,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-experimental-api-speech-to-text -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-experimental-browser-use-chrome-devtools-mcp -->
-<a id="deepseek-aidsh-experimental-browser-use-chrome-devtools-mcp"></a>
+<a id="turbo-agentturbo-experimental-browser-use-chrome-devtools-mcp"></a>
 
 ## `@turbo-agent/turbo-experimental-browser-use-chrome-devtools-mcp`
 
@@ -1582,7 +1582,7 @@ export type Config = BrowserMcpConfig
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-experimental-browser-use-chrome-devtools-mcp -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-experimental-browser-use-playwright-mcp -->
-<a id="deepseek-aidsh-experimental-browser-use-playwright-mcp"></a>
+<a id="turbo-agentturbo-experimental-browser-use-playwright-mcp"></a>
 
 ## `@turbo-agent/turbo-experimental-browser-use-playwright-mcp`
 
@@ -1597,7 +1597,7 @@ export type Config = BrowserMcpConfig
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-experimental-browser-use-playwright-mcp -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-experimental-browser-use-stagehand-native -->
-<a id="deepseek-aidsh-experimental-browser-use-stagehand-native"></a>
+<a id="turbo-agentturbo-experimental-browser-use-stagehand-native"></a>
 
 ## `@turbo-agent/turbo-experimental-browser-use-stagehand-native`
 
@@ -1637,7 +1637,7 @@ export interface StagehandModelConfig {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-experimental-browser-use-stagehand-native -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-experimental-claude-code-mods -->
-<a id="deepseek-aidsh-experimental-claude-code-mods"></a>
+<a id="turbo-agentturbo-experimental-claude-code-mods"></a>
 
 ## `@turbo-agent/turbo-experimental-claude-code-mods`
 
@@ -1664,7 +1664,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-experimental-claude-code-mods -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-experimental-client-ui-cot-translation -->
-<a id="deepseek-aidsh-experimental-client-ui-cot-translation"></a>
+<a id="turbo-agentturbo-experimental-client-ui-cot-translation"></a>
 
 ## `@turbo-agent/turbo-experimental-client-ui-cot-translation`
 
@@ -1692,7 +1692,7 @@ export interface CotTranslationPreferences {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-experimental-client-ui-cot-translation -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-experimental-client-ui-forge -->
-<a id="deepseek-aidsh-experimental-client-ui-forge"></a>
+<a id="turbo-agentturbo-experimental-client-ui-forge"></a>
 
 ## `@turbo-agent/turbo-experimental-client-ui-forge`
 
@@ -1777,7 +1777,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-experimental-client-ui-forge -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-experimental-computer-use-cua-driver-mcp -->
-<a id="deepseek-aidsh-experimental-computer-use-cua-driver-mcp"></a>
+<a id="turbo-agentturbo-experimental-computer-use-cua-driver-mcp"></a>
 
 ## `@turbo-agent/turbo-experimental-computer-use-cua-driver-mcp`
 
@@ -1801,7 +1801,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-experimental-computer-use-cua-driver-mcp -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-experimental-forge -->
-<a id="deepseek-aidsh-experimental-forge"></a>
+<a id="turbo-agentturbo-experimental-forge"></a>
 
 ## `@turbo-agent/turbo-experimental-forge`
 
@@ -1823,7 +1823,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-experimental-forge -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-experimental-forge-github -->
-<a id="deepseek-aidsh-experimental-forge-github"></a>
+<a id="turbo-agentturbo-experimental-forge-github"></a>
 
 ## `@turbo-agent/turbo-experimental-forge-github`
 
@@ -1868,7 +1868,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-experimental-forge-github -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-experimental-forge-session -->
-<a id="deepseek-aidsh-experimental-forge-session"></a>
+<a id="turbo-agentturbo-experimental-forge-session"></a>
 
 ## `@turbo-agent/turbo-experimental-forge-session`
 
@@ -1885,7 +1885,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-experimental-forge-session -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-experimental-inspector -->
-<a id="deepseek-aidsh-experimental-inspector"></a>
+<a id="turbo-agentturbo-experimental-inspector"></a>
 
 ## `@turbo-agent/turbo-experimental-inspector`
 
@@ -1999,7 +1999,7 @@ type LiveOption = 'captureFetch' | 'profileStalls' | 'stallThresholdMs' | 'stall
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-experimental-inspector -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-experimental-speech-to-text -->
-<a id="deepseek-aidsh-experimental-speech-to-text"></a>
+<a id="turbo-agentturbo-experimental-speech-to-text"></a>
 
 ## `@turbo-agent/turbo-experimental-speech-to-text`
 
@@ -2020,7 +2020,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-experimental-speech-to-text -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-experimental-speech-to-text-sensevoice -->
-<a id="deepseek-aidsh-experimental-speech-to-text-sensevoice"></a>
+<a id="turbo-agentturbo-experimental-speech-to-text-sensevoice"></a>
 
 ## `@turbo-agent/turbo-experimental-speech-to-text-sensevoice`
 
@@ -2081,7 +2081,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-experimental-speech-to-text-sensevoice -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-experimental-subagent-oar -->
-<a id="deepseek-aidsh-experimental-subagent-oar"></a>
+<a id="turbo-agentturbo-experimental-subagent-oar"></a>
 
 ## `@turbo-agent/turbo-experimental-subagent-oar`
 
@@ -2110,7 +2110,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-experimental-subagent-oar -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-experimental-tool-subagent-oar -->
-<a id="deepseek-aidsh-experimental-tool-subagent-oar"></a>
+<a id="turbo-agentturbo-experimental-tool-subagent-oar"></a>
 
 ## `@turbo-agent/turbo-experimental-tool-subagent-oar`
 
@@ -2129,7 +2129,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-experimental-tool-subagent-oar -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-experimental-translator -->
-<a id="deepseek-aidsh-experimental-translator"></a>
+<a id="turbo-agentturbo-experimental-translator"></a>
 
 ## `@turbo-agent/turbo-experimental-translator`
 
@@ -2168,7 +2168,7 @@ export type PaidTranslationProvider = 'deepseek-account' | 'deepseek-official'
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-experimental-translator -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-experimental-worktree -->
-<a id="deepseek-aidsh-experimental-worktree"></a>
+<a id="turbo-agentturbo-experimental-worktree"></a>
 
 ## `@turbo-agent/turbo-experimental-worktree`
 
@@ -2204,7 +2204,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-experimental-worktree -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-feishu -->
-<a id="deepseek-aidsh-feishu"></a>
+<a id="turbo-agentturbo-feishu"></a>
 
 ## `@turbo-agent/turbo-feishu`
 
@@ -2224,7 +2224,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-feishu -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-file-reference-local -->
-<a id="deepseek-aidsh-file-reference-local"></a>
+<a id="turbo-agentturbo-file-reference-local"></a>
 
 ## `@turbo-agent/turbo-file-reference-local`
 
@@ -2245,7 +2245,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-file-reference-local -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-forge-gitlab -->
-<a id="deepseek-aidsh-forge-gitlab"></a>
+<a id="turbo-agentturbo-forge-gitlab"></a>
 
 ## `@turbo-agent/turbo-forge-gitlab`
 
@@ -2287,7 +2287,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-forge-gitlab -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-frame-forwarding -->
-<a id="deepseek-aidsh-frame-forwarding"></a>
+<a id="turbo-agentturbo-frame-forwarding"></a>
 
 ## `@turbo-agent/turbo-frame-forwarding`
 
@@ -2324,7 +2324,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-frame-forwarding -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-fs-local -->
-<a id="deepseek-aidsh-fs-local"></a>
+<a id="turbo-agentturbo-fs-local"></a>
 
 ## `@turbo-agent/turbo-fs-local`
 
@@ -2345,12 +2345,12 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-fs-local -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-fs-sandbox -->
-<a id="deepseek-aidsh-fs-sandbox"></a>
+<a id="turbo-agentturbo-fs-sandbox"></a>
 
 ## `@turbo-agent/turbo-fs-sandbox`
 
 - `inject`: `sandboxPolicy`
-- `refs`: [`LocalConfig`](#deepseek-aidsh-fs-local)
+- `refs`: [`LocalConfig`](#turbo-agentturbo-fs-local)
 - `source`: [`packages/fs/fs-sandbox/src/index.ts:45`](../packages/fs/fs-sandbox/src/index.ts)
 
 ```ts config-catalog
@@ -2365,7 +2365,7 @@ export type Config = LocalConfig
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-fs-sandbox -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-goal -->
-<a id="deepseek-aidsh-goal"></a>
+<a id="turbo-agentturbo-goal"></a>
 
 ## `@turbo-agent/turbo-goal`
 
@@ -2382,7 +2382,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-goal -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-headless -->
-<a id="deepseek-aidsh-headless"></a>
+<a id="turbo-agentturbo-headless"></a>
 
 ## `@turbo-agent/turbo-headless`
 
@@ -2408,7 +2408,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-headless -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-hmr -->
-<a id="deepseek-aidsh-hmr"></a>
+<a id="turbo-agentturbo-hmr"></a>
 
 ## `@turbo-agent/turbo-hmr`
 
@@ -2431,7 +2431,7 @@ export interface HmrConfig extends ChokidarOptions {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-hmr -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-hooks-claude-code -->
-<a id="deepseek-aidsh-hooks-claude-code"></a>
+<a id="turbo-agentturbo-hooks-claude-code"></a>
 
 ## `@turbo-agent/turbo-hooks-claude-code`
 
@@ -2470,7 +2470,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-hooks-claude-code -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-hooks-codex -->
-<a id="deepseek-aidsh-hooks-codex"></a>
+<a id="turbo-agentturbo-hooks-codex"></a>
 
 ## `@turbo-agent/turbo-hooks-codex`
 
@@ -2498,7 +2498,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-hooks-codex -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-host-authentication-desktop -->
-<a id="deepseek-aidsh-host-authentication-desktop"></a>
+<a id="turbo-agentturbo-host-authentication-desktop"></a>
 
 ## `@turbo-agent/turbo-host-authentication-desktop`
 
@@ -2515,7 +2515,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-host-authentication-desktop -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-host-authentication-token -->
-<a id="deepseek-aidsh-host-authentication-token"></a>
+<a id="turbo-agentturbo-host-authentication-token"></a>
 
 ## `@turbo-agent/turbo-host-authentication-token`
 
@@ -2539,7 +2539,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-host-authentication-token -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-host-directory-picker-browse -->
-<a id="deepseek-aidsh-host-directory-picker-browse"></a>
+<a id="turbo-agentturbo-host-directory-picker-browse"></a>
 
 ## `@turbo-agent/turbo-host-directory-picker-browse`
 
@@ -2555,7 +2555,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-host-directory-picker-browse -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-host-frontend-static -->
-<a id="deepseek-aidsh-host-frontend-static"></a>
+<a id="turbo-agentturbo-host-frontend-static"></a>
 
 ## `@turbo-agent/turbo-host-frontend-static`
 
@@ -2572,7 +2572,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-host-frontend-static -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-host-open-in-app -->
-<a id="deepseek-aidsh-host-open-in-app"></a>
+<a id="turbo-agentturbo-host-open-in-app"></a>
 
 ## `@turbo-agent/turbo-host-open-in-app`
 
@@ -2604,7 +2604,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-host-open-in-app -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-host-product-telemetry-otel -->
-<a id="deepseek-aidsh-host-product-telemetry-otel"></a>
+<a id="turbo-agentturbo-host-product-telemetry-otel"></a>
 
 ## `@turbo-agent/turbo-host-product-telemetry-otel`
 
@@ -2641,7 +2641,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-host-product-telemetry-otel -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-host-webserver -->
-<a id="deepseek-aidsh-host-webserver"></a>
+<a id="turbo-agentturbo-host-webserver"></a>
 
 ## `@turbo-agent/turbo-host-webserver`
 
@@ -2694,7 +2694,7 @@ export interface TlsConfig {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-host-webserver -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-im -->
-<a id="deepseek-aidsh-im"></a>
+<a id="turbo-agentturbo-im"></a>
 
 ## `@turbo-agent/turbo-im`
 
@@ -2782,7 +2782,7 @@ export interface ImConfig {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-im -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-im-session-commands -->
-<a id="deepseek-aidsh-im-session-commands"></a>
+<a id="turbo-agentturbo-im-session-commands"></a>
 
 ## `@turbo-agent/turbo-im-session-commands`
 
@@ -2822,7 +2822,7 @@ export type SessionCommandsLocale = 'zh' | 'en'
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-im-session-commands -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-jobs-local -->
-<a id="deepseek-aidsh-jobs-local"></a>
+<a id="turbo-agentturbo-jobs-local"></a>
 
 ## `@turbo-agent/turbo-jobs-local`
 
@@ -2851,7 +2851,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-jobs-local -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-latest-reminder -->
-<a id="deepseek-aidsh-latest-reminder"></a>
+<a id="turbo-agentturbo-latest-reminder"></a>
 
 ## `@turbo-agent/turbo-latest-reminder`
 
@@ -2873,7 +2873,7 @@ export type ReminderLanguage = typeof REMINDER_LANGUAGES[number]
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-latest-reminder -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-linear -->
-<a id="deepseek-aidsh-linear"></a>
+<a id="turbo-agentturbo-linear"></a>
 
 ## `@turbo-agent/turbo-linear`
 
@@ -2892,7 +2892,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-linear -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-llm-deepseek-account -->
-<a id="deepseek-aidsh-llm-deepseek-account"></a>
+<a id="turbo-agentturbo-llm-deepseek-account"></a>
 
 ## `@turbo-agent/turbo-llm-deepseek-account`
 
@@ -2910,7 +2910,7 @@ export interface Config extends Omit<ProtocolConfig, 'models'>, ModelListingConf
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-llm-deepseek-account -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-llm-deepseek-api-key -->
-<a id="deepseek-aidsh-llm-deepseek-api-key"></a>
+<a id="turbo-agentturbo-llm-deepseek-api-key"></a>
 
 ## `@turbo-agent/turbo-llm-deepseek-api-key`
 
@@ -2928,7 +2928,7 @@ export interface Config extends ProtocolConfig, ModelListingConfig {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-llm-deepseek-api-key -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-llm-mock -->
-<a id="deepseek-aidsh-llm-mock"></a>
+<a id="turbo-agentturbo-llm-mock"></a>
 
 ## `@turbo-agent/turbo-llm-mock`
 
@@ -2945,7 +2945,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-llm-mock -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-llm-pi-ai -->
-<a id="deepseek-aidsh-llm-pi-ai"></a>
+<a id="turbo-agentturbo-llm-pi-ai"></a>
 
 ## `@turbo-agent/turbo-llm-pi-ai`
 
@@ -3312,7 +3312,7 @@ export type PiAiChatTemplateVar = Extract<ChatTemplateKwargValue, object>['$var'
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-llm-pi-ai -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-llm-replay -->
-<a id="deepseek-aidsh-llm-replay"></a>
+<a id="turbo-agentturbo-llm-replay"></a>
 
 ## `@turbo-agent/turbo-llm-replay`
 
@@ -3395,7 +3395,7 @@ export interface ReplayModelConfig {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-llm-replay -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-llm-retry -->
-<a id="deepseek-aidsh-llm-retry"></a>
+<a id="turbo-agentturbo-llm-retry"></a>
 
 ## `@turbo-agent/turbo-llm-retry`
 
@@ -3409,7 +3409,7 @@ export type Config = Readonly<Record<string, never>>
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-llm-retry -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-lsp-stdio -->
-<a id="deepseek-aidsh-lsp-stdio"></a>
+<a id="turbo-agentturbo-lsp-stdio"></a>
 
 ## `@turbo-agent/turbo-lsp-stdio`
 
@@ -3452,7 +3452,7 @@ export interface LspLocalServerConfig {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-lsp-stdio -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-mcp-client -->
-<a id="deepseek-aidsh-mcp-client"></a>
+<a id="turbo-agentturbo-mcp-client"></a>
 
 ## `@turbo-agent/turbo-mcp-client`
 
@@ -3566,7 +3566,7 @@ export interface McpOAuthConfig {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-mcp-client -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-mcp-manager -->
-<a id="deepseek-aidsh-mcp-manager"></a>
+<a id="turbo-agentturbo-mcp-manager"></a>
 
 ## `@turbo-agent/turbo-mcp-manager`
 
@@ -3621,7 +3621,7 @@ export interface McpManagedServerEntry {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-mcp-manager -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-message-feedback -->
-<a id="deepseek-aidsh-message-feedback"></a>
+<a id="turbo-agentturbo-message-feedback"></a>
 
 ## `@turbo-agent/turbo-message-feedback`
 
@@ -3638,7 +3638,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-message-feedback -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-notion -->
-<a id="deepseek-aidsh-notion"></a>
+<a id="turbo-agentturbo-notion"></a>
 
 ## `@turbo-agent/turbo-notion`
 
@@ -3657,7 +3657,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-notion -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-office-kit -->
-<a id="deepseek-aidsh-office-kit"></a>
+<a id="turbo-agentturbo-office-kit"></a>
 
 ## `@turbo-agent/turbo-office-kit`
 
@@ -3738,7 +3738,7 @@ export type DocumentRenderer = 'libreoffice' | 'poppler'
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-office-kit -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-otel -->
-<a id="deepseek-aidsh-otel"></a>
+<a id="turbo-agentturbo-otel"></a>
 
 ## `@turbo-agent/turbo-otel`
 
@@ -3758,7 +3758,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-otel -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-permission-presets -->
-<a id="deepseek-aidsh-permission-presets"></a>
+<a id="turbo-agentturbo-permission-presets"></a>
 
 ## `@turbo-agent/turbo-permission-presets`
 
@@ -3798,7 +3798,7 @@ export interface PresetSpec {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-permission-presets -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-persona -->
-<a id="deepseek-aidsh-persona"></a>
+<a id="turbo-agentturbo-persona"></a>
 
 ## `@turbo-agent/turbo-persona`
 
@@ -3828,7 +3828,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-persona -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-plan-mode -->
-<a id="deepseek-aidsh-plan-mode"></a>
+<a id="turbo-agentturbo-plan-mode"></a>
 
 ## `@turbo-agent/turbo-plan-mode`
 
@@ -3845,7 +3845,7 @@ export interface PlanModeConfig {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-plan-mode -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-plugin-manager -->
-<a id="deepseek-aidsh-plugin-manager"></a>
+<a id="turbo-agentturbo-plugin-manager"></a>
 
 ## `@turbo-agent/turbo-plugin-manager`
 
@@ -3895,7 +3895,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-plugin-manager -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-plugin-market -->
-<a id="deepseek-aidsh-plugin-market"></a>
+<a id="turbo-agentturbo-plugin-market"></a>
 
 ## `@turbo-agent/turbo-plugin-market`
 
@@ -3935,7 +3935,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-plugin-market -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-plugin-package-inventory-deepseek -->
-<a id="deepseek-aidsh-plugin-package-inventory-deepseek"></a>
+<a id="turbo-agentturbo-plugin-package-inventory-deepseek"></a>
 
 ## `@turbo-agent/turbo-plugin-package-inventory-deepseek`
 
@@ -3952,7 +3952,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-plugin-package-inventory-deepseek -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-ptc-runtime-node -->
-<a id="deepseek-aidsh-ptc-runtime-node"></a>
+<a id="turbo-agentturbo-ptc-runtime-node"></a>
 
 ## `@turbo-agent/turbo-ptc-runtime-node`
 
@@ -4018,7 +4018,7 @@ export type LaunchConfig = {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-ptc-runtime-node -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-pwsh-local -->
-<a id="deepseek-aidsh-pwsh-local"></a>
+<a id="turbo-agentturbo-pwsh-local"></a>
 
 ## `@turbo-agent/turbo-pwsh-local`
 
@@ -4053,12 +4053,12 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-pwsh-local -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-pwsh-sandbox -->
-<a id="deepseek-aidsh-pwsh-sandbox"></a>
+<a id="turbo-agentturbo-pwsh-sandbox"></a>
 
 ## `@turbo-agent/turbo-pwsh-sandbox`
 
 - `inject`: `subprocess` · `sandbox` · `sandboxPolicy`
-- `refs`: [`LocalConfig`](#deepseek-aidsh-pwsh-local)
+- `refs`: [`LocalConfig`](#turbo-agentturbo-pwsh-local)
 - `source`: [`packages/shell/pwsh-sandbox/src/index.ts:40`](../packages/shell/pwsh-sandbox/src/index.ts)
 
 ```ts config-catalog
@@ -4075,7 +4075,7 @@ export type Config = LocalConfig
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-pwsh-sandbox -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-read-aloud -->
-<a id="deepseek-aidsh-read-aloud"></a>
+<a id="turbo-agentturbo-read-aloud"></a>
 
 ## `@turbo-agent/turbo-read-aloud`
 
@@ -4094,7 +4094,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-read-aloud -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-remote-config -->
-<a id="deepseek-aidsh-remote-config"></a>
+<a id="turbo-agentturbo-remote-config"></a>
 
 ## `@turbo-agent/turbo-remote-config`
 
@@ -4121,7 +4121,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-remote-config -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-repeat-tool-reminder -->
-<a id="deepseek-aidsh-repeat-tool-reminder"></a>
+<a id="turbo-agentturbo-repeat-tool-reminder"></a>
 
 ## `@turbo-agent/turbo-repeat-tool-reminder`
 
@@ -4164,7 +4164,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-repeat-tool-reminder -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-sandbox-local -->
-<a id="deepseek-aidsh-sandbox-local"></a>
+<a id="turbo-agentturbo-sandbox-local"></a>
 
 ## `@turbo-agent/turbo-sandbox-local`
 
@@ -4198,7 +4198,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-sandbox-local -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-sandbox-policy -->
-<a id="deepseek-aidsh-sandbox-policy"></a>
+<a id="turbo-agentturbo-sandbox-policy"></a>
 
 ## `@turbo-agent/turbo-sandbox-policy`
 
@@ -4237,7 +4237,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-sandbox-policy -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-schedule -->
-<a id="deepseek-aidsh-schedule"></a>
+<a id="turbo-agentturbo-schedule"></a>
 
 ## `@turbo-agent/turbo-schedule`
 
@@ -4267,7 +4267,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-schedule -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-sdk-app -->
-<a id="deepseek-aidsh-sdk-app"></a>
+<a id="turbo-agentturbo-sdk-app"></a>
 
 ## `@turbo-agent/turbo-sdk-app`
 
@@ -4284,7 +4284,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-sdk-app -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-sdk-jsonrpc-server -->
-<a id="deepseek-aidsh-sdk-jsonrpc-server"></a>
+<a id="turbo-agentturbo-sdk-jsonrpc-server"></a>
 
 ## `@turbo-agent/turbo-sdk-jsonrpc-server`
 
@@ -4319,7 +4319,7 @@ export interface RuntimeProcessEvents {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-sdk-jsonrpc-server -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-session-auto-resume -->
-<a id="deepseek-aidsh-session-auto-resume"></a>
+<a id="turbo-agentturbo-session-auto-resume"></a>
 
 ## `@turbo-agent/turbo-session-auto-resume`
 
@@ -4347,7 +4347,7 @@ export type SessionAutoResumePolicy = 'resume' | 'ask' | 'off'
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-session-auto-resume -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-session-log-deepseek -->
-<a id="deepseek-aidsh-session-log-deepseek"></a>
+<a id="turbo-agentturbo-session-log-deepseek"></a>
 
 ## `@turbo-agent/turbo-session-log-deepseek`
 
@@ -4375,7 +4375,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-session-log-deepseek -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-session-log-export -->
-<a id="deepseek-aidsh-session-log-export"></a>
+<a id="turbo-agentturbo-session-log-export"></a>
 
 ## `@turbo-agent/turbo-session-log-export`
 
@@ -4395,7 +4395,7 @@ export type SessionLogCompressionLevel = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-session-log-export -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-session-persistence-jsonl -->
-<a id="deepseek-aidsh-session-persistence-jsonl"></a>
+<a id="turbo-agentturbo-session-persistence-jsonl"></a>
 
 ## `@turbo-agent/turbo-session-persistence-jsonl`
 
@@ -4428,11 +4428,11 @@ export type JsonlCompression = 'zstd' | 'none'
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-session-persistence-jsonl -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-session-persistence-sqlite -->
-<a id="deepseek-aidsh-session-persistence-sqlite"></a>
+<a id="turbo-agentturbo-session-persistence-sqlite"></a>
 
 ## `@turbo-agent/turbo-session-persistence-sqlite`
 
-- `refs`: [`JsonlConfigOptions`](#deepseek-aidsh-session-persistence-jsonl)
+- `refs`: [`JsonlConfigOptions`](#turbo-agentturbo-session-persistence-jsonl)
 - `source`: [`packages/session/session-persistence-sqlite/src/index.ts:13`](../packages/session/session-persistence-sqlite/src/index.ts)
 
 ```ts config-catalog
@@ -4450,7 +4450,7 @@ export type Recovery = 'replace' | 'report'
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-session-persistence-sqlite -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-session-projection-cache -->
-<a id="deepseek-aidsh-session-projection-cache"></a>
+<a id="turbo-agentturbo-session-projection-cache"></a>
 
 ## `@turbo-agent/turbo-session-projection-cache`
 
@@ -4475,7 +4475,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-session-projection-cache -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-session-query-sqlite -->
-<a id="deepseek-aidsh-session-query-sqlite"></a>
+<a id="turbo-agentturbo-session-query-sqlite"></a>
 
 ## `@turbo-agent/turbo-session-query-sqlite`
 
@@ -4523,7 +4523,7 @@ export type JournalMode = 'wal' | 'delete' | 'truncate' | 'persist'
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-session-query-sqlite -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-session-reference -->
-<a id="deepseek-aidsh-session-reference"></a>
+<a id="turbo-agentturbo-session-reference"></a>
 
 ## `@turbo-agent/turbo-session-reference`
 
@@ -4546,7 +4546,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-session-reference -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-session-telemetry-otel -->
-<a id="deepseek-aidsh-session-telemetry-otel"></a>
+<a id="turbo-agentturbo-session-telemetry-otel"></a>
 
 ## `@turbo-agent/turbo-session-telemetry-otel`
 
@@ -4603,7 +4603,7 @@ export enum SessionTelemetryMode {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-session-telemetry-otel -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-session-title -->
-<a id="deepseek-aidsh-session-title"></a>
+<a id="turbo-agentturbo-session-title"></a>
 
 ## `@turbo-agent/turbo-session-title`
 
@@ -4624,7 +4624,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-session-title -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-session-title-all-prompts-llm -->
-<a id="deepseek-aidsh-session-title-all-prompts-llm"></a>
+<a id="turbo-agentturbo-session-title-all-prompts-llm"></a>
 
 ## `@turbo-agent/turbo-session-title-all-prompts-llm`
 
@@ -4644,7 +4644,7 @@ export interface Config extends SessionTitleLlmConfig {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-session-title-all-prompts-llm -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-session-title-first-prompt-llm -->
-<a id="deepseek-aidsh-session-title-first-prompt-llm"></a>
+<a id="turbo-agentturbo-session-title-first-prompt-llm"></a>
 
 ## `@turbo-agent/turbo-session-title-first-prompt-llm`
 
@@ -4664,7 +4664,7 @@ export interface Config extends SessionTitleLlmConfig {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-session-title-first-prompt-llm -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-shell-env -->
-<a id="deepseek-aidsh-shell-env"></a>
+<a id="turbo-agentturbo-shell-env"></a>
 
 ## `@turbo-agent/turbo-shell-env`
 
@@ -4680,7 +4680,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-shell-env -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-skill -->
-<a id="deepseek-aidsh-skill"></a>
+<a id="turbo-agentturbo-skill"></a>
 
 ## `@turbo-agent/turbo-skill`
 
@@ -4696,7 +4696,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-skill -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-skill-filesystem -->
-<a id="deepseek-aidsh-skill-filesystem"></a>
+<a id="turbo-agentturbo-skill-filesystem"></a>
 
 ## `@turbo-agent/turbo-skill-filesystem`
 
@@ -4735,7 +4735,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-skill-filesystem -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-skill-office -->
-<a id="deepseek-aidsh-skill-office"></a>
+<a id="turbo-agentturbo-skill-office"></a>
 
 ## `@turbo-agent/turbo-skill-office`
 
@@ -4766,7 +4766,7 @@ export type PythonEnvironment = 'workspace-dependencies' | 'user'
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-skill-office -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-speech-to-text-deepseek -->
-<a id="deepseek-aidsh-speech-to-text-deepseek"></a>
+<a id="turbo-agentturbo-speech-to-text-deepseek"></a>
 
 ## `@turbo-agent/turbo-speech-to-text-deepseek`
 
@@ -4791,7 +4791,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-speech-to-text-deepseek -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-spill-local -->
-<a id="deepseek-aidsh-spill-local"></a>
+<a id="turbo-agentturbo-spill-local"></a>
 
 ## `@turbo-agent/turbo-spill-local`
 
@@ -4822,24 +4822,28 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-spill-local -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-spill-policy -->
-<a id="deepseek-aidsh-spill-policy"></a>
+<a id="turbo-agentturbo-spill-policy"></a>
 
 ## `@turbo-agent/turbo-spill-policy`
 
 - `inject`: `tools`
-- `source`: [`packages/spill/spill-policy/src/index.ts:26`](../packages/spill/spill-policy/src/index.ts)
+- `source`: [`packages/spill/spill-policy/src/index.ts:28`](../packages/spill/spill-policy/src/index.ts)
 
 ```ts config-catalog
 /** Optional result-retention budget. */
 export interface Config {
-  /** Maximum estimated tokens in a retained result, including image descriptors and omission notices. Omitted disables retention. */
+  /** Estimated-token cap for retained results, notices included. Omitted disables retention and shaping. */
   maxInlineTokens?: number
+  /** Strip ANSI escape sequences and carriage-return progress updates from text results. Defaults to true. */
+  stripAnsi?: boolean
+  /** Collapse runs of identical consecutive non-empty lines behind an omission marker. Defaults to true. */
+  collapseDuplicateLines?: boolean
 }
 ```
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-spill-policy -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-ssh -->
-<a id="deepseek-aidsh-ssh"></a>
+<a id="turbo-agentturbo-ssh"></a>
 
 ## `@turbo-agent/turbo-ssh`
 
@@ -4886,7 +4890,7 @@ export type HelperLaunch = {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-ssh -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-storage-domain -->
-<a id="deepseek-aidsh-storage-domain"></a>
+<a id="turbo-agentturbo-storage-domain"></a>
 
 ## `@turbo-agent/turbo-storage-domain`
 
@@ -4910,7 +4914,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-storage-domain -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-storage-json -->
-<a id="deepseek-aidsh-storage-json"></a>
+<a id="turbo-agentturbo-storage-json"></a>
 
 ## `@turbo-agent/turbo-storage-json`
 
@@ -4932,7 +4936,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-storage-json -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-storage-sqlite -->
-<a id="deepseek-aidsh-storage-sqlite"></a>
+<a id="turbo-agentturbo-storage-sqlite"></a>
 
 ## `@turbo-agent/turbo-storage-sqlite`
 
@@ -4973,7 +4977,7 @@ export type JournalMode = 'wal' | 'delete' | 'truncate' | 'persist'
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-storage-sqlite -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-subagent -->
-<a id="deepseek-aidsh-subagent"></a>
+<a id="turbo-agentturbo-subagent"></a>
 
 ## `@turbo-agent/turbo-subagent`
 
@@ -4993,7 +4997,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-subagent -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-subagent-acp -->
-<a id="deepseek-aidsh-subagent-acp"></a>
+<a id="turbo-agentturbo-subagent-acp"></a>
 
 ## `@turbo-agent/turbo-subagent-acp`
 
@@ -5039,7 +5043,7 @@ export type PermissionPolicy = 'allow' | 'reject'
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-subagent-acp -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-subagent-claude-code -->
-<a id="deepseek-aidsh-subagent-claude-code"></a>
+<a id="turbo-agentturbo-subagent-claude-code"></a>
 
 ## `@turbo-agent/turbo-subagent-claude-code`
 
@@ -5075,7 +5079,7 @@ export type ClaudeCodePermissionMode = typeof CLAUDE_CODE_PERMISSION_MODES[numbe
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-subagent-claude-code -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-subagent-codex -->
-<a id="deepseek-aidsh-subagent-codex"></a>
+<a id="turbo-agentturbo-subagent-codex"></a>
 
 ## `@turbo-agent/turbo-subagent-codex`
 
@@ -5109,7 +5113,7 @@ export type CodexPermissionMode =
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-subagent-codex -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-subagent-dsh-sdk -->
-<a id="deepseek-aidsh-subagent-dsh-sdk"></a>
+<a id="turbo-agentturbo-subagent-dsh-sdk"></a>
 
 ## `@turbo-agent/turbo-subagent-dsh-sdk`
 
@@ -5157,7 +5161,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-subagent-dsh-sdk -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-subagent-fork-in-process -->
-<a id="deepseek-aidsh-subagent-fork-in-process"></a>
+<a id="turbo-agentturbo-subagent-fork-in-process"></a>
 
 ## `@turbo-agent/turbo-subagent-fork-in-process`
 
@@ -5174,7 +5178,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-subagent-fork-in-process -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-subagent-spawn-in-process -->
-<a id="deepseek-aidsh-subagent-spawn-in-process"></a>
+<a id="turbo-agentturbo-subagent-spawn-in-process"></a>
 
 ## `@turbo-agent/turbo-subagent-spawn-in-process`
 
@@ -5191,7 +5195,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-subagent-spawn-in-process -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-system-prompt -->
-<a id="deepseek-aidsh-system-prompt"></a>
+<a id="turbo-agentturbo-system-prompt"></a>
 
 ## `@turbo-agent/turbo-system-prompt`
 
@@ -5232,7 +5236,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-system-prompt -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tencent-docs -->
-<a id="deepseek-aidsh-tencent-docs"></a>
+<a id="turbo-agentturbo-tencent-docs"></a>
 
 ## `@turbo-agent/turbo-tencent-docs`
 
@@ -5251,7 +5255,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-tencent-docs -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tencent-meeting -->
-<a id="deepseek-aidsh-tencent-meeting"></a>
+<a id="turbo-agentturbo-tencent-meeting"></a>
 
 ## `@turbo-agent/turbo-tencent-meeting`
 
@@ -5270,7 +5274,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-tencent-meeting -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-terminal-bash -->
-<a id="deepseek-aidsh-terminal-bash"></a>
+<a id="turbo-agentturbo-terminal-bash"></a>
 
 ## `@turbo-agent/turbo-terminal-bash`
 
@@ -5330,7 +5334,7 @@ export type ShellDialect = 'bash' | 'pwsh'
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-terminal-bash -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-terminal-panel -->
-<a id="deepseek-aidsh-terminal-panel"></a>
+<a id="turbo-agentturbo-terminal-panel"></a>
 
 ## `@turbo-agent/turbo-terminal-panel`
 
@@ -5371,7 +5375,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-terminal-panel -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-text-to-speech -->
-<a id="deepseek-aidsh-text-to-speech"></a>
+<a id="turbo-agentturbo-text-to-speech"></a>
 
 ## `@turbo-agent/turbo-text-to-speech`
 
@@ -5390,7 +5394,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-text-to-speech -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-text-to-speech-deepseek -->
-<a id="deepseek-aidsh-text-to-speech-deepseek"></a>
+<a id="turbo-agentturbo-text-to-speech-deepseek"></a>
 
 ## `@turbo-agent/turbo-text-to-speech-deepseek`
 
@@ -5409,7 +5413,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-text-to-speech-deepseek -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-time-context -->
-<a id="deepseek-aidsh-time-context"></a>
+<a id="turbo-agentturbo-time-context"></a>
 
 ## `@turbo-agent/turbo-time-context`
 
@@ -5428,7 +5432,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-time-context -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-timeline -->
-<a id="deepseek-aidsh-timeline"></a>
+<a id="turbo-agentturbo-timeline"></a>
 
 ## `@turbo-agent/turbo-timeline`
 
@@ -5521,7 +5525,7 @@ export type ProgressPrecision = (typeof progressPrecisions)[number]
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-timeline -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tmux-context -->
-<a id="deepseek-aidsh-tmux-context"></a>
+<a id="turbo-agentturbo-tmux-context"></a>
 
 ## `@turbo-agent/turbo-tmux-context`
 
@@ -5538,7 +5542,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-tmux-context -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-token-meter -->
-<a id="deepseek-aidsh-token-meter"></a>
+<a id="turbo-agentturbo-token-meter"></a>
 
 ## `@turbo-agent/turbo-token-meter`
 
@@ -5546,13 +5550,21 @@ export interface Config {
 - `source`: [`packages/llm/token-meter/src/types.ts:13`](../packages/llm/token-meter/src/types.ts)
 
 ```ts config-catalog
-/** Token-meter plugin configuration; the fixed estimator has no settings. */
-export type TokenMeterConfig = Record<string, never>
+/** Token-meter plugin configuration. */
+export interface TokenMeterConfig {
+  /**
+   * Register the usage, pressure, breakdown, and measurement projections.
+   * Defaults to true. When false the service still answers pure estimates
+   * (`estimateMessage`, `measure` over a local fold) but publishes no
+   * session projections, so displays and projection consumers see nothing.
+   */
+  readonly enabled?: boolean
+}
 ```
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-token-meter -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tool-agent-team -->
-<a id="deepseek-aidsh-tool-agent-team"></a>
+<a id="turbo-agentturbo-tool-agent-team"></a>
 
 ## `@turbo-agent/turbo-tool-agent-team`
 
@@ -5566,7 +5578,7 @@ export type Config = Record<never, never>
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-tool-agent-team -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tool-ask-user -->
-<a id="deepseek-aidsh-tool-ask-user"></a>
+<a id="turbo-agentturbo-tool-ask-user"></a>
 
 ## `@turbo-agent/turbo-tool-ask-user`
 
@@ -5585,7 +5597,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-tool-ask-user -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tool-bash -->
-<a id="deepseek-aidsh-tool-bash"></a>
+<a id="turbo-agentturbo-tool-bash"></a>
 
 ## `@turbo-agent/turbo-tool-bash`
 
@@ -5615,7 +5627,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-tool-bash -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tool-bash-persistent -->
-<a id="deepseek-aidsh-tool-bash-persistent"></a>
+<a id="turbo-agentturbo-tool-bash-persistent"></a>
 
 ## `@turbo-agent/turbo-tool-bash-persistent`
 
@@ -5638,7 +5650,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-tool-bash-persistent -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tool-document -->
-<a id="deepseek-aidsh-tool-document"></a>
+<a id="turbo-agentturbo-tool-document"></a>
 
 ## `@turbo-agent/turbo-tool-document`
 
@@ -5663,7 +5675,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-tool-document -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tool-exec-host -->
-<a id="deepseek-aidsh-tool-exec-host"></a>
+<a id="turbo-agentturbo-tool-exec-host"></a>
 
 ## `@turbo-agent/turbo-tool-exec-host`
 
@@ -5697,7 +5709,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-tool-exec-host -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tool-fs -->
-<a id="deepseek-aidsh-tool-fs"></a>
+<a id="turbo-agentturbo-tool-fs"></a>
 
 ## `@turbo-agent/turbo-tool-fs`
 
@@ -5730,7 +5742,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-tool-fs -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tool-fs-search -->
-<a id="deepseek-aidsh-tool-fs-search"></a>
+<a id="turbo-agentturbo-tool-fs-search"></a>
 
 ## `@turbo-agent/turbo-tool-fs-search`
 
@@ -5769,7 +5781,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-tool-fs-search -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tool-goal -->
-<a id="deepseek-aidsh-tool-goal"></a>
+<a id="turbo-agentturbo-tool-goal"></a>
 
 ## `@turbo-agent/turbo-tool-goal`
 
@@ -5786,7 +5798,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-tool-goal -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tool-jobs -->
-<a id="deepseek-aidsh-tool-jobs"></a>
+<a id="turbo-agentturbo-tool-jobs"></a>
 
 ## `@turbo-agent/turbo-tool-jobs`
 
@@ -5830,7 +5842,7 @@ export type CompletionDelivery = 'quiet' | 'wakeup'
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-tool-jobs -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tool-lsp -->
-<a id="deepseek-aidsh-tool-lsp"></a>
+<a id="turbo-agentturbo-tool-lsp"></a>
 
 ## `@turbo-agent/turbo-tool-lsp`
 
@@ -5851,7 +5863,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-tool-lsp -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tool-present -->
-<a id="deepseek-aidsh-tool-present"></a>
+<a id="turbo-agentturbo-tool-present"></a>
 
 ## `@turbo-agent/turbo-tool-present`
 
@@ -5868,7 +5880,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-tool-present -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tool-pwsh -->
-<a id="deepseek-aidsh-tool-pwsh"></a>
+<a id="turbo-agentturbo-tool-pwsh"></a>
 
 ## `@turbo-agent/turbo-tool-pwsh`
 
@@ -5898,7 +5910,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-tool-pwsh -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tool-pwsh-persistent -->
-<a id="deepseek-aidsh-tool-pwsh-persistent"></a>
+<a id="turbo-agentturbo-tool-pwsh-persistent"></a>
 
 ## `@turbo-agent/turbo-tool-pwsh-persistent`
 
@@ -5921,7 +5933,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-tool-pwsh-persistent -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tool-ralph -->
-<a id="deepseek-aidsh-tool-ralph"></a>
+<a id="turbo-agentturbo-tool-ralph"></a>
 
 ## `@turbo-agent/turbo-tool-ralph`
 
@@ -5944,7 +5956,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-tool-ralph -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tool-registry-ptc -->
-<a id="deepseek-aidsh-tool-registry-ptc"></a>
+<a id="turbo-agentturbo-tool-registry-ptc"></a>
 
 ## `@turbo-agent/turbo-tool-registry-ptc`
 
@@ -5963,7 +5975,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-tool-registry-ptc -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tool-session-query -->
-<a id="deepseek-aidsh-tool-session-query"></a>
+<a id="turbo-agentturbo-tool-session-query"></a>
 
 ## `@turbo-agent/turbo-tool-session-query`
 
@@ -5982,7 +5994,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-tool-session-query -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tool-skill -->
-<a id="deepseek-aidsh-tool-skill"></a>
+<a id="turbo-agentturbo-tool-skill"></a>
 
 ## `@turbo-agent/turbo-tool-skill`
 
@@ -6001,7 +6013,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-tool-skill -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tool-str-replace-editor -->
-<a id="deepseek-aidsh-tool-str-replace-editor"></a>
+<a id="turbo-agentturbo-tool-str-replace-editor"></a>
 
 ## `@turbo-agent/turbo-tool-str-replace-editor`
 
@@ -6020,7 +6032,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-tool-str-replace-editor -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tool-subagent -->
-<a id="deepseek-aidsh-tool-subagent"></a>
+<a id="turbo-agentturbo-tool-subagent"></a>
 
 ## `@turbo-agent/turbo-tool-subagent`
 
@@ -6078,7 +6090,7 @@ export interface PresetSelectionConfig {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-tool-subagent -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tool-subagent-control -->
-<a id="deepseek-aidsh-tool-subagent-control"></a>
+<a id="turbo-agentturbo-tool-subagent-control"></a>
 
 ## `@turbo-agent/turbo-tool-subagent-control`
 
@@ -6095,7 +6107,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-tool-subagent-control -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tool-terminal -->
-<a id="deepseek-aidsh-tool-terminal"></a>
+<a id="turbo-agentturbo-tool-terminal"></a>
 
 ## `@turbo-agent/turbo-tool-terminal`
 
@@ -6114,7 +6126,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-tool-terminal -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tool-todo -->
-<a id="deepseek-aidsh-tool-todo"></a>
+<a id="turbo-agentturbo-tool-todo"></a>
 
 ## `@turbo-agent/turbo-tool-todo`
 
@@ -6149,7 +6161,7 @@ export interface ReminderConfig {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-tool-todo -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tool-web -->
-<a id="deepseek-aidsh-tool-web"></a>
+<a id="turbo-agentturbo-tool-web"></a>
 
 ## `@turbo-agent/turbo-tool-web`
 
@@ -6180,7 +6192,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-tool-web -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tool-workflow -->
-<a id="deepseek-aidsh-tool-workflow"></a>
+<a id="turbo-agentturbo-tool-workflow"></a>
 
 ## `@turbo-agent/turbo-tool-workflow`
 
@@ -6207,7 +6219,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-tool-workflow -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-tool-workspace-dependencies -->
-<a id="deepseek-aidsh-tool-workspace-dependencies"></a>
+<a id="turbo-agentturbo-tool-workspace-dependencies"></a>
 
 ## `@turbo-agent/turbo-tool-workspace-dependencies`
 
@@ -6230,7 +6242,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-tool-workspace-dependencies -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-typert-loader -->
-<a id="deepseek-aidsh-typert-loader"></a>
+<a id="turbo-agentturbo-typert-loader"></a>
 
 ## `@turbo-agent/turbo-typert-loader`
 
@@ -6247,7 +6259,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-typert-loader -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-upstream-skills -->
-<a id="deepseek-aidsh-upstream-skills"></a>
+<a id="turbo-agentturbo-upstream-skills"></a>
 
 ## `@turbo-agent/turbo-upstream-skills`
 
@@ -6266,7 +6278,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-upstream-skills -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-user-approval -->
-<a id="deepseek-aidsh-user-approval"></a>
+<a id="turbo-agentturbo-user-approval"></a>
 
 ## `@turbo-agent/turbo-user-approval`
 
@@ -6300,7 +6312,7 @@ export type ApprovalPolicy = 'ask' | 'never'
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-user-approval -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-web -->
-<a id="deepseek-aidsh-web"></a>
+<a id="turbo-agentturbo-web"></a>
 
 ## `@turbo-agent/turbo-web`
 
@@ -6329,7 +6341,7 @@ export interface WebRuntimeConfig {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-web -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-web-app -->
-<a id="deepseek-aidsh-web-app"></a>
+<a id="turbo-agentturbo-web-app"></a>
 
 ## `@turbo-agent/turbo-web-app`
 
@@ -6361,7 +6373,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-web-app -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-web-deepseek-api -->
-<a id="deepseek-aidsh-web-deepseek-api"></a>
+<a id="turbo-agentturbo-web-deepseek-api"></a>
 
 ## `@turbo-agent/turbo-web-deepseek-api`
 
@@ -6414,7 +6426,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-web-deepseek-api -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-web-fetch-http -->
-<a id="deepseek-aidsh-web-fetch-http"></a>
+<a id="turbo-agentturbo-web-fetch-http"></a>
 
 ## `@turbo-agent/turbo-web-fetch-http`
 
@@ -6439,7 +6451,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-web-fetch-http -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-web-search-deepseek -->
-<a id="deepseek-aidsh-web-search-deepseek"></a>
+<a id="turbo-agentturbo-web-search-deepseek"></a>
 
 ## `@turbo-agent/turbo-web-search-deepseek`
 
@@ -6469,7 +6481,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-web-search-deepseek -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-webhook-github -->
-<a id="deepseek-aidsh-webhook-github"></a>
+<a id="turbo-agentturbo-webhook-github"></a>
 
 ## `@turbo-agent/turbo-webhook-github`
 
@@ -6492,7 +6504,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-webhook-github -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-wecom -->
-<a id="deepseek-aidsh-wecom"></a>
+<a id="turbo-agentturbo-wecom"></a>
 
 ## `@turbo-agent/turbo-wecom`
 
@@ -6511,7 +6523,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-wecom -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-workflow-ptc -->
-<a id="deepseek-aidsh-workflow-ptc"></a>
+<a id="turbo-agentturbo-workflow-ptc"></a>
 
 ## `@turbo-agent/turbo-workflow-ptc`
 
@@ -6536,7 +6548,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-workflow-ptc -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-working-directory -->
-<a id="deepseek-aidsh-working-directory"></a>
+<a id="turbo-agentturbo-working-directory"></a>
 
 ## `@turbo-agent/turbo-working-directory`
 
@@ -6553,7 +6565,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-working-directory -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-workspace -->
-<a id="deepseek-aidsh-workspace"></a>
+<a id="turbo-agentturbo-workspace"></a>
 
 ## `@turbo-agent/turbo-workspace`
 
@@ -6573,7 +6585,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-workspace -->
 
 <!-- BEGIN GENERATED config-catalog:@turbo-agent/turbo-workspace-changes -->
-<a id="deepseek-aidsh-workspace-changes"></a>
+<a id="turbo-agentturbo-workspace-changes"></a>
 
 ## `@turbo-agent/turbo-workspace-changes`
 
