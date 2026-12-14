@@ -409,7 +409,7 @@ describe('release families', () => {
     // would order this, and the traversal drops the install edge instead. That
     // order would publish charlie before the alpha it installs, so it is refused
     // here rather than published.
-    expect(() => { dsh.publishOrder(members) }).toThrow(/no publish order honours @deepseek-ai\/dsh-charlie -> @deepseek-ai\/dsh-alpha/)
+    expect(() => { dsh.publishOrder(members) }).toThrow(/no publish order honours @turbo-agent\/turbo-charlie -> @turbo-agent\/turbo-alpha/)
   })
 
   it('ignores devDependencies when ordering', () => {
@@ -443,12 +443,12 @@ describe('release families', () => {
     const installed = member('apps/cli', '@turbo-agent/turbo')
 
     expect(() => { dsh.validatePayload(installed, ['package/lib/index.js', 'package/src/bin.ts']) })
-      .toThrow(/@deepseek-ai\/dsh packed no documentation/)
+      .toThrow(/@turbo-agent\/turbo packed no documentation/)
     expect(() => { dsh.validatePayload(installed, ['package/lib/index.js', 'package/docs/guide.md', 'package/src/bin.ts']) })
-      .toThrow(/@deepseek-ai\/dsh packed no upgrade guide index/)
+      .toThrow(/@turbo-agent\/turbo packed no upgrade guide index/)
     const docs = ['package/docs/guide.md', 'package/docs/upgrade-guide/README.md']
     expect(() => { dsh.validatePayload(installed, ['package/lib/index.js', ...docs]) })
-      .toThrow(/@deepseek-ai\/dsh packed no source/)
+      .toThrow(/@turbo-agent\/turbo packed no source/)
     expect(() => { dsh.validatePayload(installed, ['package/lib/index.js', ...docs, 'package/src/bin.ts']) })
       .not.toThrow()
   })
