@@ -9,7 +9,7 @@ kind: "package-reference"
 
 ## 概述
 
-本包帮助模型跳出以相同参数反复调用同一工具却没有进展的循环。达到配置的重复次数时，它会要求模型检查上一次结果并改变方法或结束任务。提醒只是建议，绝不会阻止或延迟合理的重复调用。每个 agent 的重复分别跟踪，新的用户消息会清除计数。`dsh` 基础组合包默认启用本包，并在重复 3、5、8 次时提醒。
+本包帮助模型跳出以相同参数反复调用同一工具却没有进展的循环。达到配置的重复次数时，它会要求模型检查上一次结果并改变方法或结束任务。默认情况下提醒只是建议，绝不会阻止调用；`mode: 'block'` 则把达到最高阈值的重复变成阻止错误。每个 agent 的重复分别跟踪，新的用户消息会清除计数。`dsh` 基础组合包默认启用本包，并在重复 3、5、8 次时提醒。
 
 ## 目录
 
@@ -48,6 +48,7 @@ kind: "package-reference"
 | 字段 | 默认值 | 含义 |
 |---|---|---|
 | `thresholds` | `[3, 5, 8]` | 触发提醒的重复次数 |
+| `mode` | `'remind'` | `remind` 只注入提醒上下文；`block` 还在达到或超过最高阈值的重复处以详细提醒为反馈进行阻止 |
 | `include` | `[]` | 只跟踪这些工具；空表示所有工具 |
 | `exclude` | `[]` | 绝不跟踪这些工具；对它们的调用既不计数也不重置 |
 | `restartCountAfter` | `[]` | 对这些工具的成功调用会结束当前计数且自身不计数，失败的调用照常计数；`dsh` 基础组合包列出 `wait_agent`、`job_output` 和 `ask_user_question`，因此等待 subagent、后台任务或用户回答不会收到提醒 |
@@ -73,7 +74,7 @@ kind: "package-reference"
 
 guard 建立在四项承诺之上：
 
-- **仅建议，不否决。** guard 用模型上下文丰富 post-execute 决策；它从不阻止或改写调用，因此 `PostToolDecision` 阻止仍是后续监听器的事。
+- **默认建议，按需否决。** guard 用模型上下文丰富 post-execute 决策；在 `remind` 模式下它从不阻止或改写调用，因此 `PostToolDecision` 阻止仍是后续监听器的事。在 `block` 模式下，它在达到或超过最高阈值时自己返回该阻止决策。
 - **在 post-execute 中计数。** 检测运行在 `tools/post-execute` 上，被拒绝的调用同样会经过它；在那里计数让一个监听器即可覆盖所有尝试，无需跨事件状态。
 - **精确匹配规范化。** 参数以循环的 `JSON.parse` 输出（或畸形参数 JSON 的原始字符串回退）到达 guard，因此 JSON 的值域就是全部输入域，深度键排序加 `JSON.stringify` 是完整、确定性的同一性判定——不存在 bigint、循环引用或 `undefined` 处理，因为没有输入路径能产生它们。
 - **加载时快速失败。** `thresholds` 与 `argumentsPreviewChars` 在 `apply` 中校验并抛出错误，绝不回退到默认值。
@@ -170,7 +171,7 @@ The repeated calls are not making progress. Do not call this tool with these exa
 
 - **仅精确匹配检测**——规范化是深度键排序，因此近似变体（稍作修改的路径、值内多余的空白）会绕过链；在没有需求证据前，不采用模糊匹配。
 - **压缩（compaction）不会重置链**——跨越压缩检查点的链会继续计数。
-- **仅提供建议**——尚未实现高阈值时升级为阻止形式，但 `PostToolDecision` 已支持阻止。
+- **阻止从最高阈值才开始**——`block` 模式下低于最高阈值的重复仍只提醒；希望更早硬停的部署应把该次数本身设为最高（也是唯一）阈值。
 - **subagent 之间不共享链**——链始终按 agent 隔离；父 agent 与其 subagent 重复相同调用也绝不合并。
 - **合理的幂等轮询超过阈值后仍会收到提醒**，除非其工具列在 `restartCountAfter` 中——可通过 `thresholds`／`exclude`／`restartCountAfter` 配置释放压力。
 - **`restartCountAfter` 只匹配工具名**——列出 `job_output` 也会停止对重复非阻塞读取（未设置 `wait`）的提醒，jobs 提示词已劝阻这种用法。

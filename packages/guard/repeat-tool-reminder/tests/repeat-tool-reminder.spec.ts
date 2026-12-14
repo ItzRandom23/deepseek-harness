@@ -86,6 +86,28 @@ describe('threshold escalation', () => {
     expect(found[1]!.source).toEqual(guardSource('probe', 5))
   })
 
+  it('blocks repeats at the highest threshold in block mode', async () => {
+    const ctx = await harness({ thresholds: [2, 3], mode: 'block' })
+    const adapter = new MockAdapter([
+      ...Array.from({ length: 3 }, (_, i) => toolCallResponse(`c${i}`, 'probe', { q: 'same' })),
+      textResponse('done'),
+    ])
+    ctx.llm.registerAdapter(['mock'], adapter)
+    const agent = await ctx.agentLoop.create(brandString<SessionId>('a1'), { provider: 'mock', model: 'mock' })
+    agent.followup(createUserMessage({ content: [{ type: 'text', text: 'go' }], source: { kind: 'user' } }))
+    await waitForIdle(ctx, agent)
+
+    const results = agent.session.snapshotEvents().filter(event => event.type === 'tool/result')
+    expect(results.map(event => event.data.message.isError ?? false)).toEqual([false, false, true])
+    const blockedText = results[2]!.data.message.content.flatMap(block => block.type === 'text' ? [block.text] : []).join('')
+    expect(blockedText).toContain('Repeated tool call detected:')
+    expect(blockedText).toContain('- consecutive_calls: 3')
+    // The second repeat still only reminded; blocking starts at the highest threshold.
+    const found = reminders(agent)
+    expect(found).toHaveLength(1)
+    expect(found[0]!.text).toContain('repeating the exact same tool call')
+  })
+
   it('keys the gentle text to thresholds[0], not the literal 3', async () => {
     const ctx = await harness({ thresholds: [4, 2] }) // unsorted on purpose: normalized ascending
     const adapter = new MockAdapter([
@@ -503,6 +525,15 @@ describe('config validation fails loud', () => {
   it('rejects duplicate thresholds', async () => {
     const ctx = await spine()
     await expect(ctx.plugin(RepeatToolGuard, { thresholds: [3, 3] })).rejects.toThrow(/duplicates/)
+  })
+
+  it('rejects an unknown mode', async () => {
+    const ctx = await spine()
+    await expect(ctx.plugin(RepeatToolGuard, { mode: 'bogus' as never }))
+      .rejects.toThrow(/expected "remind" \| "block" but got "bogus"/)
+    // Direct construction bypasses schema validation; apply re-checks fail-loud.
+    expect(() => { RepeatToolGuard.apply(new Context(), { thresholds: [2], mode: 'bogus' as never }) })
+      .toThrow(/invalid mode/)
   })
 
   it('rejects a non-positive or fractional argumentsPreviewChars', async () => {

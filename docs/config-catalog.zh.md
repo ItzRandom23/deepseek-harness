@@ -4129,7 +4129,7 @@ export interface Config {
 
 ## `@turbo-agent/turbo-repeat-tool-reminder`
 
-- `source`: [`packages/guard/repeat-tool-reminder/src/index.ts:35`](../packages/guard/repeat-tool-reminder/src/index.ts)
+- `source`: [`packages/guard/repeat-tool-reminder/src/index.ts:36`](../packages/guard/repeat-tool-reminder/src/index.ts)
 
 ```ts config-catalog
 /**
@@ -4144,6 +4144,13 @@ export interface Config {
 export interface Config {
   /** Consecutive-repeat counts that trigger a reminder (default `[3, 5, 8]`). */
   thresholds?: number[]
+  /**
+   * Response once repeats reach the highest threshold: `remind` (default)
+   * only injects reminder context, while `block` turns that call into a
+   * blocking error result carrying the detailed reminder as feedback.
+   * Reminders at lower thresholds are unchanged in both modes.
+   */
+  mode?: 'remind' | 'block'
   /** Tool-name patterns to track; empty means every tool is tracked. */
   include?: string[]
   /** Tool-name patterns transparent to the chain (neither count nor reset). */
