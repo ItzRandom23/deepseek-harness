@@ -826,6 +826,37 @@ describe('endpoint interrogation', () => {
     })
   })
 
+  it('tests the connection from the form without changing the model list', async () => {
+    const discover = vi.fn(() => Promise.resolve(ok([{ id: 'acme-large' }, { id: 'acme-small' }])))
+    const { mutate } = await mountSection({ discover })
+    openEditor('openai')
+    discover.mockClear()
+    fireEvent.change(screen.getByLabelText(en.keyInput), { target: { value: 'typed-not-saved' } })
+    fireEvent.click(screen.getByRole('button', { name: en.testConnection }))
+    await waitFor(() => {
+      expect(screen.getByText(new RegExp(`${en.testConnectionOk} · 2 ${en.testConnectionModels} · \\d+ ms`))).toBeTruthy()
+    })
+    expect(lastProbe(discover)).toEqual({
+      settingsNs: 'llm-pi-ai',
+      provider: 'openai',
+      baseURL: 'https://proxy.example/v1',
+      apiKey: 'typed-not-saved',
+    })
+    expect(mutate).not.toHaveBeenCalled()
+  })
+
+  it('shows the refusal when the connection test fails and clears it on edit', async () => {
+    const discover = vi.fn(() => Promise.resolve(fail('401 Unauthorized', 'llm/model-discovery-rejected')))
+    await mountSection({ discover })
+    openEditor('openai')
+    discover.mockClear()
+    fireEvent.click(screen.getByRole('button', { name: en.testConnection }))
+    const refused = () => screen.queryAllByRole('alert').some(alert => alert.textContent?.includes('401 Unauthorized'))
+    await waitFor(() => { expect(refused()).toBe(true) })
+    fireEvent.change(screen.getByLabelText(en.keyInput), { target: { value: 'retry-key' } })
+    expect(refused()).toBe(false)
+  })
+
   it('carries the protocol the profile already names', async () => {
     const discover = vi.fn(() => Promise.resolve(ok([])))
     await mountSection({
