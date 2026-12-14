@@ -89,13 +89,14 @@ export class SessionMarkdownCopyController {
    * Copy one Session's complete transcript. A request received while a copy is
    * pending joins that operation and keeps its originally captured Session.
    * @param sessionId - Session captured by the click.
+   * @param redact - ask the Host to scrub credential-shaped substrings from the transcript.
    * @returns after the clipboard work settles, a failure notice is published, or a late post-disposal request is ignored.
    */
-  copy(sessionId: SessionId): Promise<void> {
+  copy(sessionId: SessionId, redact = false): Promise<void> {
     if (this.disposed) return Promise.resolve()
     if (this.pending !== undefined) return this.pending.done
     const abort = new AbortController()
-    const done = this.run(sessionId, abort.signal).finally(() => {
+    const done = this.run(sessionId, abort.signal, redact).finally(() => {
       this.pending = undefined
     })
     this.pending = { abort, done }
@@ -122,9 +123,9 @@ export class SessionMarkdownCopyController {
     this.store.set(INITIAL)
   }
 
-  private run(sessionId: SessionId, signal: AbortSignal): Promise<void> {
+  private run(sessionId: SessionId, signal: AbortSignal, redact: boolean): Promise<void> {
     this.store.update((state) => { state.copying = true })
-    const preparation = this.prepare(sessionId, signal)
+    const preparation = this.prepare(sessionId, signal, redact)
     if (this.clipboard.supportsDeferredWrite()) {
       const data = preparation.then((markdown) => {
         if (this.isCancelled() || signal.aborted) throw new Error('Session Markdown copy cancelled')
@@ -136,8 +137,8 @@ export class SessionMarkdownCopyController {
     return this.settleFallback(preparation)
   }
 
-  private async prepare(sessionId: SessionId, signal: AbortSignal): Promise<string> {
-    const query = new URLSearchParams({ sessionId })
+  private async prepare(sessionId: SessionId, signal: AbortSignal, redact: boolean): Promise<string> {
+    const query = new URLSearchParams({ sessionId, ...redact ? { redact: 'true' } : {} })
     const route = `${SESSION_MARKDOWN_EXPORT_ROUTE}?${query.toString()}`
     const response = await this.fetcher(route, { signal })
     if (!response.ok) throw new Error(`Session Markdown request failed: HTTP ${String(response.status)}`)

@@ -34,6 +34,14 @@ describe('SessionLogDownloadController', () => {
     })
   })
 
+  it('asks the host to redact when the redacted download is requested', async () => {
+    const fetcher = vi.fn(async () => new Response('zip', { status: 200 }))
+    const controller = new SessionLogDownloadController(fetcher, vi.fn())
+    await controller.download(SID, true)
+    const [route] = fetcher.mock.calls[0] as unknown as [string, RequestInit]
+    expect(route).toBe(`api/session.export?sessionId=${SID}&includeDescendants=true&redact=true`)
+  })
+
   it('collapses concurrent gestures and preserves a dismissed dialog', async () => {
     const response = Promise.withResolvers<Response>()
     const fetcher = vi.fn(() => response.promise)

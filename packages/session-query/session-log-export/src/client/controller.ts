@@ -75,14 +75,15 @@ export class SessionLogDownloadController {
    * Download one Session tree; concurrent gestures for the same Session share one operation.
    * Different Sessions run concurrently; each new operation joins the modal FIFO.
    * @param sessionId - root Session whose ZIP includes descendants and attachments.
+   * @param redact - ask the Host to scrub credential-shaped substrings from log entries.
    * @returns after the browser save starts, an error state is published, or a late post-disposal request is ignored.
    */
-  download(sessionId: SessionId): Promise<void> {
+  download(sessionId: SessionId, redact = false): Promise<void> {
     const existing = this.active.get(sessionId)
     if (existing !== undefined) return existing.done
     if (this.disposed) return Promise.resolve()
     const abort = new AbortController()
-    const done = this.run(sessionId, abort.signal, this.nextOrder++).finally(() => {
+    const done = this.run(sessionId, abort.signal, this.nextOrder++, redact).finally(() => {
       this.active.delete(sessionId)
     })
     this.active.set(sessionId, { abort, done })
@@ -110,10 +111,10 @@ export class SessionLogDownloadController {
     await Promise.allSettled(active.map(operation => operation.done))
   }
 
-  private async run(sessionId: SessionId, signal: AbortSignal, order: number): Promise<void> {
+  private async run(sessionId: SessionId, signal: AbortSignal, order: number, redact: boolean): Promise<void> {
     this.publish(sessionId, { order, open: true, status: 'downloading', error: null })
     try {
-      const query = new URLSearchParams({ sessionId, includeDescendants: 'true' })
+      const query = new URLSearchParams({ sessionId, includeDescendants: 'true', ...redact ? { redact: 'true' } : {} })
       const route = `${SESSION_LOG_EXPORT_ROUTE}?${query.toString()}`
       const response = await this.fetcher(route, { method: 'HEAD', signal })
       if (!response.ok) {

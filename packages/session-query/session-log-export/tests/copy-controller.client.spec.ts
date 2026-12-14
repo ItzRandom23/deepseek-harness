@@ -79,6 +79,17 @@ describe('SessionMarkdownCopyController', () => {
     expect(fetcher.mock.calls[1]?.[0]).toBe(`api/session.markdown?sessionId=${OTHER}`)
   })
 
+  it('asks the host to redact when the redacted copy is requested', async () => {
+    const fetcher = vi.fn(async () => new Response('markdown'))
+    const controller = new SessionMarkdownCopyController(fetcher, {
+      supportsDeferredWrite: () => false,
+      writeDeferred: async () => {},
+      writeText: vi.fn(async () => true),
+    })
+    await controller.copy(SID, true)
+    expect(fetcher.mock.calls[0]?.[0]).toBe(`api/session.markdown?sessionId=${SID}&redact=true`)
+  })
+
   it('falls back to writing prepared text only when deferred APIs are missing', async () => {
     const responses = Promise.withResolvers<Response>()
     const writeText = vi.fn(async () => true)

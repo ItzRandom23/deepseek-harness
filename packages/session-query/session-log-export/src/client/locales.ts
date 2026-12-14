@@ -5,6 +5,8 @@ export const NS = 'session-log-download'
 export const zh = {
   'menu.copyMarkdown': '复制会话为 Markdown',
   'menu.download': '下载 Session 日志',
+  'menu.copyRedacted': '复制 Markdown（已脱敏）',
+  'menu.downloadRedacted': '下载会话日志（已脱敏）',
   'menu.feedback': '反馈',
   'toast.copied': 'Session 已复制为 Markdown',
   'toast.preparationFailed': '无法读取 Session 进行复制，请重试',
@@ -23,6 +25,8 @@ export const zh = {
 export const en: Record<keyof typeof zh, string> = {
   'menu.copyMarkdown': 'Copy Session as Markdown',
   'menu.download': 'Download session log',
+  'menu.copyRedacted': 'Copy Markdown (secrets redacted)',
+  'menu.downloadRedacted': 'Download session log (secrets redacted)',
   'menu.feedback': 'Feedback',
   'toast.copied': 'Session copied as Markdown.',
   'toast.preparationFailed': 'Could not read the Session for copying. Try again.',
@@ -44,6 +48,8 @@ export type SessionLogDownloadKey = keyof typeof zh
 export const ja = {
   'menu.copyMarkdown': 'セッションを Markdown としてコピー',
   'menu.download': 'セッションログをダウンロード',
+  'menu.copyRedacted': 'Markdownをコピー（秘匿情報除去）',
+  'menu.downloadRedacted': 'セッションログをダウンロード（秘匿情報除去）',
   'menu.feedback': 'フィードバック',
   'toast.copied': 'セッションを Markdown としてコピーしました',
   'toast.preparationFailed': 'コピーするセッションを読み取れませんでした。再試行してください。',
@@ -62,6 +68,8 @@ export const ja = {
 export const es = {
   'menu.copyMarkdown': 'Copiar sesión como Markdown',
   'menu.download': 'Descargar registro de sesión',
+  'menu.copyRedacted': 'Copiar Markdown (secretos redactados)',
+  'menu.downloadRedacted': 'Descargar registro de sesión (secretos redactados)',
   'menu.feedback': 'Comentarios',
   'toast.copied': 'Sesión copiada como Markdown.',
   'toast.preparationFailed': 'No se pudo leer la sesión para copiarla. Intentar otra vez.',
@@ -80,6 +88,8 @@ export const es = {
 export const fr = {
   'menu.copyMarkdown': 'Copier la session sous Markdown',
   'menu.download': 'Télécharger le journal de session',
+  'menu.copyRedacted': 'Copier le Markdown (secrets expurgés)',
+  'menu.downloadRedacted': 'Télécharger le journal de session (secrets expurgés)',
   'menu.feedback': 'Commentaires',
   'toast.copied': 'Session copiée sous le nom Markdown.',
   'toast.preparationFailed': 'Impossible de lire la session pour la copier. Essayer à nouveau.',
@@ -98,6 +108,8 @@ export const fr = {
 export const de = {
   'menu.copyMarkdown': 'Kopieren Sie die Sitzung als Markdown',
   'menu.download': 'Sitzungsprotokoll herunterladen',
+  'menu.copyRedacted': 'Markdown kopieren (Geheimnisse bereinigt)',
+  'menu.downloadRedacted': 'Sitzungsprotokoll herunterladen (Geheimnisse bereinigt)',
   'menu.feedback': 'Rückmeldung',
   'toast.copied': 'Sitzung als Markdown kopiert.',
   'toast.preparationFailed': 'Die Sitzung zum Kopieren konnte nicht gelesen werden. Versuchen Sie es erneut.',
@@ -116,6 +128,8 @@ export const de = {
 export const ru = {
   'menu.copyMarkdown': 'Скопировать сеанс как Markdown',
   'menu.download': 'Скачать журнал сеанса',
+  'menu.copyRedacted': 'Копировать Markdown (секреты скрыты)',
+  'menu.downloadRedacted': 'Скачать журнал сессии (секреты скрыты)',
   'menu.feedback': 'Обратная связь',
   'toast.copied': 'Сессия скопирована как Markdown.',
   'toast.preparationFailed': 'Не удалось прочитать сеанс для копирования. Попробуйте еще раз.',
@@ -134,6 +148,8 @@ export const ru = {
 export const pt = {
   'menu.copyMarkdown': 'Copiar sessão como Markdown',
   'menu.download': 'Baixar registro da sessão',
+  'menu.copyRedacted': 'Copiar Markdown (segredos redigidos)',
+  'menu.downloadRedacted': 'Baixar log da sessão (segredos redigidos)',
   'menu.feedback': 'Comentários',
   'toast.copied': 'Sessão copiada como Markdown.',
   'toast.preparationFailed': 'Não foi possível ler a sessão para cópia. Tente novamente.',

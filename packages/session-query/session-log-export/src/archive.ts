@@ -32,6 +32,7 @@ import { sessionFormatLogFilename } from '@turbo-agent/turbo-session-format'
 import type { SessionEvent, SessionHeader, SessionId, SessionStore } from '@turbo-agent/turbo-session'
 import type { SessionHandle, SessionPersistence } from '@turbo-agent/turbo-session-persistence'
 import { SessionPersistenceNotFoundError } from '@turbo-agent/turbo-session-persistence'
+import { redactSecrets } from './redact.ts'
 
 /** Valid fflate DEFLATE levels accepted by session-log export. */
 export type SessionLogCompressionLevel = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
@@ -342,6 +343,7 @@ export function sessionLogZipFilename(sessionId: string): string {
  * @param sessionId - the root session id.
  * @param includeDescendants - whether to include every subagent descendant.
  * @param signal - optional cancellation forwarded to lineage, persistence, and attachment reads.
+ * @param redact - scrub credential-shaped substrings from every log entry (attachments stay raw).
  * @returns the export entries in zip order.
  */
 export async function* sessionLogZipEntries(
@@ -350,6 +352,7 @@ export async function* sessionLogZipEntries(
   sessionId: SessionId,
   includeDescendants: boolean,
   signal?: AbortSignal,
+  redact = false,
 ): AsyncGenerator<SessionLogZipEntry> {
   const media = new Map<string, ImageAttachmentRef>()
   const files = new Map<string, FileAttachmentRef>()
@@ -359,7 +362,7 @@ export async function* sessionLogZipEntries(
     for (const [id, ref] of refs.files) files.set(id, ref)
   }
   rememberAttachments(rootContent)
-  yield { path: SESSION_LOG_FILENAME, content: rootContent }
+  yield { path: SESSION_LOG_FILENAME, content: redact ? redactSecrets(rootContent) : rootContent }
   if (includeDescendants) {
     const seen = new Set<SessionId>([sessionId])
     const collect = async function* (
@@ -381,7 +384,7 @@ export async function* sessionLogZipEntries(
         rememberAttachments(content)
         yield {
           path: `subagents/${safeSessionIdSegment(id)}/${SESSION_LOG_FILENAME}`,
-          content,
+          content: redact ? redactSecrets(content) : content,
         }
         yield* collect(node.descendants)
       }
@@ -632,6 +635,7 @@ async function pushArtifactChunks(
  * @param includeDescendants - whether to include every subagent descendant.
  * @param compressionLevel - validated fflate DEFLATE level for every ZIP entry.
  * @param signal - request cancellation combined with response-consumer cancellation.
+ * @param redact - scrub credential-shaped substrings from log entries.
  * @returns the zip byte stream.
  */
 export function streamSessionLogZip(
@@ -641,6 +645,7 @@ export function streamSessionLogZip(
   includeDescendants: boolean,
   compressionLevel: SessionLogCompressionLevel,
   signal: AbortSignal,
+  redact = false,
 ): ReadableStream<Uint8Array> {
   const consumerAbort = new AbortController()
   const producerSignal = AbortSignal.any([signal, consumerAbort.signal])
@@ -671,7 +676,7 @@ export function streamSessionLogZip(
       zip = archive
       void (async () => {
         try {
-          for await (const entry of sessionLogZipEntries(deps, rootContent, sessionId, includeDescendants, producerSignal)) {
+          for await (const entry of sessionLogZipEntries(deps, rootContent, sessionId, includeDescendants, producerSignal, redact)) {
             const deflate = new ZipDeflate(entry.path, { level: compressionLevel })
             archive.add(deflate)
             if ('content' in entry) {

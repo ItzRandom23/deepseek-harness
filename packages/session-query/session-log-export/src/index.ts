@@ -18,6 +18,7 @@ import {
   type SessionLogExportReady,
 } from './archive.ts'
 import { formatSessionMarkdown } from './markdown.ts'
+import { redactSecrets } from './redact.ts'
 import { SESSION_LOG_EXPORT_PATH, SESSION_MARKDOWN_EXPORT_PATH } from './routes.ts'
 
 export {
@@ -38,6 +39,7 @@ export type {
   SessionLogZipEntry,
 } from './archive.ts'
 export { formatSessionMarkdown } from './markdown.ts'
+export { REDACTED, redactSecrets } from './redact.ts'
 
 export const name = 'session-log-download'
 export const inject = ['commands', 'connection']
@@ -130,9 +132,14 @@ function connectionOf(ctx: Context): SessionLogConnection {
  * @returns the Markdown response, or a sanitized status for invalid, missing, or unavailable reads.
  */
 async function sessionMarkdownResponse(ctx: Context, request: Request): Promise<Response> {
-  const sessionIdValue = new URL(request.url).searchParams.get('sessionId')
+  const query = new URL(request.url).searchParams
+  const sessionIdValue = query.get('sessionId')
+  const redactValue = query.get('redact')
   if (sessionIdValue === null || sessionIdValue.length === 0) {
     return new Response('missing or invalid sessionId query parameter', { status: 400 })
+  }
+  if (redactValue !== null && redactValue !== 'true' && redactValue !== 'false') {
+    return new Response('missing or invalid redact query parameter', { status: 400 })
   }
   const sessionQuery = ctx.get('sessionQuery')
   if (sessionQuery === undefined) {
@@ -145,7 +152,8 @@ async function sessionMarkdownResponse(ctx: Context, request: Request): Promise<
     request.signal.throwIfAborted()
     const metadata = await ctx.get('sessionPersistence')?.stat(sessionId, { signal: request.signal })
     request.signal.throwIfAborted()
-    return new Response(formatSessionMarkdown(snapshot.events, metadata?.location?.path), {
+    const markdown = formatSessionMarkdown(snapshot.events, metadata?.location?.path)
+    return new Response(redactValue === 'true' ? redactSecrets(markdown) : markdown, {
       headers: { 'content-type': 'text/markdown; charset=utf-8' },
     })
   } catch (error: unknown) {
@@ -179,8 +187,10 @@ async function sessionLogExportResponse(
   const query = Object.fromEntries(url.searchParams)
   const sessionIdValue = query['sessionId']
   const descendantsValue = query['includeDescendants']
+  const redactValue = query['redact']
   if (sessionIdValue === undefined || sessionIdValue.length === 0
-    || (descendantsValue !== undefined && descendantsValue !== 'true' && descendantsValue !== 'false')) {
+    || (descendantsValue !== undefined && descendantsValue !== 'true' && descendantsValue !== 'false')
+    || (redactValue !== undefined && redactValue !== 'true' && redactValue !== 'false')) {
     return new Response('missing or invalid sessionId query parameter', { status: 400 })
   }
   const sessionId = brandString<SessionId>(sessionIdValue)
@@ -222,6 +232,7 @@ async function sessionLogExportResponse(
       descendantsValue === 'true',
       compressionLevel,
       request.signal,
+      redactValue === 'true',
     ),
     {
       headers: {

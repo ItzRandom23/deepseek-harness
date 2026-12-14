@@ -65,9 +65,14 @@ export function apply(ctx: ClientContext): void {
     resolve: ({ sessionId }) => [
       { id: 'copy', label: t('menu.copyMarkdown'), icon: { key: 'session-log-download.copy' },
         disabled: copyController.store.getSnapshot().copying, run: () => copyController.copy(sessionId) },
+      { id: 'copy-redacted', label: t('menu.copyRedacted'), icon: { key: 'session-log-download.copy' },
+        disabled: copyController.store.getSnapshot().copying, run: () => copyController.copy(sessionId, true) },
       { id: 'download', label: t('menu.download'), icon: { key: 'session-log-download.download' },
         disabled: controller.store.getSnapshot().bySession[sessionId]?.status === 'downloading',
         run: () => controller.download(sessionId) },
+      { id: 'download-redacted', label: t('menu.downloadRedacted'), icon: { key: 'session-log-download.download' },
+        disabled: controller.store.getSnapshot().bySession[sessionId]?.status === 'downloading',
+        run: () => controller.download(sessionId, true) },
     ],
   }), 'session-log-download: Header exports')
   ctx.effect(() => ctx.contextMenus.register({
