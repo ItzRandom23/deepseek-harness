@@ -28,6 +28,7 @@ First Turbo Agent release. Turbo Agent is an independent fork of DeepSeek Harnes
 - Official Turbo Agent logo (neon hexagonal loop on black) replaces the placeholder tile across desktop app icons, Web install icons and favicons, the tray icon, and the sidebar brand mark. The 1024px raster master lives in `assets/branding-source/` and is embedded by the desktop tile SVG the icon pipeline crops.
 - Security & privacy group in General settings: live connection state with loopback scope, the Session-log upload toggle state (off by default), and a one-click redacted diagnostics download (whitelisted facts only — no keys, tokens, setting values, or session content).
 - Provider connection test in the Models editor: interrogates the endpoint exactly as the form shows it (including an unsaved key) and reports latency and model count, or the refusal message — without changing the drafted model list.
+- Approval command previews are structured: the requested working directory is shown explicitly and conservative risk hints (destructive flags, download-and-run pipes, privilege escalation) appear as warning chips beside the command. Hints are presentation-only and never decide permission.
 
 ### Removed
 

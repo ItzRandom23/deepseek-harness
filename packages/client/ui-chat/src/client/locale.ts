@@ -6,6 +6,11 @@ export const NS = 'chat'
 /** Simplified Chinese dictionary and key-set source of truth. */
 export const zh = {
   'message.stepProcess.thinking': '正在分析请求',
+  'approval.command.workdir': '工作目录',
+  'approval.risk.label': '风险提示',
+  'approval.risk.destructive': '破坏性命令',
+  'approval.risk.networkPipe': '下载并运行代码',
+  'approval.risk.privilege': '需要提升权限',
   'message.stepProcess.thinkingNext': '{title}，正在思考下一步',
   'message.stepProcess.read': '正在读取文件',
   'message.stepProcess.readImage': '正在读取图片',
@@ -235,6 +240,11 @@ export type ChatKey = keyof typeof zh
 /** English dictionary, checked against the Chinese key set. */
 export const en = {
   'message.stepProcess.thinking': 'Analyzing the request',
+  'approval.command.workdir': 'Working directory',
+  'approval.risk.label': 'Risk hints',
+  'approval.risk.destructive': 'Destructive command',
+  'approval.risk.networkPipe': 'Downloads and runs code',
+  'approval.risk.privilege': 'Needs elevated privileges',
   'message.stepProcess.thinkingNext': '{title}, thinking about the next step',
   'message.stepProcess.read': 'Reading files',
   'message.stepProcess.readImage': 'Reading images',
@@ -461,6 +471,11 @@ export const en = {
 /** Japanese copy, checked against the English keys. */
 export const ja = {
   'message.stepProcess.thinking': 'リクエストを分析中',
+  'approval.command.workdir': '作業ディレクトリ',
+  'approval.risk.label': 'リスクのヒント',
+  'approval.risk.destructive': '破壊的なコマンド',
+  'approval.risk.networkPipe': 'コードをダウンロードして実行',
+  'approval.risk.privilege': '管理者権限が必要です',
   'message.stepProcess.thinkingNext': '{title}、次のステップを検討中',
   'message.stepProcess.read': 'ファイルを読み取り中',
   'message.stepProcess.readImage': '画像を読み取り中',
@@ -687,6 +702,11 @@ export const ja = {
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
   'message.stepProcess.thinking': 'Analizando la solicitud',
+  'approval.command.workdir': 'Directorio de trabajo',
+  'approval.risk.label': 'Indicadores de riesgo',
+  'approval.risk.destructive': 'Comando destructivo',
+  'approval.risk.networkPipe': 'Descarga y ejecuta código',
+  'approval.risk.privilege': 'Requiere privilegios elevados',
   'message.stepProcess.thinkingNext': '{title}, pensando en el siguiente paso',
   'message.stepProcess.read': 'Leyendo archivos',
   'message.stepProcess.readImage': 'Leyendo imágenes',
@@ -913,6 +933,11 @@ export const es = {
 /** French dictionary, checked against the English keys. */
 export const fr = {
   'message.stepProcess.thinking': 'Analyser la demande',
+  'approval.command.workdir': 'Répertoire de travail',
+  'approval.risk.label': 'Signes de risque',
+  'approval.risk.destructive': 'Commande destructive',
+  'approval.risk.networkPipe': 'Télécharge et exécute du code',
+  'approval.risk.privilege': 'Nécessite des privilèges élevés',
   'message.stepProcess.thinkingNext': "{title}, réflexion sur l'étape suivante",
   'message.stepProcess.read': 'Lecture de fichiers',
   'message.stepProcess.readImage': 'Lire des images',
@@ -1139,6 +1164,11 @@ export const fr = {
 /** German dictionary, checked against the English keys. */
 export const de = {
   'message.stepProcess.thinking': 'Analyse der Anfrage',
+  'approval.command.workdir': 'Arbeitsverzeichnis',
+  'approval.risk.label': 'Risikohinweise',
+  'approval.risk.destructive': 'Zerstörerischer Befehl',
+  'approval.risk.networkPipe': 'Lädt Code herunter und führt ihn aus',
+  'approval.risk.privilege': 'Erfordert erhöhte Rechte',
   'message.stepProcess.thinkingNext': '{title}, Überlegung zum nächsten Schritt',
   'message.stepProcess.read': 'Dateien lesen',
   'message.stepProcess.readImage': 'Bilder lesen',
@@ -1365,6 +1395,11 @@ export const de = {
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
   'message.stepProcess.thinking': 'Анализ запроса',
+  'approval.command.workdir': 'Рабочий каталог',
+  'approval.risk.label': 'Признаки риска',
+  'approval.risk.destructive': 'Разрушительная команда',
+  'approval.risk.networkPipe': 'Скачивает и запускает код',
+  'approval.risk.privilege': 'Требуются повышенные права',
   'message.stepProcess.thinkingNext': '{title}, обдумывание следующего шага',
   'message.stepProcess.read': 'Чтение файлов',
   'message.stepProcess.readImage': 'Чтение изображений',
@@ -1591,6 +1626,11 @@ export const ru = {
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {
   'message.stepProcess.thinking': 'Analisando a solicitação',
+  'approval.command.workdir': 'Diretório de trabalho',
+  'approval.risk.label': 'Sinais de risco',
+  'approval.risk.destructive': 'Comando destrutivo',
+  'approval.risk.networkPipe': 'Baixa e executa código',
+  'approval.risk.privilege': 'Requer privilégios elevados',
   'message.stepProcess.thinkingNext': '{title}, pensando no próximo passo',
   'message.stepProcess.read': 'Lendo arquivos',
   'message.stepProcess.readImage': 'Lendo imagens',
