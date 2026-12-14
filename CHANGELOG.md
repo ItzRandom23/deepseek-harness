@@ -23,6 +23,7 @@ First Turbo Agent release. Turbo Agent is an independent fork of DeepSeek Harnes
 - Spill policy shapes text tool results before pricing: ANSI escapes and carriage-return progress updates are stripped and runs of identical consecutive short lines collapse behind a marker, bounded by `collapseDuplicateLineMaxLength` (default 60) so long repeated payload lines stay intact for retention; enabled by default (`stripAnsi` / `collapseDuplicateLines`, overridable in `cordis.yml`); file-read results keep exact text.
 - Token meter: `contextBreakdown` now reports `toolResultTokens` separately (projection state version 8), the context meter shows a tool-results row, and `TokenMeterConfig.enabled` (default `true`) can switch projection publication off.
 - `ui-brand-official` rewritten for the post-rebrand package (sidebar artwork only).
+- Agent modes renamed and reduced from five to three: **Forge** (was Standard; absorbs Creator's plugin/preset-creation flow), **Converse** (was Chat; gains a persistent shell and image reading from Minimal), and **Batch** (was PTC). Minimal and Creator presets are hidden from the picker but remain resolvable for sessions recorded under them; preset ids (`standard`/`chat`/`ptc`) are unchanged so existing sessions keep composing.
 
 ### Removed
 
@@ -33,7 +34,7 @@ First Turbo Agent release. Turbo Agent is an independent fork of DeepSeek Harnes
 
 - `verify-cordis-config` fails on `apps/cli/tests/profiles/acp/cordis.yml` on Windows checkouts with `core.symlinks=false`; this is a pre-existing upstream symlink artifact, byte-identical at the base commit. See `docs/turbo/known-issues.md`.
 - Bilingual pairing records repo-wide are stale since the rebrand for pairs not touched since; touched pairs are re-recorded per commit. See `docs/turbo/known-issues.md`.
-- Recorded snapshot expectations at the base commit still contain the pre-rebrand "powered by DeepSeek Harness" system prompt; snapshots need re-recording (source text is already Turbo Agent).
+- Recorded snapshot expectations at the base commit still contain the pre-rebrand "powered by DeepSeek Harness" system prompt; snapshots need re-recording (source text is already Turbo Agent). The `snapshots/web/creator-persona/` replay fixture is one such case and also diverges on Windows (shell sections, locally installed skills); re-record it on a clean POSIX checkout.
 - No in-app About/Notices screen in the Web UI: the desktop About dialog shows only name and version; third-party notices and based-on terms are not surfaced in Web or Desktop UI beyond `LICENSE`, `THIRD_PARTY_NOTICES.md`, and the READMEs.
 - Some user-visible copy still uses the old name (`dsh` in parts of CLI help display text, desktop locale strings, and internal docs prose); functional identifiers (`@deepseek-ai/cordis`, `deepseek-official` routes, `DEEPSEEK_API_KEY`, `DSH_*` env vars) are deliberately retained.
 - Verification for this release range was keyless: no live provider success or cost is claimed. See `docs/turbo/optimizations.md`.

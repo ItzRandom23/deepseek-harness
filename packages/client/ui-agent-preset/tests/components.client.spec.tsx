@@ -175,19 +175,19 @@ function renderLabel(
 }
 
 describe('the new-session chip', () => {
-  it.each([false, true])('offers Standard, Chat, Creator and custom presets with Developer tools %s', (enabled) => {
+  it.each([false, true])('offers Forge, Converse and custom presets with Developer tools %s', (enabled) => {
     const actions = renderSeat({ options: [
       { id: 'standard' }, { id: 'chat' }, { id: 'ptc' }, { id: 'minimal' }, { id: 'cordis' }, { id: 'mine' },
     ] }, undefined, undefined, enabled)
 
     fireEvent.click(screen.getByRole('button'))
-    expect(screen.getAllByRole('menuitem')).toHaveLength(enabled ? 6 : 4)
-    expect(screen.getByRole('menuitem', { name: /^Standard mode/ })).toBeTruthy()
-    expect(screen.getByRole('menuitem', { name: /^Chat mode/ })).toBeTruthy()
+    expect(screen.getAllByRole('menuitem')).toHaveLength(enabled ? 6 : 5)
+    expect(screen.getByRole('menuitem', { name: /^Forge mode/ })).toBeTruthy()
+    expect(screen.getByRole('menuitem', { name: /^Converse mode/ })).toBeTruthy()
     expect(screen.getByRole('menuitem', { name: /^mine/ })).toBeTruthy()
-    expect(screen.queryByRole('menuitem', { name: /^PTC mode/ }) !== null).toBe(enabled)
-    expect(screen.queryByRole('menuitem', { name: /^Minimal mode/ }) !== null).toBe(enabled)
-    fireEvent.click(screen.getByRole('menuitem', { name: /^Creator mode/ }))
+    expect(screen.queryByRole('menuitem', { name: /^Batch mode/ }) !== null).toBe(enabled)
+    expect(screen.queryByRole('menuitem', { name: /^minimal/ }) !== null).toBe(true)
+    fireEvent.click(screen.getByRole('menuitem', { name: /^cordis/ }))
     expect(actions.select).toHaveBeenCalledWith('cordis')
   })
 
@@ -198,8 +198,8 @@ describe('the new-session chip', () => {
   })
 
   it('keeps the current mode visible without opening a picker when all options are hidden', () => {
-    const actions = renderSeat({ current: 'minimal', options: [{ id: 'ptc' }, { id: 'minimal' }] }, undefined, undefined, false)
-    const trigger = screen.getByRole<HTMLButtonElement>('button', { name: en.presetMinimalName })
+    const actions = renderSeat({ current: 'ptc', options: [{ id: 'ptc' }] }, undefined, undefined, false)
+    const trigger = screen.getByRole<HTMLButtonElement>('button', { name: en.presetPtcName })
     expect(trigger.disabled).toBe(true)
     fireEvent.click(trigger)
     expect(trigger.getAttribute('aria-expanded')).toBe('false')
@@ -208,12 +208,12 @@ describe('the new-session chip', () => {
   })
 
   it('closes a picker when its last visible option disappears and keeps it closed when options return', () => {
-    const options = [{ id: 'minimal' }, { id: 'mine' }]
-    const actions = renderSeat({ current: 'minimal', options }, undefined, undefined, false)
-    const trigger = screen.getByRole<HTMLButtonElement>('button', { name: en.presetMinimalName })
+    const options = [{ id: 'ptc' }, { id: 'mine' }]
+    const actions = renderSeat({ current: 'ptc', options }, undefined, undefined, false)
+    const trigger = screen.getByRole<HTMLButtonElement>('button', { name: en.presetPtcName })
     fireEvent.click(trigger)
     expect(screen.getByRole('menuitem', { name: /^mine/ })).toBeTruthy()
-    act(() => { actions.store.set({ ...actions.store.getSnapshot(), options: [{ id: 'ptc' }, { id: 'minimal' }] }) })
+    act(() => { actions.store.set({ ...actions.store.getSnapshot(), options: [{ id: 'ptc' }] }) })
     expect(trigger.disabled).toBe(true)
     expect(trigger.getAttribute('aria-expanded')).toBe('false')
     expect(screen.queryByRole('menu')).toBeNull()
@@ -332,7 +332,7 @@ describe('a refused switch', () => {
     try {
       const reason = 'failed to import loader entry live-on-mac (@turbo-agent/turbo-also-gone)'
       const actions = renderSeat({ current: '' }, undefined, undefined, false)
-      const refusal = { preset: { id: 'cordis' }, reason }
+      const refusal = { preset: { id: 'standard' }, reason }
       act(() => { actions.store.set({ ...actions.store.getSnapshot(), error: refusal }) })
 
       // The host refuses a mount discovery reported healthy, so this banner is
@@ -340,7 +340,7 @@ describe('a refused switch', () => {
       // the settings row shows the preset as fine.
       const banner = screen.getByRole('alert')
       expect(banner.textContent).toContain(reason)
-      expect(banner.textContent).toContain(en.presetCordisName)
+      expect(banner.textContent).toContain(en.presetStandardName)
       expect(screen.queryByRole('button')).toBeNull()
 
       act(() => { vi.advanceTimersByTime(7000) })
@@ -457,7 +457,7 @@ describe('the composer chip', () => {
     const actions = renderComposerSeat(IMPORTED)
 
     await waitFor(() => { expect(actions.load).toHaveBeenCalledTimes(1) })
-    const trigger = screen.getByRole('button', { name: 'Agent preset: Standard mode' })
+    const trigger = screen.getByRole('button', { name: 'Agent preset: Forge mode' })
     expect(trigger.getAttribute('title')).toBe(en.composerSeatHint)
     expect(trigger.textContent).toBe(en.presetStandardName)
     fireEvent.click(trigger)
@@ -528,7 +528,7 @@ describe('the composer chip notice', () => {
     expect(notice.lastElementChild).toMatchObject({ tagName: 'svg' })
     expect(notice.lastElementChild?.getAttribute('aria-hidden')).toBe('true')
     // The chip stays usable under the notice.
-    expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Agent preset: Standard mode' }).disabled).toBe(false)
+    expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Agent preset: Forge mode' }).disabled).toBe(false)
 
     fireEvent.click(screen.getByRole('button', { name: en.close }))
 
@@ -581,13 +581,13 @@ describe('the composer chip notice', () => {
   it('stays away once dismissed in this browser', () => {
     renderComposerSeat(IMPORTED, WITH_CHAT, 1, true)
 
-    expect(screen.getByRole('button', { name: 'Agent preset: Standard mode' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Agent preset: Forge mode' })).toBeTruthy()
     expect(screen.queryByRole('note')).toBeNull()
   })
 
   it('leaves while the menu is open and returns when the menu closes without a pick', () => {
     const actions = renderComposerSeat(IMPORTED, WITH_CHAT)
-    const trigger = screen.getByRole('button', { name: 'Agent preset: Standard mode' })
+    const trigger = screen.getByRole('button', { name: 'Agent preset: Forge mode' })
 
     fireEvent.click(trigger)
     expect(screen.getByRole('menu')).toBeTruthy()
@@ -602,7 +602,7 @@ describe('the composer chip notice', () => {
   it('counts a pick from the chip as the dismissal', () => {
     const actions = renderComposerSeat(IMPORTED, WITH_CHAT)
 
-    fireEvent.click(screen.getByRole('button', { name: 'Agent preset: Standard mode' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Agent preset: Forge mode' }))
     fireEvent.click(screen.getByRole('menuitem', { name: new RegExp(`^${en.presetChatName}`) }))
 
     expect(actions.dismissComposerNotice).toHaveBeenCalledTimes(1)
@@ -631,8 +631,8 @@ describe('the composer chip notice', () => {
   })
 
   it.each([
-    { name: 'Chat mode', options: [{ id: 'standard' }, { id: 'mine' }] },
-    { name: 'Standard mode', options: [{ id: 'chat' }, { id: 'mine' }] },
+    { name: 'Converse mode', options: [{ id: 'standard' }, { id: 'mine' }] },
+    { name: 'Forge mode', options: [{ id: 'chat' }, { id: 'mine' }] },
   ])('stays out where the menu does not offer $name, which its copy names', ({ options }) => {
     renderComposerSeat(IMPORTED, { options, current: 'mine' })
 

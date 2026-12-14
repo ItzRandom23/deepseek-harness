@@ -6,8 +6,6 @@ export type BuiltInPresetCopyKey =
   | 'presetStandardName' | 'presetStandardDescription'
   | 'presetChatName' | 'presetChatDescription'
   | 'presetPtcName' | 'presetPtcDescription'
-  | 'presetMinimalName' | 'presetMinimalDescription'
-  | 'presetCordisName' | 'presetCordisDescription'
 
 /** Preset roster fields needed to resolve display copy. */
 export interface PresetDisplaySource {
@@ -45,7 +43,7 @@ export interface AgentPresetRow {
 
 /** The roster one deployment currently supplies. */
 export interface AgentPresetRoster {
-  /** Every current declaration, including activation failures. */
+  /** Every visible declaration, including activation failures. Hidden presets are omitted. */
   readonly presets: readonly AgentPresetRow[]
 }
 

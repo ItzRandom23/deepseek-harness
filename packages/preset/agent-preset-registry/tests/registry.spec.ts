@@ -86,6 +86,14 @@ describe('declarative preset revisions', () => {
     expect(roster.presets.find(row => row.id === 'standard')?.isDefault).toBe(true)
   })
 
+  it('keeps hidden presets resolvable but out of the roster', async () => {
+    const ctx = await setup()
+    await declare(ctx, { ...contribution('legacy'), hidden: true })
+    expect((await ctx.agentPresets.list()).map(row => row.id)).toEqual(['legacy'])
+    expect((await ctx.agentPresets.remoteExportList()).presets).toEqual([])
+    expect(await ctx.agentPresets.resolve('legacy')).toEqual({ id: 'legacy' })
+  })
+
   it('rejects duplicate IDs without disposing the first definition', async () => {
     const ctx = await setup()
     await declare(ctx, contribution('standard'))

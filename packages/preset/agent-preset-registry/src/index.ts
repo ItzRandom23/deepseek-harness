@@ -231,12 +231,18 @@ export class AgentPresetRegistry extends TypertRemoteService {
   }
 
   /** Read the selection roster.
-   * @returns Current presets, each marked when it is the default.
+   * @returns Visible presets, each marked when it is the default. Hidden presets stay
+   * resolvable for Sessions recorded under them but never enter the roster.
    */
   @Remote('list')
   async remoteExportList(): Promise<AgentPresetRoster> {
     const defaultId = this.defaultId
-    return { presets: (await this.list()).map(row => ({ ...row, isDefault: row.id === defaultId })) }
+    const rows = await this.list()
+    return {
+      presets: rows
+        .filter(row => this.definitions.get(row.id)?.config.hidden !== true)
+        .map(row => ({ ...row, isDefault: row.id === defaultId })),
+    }
   }
 
   /** Resolve an identity without starting an Agent.

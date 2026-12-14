@@ -9,386 +9,395 @@
   en: 066f9812e4654a0e
   zh: 856d14e1884d4efe
 /tool-schema-catalog/tool-package-map:
-  en: d7b7af09ac0e6687
-  zh: 3017dfa744b120f4
-/tool-schema-catalog/deepseek-ai-dsh-im:
-  en: 707c35f0d3451baa
-  zh: 707c35f0d3451baa
-/tool-schema-catalog/deepseek-ai-dsh-im/im-history:
+  en: ba48ce3e3bb2d543
+  zh: bca89eec07a678c3
+/tool-schema-catalog/turbo-agent-turbo-im:
+  en: 4765271a29e6588f
+  zh: 4765271a29e6588f
+/tool-schema-catalog/turbo-agent-turbo-im/im-history:
   en: 6c1227a2696fab49
   zh: 6c1227a2696fab49
-/tool-schema-catalog/deepseek-ai-dsh-im/im-members:
+/tool-schema-catalog/turbo-agent-turbo-im/im-members:
   en: 14319a20e2afa545
   zh: 14319a20e2afa545
-/tool-schema-catalog/deepseek-ai-dsh-im/im-read:
+/tool-schema-catalog/turbo-agent-turbo-im/im-read:
   en: 7f4765144673fc36
   zh: 7f4765144673fc36
-/tool-schema-catalog/deepseek-ai-dsh-im/im-read-file:
+/tool-schema-catalog/turbo-agent-turbo-im/im-read-file:
   en: 1259abf38f3e6f73
   zh: 1259abf38f3e6f73
-/tool-schema-catalog/deepseek-ai-dsh-im/im-read-image:
+/tool-schema-catalog/turbo-agent-turbo-im/im-read-image:
   en: 8b705d054087e6f8
   zh: 8b705d054087e6f8
-/tool-schema-catalog/deepseek-ai-dsh-im/im-reply:
+/tool-schema-catalog/turbo-agent-turbo-im/im-reply:
   en: a3a892b3dee1d1f0
   zh: a3a892b3dee1d1f0
-/tool-schema-catalog/deepseek-ai-dsh-im/im-send:
+/tool-schema-catalog/turbo-agent-turbo-im/im-send:
   en: 2869b8da22139254
   zh: 2869b8da22139254
-/tool-schema-catalog/deepseek-ai-dsh-im/im-send-file:
-  en: 94201ef458696c1b
+/tool-schema-catalog/turbo-agent-turbo-im/im-send-file:
+  en: 5336156ad09e26b2
   zh: 08383250c6a69f8c
-/tool-schema-catalog/deepseek-ai-dsh-tool-session-control:
-  en: 79ab575ea6da86e2
-  zh: 79ab575ea6da86e2
-/tool-schema-catalog/deepseek-ai-dsh-tool-session-control/session-send-message:
-  en: 63bd86a58eed2cb6
+/tool-schema-catalog/turbo-agent-turbo-tool-session-control:
+  en: 3524b49d31bfe424
+  zh: 3524b49d31bfe424
+/tool-schema-catalog/turbo-agent-turbo-tool-session-control/session-send-message:
+  en: e6e1047efe0265de
   zh: e0b6fcdcfb5487e1
-/tool-schema-catalog/deepseek-ai-dsh-plugin-manager:
-  en: e0143916bb634762
-  zh: e0143916bb634762
-/tool-schema-catalog/deepseek-ai-dsh-plugin-manager/plugin-manager:
-  en: 8ad01461754a9c3b
+/tool-schema-catalog/turbo-agent-turbo-plugin-manager:
+  en: f6059780a4555240
+  zh: f6059780a4555240
+/tool-schema-catalog/turbo-agent-turbo-plugin-manager/plugin-manager:
+  en: 9cc1176502660fa8
   zh: 67eb5c02a821643a
-/tool-schema-catalog/deepseek-ai-dsh-plugin-market:
-  en: 1ec7b4cbc3d98e28
-  zh: 1ec7b4cbc3d98e28
-/tool-schema-catalog/deepseek-ai-dsh-plugin-market/plugin-market:
-  en: ecb8ee73c7bc68b8
+/tool-schema-catalog/turbo-agent-turbo-plugin-market:
+  en: cc7d0b5102271ba1
+  zh: cc7d0b5102271ba1
+/tool-schema-catalog/turbo-agent-turbo-plugin-market/plugin-market:
+  en: 59e5d3594ea6fae9
   zh: 59af75c81d7d529d
-/tool-schema-catalog/deepseek-ai-dsh-mcp-resources:
-  en: dd78bd55ec83a539
-  zh: dd78bd55ec83a539
-/tool-schema-catalog/deepseek-ai-dsh-mcp-resources/list-mcp-resource-templates:
+/tool-schema-catalog/turbo-agent-turbo-mcp-resources:
+  en: 1e26d908f0848d5b
+  zh: 1e26d908f0848d5b
+/tool-schema-catalog/turbo-agent-turbo-mcp-resources/list-mcp-resource-templates:
   en: 96275ece9d040944
   zh: 1fa9744642601ece
-/tool-schema-catalog/deepseek-ai-dsh-mcp-resources/list-mcp-resources:
+/tool-schema-catalog/turbo-agent-turbo-mcp-resources/list-mcp-resources:
   en: bf4236607199d61e
   zh: 82f4f749dcabc89f
-/tool-schema-catalog/deepseek-ai-dsh-mcp-resources/read-mcp-resource:
-  en: 5d92c07fa062734f
+/tool-schema-catalog/turbo-agent-turbo-mcp-resources/read-mcp-resource:
+  en: 1fb26de67564325c
   zh: 2d6f0cb8116cf567
-/tool-schema-catalog/deepseek-ai-dsh-experimental-browser-use-stagehand-native:
-  en: 19e7df8d692b4375
-  zh: 19e7df8d692b4375
-/tool-schema-catalog/deepseek-ai-dsh-experimental-browser-use-stagehand-native/stagehand-act:
+/tool-schema-catalog/turbo-agent-turbo-experimental-browser-use-stagehand-native:
+  en: 8373b6477897c198
+  zh: 8373b6477897c198
+/tool-schema-catalog/turbo-agent-turbo-experimental-browser-use-stagehand-native/stagehand-act:
   en: c4b27bf62c534dcc
   zh: 70c53824ed57ac23
-/tool-schema-catalog/deepseek-ai-dsh-experimental-browser-use-stagehand-native/stagehand-extract:
+/tool-schema-catalog/turbo-agent-turbo-experimental-browser-use-stagehand-native/stagehand-extract:
   en: ec7462ab99848155
   zh: 632fe0249040708e
-/tool-schema-catalog/deepseek-ai-dsh-experimental-browser-use-stagehand-native/stagehand-navigate:
+/tool-schema-catalog/turbo-agent-turbo-experimental-browser-use-stagehand-native/stagehand-navigate:
   en: ef97f063a037a006
   zh: 27727ccc908e007f
-/tool-schema-catalog/deepseek-ai-dsh-experimental-browser-use-stagehand-native/stagehand-observe:
+/tool-schema-catalog/turbo-agent-turbo-experimental-browser-use-stagehand-native/stagehand-observe:
   en: 2068f1baa0a59e1b
   zh: 5743c7b33e2c5ccb
-/tool-schema-catalog/deepseek-ai-dsh-experimental-browser-use-stagehand-native/stagehand-screenshot:
+/tool-schema-catalog/turbo-agent-turbo-experimental-browser-use-stagehand-native/stagehand-screenshot:
   en: 4910ab327694ee97
   zh: 17e79e4366cb636d
-/tool-schema-catalog/deepseek-ai-dsh-experimental-browser-use-stagehand-native/stagehand-tabs:
-  en: 095b18f9376e073d
+/tool-schema-catalog/turbo-agent-turbo-experimental-browser-use-stagehand-native/stagehand-tabs:
+  en: d400360a320a0afc
   zh: abd8785f8acaa555
-/tool-schema-catalog/deepseek-ai-dsh-tool-ask-user:
-  en: e713a4a11a15d13c
-  zh: e713a4a11a15d13c
-/tool-schema-catalog/deepseek-ai-dsh-tool-ask-user/ask-user-question:
-  en: 8e1a1f016795fc7f
+/tool-schema-catalog/turbo-agent-turbo-tool-ask-user:
+  en: 20b71e578bca5ef2
+  zh: 20b71e578bca5ef2
+/tool-schema-catalog/turbo-agent-turbo-tool-ask-user/ask-user-question:
+  en: e20786d4104adc7f
   zh: c3a5a0602086d52e
-/tool-schema-catalog/deepseek-ai-dsh-tool-registry-ptc:
-  en: 5c0d4b605acf0afa
-  zh: 5c0d4b605acf0afa
-/tool-schema-catalog/deepseek-ai-dsh-tool-registry-ptc/run-code:
-  en: b11be89a049e0042
+/tool-schema-catalog/turbo-agent-turbo-tool-registry-ptc:
+  en: 47811328d4fca2d4
+  zh: 47811328d4fca2d4
+/tool-schema-catalog/turbo-agent-turbo-tool-registry-ptc/run-code:
+  en: 498e06a10dff0003
   zh: 0b4ee4ba8d1646a5
-/tool-schema-catalog/deepseek-ai-dsh-plan-mode:
-  en: b500b530845e26a9
-  zh: b500b530845e26a9
-/tool-schema-catalog/deepseek-ai-dsh-plan-mode/exit-plan-mode:
-  en: b410483c2bd0c1a1
+/tool-schema-catalog/turbo-agent-turbo-plan-mode:
+  en: fe4db307051b88a5
+  zh: fe4db307051b88a5
+/tool-schema-catalog/turbo-agent-turbo-plan-mode/exit-plan-mode:
+  en: b958f8d2ebb1a1ff
   zh: a07ceea6abf1dda3
-/tool-schema-catalog/deepseek-ai-dsh-tool-bash:
-  en: 408ff0a5189bd7ec
-  zh: 408ff0a5189bd7ec
-/tool-schema-catalog/deepseek-ai-dsh-tool-bash/bash:
-  en: e06cdcaf38406fcb
-  zh: 491d708f0d55fce4
-/tool-schema-catalog/deepseek-ai-dsh-tool-document:
-  en: aa478f8af83beda6
-  zh: aa478f8af83beda6
-/tool-schema-catalog/deepseek-ai-dsh-tool-document/document-convert:
+/tool-schema-catalog/turbo-agent-turbo-tool-bash:
+  en: 3ded2d5997fc7856
+  zh: 3ded2d5997fc7856
+/tool-schema-catalog/turbo-agent-turbo-tool-bash/bash:
+  en: 89be1a2597b5f92c
+  zh: d6989eb6f8645719
+/tool-schema-catalog/turbo-agent-turbo-tool-document:
+  en: 93a770f7b27463bb
+  zh: 93a770f7b27463bb
+/tool-schema-catalog/turbo-agent-turbo-tool-document/document-convert:
   en: 5151990d020481ad
   zh: 9080944bb0b34dc1
-/tool-schema-catalog/deepseek-ai-dsh-tool-document/document-recalculate:
+/tool-schema-catalog/turbo-agent-turbo-tool-document/document-recalculate:
   en: ef9a10084bff2772
   zh: 44fca9e64208a120
-/tool-schema-catalog/deepseek-ai-dsh-tool-document/document-render:
-  en: 277fa2f93bc161c9
+/tool-schema-catalog/turbo-agent-turbo-tool-document/document-render:
+  en: 6127b4dcee9306fb
   zh: c295989ef693bf80
-/tool-schema-catalog/deepseek-ai-dsh-tool-present:
-  en: f656575e6df094f6
-  zh: f656575e6df094f6
-/tool-schema-catalog/deepseek-ai-dsh-tool-present/present:
-  en: c3ab3e71f3c5fd20
+/tool-schema-catalog/turbo-agent-turbo-tool-present:
+  en: 90045ca6a4c6f114
+  zh: 90045ca6a4c6f114
+/tool-schema-catalog/turbo-agent-turbo-tool-present/present:
+  en: 02150e6a1712abf8
   zh: d6afeb62bac77a24
-/tool-schema-catalog/deepseek-ai-dsh-tool-pwsh:
-  en: b222fc05f3f8ee4a
-  zh: b222fc05f3f8ee4a
-/tool-schema-catalog/deepseek-ai-dsh-tool-pwsh/pwsh:
-  en: 00489572a7e8cb3e
-  zh: c0ecb3909392ee89
-/tool-schema-catalog/deepseek-ai-dsh-tool-cordis:
-  en: 76c7c62f9029b6f5
-  zh: 76c7c62f9029b6f5
-/tool-schema-catalog/deepseek-ai-dsh-tool-cordis/cordis-inspect:
-  en: b00bf7275e14730e
-  zh: 61eb02e91ec980cf
-/tool-schema-catalog/deepseek-ai-dsh-tool-bash-persistent:
-  en: bdd9e88c49029e05
-  zh: bdd9e88c49029e05
-/tool-schema-catalog/deepseek-ai-dsh-tool-bash-persistent/bash:
-  en: 86421501a9d65ccc
+/tool-schema-catalog/turbo-agent-turbo-tool-pwsh:
+  en: 4c1805b0cf9e71d5
+  zh: 4c1805b0cf9e71d5
+/tool-schema-catalog/turbo-agent-turbo-tool-pwsh/pwsh:
+  en: 114b3b3a304d5614
+  zh: 7b3c27931142c8a5
+/tool-schema-catalog/turbo-agent-turbo-tool-cordis:
+  en: f7e9a3ddf02fcea0
+  zh: f7e9a3ddf02fcea0
+/tool-schema-catalog/turbo-agent-turbo-tool-cordis/cordis-inspect:
+  en: 479c39dfcb6bea22
+  zh: afb9428c05cc0801
+/tool-schema-catalog/turbo-agent-turbo-tool-bash-persistent:
+  en: 085eb174c5696b2d
+  zh: 085eb174c5696b2d
+/tool-schema-catalog/turbo-agent-turbo-tool-bash-persistent/bash:
+  en: ef2ec27f69d78253
   zh: d1dc400507952331
-/tool-schema-catalog/deepseek-ai-dsh-tool-pwsh-persistent:
-  en: 40a053607298a4c5
-  zh: 40a053607298a4c5
-/tool-schema-catalog/deepseek-ai-dsh-tool-pwsh-persistent/pwsh:
-  en: 214866b3419c8e12
+/tool-schema-catalog/turbo-agent-turbo-tool-pwsh-persistent:
+  en: d897af5e6cd07f45
+  zh: d897af5e6cd07f45
+/tool-schema-catalog/turbo-agent-turbo-tool-pwsh-persistent/pwsh:
+  en: 67f8925988b89b9d
   zh: c23368fc61772d52
-/tool-schema-catalog/deepseek-ai-dsh-tool-str-replace-editor:
-  en: 591f6e54dbbc38fe
-  zh: 591f6e54dbbc38fe
-/tool-schema-catalog/deepseek-ai-dsh-tool-str-replace-editor/str-replace-editor:
-  en: 3d11196a13e69228
+/tool-schema-catalog/turbo-agent-turbo-tool-str-replace-editor:
+  en: 8bca7ead8cf7f264
+  zh: 8bca7ead8cf7f264
+/tool-schema-catalog/turbo-agent-turbo-tool-str-replace-editor/str-replace-editor:
+  en: 056b74dedfe771c4
   zh: 56019c74cf0633cd
-/tool-schema-catalog/deepseek-ai-dsh-tool-fs:
-  en: 07d595ce1f1a5184
-  zh: 07d595ce1f1a5184
-/tool-schema-catalog/deepseek-ai-dsh-tool-fs/apply-patch:
+/tool-schema-catalog/turbo-agent-turbo-tool-fs:
+  en: a1a8827a8bd5a7d7
+  zh: a1a8827a8bd5a7d7
+/tool-schema-catalog/turbo-agent-turbo-tool-fs/apply-patch:
   en: 50b4939c9a1d96ac
   zh: e733cc1156e2853c
-/tool-schema-catalog/deepseek-ai-dsh-tool-fs/edit:
+/tool-schema-catalog/turbo-agent-turbo-tool-fs/edit:
   en: 5b6a252adde51af6
   zh: 7aa172a5d8b9cbd2
-/tool-schema-catalog/deepseek-ai-dsh-tool-fs/read:
+/tool-schema-catalog/turbo-agent-turbo-tool-fs/read:
   en: 94bfc5b03c63baef
   zh: 339338a0e74696c3
-/tool-schema-catalog/deepseek-ai-dsh-tool-fs/read-image:
+/tool-schema-catalog/turbo-agent-turbo-tool-fs/read-image:
   en: f6f7a1140066ce04
   zh: d528e01a0939795a
-/tool-schema-catalog/deepseek-ai-dsh-tool-fs/write:
-  en: 7f2a1de1e6796543
-  zh: c17622849cf3f47b
-/tool-schema-catalog/deepseek-ai-dsh-tool-fs-search:
-  en: 703fea005ce84c50
-  zh: 703fea005ce84c50
-/tool-schema-catalog/deepseek-ai-dsh-tool-fs-search/glob:
+/tool-schema-catalog/turbo-agent-turbo-tool-fs/write:
+  en: 28e9a82f7f0ab688
+  zh: 4e0dc80df25ad3fc
+/tool-schema-catalog/turbo-agent-turbo-tool-fs-search:
+  en: e515f3debf677d2b
+  zh: e515f3debf677d2b
+/tool-schema-catalog/turbo-agent-turbo-tool-fs-search/glob:
   en: 3ba734ba7852cdd5
   zh: c6ce31ff2c195520
-/tool-schema-catalog/deepseek-ai-dsh-tool-fs-search/grep:
-  en: 94f9f3628410e6da
+/tool-schema-catalog/turbo-agent-turbo-tool-fs-search/grep:
+  en: 3d374b6774cf0ebf
   zh: b160926d39f0eff3
-/tool-schema-catalog/deepseek-ai-dsh-tool-exec-host:
-  en: 855071f3adac8dec
-  zh: 855071f3adac8dec
-/tool-schema-catalog/deepseek-ai-dsh-tool-exec-host/change-host:
+/tool-schema-catalog/turbo-agent-turbo-tool-exec-host:
+  en: 372a9ab0034d2b56
+  zh: 372a9ab0034d2b56
+/tool-schema-catalog/turbo-agent-turbo-tool-exec-host/change-host:
   en: 56b74f7c87fb4d92
   zh: af3ff12e5cfd433b
-/tool-schema-catalog/deepseek-ai-dsh-tool-exec-host/list-host:
-  en: 43aeacc505debef9
+/tool-schema-catalog/turbo-agent-turbo-tool-exec-host/list-host:
+  en: aeed97eb9500964e
   zh: 54f252ae4d65ee1b
-/tool-schema-catalog/deepseek-ai-dsh-tool-terminal:
-  en: 77501c1b592b6a88
-  zh: 77501c1b592b6a88
-/tool-schema-catalog/deepseek-ai-dsh-tool-terminal/terminal-close:
+/tool-schema-catalog/turbo-agent-turbo-tool-terminal:
+  en: 5b5a160f5706270d
+  zh: 5b5a160f5706270d
+/tool-schema-catalog/turbo-agent-turbo-tool-terminal/terminal-close:
   en: 4da73ab1c95aadc6
   zh: 998471bc4f5af00a
-/tool-schema-catalog/deepseek-ai-dsh-tool-terminal/terminal-list:
+/tool-schema-catalog/turbo-agent-turbo-tool-terminal/terminal-list:
   en: 4cde2b1d38f93e04
   zh: 2c93f43d54ec9da2
-/tool-schema-catalog/deepseek-ai-dsh-tool-terminal/terminal-open:
+/tool-schema-catalog/turbo-agent-turbo-tool-terminal/terminal-open:
   en: 7051c20587ae426d
   zh: 39a6aad70d643fbc
-/tool-schema-catalog/deepseek-ai-dsh-tool-terminal/terminal-read:
+/tool-schema-catalog/turbo-agent-turbo-tool-terminal/terminal-read:
   en: 833b47cca9b00b9d
   zh: 24b3db5b48f0446a
-/tool-schema-catalog/deepseek-ai-dsh-tool-terminal/terminal-send:
+/tool-schema-catalog/turbo-agent-turbo-tool-terminal/terminal-send:
   en: 60a8805611533884
   zh: 50e4ac6e7f7b9b0a
-/tool-schema-catalog/deepseek-ai-dsh-tool-terminal/terminal-signal:
-  en: cc58c5bcfdc3c04e
+/tool-schema-catalog/turbo-agent-turbo-tool-terminal/terminal-signal:
+  en: d8991b8d0bb916cd
   zh: e673447f4afb0ae5
-/tool-schema-catalog/deepseek-ai-dsh-terminal-panel:
-  en: 45676c90640a8237
-  zh: 45676c90640a8237
-/tool-schema-catalog/deepseek-ai-dsh-terminal-panel/user-terminal-list:
+/tool-schema-catalog/turbo-agent-turbo-terminal-panel:
+  en: d415d8dd58a8ea45
+  zh: d415d8dd58a8ea45
+/tool-schema-catalog/turbo-agent-turbo-terminal-panel/user-terminal-list:
   en: 940d94871c24c4c2
   zh: cfc8564ca79d79be
-/tool-schema-catalog/deepseek-ai-dsh-terminal-panel/user-terminal-read:
-  en: 9eb7cfe5a529a229
+/tool-schema-catalog/turbo-agent-turbo-terminal-panel/user-terminal-read:
+  en: 97a24b2266fcc9a7
   zh: ecf550e2ad8615cb
-/tool-schema-catalog/deepseek-ai-dsh-tool-goal:
-  en: 74fff3741e7c13de
-  zh: 74fff3741e7c13de
-/tool-schema-catalog/deepseek-ai-dsh-tool-goal/create-goal:
+/tool-schema-catalog/turbo-agent-turbo-tool-goal:
+  en: 2447390054976a57
+  zh: 2447390054976a57
+/tool-schema-catalog/turbo-agent-turbo-tool-goal/create-goal:
   en: 9ae877cdf8a641a3
   zh: f83c3c09e80e4190
-/tool-schema-catalog/deepseek-ai-dsh-tool-goal/get-goal:
+/tool-schema-catalog/turbo-agent-turbo-tool-goal/get-goal:
   en: 0b517f13dfde11fe
   zh: b7ee7482e8ecde56
-/tool-schema-catalog/deepseek-ai-dsh-tool-goal/update-goal:
-  en: 5f8a1d6e44e57d09
+/tool-schema-catalog/turbo-agent-turbo-tool-goal/update-goal:
+  en: d95d5866e2060f91
   zh: d757489fdacde22d
-/tool-schema-catalog/deepseek-ai-dsh-tool-schedule:
-  en: 9fd2eccb1ee51372
-  zh: 9fd2eccb1ee51372
-/tool-schema-catalog/deepseek-ai-dsh-tool-schedule/schedule-create:
+/tool-schema-catalog/turbo-agent-turbo-tool-schedule:
+  en: 7e293f8ee1520b19
+  zh: 7e293f8ee1520b19
+/tool-schema-catalog/turbo-agent-turbo-tool-schedule/schedule-create:
   en: 7237e492f01fb8fb
   zh: 2fd2bea81919baf6
-/tool-schema-catalog/deepseek-ai-dsh-tool-schedule/schedule-edit:
+/tool-schema-catalog/turbo-agent-turbo-tool-schedule/schedule-edit:
   en: 08db239b9e1c3e8f
   zh: c3860a8f20a01965
-/tool-schema-catalog/deepseek-ai-dsh-tool-schedule/schedule-list:
+/tool-schema-catalog/turbo-agent-turbo-tool-schedule/schedule-list:
   en: e2c657d431fd02a8
   zh: 7651bf05938eff69
-/tool-schema-catalog/deepseek-ai-dsh-tool-schedule/schedule-view:
-  en: 008cd46ab3c05305
+/tool-schema-catalog/turbo-agent-turbo-tool-schedule/schedule-view:
+  en: 806f904eb72712fd
   zh: 8ef5a0f40640013e
-/tool-schema-catalog/deepseek-ai-dsh-tool-lsp:
-  en: 32982123b1f0e5bc
-  zh: 32982123b1f0e5bc
-/tool-schema-catalog/deepseek-ai-dsh-tool-lsp/lsp:
-  en: 877f1dc0f69e2038
-  zh: 5dda8001fb614315
-/tool-schema-catalog/deepseek-ai-dsh-tool-ralph:
-  en: 45bd083870e2c92d
-  zh: 45bd083870e2c92d
-/tool-schema-catalog/deepseek-ai-dsh-tool-ralph/ralph:
-  en: e97552156225cf10
+/tool-schema-catalog/turbo-agent-turbo-tool-lsp:
+  en: 5e2e1022d33984ec
+  zh: 5e2e1022d33984ec
+/tool-schema-catalog/turbo-agent-turbo-tool-lsp/lsp:
+  en: 714c3cda1af3bf29
+  zh: f536562ef0277ae1
+/tool-schema-catalog/turbo-agent-turbo-tool-ralph:
+  en: efdef755260ec476
+  zh: efdef755260ec476
+/tool-schema-catalog/turbo-agent-turbo-tool-ralph/ralph:
+  en: 3cb88c4633be27b9
   zh: 9ea32b8485e950ec
-/tool-schema-catalog/deepseek-ai-dsh-tool-skill:
-  en: 927a5ac0974b7642
-  zh: 927a5ac0974b7642
-/tool-schema-catalog/deepseek-ai-dsh-tool-skill/skill:
-  en: c1124b6642c57712
+/tool-schema-catalog/turbo-agent-turbo-tool-skill:
+  en: 20cadd61919db2e0
+  zh: 20cadd61919db2e0
+/tool-schema-catalog/turbo-agent-turbo-tool-skill/skill:
+  en: b6a9cb5a9ad5bec2
   zh: ede0a9f1479b4ecd
-/tool-schema-catalog/deepseek-ai-dsh-tool-session-list:
-  en: 6d68942100dd76e7
-  zh: 6d68942100dd76e7
-/tool-schema-catalog/deepseek-ai-dsh-tool-session-list/list-session:
+/tool-schema-catalog/turbo-agent-turbo-tool-session-list:
+  en: aef3bbe3587146ac
+  zh: aef3bbe3587146ac
+/tool-schema-catalog/turbo-agent-turbo-tool-session-list/list-session:
   en: 8a04c79a2d8ef256
   zh: 06e93b69aa95c6e9
-/tool-schema-catalog/deepseek-ai-dsh-tool-session-list/list-workspace:
-  en: 7b1f0bed364dfcd2
+/tool-schema-catalog/turbo-agent-turbo-tool-session-list/list-workspace:
+  en: c432a4a9d78258b0
   zh: c907d8ff78f54268
-/tool-schema-catalog/deepseek-ai-dsh-tool-session-query:
-  en: eac1dff4b6d9e195
-  zh: eac1dff4b6d9e195
-/tool-schema-catalog/deepseek-ai-dsh-tool-session-query/session-event-read:
+/tool-schema-catalog/turbo-agent-turbo-tool-session-query:
+  en: 249b368590f80d2b
+  zh: 249b368590f80d2b
+/tool-schema-catalog/turbo-agent-turbo-tool-session-query/session-event-read:
   en: 285bab0bd6b50949
   zh: 9c839e05237a7226
-/tool-schema-catalog/deepseek-ai-dsh-tool-session-query/session-event-search:
+/tool-schema-catalog/turbo-agent-turbo-tool-session-query/session-event-search:
   en: 5cd9f05b83f5797e
   zh: dc6880566b0c5138
-/tool-schema-catalog/deepseek-ai-dsh-tool-session-query/session-event-trace:
+/tool-schema-catalog/turbo-agent-turbo-tool-session-query/session-event-trace:
   en: de64e837459d7313
   zh: 60bfcb3691ab862c
-/tool-schema-catalog/deepseek-ai-dsh-tool-session-query/session-search:
+/tool-schema-catalog/turbo-agent-turbo-tool-session-query/session-search:
   en: c7bc2ee2892bf0e9
   zh: 1cd6a5d6f7494ca1
-/tool-schema-catalog/deepseek-ai-dsh-tool-session-query/session-trace:
-  en: 73d2146c02eaa16a
+/tool-schema-catalog/turbo-agent-turbo-tool-session-query/session-trace:
+  en: 4615da8d0ca339db
   zh: 34caad3065de7148
-/tool-schema-catalog/deepseek-ai-dsh-experimental-tool-subagent-oar:
-  en: 8daafae6faf7898e
-  zh: 8daafae6faf7898e
-/tool-schema-catalog/deepseek-ai-dsh-experimental-tool-subagent-oar/subagent-oar:
-  en: 4936c61a65f8cdb2
+/tool-schema-catalog/turbo-agent-turbo-experimental-tool-subagent-oar:
+  en: 672d9bb156a807a5
+  zh: 672d9bb156a807a5
+/tool-schema-catalog/turbo-agent-turbo-experimental-tool-subagent-oar/subagent-oar:
+  en: ac78c5c5468b10bf
   zh: 5a1bfbb9738a62a9
-/tool-schema-catalog/deepseek-ai-dsh-tool-subagent:
-  en: 841abe0dd5913ea7
-  zh: 841abe0dd5913ea7
-/tool-schema-catalog/deepseek-ai-dsh-tool-subagent/list-subagent-models:
+/tool-schema-catalog/turbo-agent-turbo-tool-subagent:
+  en: 2c9ab717e46e23a3
+  zh: 2c9ab717e46e23a3
+/tool-schema-catalog/turbo-agent-turbo-tool-subagent/list-subagent-models:
   en: 1fa8a23ffccd029f
   zh: 5d1b9d618976d580
-/tool-schema-catalog/deepseek-ai-dsh-tool-subagent/subagent:
-  en: 9912eeda5bc40b43
+/tool-schema-catalog/turbo-agent-turbo-tool-subagent/subagent:
+  en: 49f8727d55ec7ad9
   zh: 0cb70f9a0d923bee
-/tool-schema-catalog/deepseek-ai-dsh-tool-subagent-control:
-  en: ab82e130c3413f04
-  zh: ab82e130c3413f04
-/tool-schema-catalog/deepseek-ai-dsh-tool-subagent-control/interrupt-agent:
+/tool-schema-catalog/turbo-agent-turbo-tool-subagent-control:
+  en: 5d658dc75ea91947
+  zh: 5d658dc75ea91947
+/tool-schema-catalog/turbo-agent-turbo-tool-subagent-control/interrupt-agent:
   en: a622b15cc2598d51
   zh: ece4b2af6a11c49c
-/tool-schema-catalog/deepseek-ai-dsh-tool-subagent-control/list-agents:
+/tool-schema-catalog/turbo-agent-turbo-tool-subagent-control/list-agents:
   en: c2a47635c43913a4
   zh: 39880ac5f8dbf032
-/tool-schema-catalog/deepseek-ai-dsh-tool-subagent-control/send-message:
+/tool-schema-catalog/turbo-agent-turbo-tool-subagent-control/send-message:
   en: b53326fedeab850d
   zh: ecb75b6ce31da009
-/tool-schema-catalog/deepseek-ai-dsh-tool-subagent-control/wait-agent:
-  en: 4b95d11b610d34ca
+/tool-schema-catalog/turbo-agent-turbo-tool-subagent-control/wait-agent:
+  en: 000647c021cc8de4
   zh: 9b0d9b6012be30d8
-/tool-schema-catalog/deepseek-ai-dsh-tool-jobs:
-  en: 9be673b1604d0114
-  zh: 9be673b1604d0114
-/tool-schema-catalog/deepseek-ai-dsh-tool-jobs/job-kill:
+/tool-schema-catalog/turbo-agent-turbo-tool-jobs:
+  en: a228253dd5d374a2
+  zh: a228253dd5d374a2
+/tool-schema-catalog/turbo-agent-turbo-tool-jobs/job-kill:
   en: 14294cc1988ae768
   zh: 80a9152bdc02723f
-/tool-schema-catalog/deepseek-ai-dsh-tool-jobs/job-list:
+/tool-schema-catalog/turbo-agent-turbo-tool-jobs/job-list:
   en: 0c37fb1fed979d72
   zh: 5ea9d07f5a4a8a6c
-/tool-schema-catalog/deepseek-ai-dsh-tool-jobs/job-output:
-  en: 2977f731fb90d147
+/tool-schema-catalog/turbo-agent-turbo-tool-jobs/job-output:
+  en: 6fb9a663b160930f
   zh: 4f422613ff720055
-/tool-schema-catalog/deepseek-ai-dsh-tool-agent-team:
-  en: 3f1a9c3509853972
-  zh: 3f1a9c3509853972
-/tool-schema-catalog/deepseek-ai-dsh-tool-agent-team/team-task-create:
+/tool-schema-catalog/turbo-agent-turbo-tool-agent-team:
+  en: a9b06a4f33ca4d5c
+  zh: a9b06a4f33ca4d5c
+/tool-schema-catalog/turbo-agent-turbo-tool-agent-team/team-task-create:
   en: ac9ed819b705b4b8
   zh: 306477d2d457369a
-/tool-schema-catalog/deepseek-ai-dsh-tool-agent-team/team-task-get:
+/tool-schema-catalog/turbo-agent-turbo-tool-agent-team/team-task-get:
   en: bca1abf330638c19
   zh: 903bfa977f75c046
-/tool-schema-catalog/deepseek-ai-dsh-tool-agent-team/team-task-list:
+/tool-schema-catalog/turbo-agent-turbo-tool-agent-team/team-task-list:
   en: 8001eda7e9ff6a25
   zh: 2414761029f21404
-/tool-schema-catalog/deepseek-ai-dsh-tool-agent-team/team-task-update:
-  en: 3c25013abbe19446
+/tool-schema-catalog/turbo-agent-turbo-tool-agent-team/team-task-update:
+  en: 37ac8c028e57244e
   zh: 9552eaab1a25adb2
-/tool-schema-catalog/deepseek-ai-dsh-tool-todo:
-  en: dea62d26fb18ff68
-  zh: dea62d26fb18ff68
-/tool-schema-catalog/deepseek-ai-dsh-tool-todo/todo-write:
-  en: 5cc19600afcd3e98
-  zh: 3740c4a584cde8a5
-/tool-schema-catalog/deepseek-ai-dsh-experimental-tool-worktree:
-  en: d5f5679abe86e316
-  zh: d5f5679abe86e316
-/tool-schema-catalog/deepseek-ai-dsh-experimental-tool-worktree/enter-worktree:
+/tool-schema-catalog/turbo-agent-turbo-tool-todo:
+  en: 4083213899b43fe3
+  zh: 4083213899b43fe3
+/tool-schema-catalog/turbo-agent-turbo-tool-todo/todo-write:
+  en: bd5fbba2b948d781
+  zh: aa24e34d73ccc1fc
+/tool-schema-catalog/turbo-agent-turbo-tool-lazy-loader:
+  en: 4d1f27eeb6825cc1
+  zh: 4d1f27eeb6825cc1
+/tool-schema-catalog/turbo-agent-turbo-tool-lazy-loader/load-tools:
+  en: 7262e2bd6a4e6851
+  zh: 8194aef03d3f6dd5
+/tool-schema-catalog/turbo-agent-turbo-tool-lazy-loader/search-tools:
+  en: 5b1acbd25f50519a
+  zh: 6aa9ab396722445f
+/tool-schema-catalog/turbo-agent-turbo-experimental-tool-worktree:
+  en: 84b8d2f95b0dc152
+  zh: 84b8d2f95b0dc152
+/tool-schema-catalog/turbo-agent-turbo-experimental-tool-worktree/enter-worktree:
   en: fb9a393b6fe3523f
   zh: 02de205e99537ef2
-/tool-schema-catalog/deepseek-ai-dsh-experimental-tool-worktree/exit-worktree:
-  en: d0e4d70d5b5f607e
+/tool-schema-catalog/turbo-agent-turbo-experimental-tool-worktree/exit-worktree:
+  en: b5f918070afbf71b
   zh: 17000fe015d8d76a
-/tool-schema-catalog/deepseek-ai-dsh-tool-workflow:
-  en: bb38a9d29f46563c
-  zh: bb38a9d29f46563c
-/tool-schema-catalog/deepseek-ai-dsh-tool-workflow/workflow:
-  en: fdd667cfe21481e8
+/tool-schema-catalog/turbo-agent-turbo-tool-workflow:
+  en: c080f46977666b5f
+  zh: c080f46977666b5f
+/tool-schema-catalog/turbo-agent-turbo-tool-workflow/workflow:
+  en: 3a9492ab2ea6a9a9
   zh: 88864d3b958398a4
-/tool-schema-catalog/deepseek-ai-dsh-tool-workspace-dependencies:
-  en: 96bffc40b80df4b8
-  zh: 96bffc40b80df4b8
-/tool-schema-catalog/deepseek-ai-dsh-tool-workspace-dependencies/load-workspace-dependencies:
-  en: 77b88764ff3464e9
+/tool-schema-catalog/turbo-agent-turbo-tool-workspace-dependencies:
+  en: 269e81e209470188
+  zh: 269e81e209470188
+/tool-schema-catalog/turbo-agent-turbo-tool-workspace-dependencies/load-workspace-dependencies:
+  en: 0650a0d5847ba91a
   zh: a9ca7eeb15ada747
-/tool-schema-catalog/deepseek-ai-dsh-tool-web:
-  en: 4b9918342d3aa931
-  zh: 4b9918342d3aa931
-/tool-schema-catalog/deepseek-ai-dsh-tool-web/web-fetch:
+/tool-schema-catalog/turbo-agent-turbo-tool-web:
+  en: bf52ea8334aebedd
+  zh: bf52ea8334aebedd
+/tool-schema-catalog/turbo-agent-turbo-tool-web/web-fetch:
   en: 8673f203aea9bdf2
   zh: 4e17783ffdf34c83
-/tool-schema-catalog/deepseek-ai-dsh-tool-web/web-search:
+/tool-schema-catalog/turbo-agent-turbo-tool-web/web-search:
   en: cc1ad38bf0006710
   zh: 324eacb827a09e93

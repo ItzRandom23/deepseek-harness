@@ -7,6 +7,8 @@
       config:
         id: cordis
         order: 5
+        # Hidden from the picker (capabilities merged into standard); kept resolvable for sessions recorded under it.
+        hidden: true
         plugins:
           # The dsh-doc skill owns plugin implementation and authorization guidance.
           - id: persona

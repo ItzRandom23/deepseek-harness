@@ -86,7 +86,7 @@ export function AgentPresetComposerSeat({
 
   const chosen = state.options.find(option => option.id === state.current)
   const name = chosen === undefined ? state.current : presetDisplayText(chosen, t).name
-  // The notice names Standard mode and Chat mode, so it shows only where the menu offers both.
+  // The notice names Forge mode and Converse mode, so it shows only where the menu offers both.
   const namesOfferedPresets = state.options.some(option => option.id === 'standard')
     && state.options.some(option => option.id === 'chat')
   return (

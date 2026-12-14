@@ -53,27 +53,27 @@ The export file can be downloaded until the expiry time shown. When the export h
 
 The imported sessions appear under the workspace you chose, with the titles and times they have on the DeepSeek website. Open one to see the original questions, reasoning, web searches, and answers; send a new message in the composer to continue, and the model sees the earlier content. Continuing needs an available model: sign in to your DeepSeek account, or [configure a model](./providers.md).
 
-Before you send the first new message, you can choose a mode for the session with the mode button in the composer. To keep a conversation close to the DeepSeek website, choose [Chat mode](#chat-mode); to have DSH read and change files and run commands for a task, choose **Standard mode**.
+Before you send the first new message, you can choose a mode for the session with the mode button in the composer. To keep a conversation close to the DeepSeek website, choose [Converse mode](#converse-mode); to have DSH read and change files and run commands for a task, choose **Forge mode**.
 
 ![An imported session: the three imported sessions on the left, and a notice above the composer that the mode can be switched before the conversation starts](deepseek-chat-import-continue.png)
 
 After the new message is sent, the mode of the session can no longer be changed.
 
-<a id="chat-mode"></a>
-## Chat mode
+<a id="converse-mode"></a>
+## Converse mode
 
-Chat mode gives a conversation close to the DeepSeek website. Use it to continue imported conversations, and for everyday questions and lookups.
+Converse mode gives a conversation close to the DeepSeek website, with a persistent shell and image reading. Use it to continue imported conversations, and for everyday questions and lookups.
 
 - **Thinking**: the model thinks before it answers. Select the **Completed** row above an answer to expand the reasoning and the searches.
 - **Web search**: when a question needs current information, the model searches the web and reads links, then answers from them.
-- **Conversation only**: it does not read or change files in the workspace or run commands. Choose **Standard mode** when you need DSH to change files or run commands.
+- **Conversation and lookup**: it searches the web, reads links and images, and can run shell commands, but it does not edit workspace files or load skills. Choose **Forge mode** when you need DSH to change files.
 
-Choose Chat mode in these places:
+Choose Converse mode in these places:
 
-- An imported session: before you send the first new message, select the mode button in the composer and choose **Chat mode**.
-- A new session: choose **Chat mode** in the mode menu above the composer, beside the workspace.
+- An imported session: before you send the first new message, select the mode button in the composer and choose **Converse mode**.
+- A new session: choose **Converse mode** in the mode menu above the composer, beside the workspace.
 
-![The mode menu in the composer of an imported session: the Chat mode item and its description](deepseek-chat-import-chat-mode.png)
+![The mode menu in the composer of an imported session: the Converse mode item and its description](deepseek-chat-import-chat-mode.png)
 
 ## What is imported
 

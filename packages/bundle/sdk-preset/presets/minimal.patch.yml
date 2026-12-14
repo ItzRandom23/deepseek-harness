@@ -8,6 +8,8 @@
       config:
         id: minimal
         order: 4
+        # Hidden from the picker (capabilities merged into chat); kept resolvable for sessions recorded under it.
+        hidden: true
         plugins:
           - id: persona
             name: '@turbo-agent/turbo-persona'

@@ -23,6 +23,7 @@
 - Spill 策略在定价前整形文字工具结果：剥除 ANSI 转义与回车进度更新；相同连续短行折叠为标记，并受 `collapseDuplicateLineMaxLength`（默认 60）限制，长重复载荷行保持原样交由保留策略；默认开启（`stripAnsi` / `collapseDuplicateLines`，可在 `cordis.yml` 覆盖）；文件读取结果保持原文精确。
 - Token meter：`contextBreakdown` 现在单独报告 `toolResultTokens`（投影状态版本 8），上下文计量器新增工具结果行，`TokenMeterConfig.enabled`（默认 `true`）可关闭投影发布。
 - `ui-brand-official` 按重品牌后的包重写（仅侧栏图形）。
+- Agent 模式更名并从五种精简为三种：**Forge**（原 Standard，吸收 Creator 的插件/预设创建流程）、**Converse**（原 Chat，从 Minimal 获得持久终端与图片读取）、**Batch**（原 PTC）。Minimal 和 Creator 预设已从选择器中隐藏，但仍可供在其下记录的会话解析；预设 id（`standard`/`chat`/`ptc`）保持不变，既有会话可继续组合。
 
 ### 移除
 
@@ -33,7 +34,7 @@
 
 - 在 `core.symlinks=false` 的 Windows checkout 上，`verify-cordis-config` 在 `apps/cli/tests/profiles/acp/cordis.yml` 失败；这是与基线提交逐字相同的上游既有 symlink 问题。见 `docs/turbo/known-issues.md`。
 - 自重品牌以来，全仓双语配对记录对未触及的文件对已过期；被触及的文件对随每次提交重新记录。见 `docs/turbo/known-issues.md`。
-- 基线提交时的记录快照期望仍含重品牌前的「powered by DeepSeek Harness」系统提示词；快照需重新记录（源码文本已是 Turbo Agent）。
+- 基线提交时的记录快照期望仍含重品牌前的「powered by DeepSeek Harness」系统提示词；快照需重新记录（源码文本已是 Turbo Agent）。`snapshots/web/creator-persona/` 回放夹具即属此列，且在 Windows 上还会因外壳区块与本地已安装技能而偏离；请在干净的 POSIX 环境重新记录。
 - Web UI 中没有应用内 About/Notices 页面：桌面 About 对话框仅显示名称与版本；第三方声明与基于声明未在 Web 或桌面 UI 中呈现，仅见于 `LICENSE`、`THIRD_PARTY_NOTICES.md` 与 README。
 - 某些用户可见文案仍使用旧名称（CLI 帮助显示文本、桌面 locale 字符串与内部文档散文中的 `dsh`）；功能性标识符（`@deepseek-ai/cordis`、`deepseek-official` 路由、`DEEPSEEK_API_KEY`、`DSH_*` 环境变量）有意保留。
 - 本版本范围内的验证均为无密钥：不声称实时提供方成功率或成本。见 `docs/turbo/optimizations.md`。

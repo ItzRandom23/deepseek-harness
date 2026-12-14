@@ -237,16 +237,16 @@ export function apply(ctx: ClientContext): void {
       load: () => controller.load(),
     })
 
-    const startCreatorDraft = () => {
+    const startForgeDraft = () => {
       // The Host composes the reused draft or new Session; the stage only drives the chip's display and introduction.
       // Navigation opens another blank when the main blank lists a different preset, so that blank is not staged.
       const listed = mainBlank()?.projectionValues?.agentPreset
-      if (typeof listed !== 'string' || listed === 'cordis') (mainBlankSeat() ?? unboundSeat).stage('cordis', true)
-      scope.uiWorkspace.startSession(undefined, { clearPreviousDraft: false, agentPreset: 'cordis' })
+      if (typeof listed !== 'string' || listed === 'standard') (mainBlankSeat() ?? unboundSeat).stage('standard', true)
+      scope.uiWorkspace.startSession(undefined, { clearPreviousDraft: false, agentPreset: 'standard' })
     }
 
     scope.effect(() => {
-      creatorDraft = startCreatorDraft
+      creatorDraft = startForgeDraft
       const chip = scope.slots.register({
         name: 'conversation.hero.agentPreset',
         locale: 'settings.agentPreset',
@@ -281,7 +281,7 @@ export function apply(ctx: ClientContext): void {
       inject: () => ({
         hooks: { agentPresets: controller.store },
         load: () => controller.load(),
-        startCreatorDraft,
+        startForgeDraft,
       }),
     }, CreatePluginMenuItem))
   })
@@ -305,7 +305,7 @@ export function apply(ctx: ClientContext): void {
     load: () => section.load(),
     view: (id: string) => section.view(id),
     closeView: () => { section.closeView() },
-    ...creatorDraft === undefined ? {} : { startCreatorDraft: creatorDraft },
+    ...creatorDraft === undefined ? {} : { startForgeDraft: creatorDraft },
     makeDefault: (id: string) => section.makeDefault(id, captureBlankSessionSync()),
   })
 

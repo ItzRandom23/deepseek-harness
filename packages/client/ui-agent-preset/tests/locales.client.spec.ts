@@ -1,4 +1,4 @@
-/** Web-localized copy for the five shipped presets and declared copy for every other row. */
+/** Web-localized copy for the three shipped presets and declared copy for every other row. */
 
 import { describe, expect, it } from 'vitest'
 import { en, ja, presetDisplayText, zh } from '../src/client/locales.ts'
@@ -10,8 +10,6 @@ describe('preset display copy', () => {
     ['standard', 'presetStandardName', 'presetStandardDescription'],
     ['chat', 'presetChatName', 'presetChatDescription'],
     ['ptc', 'presetPtcName', 'presetPtcDescription'],
-    ['minimal', 'presetMinimalName', 'presetMinimalDescription'],
-    ['cordis', 'presetCordisName', 'presetCordisDescription'],
   ] as const)('localizes the shipped %s preset in English, Chinese, and Japanese', (id, nameKey, descriptionKey) => {
     const preset = { id }
 
@@ -32,5 +30,8 @@ describe('preset display copy', () => {
       .toEqual(fileCopy)
     expect(presetDisplayText({ id: 'bare' }, translate(en)))
       .toEqual({ name: 'bare' })
+    // Hidden legacy presets carry no dictionary copy; the id is the fallback label.
+    expect(presetDisplayText({ id: 'minimal' }, translate(en))).toEqual({ name: 'minimal' })
+    expect(presetDisplayText({ id: 'cordis' }, translate(en))).toEqual({ name: 'cordis' })
   })
 })

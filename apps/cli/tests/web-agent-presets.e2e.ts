@@ -702,7 +702,7 @@ describe('the shipped Web composition', () => {
         expect(codePointLength(text) - codePointLength(path) + 256, file).toBeLessThan(8192)
       }
 
-      // Creator adds its DSH customization intent to the shared coding persona.
+      // The cordis preset adds its DSH customization intent to the shared coding persona.
       const standard = await ctx.agents.create({
         sessionId: brandString<SessionId>('preset-cordis-standard-persona'),
         setup: agentCtx => ctx.agentPresets.mount(agentCtx, 'standard').then(() => undefined),
@@ -745,7 +745,7 @@ describe('the shipped Web composition', () => {
     }
   })
 
-  it('presents `ptc` as PTC mode without disturbing a native session beside it', async () => {
+  it('presents `ptc` as Batch mode without disturbing a native session beside it', async () => {
     const coded = await ctx.agents.create({
       sessionId: brandString<SessionId>('preset-ptc'),
       setup: agentCtx => ctx.agentPresets.mount(agentCtx, 'ptc').then(() => undefined),
@@ -756,7 +756,7 @@ describe('the shipped Web composition', () => {
     })
     try {
       // One tool reaches the MODEL: the transport. Programs still reach the
-      // Agent's tools — PTC mode collapses the presentation, not the
+      // Agent's tools — Batch mode collapses the presentation, not the
       // capabilities — so the SDK in the assembly carries the claim.
       const assembly = await ctx.systemPrompt.assemble({ scope: coded.agent, toolStep: ToolStep.capture(ctx.tools, coded.agent) })
       expect(assembly.tools.map(tool => tool.name)).toEqual(['run_code'])
@@ -766,7 +766,7 @@ describe('the shipped Web composition', () => {
       expect(sdk).not.toContain('str_replace_editor')
       expect(await toolNames(ctx, coded.agent)).toContain('apply_patch')
       expect(sdk).toContain('apply_patch')
-      // Like `standard`, PTC manages plugins when the Host provides an editable profile.
+      // Like `standard`, Batch manages plugins when the Host provides an editable profile.
       expect(await toolNames(ctx, coded.agent)).toContain('plugin_manager')
 
       // The presentation is this agent's alone: the deployment default is
