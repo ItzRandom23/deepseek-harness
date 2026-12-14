@@ -156,6 +156,10 @@
   --meter-tint: var(--dsw-alias-chart-messages);
 }
 
+.colorToolResults {
+  --meter-tint: var(--dsw-alias-chart-tool-results);
+}
+
 .rows {
   margin: 6px 0 0;
 }

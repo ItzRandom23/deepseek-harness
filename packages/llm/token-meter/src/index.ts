@@ -72,7 +72,9 @@ function optionalHeaderEquals(
 /** Reject stale or misspelled keys before defaults can hide them. */
 function validateConfigKeys(config: TokenMeterConfig): void {
   for (const key of Object.keys(config)) {
-    throw new Error(`TokenMeterConfig: unknown key "${key}" (no settings are supported)`)
+    if (key !== 'enabled') {
+      throw new Error(`TokenMeterConfig: unknown key "${key}" (only "enabled" is supported)`)
+    }
   }
 }
 
@@ -86,20 +88,27 @@ declare module '@deepseek-ai/cordis' {
 export class TokenMeter extends Service {
   // Schemastery preserves untrusted loader keys on an empty object schema;
   // the public type excludes settings while validateConfigKeys rejects them.
-  static Config: z<TokenMeterConfig> = z.object({}) as unknown as z<TokenMeterConfig>
+  static Config: z<TokenMeterConfig> = z.object({
+    enabled: z.boolean().default(true),
+  })
 
   static inject = ['sessionProjections']
 
+  /** Whether projections are registered; false keeps only the pure estimate/local-fold reads. */
+  readonly enabled: boolean
+
   private readonly states = new WeakMap<Session, ReplayState>()
   private measurementProjectionHandle: ProjectionHandle<MeasurementState> | undefined
-  private contextPressureProjectionHandle!: ProjectionHandle<ContextPressureState>
+  private contextPressureProjectionHandle: ProjectionHandle<ContextPressureState> | undefined
 
   constructor(ctx: Context, config: TokenMeterConfig = {}) {
     super(ctx, 'tokenMeter')
     validateConfigKeys(config)
+    this.enabled = config.enabled ?? true
   }
 
   protected async [Service.init](): Promise<void> {
+    if (!this.enabled) return
     const ctx = this.ctx
     this.measurementProjectionHandle = await ctx.sessionProjections.register(measurementProjectionDefinition)
     await ctx.sessionProjections.register(tokenUsageProjectionDefinition)
@@ -119,6 +128,7 @@ export class TokenMeter extends Service {
    * @returns context pressure; fields remain absent until their source events are recorded.
    */
   contextPressure(session: Session): Pick<ContextPressureProjection, 'pressureTokens' | 'contextWindow'> {
+    if (this.contextPressureProjectionHandle === undefined) return {}
     const { pressureTokens, contextWindow } = this.contextPressureProjectionHandle.stateOf(session)
     return {
       ...pressureTokens === undefined ? {} : { pressureTokens },

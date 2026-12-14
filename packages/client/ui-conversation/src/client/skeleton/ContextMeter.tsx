@@ -1,6 +1,6 @@
 /** Composer context-occupancy meter: a ring and percentage below the card fed by the
  * `contextPressure` projection, with a click-open panel of the heuristic
- * `contextBreakdown` composition (system prompt, tools, conversation).
+ * `contextBreakdown` composition (system prompt, tools, tool results, conversation).
  * Renders nothing until a provider reports both pressure and a route
  * capacity. */
 
@@ -28,6 +28,7 @@ const READING_SLOT = '\u0000'
 const ROWS = [
   { key: 'systemTokens', label: 'context.system', color: css.colorSystem },
   { key: 'toolsTokens', label: 'context.tools', color: css.colorTools },
+  { key: 'toolResultTokens', label: 'context.toolResults', color: css.colorToolResults },
   { key: 'messageTokens', label: 'context.messages', color: css.colorMessages },
 ] as const
 
@@ -88,7 +89,7 @@ export function ContextMeter({ useProjection, t, Portal }: ContextMeterProps) {
   // which at 0% occupancy would draw a filled bar over an empty context.
   const breakdownTotal = breakdown === undefined
     ? 0
-    : breakdown.systemTokens + breakdown.toolsTokens + breakdown.messageTokens
+    : breakdown.systemTokens + breakdown.toolsTokens + breakdown.messageTokens + breakdown.toolResultTokens
   const parts = breakdown === undefined || breakdownTotal === 0
     ? [{ key: 'total', color: undefined, width: percent }]
     : ROWS.map(row => ({ key: row.key, color: row.color, width: percent * breakdown[row.key] / breakdownTotal }))

@@ -9,8 +9,16 @@ import type { SessionLogOffset, SessionSeq } from '@turbo-agent/turbo-session/ty
 
 export type { ContextBreakdownProjection, ContextPressureProjection, TokenUsageProjection } from './projection.ts'
 
-/** Token-meter plugin configuration; the fixed estimator has no settings. */
-export type TokenMeterConfig = Record<string, never>
+/** Token-meter plugin configuration. */
+export interface TokenMeterConfig {
+  /**
+   * Register the usage, pressure, breakdown, and measurement projections.
+   * Defaults to true. When false the service still answers pure estimates
+   * (`estimateMessage`, `measure` over a local fold) but publishes no
+   * session projections, so displays and projection consumers see nothing.
+   */
+  readonly enabled?: boolean
+}
 
 /** The baseline from which a signed surface delta produces current pressure. */
 export type TokenMeasurementBaseline =

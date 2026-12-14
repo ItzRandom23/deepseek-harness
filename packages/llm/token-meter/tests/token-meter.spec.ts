@@ -126,7 +126,7 @@ function expectSurfaceTotal(measurement: TokenMeasurement): void {
 }
 
 describe('TokenMeter configuration and registration', () => {
-  it('exposes an empty public configuration type', () => {
+  it('exposes only the enabled public configuration type', () => {
     expectTypeOf<{}>().toExtend<TokenMeterConfig>()
     expectTypeOf<{ contextWindow: number }>().not.toExtend<TokenMeterConfig>()
   })
@@ -134,10 +134,24 @@ describe('TokenMeter configuration and registration', () => {
   it.each(['models', 'contextWindow', 'contextWidow'])(
     'rejects stale or unknown top-level config key %s',
     (key) => {
-      expect(() => meter({ [key]: {} } as TokenMeterConfig))
+      expect(() => meter({ [key]: {} }))
         .toThrow(`TokenMeterConfig: unknown key "${key}"`)
     },
   )
+
+  it('defaults enabled and publishes no projections when disabled', async () => {
+    expect(meter().enabled).toBe(true)
+    const ctx = new Context()
+    await ctx.plugin(SessionStore)
+    await ctx.plugin(MemorySessionDataService)
+    await ctx.plugin(SessionProjectionRegistry)
+    await ctx.plugin(TokenMeter, { enabled: false })
+    const session = await createLiveSession(ctx, { id: brandString<SessionId>('token-meter-disabled') })
+    const values = ctx.sessionProjections.getProjections(session).values
+    expect(values).not.toHaveProperty('tokenUsage')
+    expect(values).not.toHaveProperty('contextBreakdown')
+    expect(ctx.tokenMeter.contextPressure(session)).toEqual({})
+  })
 
   it('registers and unregisters ctx.tokenMeter with its plugin fiber', async () => {
     const ctx = new Context()

@@ -18,7 +18,7 @@ const Portal = createDocumentPortal(document)
 const t = makeTranslate(zh, commonZh) as ContextMeterProps['t']
 const tEn = makeTranslate(en, commonEn) as ContextMeterProps['t']
 
-const BREAKDOWN = { systemTokens: 120, toolsTokens: 21_500, messageTokens: 477_000 }
+const BREAKDOWN = { systemTokens: 120, toolsTokens: 21_500, messageTokens: 477_000, toolResultTokens: 45_000 }
 
 const segmentClass = css.segment
 if (segmentClass === undefined) throw new Error('segment class missing from ContextMeter.module.css')
@@ -67,8 +67,9 @@ describe('ContextMeter', () => {
     expect(panel.textContent).toContain('系统提示词~120')
     expect(panel.textContent).toContain('工具定义~21.5K')
     expect(panel.textContent).toContain('对话消息~477K')
+    expect(panel.textContent).toContain('工具结果~45K')
     // The occupancy bar splits into one colored segment per composition row.
-    expect(panel.getElementsByClassName(segmentClass)).toHaveLength(3)
+    expect(panel.getElementsByClassName(segmentClass)).toHaveLength(4)
     // Clicking the trigger again toggles the panel shut.
     fireEvent.click(trigger)
     expect(view.queryByRole('dialog')).toBeNull()
