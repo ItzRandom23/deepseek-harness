@@ -24,6 +24,7 @@
 - Token meter：`contextBreakdown` 现在单独报告 `toolResultTokens`（投影状态版本 8），上下文计量器新增工具结果行，`TokenMeterConfig.enabled`（默认 `true`）可关闭投影发布。
 - `ui-brand-official` 按重品牌后的包重写（仅侧栏图形）。
 - Agent 模式更名并从五种精简为三种：**Forge**（原 Standard，吸收 Creator 的插件/预设创建流程）、**Converse**（原 Chat，从 Minimal 获得持久终端与图片读取）、**Batch**（原 PTC）。Minimal 和 Creator 预设已从选择器中隐藏，但仍可供在其下记录的会话解析；预设 id（`standard`/`chat`/`ptc`）保持不变，既有会话可继续组合。
+- 首次运行的模型设置引导：尚无可用提供商时，模型页会说明下一步；自定义提供商表单提供 OpenRouter/Ollama/LM Studio 接口预设；未配置任何模型时，输入框模型选择器会引导至「设置 → 模型」。
 
 ### 移除
 

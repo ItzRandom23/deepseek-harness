@@ -270,6 +270,13 @@
   gap: 14px;
 }
 
+/* Endpoint preset shortcuts that prefill the create form. */
+.presetRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 /* Two fields that describe one thing sit side by side while the card has room. */
 .fieldPair {
   display: grid;

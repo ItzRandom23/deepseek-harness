@@ -521,6 +521,14 @@ describe('ModelsSection', () => {
     expect(row.queryByText(en.keyFallbackMissing.replace('{hint}', 'OPENAI_API_KEY'))).toBeNull()
   })
 
+  it('guides a first-run user whose providers cannot serve yet, and drops the guidance once one can', async () => {
+    const firstRun = await mountFirstRun()
+    expect(screen.getByText(en.setupIntro)).toBeTruthy()
+    firstRun.view.unmount()
+    await mountSection()
+    expect(screen.queryByText(en.setupIntro)).toBeNull()
+  })
+
   it('waits for the current snapshot when a setup surface remounts during refresh', async () => {
     const { view, controller, face, mirror, mutate } = await mountFirstRun()
     view.unmount()

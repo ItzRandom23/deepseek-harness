@@ -1271,6 +1271,24 @@ describe('hand-declared providers', () => {
     expect(initialize).not.toHaveBeenCalled()
   })
 
+  it('prefills the form from an endpoint preset', () => {
+    mountCard()
+    fireEvent.click(screen.getByRole('button', { name: en.presetOllama }))
+    expect(screen.getByLabelText<HTMLInputElement>(en.customRoute).value).toBe('ollama')
+    expect(screen.getByLabelText<HTMLInputElement>(en.customDisplayName).value).toBe('Ollama')
+    expect(screen.getByLabelText<HTMLInputElement>(en.baseUrl).value).toBe('http://localhost:11434/v1')
+    expect(screen.getByLabelText<HTMLSelectElement>(en.customApi).value).toBe('openai-completions')
+  })
+
+  it('disables a preset whose route is taken and hides presets without the preset protocol', () => {
+    mountCard({ taken: ['ollama'] })
+    expect(screen.getByRole<HTMLButtonElement>('button', { name: en.presetOllama }).disabled).toBe(true)
+    expect(screen.getByRole<HTMLButtonElement>('button', { name: en.presetOpenRouter }).disabled).toBe(false)
+    cleanup()
+    mountCard({ protocols: ['anthropic-messages'] })
+    expect(screen.queryByRole('button', { name: en.presetOpenRouter })).toBeNull()
+  })
+
   it('writes the whole profile and the key under the derived reference', async () => {
     const { mutate, set, onClose } = mountCard()
 

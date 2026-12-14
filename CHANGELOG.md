@@ -24,6 +24,7 @@ First Turbo Agent release. Turbo Agent is an independent fork of DeepSeek Harnes
 - Token meter: `contextBreakdown` now reports `toolResultTokens` separately (projection state version 8), the context meter shows a tool-results row, and `TokenMeterConfig.enabled` (default `true`) can switch projection publication off.
 - `ui-brand-official` rewritten for the post-rebrand package (sidebar artwork only).
 - Agent modes renamed and reduced from five to three: **Forge** (was Standard; absorbs Creator's plugin/preset-creation flow), **Converse** (was Chat; gains a persistent shell and image reading from Minimal), and **Batch** (was PTC). Minimal and Creator presets are hidden from the picker but remain resolvable for sessions recorded under them; preset ids (`standard`/`chat`/`ptc`) are unchanged so existing sessions keep composing.
+- First-run model setup guidance: the Models page explains the next step while no provider can serve yet, the custom-provider form offers OpenRouter/Ollama/LM Studio endpoint presets, and the composer model picker directs users to Settings → Models when no model is configured.
 
 ### Removed
 
