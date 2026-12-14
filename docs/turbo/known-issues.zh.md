@@ -17,7 +17,7 @@
 - **症状：** 在本 Windows 机器上用 Node 24.22.3 运行 `pnpm run test:coverage`，失败集中于 `packages/experimental/client-ui-forge`、`packages/experimental/worktree`、`packages/boot/plugin-market`（repository-cache）与多个桌面套件，即使同一套件单独或小批量运行时通过。
 - **证据：** 相同套件单独运行或小批量运行时通过（`session-telemetry-otel`、`migrate-sessions-to-v4`、废弃 API 清单、app-boot 套件）。残余失败表现为临时目录删除时的 `EBUSY: resource busy or locked`、git/worktree 操作的 5 秒超时，以及 `upload-with-credentials` 需要未安装的 PowerShell 7（`pwsh`，本机只有 Windows PowerShell 5.1）。`scripts/release/pack.spec.ts` 的拒绝还取决于本地构建是否已暂存 `apps/cli/docs`，因此随本地构建状态翻转。
 - **不在此处修复的原因：** 这些是主机环境限制（Windows 文件锁定、缺 `pwsh`、并行 worker 下的磁盘速度），不是 fork 回归；CI 的 POSIX 通道负责该门禁。修复它们意味着削弱上游测试同步，超出更名范围。
-- **图标例外：** `apps/web/tests/app-icons.spec.ts` 失败是因为占位品牌 tile 没有供 `apps/web/scripts/render-app-icons.ts` 裁切的 Figma 阴影/ artwork 组。这是 Phase 7 的范围：真实 logo 素材放入 `assets/branding-source/` 并替换 tile 后即可解决。
+- **图标例外（已解决）：** 真实 logo 素材已放入 `assets/branding-source/`（母版 `logo-1024.png`）；桌面 tile SVG 现在将栅格母版嵌入渲染管线裁切的阴影/artwork 组中，`apps/web/tests/app-icons.spec.ts` 已通过。若日后需要可缩放源文件，再另行绘制矢量版本。
 
 ### 自重品牌以来全仓双语配对记录过期
 
