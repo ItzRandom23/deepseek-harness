@@ -26,6 +26,7 @@
 - Agent 模式更名并从五种精简为三种：**Forge**（原 Standard，吸收 Creator 的插件/预设创建流程）、**Converse**（原 Chat，从 Minimal 获得持久终端与图片读取）、**Batch**（原 PTC）。Minimal 和 Creator 预设已从选择器中隐藏，但仍可供在其下记录的会话解析；预设 id（`standard`/`chat`/`ptc`）保持不变，既有会话可继续组合。
 - 首次运行的模型设置引导：尚无可用提供商时，模型页会说明下一步；自定义提供商表单提供 OpenRouter/Ollama/LM Studio 接口预设；未配置任何模型时，输入框模型选择器会引导至「设置 → 模型」。
 - Turbo Agent 官方 logo（黑色背景上的霓虹绿六边形环）替换了各处的占位 tile：桌面应用图标、Web 安装图标与 favicon、托盘图标以及侧边栏品牌标记。1024px 栅格母版位于 `assets/branding-source/`，由桌面 tile SVG 嵌入后供图标管线裁切。
+- 通用设置新增「安全与隐私」分组：实时连接状态与 loopback 范围、会话日志上传开关状态（默认关闭），以及一键下载脱敏诊断报告（仅白名单事实，不含密钥、令牌、设置值或会话内容）。
 
 ### 移除
 

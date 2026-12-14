@@ -33,3 +33,8 @@ export function DataGroup({ renderSlot }: GroupProps<'settings.general.group.dat
 export function UpdatesGroup({ renderSlot }: GroupProps<'settings.general.group.updates.item'>) {
   return renderSlot('settings.general.group.updates.item', {})
 }
+
+/** @param props - authorized security renderer. @returns connection and diagnostics facts. */
+export function SecurityGroup({ renderSlot }: GroupProps<'settings.general.group.security.item'>) {
+  return renderSlot('settings.general.group.security.item', {})
+}

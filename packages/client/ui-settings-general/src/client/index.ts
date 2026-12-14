@@ -43,7 +43,8 @@ import { DesktopUpdateSource } from './desktop-update-source.ts'
 import { CloseLabel, HeaderContent, TriggerContent } from './chrome.tsx'
 import { GeneralSection, type GeneralSectionInjected } from './GeneralSection.tsx'
 import { SettingsSectionView } from './SettingsSectionView.tsx'
-import { GeneralGroup, DisplayGroup, InteractionGroup, NotificationsGroup, DataGroup, UpdatesGroup } from './GeneralGroup.tsx'
+import { GeneralGroup, DisplayGroup, InteractionGroup, NotificationsGroup, DataGroup, UpdatesGroup, SecurityGroup } from './GeneralGroup.tsx'
+import { SecurityItem } from './SecurityItem.tsx'
 import { CurrentVersionRow, type CurrentVersionRowInjected } from './CurrentVersionRow.tsx'
 import { DeveloperToolsRow, type DeveloperToolsRowInjected } from './DeveloperToolsRow.tsx'
 import { SettingsDocumentAction } from './SettingsDocumentAction.tsx'
@@ -177,6 +178,18 @@ export function apply(ctx: ClientContext): void {
     label: () => t('general.group.updates'),
     children: { 'settings.general.group.updates.item': { kind: 'list', scope: 'root' } },
   }, UpdatesGroup))
+  ctx.slots.inject('settings.general.group', () => ctx.slots.register({
+    name: 'settings.general.group', id: 'security', order: 55,
+    label: () => t('general.group.security'),
+    children: { 'settings.general.group.security.item': { kind: 'list', scope: 'root' } },
+  }, SecurityGroup))
+  ctx.slots.inject('settings.general.group.security.item', () => ctx.slots.register({
+    name: 'settings.general.group.security.item', id: 'security-facts', order: 10, locale: NS,
+    inject: () => ({
+      hooks: { connection: connection.state, documents: ctx.configForms.describe() },
+      isLoopback: ctx.remote.$host.isLoopback,
+    }),
+  }, SecurityItem))
   // The shared ConfigForm mirror updates after document commits and reconnects.
   const documentController = ctx.remote.$host.isLoopback
     ? new SettingsDocumentStore(ctx, ctx.configForms.describe())

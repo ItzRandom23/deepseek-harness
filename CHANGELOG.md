@@ -26,6 +26,7 @@ First Turbo Agent release. Turbo Agent is an independent fork of DeepSeek Harnes
 - Agent modes renamed and reduced from five to three: **Forge** (was Standard; absorbs Creator's plugin/preset-creation flow), **Converse** (was Chat; gains a persistent shell and image reading from Minimal), and **Batch** (was PTC). Minimal and Creator presets are hidden from the picker but remain resolvable for sessions recorded under them; preset ids (`standard`/`chat`/`ptc`) are unchanged so existing sessions keep composing.
 - First-run model setup guidance: the Models page explains the next step while no provider can serve yet, the custom-provider form offers OpenRouter/Ollama/LM Studio endpoint presets, and the composer model picker directs users to Settings → Models when no model is configured.
 - Official Turbo Agent logo (neon hexagonal loop on black) replaces the placeholder tile across desktop app icons, Web install icons and favicons, the tray icon, and the sidebar brand mark. The 1024px raster master lives in `assets/branding-source/` and is embedded by the desktop tile SVG the icon pipeline crops.
+- Security & privacy group in General settings: live connection state with loopback scope, the Session-log upload toggle state (off by default), and a one-click redacted diagnostics download (whitelisted facts only — no keys, tokens, setting values, or session content).
 
 ### Removed
 
