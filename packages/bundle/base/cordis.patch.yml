@@ -40,8 +40,12 @@
     - id: session
       name: '@turbo-agent/turbo-session-store'
 
+    # Session-log upload to the model provider is opt-in in Turbo Agent:
+    # nothing phones home by default. Deployments enable it per profile.
     - id: session-log-deepseek
       name: '@turbo-agent/turbo-session-log-deepseek'
+      config:
+        enabled: false
 
     - id: typert
       name: '@turbo-agent/turbo-typert-registry'

@@ -26,6 +26,9 @@
 /turbo-agent/development:
   en: 803ca2b11b497bed
   zh: 8b4071eb0e7783ef
+/turbo-agent/differences-from-upstream:
+  en: edbb996f3ce5f15a
+  zh: 8037e59e8fcecbf2
 /turbo-agent/token-optimizations:
   en: d0927dd50dcc9dde
   zh: 51961305e0c8496a

@@ -57,6 +57,10 @@ Start with the [development guide](docs/development.md) and [architecture docume
 
 For agents, follow [AGENTS.md](AGENTS.md).
 
+## Differences from upstream
+
+Turbo Agent diverges from upstream DeepSeek Harness in branding (Turbo Agent name, `turbo-agent`/`tbagent` CLI, `~/.turbo` home with `~/.dsh` fallback, no shipped telemetry endpoints, session-log upload opt-in), token optimizations (see below), and compatibility carve-outs (the vendored `@deepseek-ai/cordis` scope and DeepSeek provider routes/keys keep their names so existing settings and sessions keep loading). Session data written by upstream loads unchanged; pre-rebrand plugin-source names in released sessions are still recognized by the format migrations.
+
 ## Token optimizations
 
 Turbo Agent ships the token-saving features described in [docs/turbo/optimizations.md](docs/turbo/optimizations.md) — prompt-cache stability, tool-output shaping, compaction-time dedupe, lazy tool loading, and model routing — with measured keyless baselines in [docs/turbo/baseline.md](docs/turbo/baseline.md). Per-turn token accounting (system prompt, tool schemas, history, tool results, cached vs uncached input) is built in via the token meter and shown in the Web UI context meter.

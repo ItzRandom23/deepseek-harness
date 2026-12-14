@@ -61,6 +61,10 @@ pnpm turbo-agent web
 
 面向 agent：请遵循 [AGENTS.md](AGENTS.md)。
 
+## 与上游的差异
+
+Turbo Agent 与上游 DeepSeek Harness 的差异包括：品牌（Turbo Agent 名称、`turbo-agent`/`tbagent` CLI、`~/.turbo` home 并回退 `~/.dsh`、不随附遥测端点、会话日志上传默认关闭）、token 优化（见下文），以及兼容性保留（vendored `@deepseek-ai/cordis` 作用域与 DeepSeek 提供方路由/密钥保持原名，使既有设置与会话继续加载）。上游写出的会话数据可原样加载；已发布会话中重品牌前的 plugin 来源名仍由格式迁移识别。
+
 ## Token 优化
 
 Turbo Agent 随附 [docs/turbo/optimizations.zh.md](docs/turbo/optimizations.zh.md) 所述的 token 节省功能——提示词缓存稳定性、工具输出整形、压缩时去重、工具按需加载与模型路由——以及 [docs/turbo/baseline.zh.md](docs/turbo/baseline.zh.md) 中的可复现无密钥基线。每轮 token 统计（系统提示词、工具 schema、历史、工具结果、缓存与未缓存输入）由 token meter 内置提供，并在 Web UI 的上下文计量器中展示。

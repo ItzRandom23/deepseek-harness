@@ -11,3 +11,9 @@
 - **上游证据：** 在基线提交 `bb6cdc3826`，该 symlink blob、`scripts/cordis-config-files.ts` 的发现 glob 与根形态检查均与当前分支逐字相同；fork 对 `verify-cordis-config.ts` 的差异只重命名了 chooser/tool-registry 包常量。symlink 目标内部的快照包更名只改插件名称，不改变根形态，不可能影响此错误。
 - **不在此处修复的原因：** 这是上游门禁在 Windows checkout 上如何跟随 symlink 的限制，不是重塑品牌的回归。修复意味着更改共享门禁/发现语义，应当由上游负责；fork 的范围是更名。本地变通：启用 Windows symlink（开发者模式、`core.symlinks=true`）并重新 checkout，或在 POSIX/CI 上运行此门禁。
 - **上游的修复方式：** 让门禁感知 symlink——例如在 `cordisConfigFiles`/校验循环中检测 symlink（或解析结果为单个相对路径），改为校验解析后的目标；或用真实的 Loader include 条目替换该 symlink，使存根文件本身在所有平台上都是有效的条目数组。
+
+### 自重品牌以来全仓双语配对记录过期
+
+- **症状：** 全仓的 `verify-translation-pairing` 检查（由 `doc-sync` 运行）报告数千个未同步段落，均为自重品牌以来无人编辑过的配对：记录中的段落键仍是重品牌前的标题路径（来自旧的 `@deepseek-ai/dsh-*` 包标题），而文档本身已更名。被 fork 提交触及的配对会在该提交中重新记录，因此暂存区的提交前钩子保持绿色。
+- **不在此处修复的原因：** 全仓重新记录每个配对是一项与任何单个阶段无关的机械清扫；盲目执行还会把重品牌以来积累的任何中英内容漂移一并盖章。它应当作为独立的评审变更落地：先使中文镜像与当前英文对齐，再重新记录。
+- **修复方式：** 对每对过期配对，先使中文镜像跟上当前英文（多数配对只需重新记录哈希），然后在一个专用提交中全仓运行 `pnpm run verify-translation-pairing --write`。

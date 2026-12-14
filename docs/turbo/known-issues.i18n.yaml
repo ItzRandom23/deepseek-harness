@@ -8,3 +8,6 @@
 /turbo-agent-known-issues/verify-cordis-config-fails-on-apps-cli-tests-profiles-acp-cordis-yml-windows-only-pre-existing:
   en: 75866910b783ba03
   zh: 66554edd58a5a8c2
+/turbo-agent-known-issues/bilingual-pairing-records-are-stale-repo-wide-since-the-rebrand:
+  en: 22f75c127961133c
+  zh: 8702f08bc836791f

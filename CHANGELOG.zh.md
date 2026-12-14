@@ -1,0 +1,39 @@
+# 更新日志
+
+[English](CHANGELOG.md) | 中文
+
+## Turbo Agent 0.3.0-turbo.1（首个 Turbo Agent 版本，未发布）
+
+首个 Turbo Agent 版本。Turbo Agent 是 DeepSeek Harness（MIT）的独立 fork，基于上游提交 `bb6cdc3826`。它与 DeepSeek 无隶属、赞助或背书关系。原始 MIT 版权声明在 `LICENSE` 中原样保留，并新增一行 fork 版权。各包清单仍为 `0.3.0-rc.1` 版本；`0.3.0-turbo.1` 版本号尚未盖印，任何内容均未发布。
+
+### 新增
+
+- 新的 `guard/tool-lazy-loader` 插件：其 defer 配置中的工具在每个新 agent 创建时即被拒绝，schema 不进入请求，直到模型通过 `search_tools` 发现并以 `load_tools` 加载。空 defer（随附基础包默认）时不起作用。
+- 基础包中的选配廉价委派路由：已禁用的 `tool-subagent-cheap` 行，钉在低推理强度路由上（随附为 `deepseek-official/deepseek-flash/low`），部署方通过 profile patch 启用。
+- `repeat-tool-reminder` 的可选 `block` 模式：达到最高阈值时，重复工具调用变为阻止决策（`REPEAT_TOOL_CALL`）而非仅提醒；默认仍为 `remind`。
+- 压缩时的工具结果去重：与较晚副本完全相同的较早纯文本结果在压缩时替换为一行标记，最新副本保持原文。随附基础包已启用；插件默认关（`dedupeRepeatedResults` / `dedupeMinChars`）。
+- 无密钥 token 基线：`scripts/turbo-baseline.ts` 将记录的快照会话折叠为 `docs/turbo/baseline.md`（确定性，不发起实时模型调用）。
+- `turbo_agent` Python 垫片包，与保留的 `deepseek_harness` 实现模块并存。
+- 钉住系统提示词/工具 schema 前缀跨组装与跨注册顺序字节稳定的回归测试。
+- 无数据丢失的 home 回退：未显式配置且未设 `TURBO_HOME`/`DSH_HOME` 时，若 `~/.turbo` 尚不存在而 `~/.dsh` 存在，则使用 `~/.dsh`。
+
+### 变更
+
+- DeepSeek Harness 更名为 Turbo Agent：npm 作用域 `@deepseek-ai/dsh-*` 变为 `@turbo-agent/turbo-*`，CLI bin `dsh` 变为 `turbo-agent`（短别名 `tbagent`），用户可见品牌、文档、网站、favicon/字标/桌面图标，以及默认 home `~/.turbo`（`$TURBO_HOME` 为主，`$DSH_HOME` 作为遗留继续受支持）。
+- Spill 策略在定价前整形文字工具结果：剥除 ANSI 转义与回车进度更新；相同连续短行折叠为标记，并受 `collapseDuplicateLineMaxLength`（默认 60）限制，长重复载荷行保持原样交由保留策略；默认开启（`stripAnsi` / `collapseDuplicateLines`，可在 `cordis.yml` 覆盖）；文件读取结果保持原文精确。
+- Token meter：`contextBreakdown` 现在单独报告 `toolResultTokens`（投影状态版本 8），上下文计量器新增工具结果行，`TokenMeterConfig.enabled`（默认 `true`）可关闭投影发布。
+- `ui-brand-official` 按重品牌后的包重写（仅侧栏图形）。
+
+### 移除
+
+- 随附遥测端点：基础包中会话遥测默认 `DISABLED` 且无端点，桌面产品分析需要 `DSH_PRODUCT_ANALYTICS_OTLP_URL`，product-telemetry-otel 的端点/通道默认不再指向 DeepSeek 基础设施，DeepSeek 会话日志贡献者在基础包中默认禁用。未经显式启用，不向外发送任何数据。
+- 随附品牌包中的 DeepSeek 鲸鱼渲染器、源自 DeepSeek 的帧图以及其余 DeepSeek 首页图像。
+
+### 已知问题
+
+- 在 `core.symlinks=false` 的 Windows checkout 上，`verify-cordis-config` 在 `apps/cli/tests/profiles/acp/cordis.yml` 失败；这是与基线提交逐字相同的上游既有 symlink 问题。见 `docs/turbo/known-issues.md`。
+- 自重品牌以来，全仓双语配对记录对未触及的文件对已过期；被触及的文件对随每次提交重新记录。见 `docs/turbo/known-issues.md`。
+- 基线提交时的记录快照期望仍含重品牌前的「powered by DeepSeek Harness」系统提示词；快照需重新记录（源码文本已是 Turbo Agent）。
+- Web UI 中没有应用内 About/Notices 页面：桌面 About 对话框仅显示名称与版本；第三方声明与基于声明未在 Web 或桌面 UI 中呈现，仅见于 `LICENSE`、`THIRD_PARTY_NOTICES.md` 与 README。
+- 某些用户可见文案仍使用旧名称（CLI 帮助显示文本、桌面 locale 字符串与内部文档散文中的 `dsh`）；功能性标识符（`@deepseek-ai/cordis`、`deepseek-official` 路由、`DEEPSEEK_API_KEY`、`DSH_*` 环境变量）有意保留。
+- 本版本范围内的验证均为无密钥：不声称实时提供方成功率或成本。见 `docs/turbo/optimizations.md`。

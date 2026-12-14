@@ -1,0 +1,39 @@
+# Changelog
+
+English | [中文](CHANGELOG.zh.md)
+
+## Turbo Agent 0.3.0-turbo.1 (first Turbo Agent release, unreleased)
+
+First Turbo Agent release. Turbo Agent is an independent fork of DeepSeek Harness (MIT), based on upstream commit `bb6cdc3826`. It is not affiliated with, sponsored by, or endorsed by DeepSeek. The original MIT copyright notice is retained unchanged in `LICENSE`, with a fork copyright line added. Package manifests still carry version `0.3.0-rc.1`; the `0.3.0-turbo.1` version has not yet been stamped, and nothing has been published.
+
+### Added
+
+- New `guard/tool-lazy-loader` plugin: tools named in its defer configuration are denied to each new agent at creation, so their schemas stay out of requests until the model discovers them with `search_tools` and loads them with `load_tools`. Empty defer (the shipped base-bundle default) leaves it inert.
+- Opt-in cheap subagent route in the base bundle: a disabled `tool-subagent-cheap` delegation row pinned to a low-effort route (`deepseek-official/deepseek-flash/low` as shipped), enabled per deployment via profile patch.
+- Optional `block` mode for `repeat-tool-reminder`: at the highest threshold a repeated tool call becomes a blocking decision (`REPEAT_TOOL_CALL`) instead of only a reminder; default remains `remind`.
+- Tool-result deduplication in compaction: earlier all-text results identical to a later one are replaced by a one-line stub during compaction; the latest copy stays verbatim. Enabled in the shipped base bundle; plugin default off (`dedupeRepeatedResults` / `dedupeMinChars`).
+- Keyless token baseline: `scripts/turbo-baseline.ts` folds the recorded snapshot sessions into `docs/turbo/baseline.md` (deterministic, no live model calls).
+- `turbo_agent` Python shim package alongside the retained `deepseek_harness` implementation module.
+- Regression test pinning byte-stable system-prompt/tool-schema prefixes across assemblies and registration orders.
+- No-data-loss home fallback: with no explicit or `TURBO_HOME`/`DSH_HOME` home configured, an existing `~/.dsh` directory is honored when `~/.turbo` does not exist yet.
+
+### Changed
+
+- Rebrand DeepSeek Harness to Turbo Agent: npm scope `@deepseek-ai/dsh-*` to `@turbo-agent/turbo-*`, CLI bin `dsh` to `turbo-agent` (short alias `tbagent`), user-visible branding, docs, website, favicons/wordmark/desktop icons, and default home `~/.turbo` with `$TURBO_HOME` primary and `$DSH_HOME` honored as legacy.
+- Spill policy shapes text tool results before pricing: ANSI escapes and carriage-return progress updates are stripped and runs of identical consecutive short lines collapse behind a marker, bounded by `collapseDuplicateLineMaxLength` (default 60) so long repeated payload lines stay intact for retention; enabled by default (`stripAnsi` / `collapseDuplicateLines`, overridable in `cordis.yml`); file-read results keep exact text.
+- Token meter: `contextBreakdown` now reports `toolResultTokens` separately (projection state version 8), the context meter shows a tool-results row, and `TokenMeterConfig.enabled` (default `true`) can switch projection publication off.
+- `ui-brand-official` rewritten for the post-rebrand package (sidebar artwork only).
+
+### Removed
+
+- Shipped telemetry endpoints: session telemetry now defaults to `DISABLED` with no endpoint in the base bundle, desktop product analytics requires `DSH_PRODUCT_ANALYTICS_OTLP_URL`, the product-telemetry-otel endpoint/channel defaults no longer point at DeepSeek infrastructure, and the DeepSeek session-log contributor ships disabled in the base bundle. Nothing phones home without explicit opt-in.
+- DeepSeek whale renderer, its DeepSeek-sourced frame atlas, and the remaining DeepSeek homepage imagery from the shipped brand package.
+
+### Known issues
+
+- `verify-cordis-config` fails on `apps/cli/tests/profiles/acp/cordis.yml` on Windows checkouts with `core.symlinks=false`; this is a pre-existing upstream symlink artifact, byte-identical at the base commit. See `docs/turbo/known-issues.md`.
+- Bilingual pairing records repo-wide are stale since the rebrand for pairs not touched since; touched pairs are re-recorded per commit. See `docs/turbo/known-issues.md`.
+- Recorded snapshot expectations at the base commit still contain the pre-rebrand "powered by DeepSeek Harness" system prompt; snapshots need re-recording (source text is already Turbo Agent).
+- No in-app About/Notices screen in the Web UI: the desktop About dialog shows only name and version; third-party notices and based-on terms are not surfaced in Web or Desktop UI beyond `LICENSE`, `THIRD_PARTY_NOTICES.md`, and the READMEs.
+- Some user-visible copy still uses the old name (`dsh` in parts of CLI help display text, desktop locale strings, and internal docs prose); functional identifiers (`@deepseek-ai/cordis`, `deepseek-official` routes, `DEEPSEEK_API_KEY`, `DSH_*` env vars) are deliberately retained.
+- Verification for this release range was keyless: no live provider success or cost is claimed. See `docs/turbo/optimizations.md`.
