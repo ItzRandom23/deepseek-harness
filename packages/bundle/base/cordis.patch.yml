@@ -461,6 +461,8 @@
         thresholdChars: 8192
         headChars: 4096
         tailChars: 1024
+        dedupeRepeatedResults: true
+        dedupeMinChars: 40
 
     # When an image-capable route rejects a request as over its image budget,
     # replace the oldest images with placeholders on the surface and retry.

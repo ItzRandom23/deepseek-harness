@@ -6,17 +6,24 @@ import type { ResolvedConfig, ToolResultPruneConfig } from './types.ts'
 /** Fixed marker substituted for every removed middle span. */
 export const PRUNE_MARKER = '\n\n[... tool result middle pruned ...]\n\n'
 
+/** Fixed stub substituted for an earlier copy of an identical tool result. */
+export const DEDUPE_MARKER = '[duplicate tool result removed; identical copy retained later in history]'
+
 /** Low-friction defaults for coding-agent tool output. */
 export const DEFAULTS: ResolvedConfig = deepFreeze({
   thresholdChars: 8192,
   headChars: 4096,
   tailChars: 1024,
+  dedupeRepeatedResults: false,
+  dedupeMinChars: 40,
 })
 
 const CONFIG_KEYS: ReadonlySet<string> = new Set([
   'thresholdChars',
   'headChars',
   'tailChars',
+  'dedupeRepeatedResults',
+  'dedupeMinChars',
 ])
 
 /**
@@ -38,7 +45,7 @@ export function resolveConfig(config: ToolResultPruneConfig = {}): ResolvedConfi
     if (!CONFIG_KEYS.has(key)) {
       throw new Error(
         `ToolResultPruneConfig: unknown key "${key}" `
-        + '(allowed: thresholdChars, headChars, tailChars)',
+        + '(allowed: thresholdChars, headChars, tailChars, dedupeRepeatedResults, dedupeMinChars)',
       )
     }
   }
@@ -47,10 +54,16 @@ export function resolveConfig(config: ToolResultPruneConfig = {}): ResolvedConfi
     thresholdChars: config.thresholdChars ?? DEFAULTS.thresholdChars,
     headChars: config.headChars ?? DEFAULTS.headChars,
     tailChars: config.tailChars ?? DEFAULTS.tailChars,
+    dedupeRepeatedResults: config.dedupeRepeatedResults ?? DEFAULTS.dedupeRepeatedResults,
+    dedupeMinChars: config.dedupeMinChars ?? DEFAULTS.dedupeMinChars,
   }
   assertPositiveInteger('thresholdChars', resolved.thresholdChars)
   assertNonNegativeInteger('headChars', resolved.headChars)
   assertNonNegativeInteger('tailChars', resolved.tailChars)
+  if (typeof resolved.dedupeRepeatedResults !== 'boolean') {
+    throw new Error(`ToolResultPruneConfig: dedupeRepeatedResults (${String(resolved.dedupeRepeatedResults)}) must be a boolean`)
+  }
+  assertPositiveInteger('dedupeMinChars', resolved.dedupeMinChars)
 
   const emittedChars = resolved.headChars
     + codePointLength(PRUNE_MARKER)

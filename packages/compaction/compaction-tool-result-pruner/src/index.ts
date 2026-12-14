@@ -13,7 +13,7 @@ import type { Session, SessionEvent, SessionSeq, ToolResultMessage } from '@turb
 import type {} from '@turbo-agent/turbo-compaction'
 // Type-only: the `ctx.tokenMeter` Context merge for the declared injection.
 import type {} from '@turbo-agent/turbo-token-meter'
-import { codePointLength, DEFAULTS, PRUNE_MARKER, resolveConfig } from './config.ts'
+import { codePointLength, DEDUPE_MARKER, DEFAULTS, PRUNE_MARKER, resolveConfig } from './config.ts'
 import type {
   PrunedEntry,
   PruneResult,
@@ -21,7 +21,7 @@ import type {
   ToolResultPruneConfig,
 } from './types.ts'
 
-export { codePointLength, DEFAULTS, PRUNE_MARKER, resolveConfig } from './config.ts'
+export { codePointLength, DEDUPE_MARKER, DEFAULTS, PRUNE_MARKER, resolveConfig } from './config.ts'
 export type {
   PrunedEntry,
   PruneResult,
@@ -50,6 +50,8 @@ export class ToolResultPruner extends Service {
     thresholdChars: z.number().step(1).min(1).default(DEFAULTS.thresholdChars),
     headChars: z.number().step(1).min(0).default(DEFAULTS.headChars),
     tailChars: z.number().step(1).min(0).default(DEFAULTS.tailChars),
+    dedupeRepeatedResults: z.boolean().default(DEFAULTS.dedupeRepeatedResults),
+    dedupeMinChars: z.number().step(1).min(1).default(DEFAULTS.dedupeMinChars),
   })
 
   /** Resolved and immutable character budgets. */
@@ -122,12 +124,33 @@ export class ToolResultPruner extends Service {
   }
 
   /**
+   * Identify earlier copies of identical text results to stub out.
+   * Only all-text results at or above the configured minimum size (and
+   * larger than the stub itself) deduplicate; the latest copy survives.
+   * @param records - snapshotted candidates with their derived messages.
+   * @returns seqs of earlier duplicates.
+   */
+  private duplicateSeqs(records: readonly { candidate: SnapshotCandidate; textKey: string | null }[]): ReadonlySet<SessionSeq> {
+    const latestByText = new Map<string, number>()
+    records.forEach(({ textKey }, position) => {
+      if (textKey !== null) latestByText.set(textKey, position)
+    })
+    const duplicates = new Set<SessionSeq>()
+    records.forEach(({ candidate, textKey }, position) => {
+      if (textKey !== null && latestByText.get(textKey) !== position) duplicates.add(candidate.seq)
+    })
+    return duplicates
+  }
+
+  /**
    * Prune every over-budget tool result from one stable current-surface snapshot.
    * Each replacement preserves the complete event data except for `content`,
    * cites the shadowed node so replay can recover the replacement input, and is
    * immediately preceded by a `compaction/prune` shadow-price event pricing the
    * shadowed node through the injected token meter, so pure consumers can
-   * subtract it without per-node state.
+   * subtract it without per-node state. When dedupe is configured, an earlier
+   * copy of an identical text result is stubbed instead of pruned, keeping
+   * only the latest copy verbatim.
    * @param session - session whose current surface is rewritten.
    * @returns landed replacements and aggregate Unicode-code-point savings.
    * @throws when the session rejects a replacement; replacements committed
@@ -142,11 +165,25 @@ export class ToolResultPruner extends Service {
       if (event?.type === 'tool/result') candidates.push({ seq, event })
     }
 
+    const minimumDedupeChars = Math.max(this.config.dedupeMinChars, codePointLength(DEDUPE_MARKER) + 1)
+    const records = candidates.map((candidate) => {
+      const original = session.deriveEventMessage(candidate.event) as ToolResultMessage
+      const texts = original.content.flatMap(block => block.type === 'text' ? [block.text] : [])
+      const textKey = texts.length === original.content.length
+        && codePointLength(texts.join('')) >= minimumDedupeChars
+        ? texts.join('')
+        : null
+      return { candidate, original, textKey }
+    })
+    const duplicates = this.config.dedupeRepeatedResults
+      ? this.duplicateSeqs(records)
+      : new Set<SessionSeq>()
+
     const pruned: PrunedEntry[] = []
     let charsRemoved = 0
-    for (const { seq, event } of candidates) {
-      const original = session.deriveEventMessage(event) as ToolResultMessage
-      const content = this.pruneContent(original.content)
+    for (const { candidate: { seq, event }, original } of records) {
+      const stub: ContentBlock[] = [{ type: 'text', text: DEDUPE_MARKER }]
+      const content = duplicates.has(seq) ? stub : this.pruneContent(original.content)
       if (content === null) continue
       const charsBefore = this.measureContent(original.content)
       const charsAfter = this.measureContent(content)

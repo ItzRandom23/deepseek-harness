@@ -9,6 +9,10 @@ export interface ToolResultPruneConfig {
   headChars?: number
   /** Maximum trailing Unicode code points retained. Defaults to `1024`. */
   tailChars?: number
+  /** Replace earlier copies of an identical text result with a stub, keeping the latest. Defaults to `false`. */
+  dedupeRepeatedResults?: boolean
+  /** Minimum text size for dedupe candidates, in Unicode code points. Defaults to `40`. */
+  dedupeMinChars?: number
 }
 
 /** Validated, detached, deeply immutable pruning configuration. */
@@ -16,6 +20,8 @@ export interface ResolvedConfig {
   readonly thresholdChars: number
   readonly headChars: number
   readonly tailChars: number
+  readonly dedupeRepeatedResults: boolean
+  readonly dedupeMinChars: number
 }
 
 /** Cited source event and size accounting for one landed surface replacement. */
