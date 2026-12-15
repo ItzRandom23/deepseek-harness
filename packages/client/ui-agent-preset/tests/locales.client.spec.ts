@@ -10,6 +10,9 @@ describe('preset display copy', () => {
     ['standard', 'presetStandardName', 'presetStandardDescription'],
     ['chat', 'presetChatName', 'presetChatDescription'],
     ['ptc', 'presetPtcName', 'presetPtcDescription'],
+    ['code-review', 'presetCodeReviewName', 'presetCodeReviewDescription'],
+    ['docs-writer', 'presetDocsWriterName', 'presetDocsWriterDescription'],
+    ['log-analyst', 'presetLogAnalystName', 'presetLogAnalystDescription'],
   ] as const)('localizes the shipped %s preset in English, Chinese, and Japanese', (id, nameKey, descriptionKey) => {
     const preset = { id }
 

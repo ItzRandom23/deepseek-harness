@@ -26,6 +26,12 @@ export type AgentPresetSettingsKey =
   | 'presetChatDescription'
   | 'presetPtcName'
   | 'presetPtcDescription'
+  | 'presetCodeReviewName'
+  | 'presetCodeReviewDescription'
+  | 'presetDocsWriterName'
+  | 'presetDocsWriterDescription'
+  | 'presetLogAnalystName'
+  | 'presetLogAnalystDescription'
   | 'inUse'
   | 'noDescription'
   | 'brokenBadge'
@@ -65,6 +71,12 @@ export const en: Record<AgentPresetSettingsKey, string> = {
   presetChatDescription: 'A lightweight conversation mode with web search, link reading, a persistent shell, and image reading. It does not edit files or load skills.',
   presetPtcName: 'Batch mode',
   presetPtcDescription: 'Includes all Forge mode capabilities. Tool calls run as programs that filter, organize, deduplicate, count, or summarize results before they reach the model.',
+  presetCodeReviewName: 'Code Review mode',
+  presetCodeReviewDescription: 'A read-only reviewer: searches code and runs checks, reports bugs and test gaps with file and line references, and does not edit files.',
+  presetDocsWriterName: 'Docs Writer mode',
+  presetDocsWriterDescription: 'Documentation-focused writing: edits pages and READMEs in the project style and keeps examples accurate, without changing code unless asked.',
+  presetLogAnalystName: 'Log Analyst mode',
+  presetLogAnalystDescription: 'Batch log analysis: aggregates logs with programs, then reports the most frequent errors, examples, and likely causes.',
 
   inUse: 'New task default',
 
@@ -111,6 +123,12 @@ export const zh: Record<AgentPresetSettingsKey, string> = {
   presetChatDescription: '轻量对话模式：联网搜索、阅读链接、持久终端与图片读取。不编辑文件，也不加载技能。',
   presetPtcName: '批处理模式',
   presetPtcDescription: '包含锻造模式的全部能力。工具调用以程序方式运行，结果在抵达模型前先筛选、整理、去重、统计或汇总。',
+  presetCodeReviewName: '代码审查模式',
+  presetCodeReviewDescription: '只读审查：检索代码并运行检查，报告缺陷与测试缺口并标注文件与行号，不修改文件。',
+  presetDocsWriterName: '文档写作模式',
+  presetDocsWriterDescription: '专注文档写作：按项目风格编辑页面与 README，保证示例准确；除非要求，不改动代码。',
+  presetLogAnalystName: '日志分析模式',
+  presetLogAnalystDescription: '批量日志分析：用程序聚合日志，再报告最频繁的错误、示例与可能原因。',
 
   inUse: '新任务默认',
 
@@ -161,6 +179,12 @@ export const ja = {
   'presetChatDescription': 'ウェブ検索、リンクの読み取り、永続シェル、画像読み取りを備えた軽量な会話モード。ファイルは編集せず、スキルも読み込みません。',
   'presetPtcName': 'バッチモード',
   'presetPtcDescription': 'Forgeモードのすべての機能を含みます。ツール呼び出しをプログラムとして実行し、結果を絞り込み、整理、重複排除、集計、要約してからモデルに渡します。',
+  'presetCodeReviewName': 'コードレビューモード',
+  'presetCodeReviewDescription': '読み取り専用のレビュアー：コードを検索しチェックを実行して、ファイルと行番号付きでバグとテスト不足を報告します。ファイルは編集しません。',
+  'presetDocsWriterName': 'ドキュメント作成モード',
+  'presetDocsWriterDescription': 'ドキュメント執筆に特化：プロジェクトの文体でページやREADMEを編集し、例の正確さを保ちます。求められない限りコードは変更しません。',
+  'presetLogAnalystName': 'ログ分析モード',
+  'presetLogAnalystDescription': 'バッチでのログ分析：プログラムでログを集計し、最も多いエラー、例、推定原因を報告します。',
   'inUse': '新しいタスクの既定',
   'noDescription': '説明はありません。',
   'brokenBadge': '読み込みに失敗',
@@ -201,6 +225,12 @@ export const es = {
   presetChatDescription: 'Modo de conversación ligero con búsqueda web, lectura de enlaces, una terminal persistente y lectura de imágenes. No edita archivos ni carga habilidades.',
   presetPtcName: 'Modo por lotes',
   presetPtcDescription: 'Incluye todas las capacidades del modo Forge. Las llamadas a herramientas se ejecutan como programas que filtran, organizan, deduplican, cuentan o resumen los resultados antes de que lleguen al modelo.',
+  presetCodeReviewName: 'Modo Revisión de código',
+  presetCodeReviewDescription: 'Revisor de solo lectura: busca código y ejecuta comprobaciones, e informa de errores y lagunas de pruebas con archivo y línea, sin editar archivos.',
+  presetDocsWriterName: 'Modo Redacción de documentos',
+  presetDocsWriterDescription: 'Redacción de documentación: edita páginas y README en el estilo del proyecto y mantiene los ejemplos exactos, sin tocar código salvo petición.',
+  presetLogAnalystName: 'Modo Análisis de registros',
+  presetLogAnalystDescription: 'Análisis de registros por lotes: agrega registros con programas e informa de los errores más frecuentes, ejemplos y causas probables.',
 
   inUse: 'Nueva tarea predeterminada',
 
@@ -247,6 +277,12 @@ export const fr = {
   presetChatDescription: 'Mode de conversation léger avec recherche web, lecture de liens, un terminal persistant et lecture d’images. Il n’édite pas de fichiers et ne charge pas de compétences.',
   presetPtcName: 'Mode par lots',
   presetPtcDescription: 'Inclut toutes les capacités du mode Forge. Les appels d’outils s’exécutent comme des programmes qui filtrent, organisent, dédupliquent, comptent ou résument les résultats avant qu’ils n’atteignent le modèle.',
+  presetCodeReviewName: 'Mode Revue de code',
+  presetCodeReviewDescription: 'Relecteur en lecture seule : recherche dans le code et lance des vérifications, signale les bogues et les lacunes de tests avec fichier et ligne, sans modifier de fichiers.',
+  presetDocsWriterName: 'Mode Rédaction de documentation',
+  presetDocsWriterDescription: 'Rédaction de documentation : modifie les pages et les README dans le style du projet et garde des exemples exacts, sans toucher au code sauf demande.',
+  presetLogAnalystName: 'Mode Analyse de journaux',
+  presetLogAnalystDescription: 'Analyse de journaux par lots : agrège les journaux par programmes, puis rapporte les erreurs les plus fréquentes, des exemples et les causes probables.',
 
   inUse: 'Nouvelle tâche par défaut',
 
@@ -293,6 +329,12 @@ export const de = {
   presetChatDescription: 'Leichter Gesprächsmodus mit Websuche, Linklesen, persistenter Shell und Bildlesen. Er bearbeitet keine Dateien und lädt keine Fähigkeiten.',
   presetPtcName: 'Stapelmodus',
   presetPtcDescription: 'Enthält alle Fähigkeiten des Forge-Modus. Toolaufrufe laufen als Programme, die Ergebnisse filtern, ordnen, deduplizieren, zählen oder zusammenfassen, bevor sie das Modell erreichen.',
+  presetCodeReviewName: 'Code-Review-Modus',
+  presetCodeReviewDescription: 'Nur lesender Reviewer: durchsucht Code und führt Prüfungen aus, meldet Fehler und Testlücken mit Datei und Zeile, ohne Dateien zu bearbeiten.',
+  presetDocsWriterName: 'Modus Dokumentation schreiben',
+  presetDocsWriterDescription: 'Dokumentationsfokus: bearbeitet Seiten und READMEs im Projektstil und hält Beispiele korrekt, ohne Code zu ändern, außer auf Wunsch.',
+  presetLogAnalystName: 'Modus Protokollanalyse',
+  presetLogAnalystDescription: 'Stapel-Protokollanalyse: aggregiert Protokolle mit Programmen und berichtet die häufigsten Fehler, Beispiele und wahrscheinlichen Ursachen.',
 
   inUse: 'Neuer Aufgabenstandard',
 
@@ -339,6 +381,12 @@ export const ru = {
   presetChatDescription: 'Лёгкий режим беседы с веб-поиском, чтением ссылок, постоянным терминалом и чтением изображений. Он не редактирует файлы и не загружает навыки.',
   presetPtcName: 'Пакетный режим',
   presetPtcDescription: 'Включает все возможности режима Forge. Вызовы инструментов выполняются как программы, которые фильтруют, упорядочивают, дедуплицируют, подсчитывают или обобщают результаты до того, как они попадут в модель.',
+  presetCodeReviewName: 'Режим ревью кода',
+  presetCodeReviewDescription: 'Ревьюер только для чтения: ищет по коду и запускает проверки, сообщает об ошибках и пробелах в тестах с файлом и строкой, не редактирует файлы.',
+  presetDocsWriterName: 'Режим документации',
+  presetDocsWriterDescription: 'Написание документации: редактирует страницы и README в стиле проекта и сохраняет точность примеров, не меняя код без запроса.',
+  presetLogAnalystName: 'Режим анализа журналов',
+  presetLogAnalystDescription: 'Пакетный анализ журналов: агрегирует журналы программами и сообщает о самых частых ошибках, примерах и вероятных причинах.',
 
   inUse: 'Новая задача по умолчанию',
 
@@ -385,6 +433,12 @@ export const pt = {
   presetChatDescription: 'Modo de conversa leve com busca na web, leitura de links, um terminal persistente e leitura de imagens. Ele não edita arquivos nem carrega habilidades.',
   presetPtcName: 'Modo em lote',
   presetPtcDescription: 'Inclui todos os recursos do modo Forge. As chamadas de ferramentas são executadas como programas que filtram, organizam, deduplicam, contam ou resumem os resultados antes que eles cheguem ao modelo.',
+  presetCodeReviewName: 'Modo de Revisão de Código',
+  presetCodeReviewDescription: 'Revisor somente leitura: busca no código e executa verificações, relata bugs e lacunas de teste com arquivo e linha, sem editar arquivos.',
+  presetDocsWriterName: 'Modo de Escrita de Documentos',
+  presetDocsWriterDescription: 'Escrita de documentação: edita páginas e READMEs no estilo do projeto e mantém os exemplos corretos, sem alterar código salvo pedido.',
+  presetLogAnalystName: 'Modo de Análise de Logs',
+  presetLogAnalystDescription: 'Análise de logs em lote: agrega logs com programas e relata os erros mais frequentes, exemplos e causas prováveis.',
 
   inUse: 'Novo padrão de tarefa',
 

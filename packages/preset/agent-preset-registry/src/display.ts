@@ -18,6 +18,9 @@ const BUILT_IN_PRESET_KEYS: Readonly<Partial<Record<string, PresetLocaleKeys>>> 
   standard: { name: 'presetStandardName', description: 'presetStandardDescription' },
   chat: { name: 'presetChatName', description: 'presetChatDescription' },
   ptc: { name: 'presetPtcName', description: 'presetPtcDescription' },
+  'code-review': { name: 'presetCodeReviewName', description: 'presetCodeReviewDescription' },
+  'docs-writer': { name: 'presetDocsWriterName', description: 'presetDocsWriterDescription' },
+  'log-analyst': { name: 'presetLogAnalystName', description: 'presetLogAnalystDescription' },
 }
 
 /**

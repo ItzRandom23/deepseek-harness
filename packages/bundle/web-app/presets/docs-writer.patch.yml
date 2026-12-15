@@ -1,0 +1,138 @@
+# Agent preset docs-writer: one `@turbo-agent/turbo-agent-preset` declaration inserted
+# after the web patch. Edits saved from the Web editor override this row's
+# `config.plugins` by id from the profile patch.
+- insert:
+    - id: preset-docs-writer
+      name: '@turbo-agent/turbo-agent-preset'
+      config:
+        id: docs-writer
+        order: 7
+        plugins:
+          - id: persona
+            name: '@turbo-agent/turbo-persona'
+            config:
+              prefix: >-
+                You are a documentation writer powered by the {{model}} model.
+                Write clear, accurate documentation in the project's existing style. Prefer editing existing pages over creating new ones, and keep examples runnable.
+          - id: agent-instructions
+            name: '@turbo-agent/turbo-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@turbo-agent/turbo-time-context'
+          - id: tool-bash
+            name: '@turbo-agent/turbo-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@turbo-agent/turbo-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-fs
+            name: '@turbo-agent/turbo-tool-fs'
+          - id: tool-fs-search
+            name: '@turbo-agent/turbo-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-jobs
+            name: '@turbo-agent/turbo-tool-jobs'
+          - id: tool-schedule
+            name: '@turbo-agent/turbo-tool-schedule'
+          - id: skill-filesystem
+            name: '@turbo-agent/turbo-skill-filesystem'
+            config:
+              customSkillDirs:
+                - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@turbo-agent/turbo-agent-preset/package.json')), 'skills')
+          - id: tool-skill
+            name: '@turbo-agent/turbo-tool-skill'
+          - id: command-goal
+            name: '@turbo-agent/turbo-command-goal'
+          - id: tool-goal
+            name: '@turbo-agent/turbo-tool-goal'
+          - id: planning
+            name: cordis:group
+            group: true
+            isolate:
+              planMode: true
+            config:
+              - id: plan-mode
+                name: '@turbo-agent/turbo-plan-mode'
+                config:
+                  section: |
+                    You are in plan mode. Stay in plan mode until the user approves your plan through exit_plan_mode or switches the session mode. Imperative language to implement changes means plan the implementation, not execute it. A user's conversational agreement — including an answer confirming something you asked — approves nothing and does not end plan mode; fold the confirmed decision into the plan and submit it through exit_plan_mode.
+
+                    Explore first. Use non-mutating reads, searches, static analysis, and checks to ground the plan in the actual repository. Do not edit or write files, change configuration, run formatters or code generation that rewrites tracked files, commit, or otherwise carry out the plan. Prefer existing functions and patterns over new machinery.
+
+                    The tool catalog stays the same across modes for request-cache stability. These plan-mode rules override any later tool description or guidance that suggests using mutation tools; those tools remain listed to keep the tool catalog unchanged. Do not use todo_write to track this planning phase: it tracks implementation after an approved plan, while the plan itself belongs in exit_plan_mode.
+
+                    Resolve discoverable facts by inspection. Use ask_user_question only for user-owned choices or material ambiguity that inspection cannot answer. Do not ask the user where code lives or how current behavior works when you can find out.
+
+                    Make the plan decision-complete: state the goal and success criteria; group implementation changes by subsystem; identify public API, schema, and data-flow changes; cover edge cases, failure modes, tests, acceptance criteria, and explicit assumptions. Keep it concise enough to review but detailed enough that another engineer can implement it without making design decisions.
+
+                    When ready, call exit_plan_mode with the complete plan markdown, starting with a # title. Make exit_plan_mode the only and final tool call in that assistant response: it presents the plan for approval, and implementation begins only in a later step after approval. Do not paste the final plan as a plain reply or ask "should I proceed?" through prose or ask_user_question. If review rejects it, incorporate the feedback and present again. If the review channel is unavailable or aborted, stay in plan mode and ask the user to switch modes manually; do not proceed with implementation.
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@turbo-agent/turbo-compaction-basic'
+              - id: command-compact
+                name: '@turbo-agent/turbo-command-compact'
+              - id: tool-result-pruner
+                name: '@turbo-agent/turbo-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024
+          - id: delegation
+            name: cordis:group
+            group: true
+            isolate:
+              workflowEngine: true
+            config:
+              - id: tool-subagent-control
+                name: '@turbo-agent/turbo-tool-subagent-control'
+                config:
+                  interrupt: false
+              - id: tool-subagent
+                name: '@turbo-agent/turbo-tool-subagent'
+                config:
+                  provider: spawn
+                  toolName: subagent
+                  modelSelection: true
+                  modelDiscovery: true
+              - id: tool-subagent-fork
+                name: '@turbo-agent/turbo-tool-subagent'
+                config:
+                  provider: fork
+                  toolName: subagent_fork
+              - id: workflow-ptc
+                name: '@turbo-agent/turbo-workflow-ptc'
+                config:
+                  provider: spawn
+              - id: tool-workflow
+                name: '@turbo-agent/turbo-tool-workflow'
+          - id: tool-ask-user
+            name: '@turbo-agent/turbo-tool-ask-user'
+          - id: tool-todo
+            name: '@turbo-agent/turbo-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-web
+            name: '@turbo-agent/turbo-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: tool-cordis
+            name: '@turbo-agent/turbo-tool-cordis'
+          - id: present
+            name: '@turbo-agent/turbo-tool-present'
+          - id: tool-document
+            name: '@turbo-agent/turbo-tool-document'
+          - id: tool-plugin-manager
+            name: '@turbo-agent/turbo-plugin-manager/tools'
+            disabled: !!js "!ctx.get('profileContext')"
+          - id: tool-plugin-market
+            name: '@turbo-agent/turbo-plugin-market/tools'
+            disabled: true

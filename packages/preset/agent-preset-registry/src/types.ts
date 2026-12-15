@@ -6,6 +6,9 @@ export type BuiltInPresetCopyKey =
   | 'presetStandardName' | 'presetStandardDescription'
   | 'presetChatName' | 'presetChatDescription'
   | 'presetPtcName' | 'presetPtcDescription'
+  | 'presetCodeReviewName' | 'presetCodeReviewDescription'
+  | 'presetDocsWriterName' | 'presetDocsWriterDescription'
+  | 'presetLogAnalystName' | 'presetLogAnalystDescription'
 
 /** Preset roster fields needed to resolve display copy. */
 export interface PresetDisplaySource {

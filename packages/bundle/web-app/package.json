@@ -40,6 +40,9 @@
     "presets/ptc.patch.yml",
     "presets/minimal.patch.yml",
     "presets/cordis.patch.yml",
+    "presets/code-review.patch.yml",
+    "presets/docs-writer.patch.yml",
+    "presets/log-analyst.patch.yml",
     "lib/public-url-*.js",
     "lib/types/**/*.d.ts",
     "lib/types/**/*.d.ts.map",
@@ -55,7 +58,10 @@
         "./presets/chat.patch.yml",
         "./presets/ptc.patch.yml",
         "./presets/minimal.patch.yml",
-        "./presets/cordis.patch.yml"
+        "./presets/cordis.patch.yml",
+        "./presets/code-review.patch.yml",
+        "./presets/docs-writer.patch.yml",
+        "./presets/log-analyst.patch.yml"
       ]
     }
   },
