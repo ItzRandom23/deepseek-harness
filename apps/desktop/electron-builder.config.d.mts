@@ -5,7 +5,7 @@ export interface DesktopElectronBuilderConfig {
   readonly appId: string
   readonly copyright: string
   readonly artifactName: string
-  readonly protocols: readonly [{ readonly name: 'Turbo Agent'; readonly schemes: readonly ['turbo'] }]
+  readonly protocols: readonly [{ readonly name: 'Turbo Agent'; readonly schemes: readonly ['turbo-agent', 'dsh'] }]
   readonly directories: {
     readonly output: string
   }

@@ -117,7 +117,7 @@ export function createElectronBuilderConfig(
   const packaged = resolveDesktopBuildCommit(env)
   return {
     appId,
-    protocols: [{ name: 'Turbo Agent', schemes: ['turbo'] }],
+    protocols: [{ name: 'Turbo Agent', schemes: ['turbo-agent', 'dsh'] }],
     extraMetadata: {
       dshDesktopAppId: appId,
       dshDesktopUpdateChannel: update?.channel ?? resolveDesktopUpdateChannel(env),
