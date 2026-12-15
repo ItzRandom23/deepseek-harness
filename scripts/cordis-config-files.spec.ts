@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -32,5 +32,37 @@ describe('cordisConfigFiles', () => {
       join('apps', 'cli', 'config', 'examples', 'agent.cordis.yaml'),
       join('apps', 'cli', 'config', 'examples', 'headless.cordis.yml'),
     ])
+  })
+
+  it('resolves a materialized symlink stub to its target and collapses the duplicate', () => {
+    const root = mkdtempSync(join(tmpdir(), 'dsh-cordis-config-files-'))
+    roots.push(root)
+    mkdirSync(join(root, 'snapshots', 'acp'), { recursive: true })
+    mkdirSync(join(root, 'apps', 'cli', 'profiles'), { recursive: true })
+    writeFileSync(join(root, 'snapshots', 'acp', 'target.cordis.yml'), '[]\n')
+    // A Windows checkout without symlink support materializes the link as
+    // this stub: the target path as the file's entire content.
+    writeFileSync(join(root, 'apps', 'cli', 'profiles', 'stub.cordis.yml'), '../../../snapshots/acp/target.cordis.yml')
+    expect(cordisConfigFiles(root)).toEqual([join('snapshots', 'acp', 'target.cordis.yml')])
+  })
+
+  it('resolves a symlinked config to its target and collapses the duplicate', () => {
+    const root = mkdtempSync(join(tmpdir(), 'dsh-cordis-config-files-'))
+    roots.push(root)
+    mkdirSync(join(root, 'snapshots', 'acp'), { recursive: true })
+    mkdirSync(join(root, 'apps', 'cli', 'profiles'), { recursive: true })
+    writeFileSync(join(root, 'snapshots', 'acp', 'target.cordis.yml'), '[]\n')
+    try {
+      symlinkSync(
+        join(root, 'snapshots', 'acp', 'target.cordis.yml'),
+        join(root, 'apps', 'cli', 'profiles', 'link.cordis.yml'),
+        'file',
+      )
+    } catch {
+      // Windows without Developer Mode cannot create the link; the stub path
+      // is the very condition this resolution exists for, so skip quietly.
+      return
+    }
+    expect(cordisConfigFiles(root)).toEqual([join('snapshots', 'acp', 'target.cordis.yml')])
   })
 })

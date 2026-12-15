@@ -5,9 +5,6 @@
 /turbo-agent-known-issues:
   en: a92de1e2d51b691b
   zh: cc3fddbf251d3038
-/turbo-agent-known-issues/verify-cordis-config-fails-on-apps-cli-tests-profiles-acp-cordis-yml-windows-only-pre-existing:
-  en: 75866910b783ba03
-  zh: 66554edd58a5a8c2
 /turbo-agent-known-issues/full-coverage-lane-is-red-on-this-windows-machine-for-environment-reasons-phase-5:
   en: 1e5b42715e0000ff
   zh: b7ba0cab387e60c3

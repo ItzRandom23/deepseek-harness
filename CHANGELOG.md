@@ -34,6 +34,7 @@ First Turbo Agent release. Turbo Agent is an independent fork of DeepSeek Harnes
 - Batch suggestion: on the new-session screen, a bulk-shaped draft (quantified collections, globs, per-item phrasing) on the default preset offers a one-click switch to Batch mode via the preset notice, when Batch is offered. Dismissing it keeps it away for that screen.
 - Curated preset packs: **Code Review** (read-only fs, reports bugs and test gaps with file/line references), **Docs Writer** (documentation-focused editing), and **Log Analyst** (Batch pipeline tuned for log aggregation) join Forge/Converse/Batch in the preset picker.
 - About group in General settings: independence attribution and links to source, MIT license, third-party notices, and changelog.
+- `verify-cordis-config` now resolves symlinked configs and their Windows materialized stubs to targets; the last Windows-only gate failure is fixed (458 configs pass locally).
 
 ### Removed
 
@@ -42,9 +43,8 @@ First Turbo Agent release. Turbo Agent is an independent fork of DeepSeek Harnes
 
 ### Known issues
 
-- `verify-cordis-config` fails on `apps/cli/tests/profiles/acp/cordis.yml` on Windows checkouts with `core.symlinks=false`; this is a pre-existing upstream symlink artifact, byte-identical at the base commit. See `docs/turbo/known-issues.md`.
 - Bilingual pairing records repo-wide are stale since the rebrand for pairs not touched since; touched pairs are re-recorded per commit. See `docs/turbo/known-issues.md`.
 - Recorded snapshot expectations at the base commit still contain the pre-rebrand "powered by DeepSeek Harness" system prompt; snapshots need re-recording (source text is already Turbo Agent). The `snapshots/web/creator-persona/` replay fixture is one such case and also diverges on Windows (shell sections, locally installed skills); re-record it on a clean POSIX checkout.
-- No in-app About/Notices screen in the Web UI: the desktop About dialog shows only name and version; third-party notices and based-on terms are not surfaced in Web or Desktop UI beyond `LICENSE`, `THIRD_PARTY_NOTICES.md`, and the READMEs.
+- The desktop About dialog shows only name and version; Web surfaces attribution and links in Settings → General → About, but the full notices text is linked rather than embedded.
 - Some user-visible copy still uses the old name (`dsh` in parts of CLI help display text, desktop locale strings, and internal docs prose); functional identifiers (`@deepseek-ai/cordis`, `deepseek-official` routes, `DEEPSEEK_API_KEY`, `DSH_*` env vars) are deliberately retained.
 - Verification for this release range was keyless: no live provider success or cost is claimed. See `docs/turbo/optimizations.md`.

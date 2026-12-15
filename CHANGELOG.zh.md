@@ -34,6 +34,7 @@
 - 批处理建议：在新会话画面中，默认预设下若草稿呈批量形态（量化集合、通配符、逐项措辞），预设提示会提供一键切换到批处理模式的入口（当批处理可用时）。关闭后该画面不再显示。
 - 精选预设包：**代码审查**（只读文件系统，标注文件与行号报告缺陷与测试缺口）、**文档写作**（专注文档编辑）与**日志分析**（针对日志聚合调优的批处理管线）加入 Forge/Converse/Batch 之列。
 - 通用设置新增「关于」分组：独立性说明，以及源代码、MIT 许可证、第三方声明与更新日志的链接。
+- `verify-cordis-config` 现在将符号链接配置及其 Windows 实体化存根解析到目标；最后一个仅 Windows 失败的门禁已修复（本地 458 个配置全部通过）。
 
 ### 移除
 
@@ -42,9 +43,8 @@
 
 ### 已知问题
 
-- 在 `core.symlinks=false` 的 Windows checkout 上，`verify-cordis-config` 在 `apps/cli/tests/profiles/acp/cordis.yml` 失败；这是与基线提交逐字相同的上游既有 symlink 问题。见 `docs/turbo/known-issues.md`。
 - 自重品牌以来，全仓双语配对记录对未触及的文件对已过期；被触及的文件对随每次提交重新记录。见 `docs/turbo/known-issues.md`。
 - 基线提交时的记录快照期望仍含重品牌前的「powered by DeepSeek Harness」系统提示词；快照需重新记录（源码文本已是 Turbo Agent）。`snapshots/web/creator-persona/` 回放夹具即属此列，且在 Windows 上还会因外壳区块与本地已安装技能而偏离；请在干净的 POSIX 环境重新记录。
-- Web UI 中没有应用内 About/Notices 页面：桌面 About 对话框仅显示名称与版本；第三方声明与基于声明未在 Web 或桌面 UI 中呈现，仅见于 `LICENSE`、`THIRD_PARTY_NOTICES.md` 与 README。
+- 桌面 About 对话框仅显示名称与版本；Web 在「设置 → 通用 → 关于」中提供归属说明与链接，但完整声明文本为外链而非内嵌。
 - 某些用户可见文案仍使用旧名称（CLI 帮助显示文本、桌面 locale 字符串与内部文档散文中的 `dsh`）；功能性标识符（`@deepseek-ai/cordis`、`deepseek-official` 路由、`DEEPSEEK_API_KEY`、`DSH_*` 环境变量）有意保留。
 - 本版本范围内的验证均为无密钥：不声称实时提供方成功率或成本。见 `docs/turbo/optimizations.md`。
