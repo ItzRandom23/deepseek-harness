@@ -1162,6 +1162,13 @@ describe('mapStopReason / mapUsage', () => {
     })
     expect(mapUsage(usage(10, 5))).toEqual({ inputTokens: 10, outputTokens: 5, totalTokens: 15 })
   })
+
+  it('carries provider-billed cost only when pi-ai marks the total reported', () => {
+    const billed = { ...usage(10, 5), cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total: 0.42, totalFromProvider: true } }
+    expect(mapUsage(billed)).toEqual({ inputTokens: 10, outputTokens: 5, totalTokens: 15, costUsd: 0.42 })
+    const estimated = { ...usage(10, 5), cost: { input: 1, output: 2, cacheRead: 0, cacheWrite: 0, total: 0.01 } }
+    expect(mapUsage(estimated)).toEqual({ inputTokens: 10, outputTokens: 5, totalTokens: 15 })
+  })
 })
 
 describe('toStreamChunks edge branches', () => {

@@ -537,6 +537,18 @@ describe('ModelSelect reasoning effort', () => {
     expect(screen.queryByText(/会话预计费用/)).toBeNull()
   })
 
+  it('shows the billed session cost instead of the estimate when the provider reported one', () => {
+    const useProjection = ((key: string) => key === 'tokenUsage'
+      ? { uncachedInputTokens: 10, outputTokens: 5, cacheReadTokens: 0, cacheWriteTokens: 0, billedCostUsd: 1.25 }
+      : undefined) as never
+    render(<ModelSelect {...responsiveHooks()} renderSlot={renderLabel} locked={false} available
+      directory={createSnapshotStore(state())} load={vi.fn()} resolveText={resolveText}
+      select={vi.fn().mockResolvedValue({ ok: true, value: undefined })} t={t} useProjection={useProjection} />)
+    fireEvent.click(screen.getByRole('button', { name: /选择模型|当前/ }))
+    expect(screen.getByText(zh['cost.billed'].replace('{cost}', formatEstimatedCost(1.25)))).toBeTruthy()
+    expect(screen.queryByText(/会话预计费用/)).toBeNull()
+  })
+
   it('anchors the body portal with CSS and closes only on truly-outside mousedown', () => {
     const measure = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect')
     onTestFinished(() => { measure.mockRestore() })

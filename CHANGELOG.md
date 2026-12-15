@@ -35,6 +35,7 @@ First Turbo Agent release. Turbo Agent is an independent fork of DeepSeek Harnes
 - Curated preset packs: **Code Review** (read-only fs, reports bugs and test gaps with file/line references), **Docs Writer** (documentation-focused editing), and **Log Analyst** (Batch pipeline tuned for log aggregation) join Forge/Converse/Batch in the preset picker.
 - About group in General settings: independence attribution and links to source, MIT license, third-party notices, and changelog.
 - Context meter panel shows the cache-hit share of input tokens from cumulative session usage, so prompt-cache savings are visible alongside occupancy.
+- Provider-billed session cost: pi-ai routes that report actuals (e.g. OpenRouter) now accumulate billed USD in the usage projection (state v3), and the model menu shows the billed total instead of the catalog estimate when present.
 - `verify-cordis-config` now resolves symlinked configs and their Windows materialized stubs to targets; the last Windows-only gate failure is fixed (458 configs pass locally).
 
 ### Removed

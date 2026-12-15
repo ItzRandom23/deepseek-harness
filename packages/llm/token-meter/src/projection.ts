@@ -17,6 +17,12 @@ export interface TokenUsageProjection {
   outputTokens: number
   cacheReadTokens: number
   cacheWriteTokens: number
+  /**
+   * Summed provider-reported billed cost (USD) across attempts that reported
+   * one; absent until any attempt does. Attempts without billed cost
+   * contribute tokens above but no dollars, so this is a floor, not a total.
+   */
+  billedCostUsd?: number | undefined
 }
 
 /**

@@ -193,6 +193,11 @@ export interface TokenUsage {
   cacheReadTokens?: number
   cacheWriteTokens?: number
   reasoningTokens?: number
+  /**
+   * Provider-reported billed cost of this response in USD, when the route
+   * reports actuals (catalog estimates never fill this field).
+   */
+  costUsd?: number
 }
 
 /**

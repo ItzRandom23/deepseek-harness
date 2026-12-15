@@ -584,7 +584,9 @@ export function ModelSelect(
                 </button>
               )}
               {renderSlot('conversation.input.model.options', { ...controls, openPane: (pane) => { drill({ kind: 'detail', pane }) } })}
-              {estimatedCost !== undefined && (
+              {tokenUsage?.billedCostUsd !== undefined ? (
+                <div className={css.costLine}>{t('cost.billed', { cost: formatEstimatedCost(tokenUsage.billedCostUsd) })}</div>
+              ) : estimatedCost !== undefined && (
                 <div className={css.costLine}>{t('cost.estimate', { cost: formatEstimatedCost(estimatedCost) })}</div>
               )}
             </>

@@ -138,6 +138,22 @@ describe('tokenUsage session projection', () => {
     expect(projected(ctx, session)).toEqual(ZERO)
   })
 
+  it('accumulates provider-billed cost alongside token buckets without double-counting the final sample', async () => {
+    const { ctx, session } = await harness()
+    startStep(session, 1, 1)
+    usageChunk(session, { inputTokens: 100, outputTokens: 10, costUsd: 0.25 }, 1, 1)
+    finalUsage(session, { inputTokens: 100, outputTokens: 10, costUsd: 0.25 }, 1, 1)
+    startStep(session, 2, 1)
+    usageChunk(session, { inputTokens: 50, outputTokens: 5 }, 2, 1)
+    expect(projected(ctx, session)).toEqual({
+      uncachedInputTokens: 150,
+      outputTokens: 15,
+      cacheReadTokens: 0,
+      cacheWriteTokens: 0,
+      billedCostUsd: 0.25,
+    })
+  })
+
   it('does not count a usage chunk and identical final usage twice', async () => {
     const { ctx, session } = await harness()
     const changes: unknown[] = []
