@@ -17,7 +17,7 @@ import {
 } from '@turbo-agent/turbo-app-boot'
 import { homePatchPath, prepareProfile, PROFILE_ROOT_FILENAME } from './profile-boot.ts'
 
-const NAME = 'turbo'
+const NAME = 'turbo-agent'
 
 /* v8 ignore start -- built-bin acceptance drives this boot-free dispatch */
 /**

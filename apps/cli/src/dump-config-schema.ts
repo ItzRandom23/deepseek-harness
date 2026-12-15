@@ -10,7 +10,7 @@ import { generateConfigSchema, type ConfigSchemaDump } from '@turbo-agent/turbo-
 import { collectConfigDumpLayers } from './dump-config.ts'
 import { INSTALL_ANCHOR, prepareProfile } from './profile-boot.ts'
 
-const NAME = 'turbo'
+const NAME = 'turbo-agent'
 
 /**
  * Print one JSON Schema document; incomplete collection or projection sets exitCode to 1.
