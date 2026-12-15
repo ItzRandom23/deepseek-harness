@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for release-audit.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/turbo/release-audit.md
+/turbo-agent-release-audit:
+  en: 7514d059d3976eb3
+  zh: 3e07495d928963bc
+/turbo-agent-release-audit/verdict:
+  en: e80f32081b20ad3c
+  zh: 4c66c946f7797235
+/turbo-agent-release-audit/method-and-limits:
+  en: 7c9cf89cf4c75470
+  zh: 2defe72f2eb1c660
+/turbo-agent-release-audit/audit-table:
+  en: cdf8a32712d1bfc4
+  zh: 982417f8101d0401
+/turbo-agent-release-audit/sweep-results:
+  en: aa59a8d6114fd05f
+  zh: a93ec866b5ff5de3
+/turbo-agent-release-audit/blockers-and-decisions-needed:
+  en: 5aed5c054ec224b0
+  zh: 9299f3ff721929fe
