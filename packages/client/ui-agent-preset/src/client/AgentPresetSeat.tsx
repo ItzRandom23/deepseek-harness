@@ -21,6 +21,7 @@ import type {} from '@turbo-agent/turbo-client-ui-conversation/client'
 import type {} from '@turbo-agent/turbo-client-ui-responsive/client'
 import type { AgentPresetSeatState } from './seat-store.ts'
 import { presetDisplayText } from './locales.ts'
+import { looksLikeBulkTask } from './bulk-task.ts'
 import { PresetPicker } from './PresetPicker.tsx'
 import css from './AgentPresetSeat.module.css'
 
@@ -75,7 +76,8 @@ export type AgentPresetSeatProps =
  * @returns The chip and any pending selection refusal, or null outside the main view.
  */
 export function AgentPresetSeat({
-  sessionId, useSessionRetainInfo, load, select, dismissRefusal, introduced, useAgentPresetSeat, useDeveloperTools, useMediaQuery, t,
+  sessionId, useSessionRetainInfo, load, select, dismissRefusal, introduced,
+  useAgentPresetSeat, useDeveloperTools, useMediaQuery, draftText, t,
 }: AgentPresetSeatProps) {
   const developerTools = useDeveloperTools(value => value)
   const state = useAgentPresetSeat(snapshot => snapshot)
@@ -87,6 +89,7 @@ export function AgentPresetSeat({
     void load()
   }, [load])
 
+  const [batchSuggestDismissed, setBatchSuggestDismissed] = useState(false)
   const chosen = state.options.find(option => option.id === state.current)
   const chosenText = chosen === undefined ? undefined : presetDisplayText(chosen, t)
   const label = chosenText?.name ?? state.current
@@ -135,6 +138,11 @@ export function AgentPresetSeat({
     )
     : label
 
+  // A bulk-shaped draft on the default preset gets a one-click path to Batch;
+  // the notice yields to nothing while typing because the draft is its trigger.
+  const batchSuggestion = !batchSuggestDismissed && developerTools && state.current === 'standard'
+    && state.options.some(option => option.id === 'ptc') && looksLikeBulkTask(draftText ?? '')
+
   return (
     <PresetPicker
       state={state}
@@ -142,6 +150,15 @@ export function AgentPresetSeat({
       select={select}
       dismissRefusal={dismissRefusal}
       hint={t('seatHint')}
+      notice={batchSuggestion ? {
+        title: t('batchSuggest.title'),
+        body: t('batchSuggest.body'),
+        closeLabel: t('close'),
+        onClose: () => { setBatchSuggestDismissed(true) },
+        onYield: () => {},
+        yieldOnInput: false,
+        action: { label: t('batchSuggest.action'), onAction: () => { void select('ptc') } },
+      } : undefined}
       classes={{
         anchor: css.menuAnchor,
         trigger: css.seat,

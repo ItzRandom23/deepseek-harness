@@ -59,6 +59,7 @@ function renderSeat(
   session?: { id: string; retainInfo: SessionRetainInfo | undefined },
   enabled = true,
   responsive: ResponsiveHookOptions = {},
+  draftText?: string,
 ) {
   const store = createSnapshotStore<AgentPresetSeatState>({ ...SEAT_READY, ...state })
   const developerTools = createSnapshotStore(enabled)
@@ -80,6 +81,7 @@ function renderSeat(
       ? useSessionRetainInfo
       : <Selected,>(selector: (value: SessionRetainInfo | undefined) => Selected) => selector(session.retainInfo),
     t: translate,
+    ...draftText === undefined ? {} : { draftText },
   } as AgentPresetSeatProps
   render(<AgentPresetSeat {...props} />)
   return { ...actions, developerTools, store }
@@ -189,6 +191,29 @@ describe('the new-session chip', () => {
     expect(screen.queryByRole('menuitem', { name: /^minimal/ }) !== null).toBe(true)
     fireEvent.click(screen.getByRole('menuitem', { name: /^cordis/ }))
     expect(actions.select).toHaveBeenCalledWith('cordis')
+  })
+
+  it('offers Batch from the notice for a bulk-shaped draft and stages it on click', () => {
+    const actions = renderSeat(
+      { options: [{ id: 'standard' }, { id: 'ptc' }] },
+      undefined, undefined, true, {},
+      'Check all JSON files in configs/ and list every invalid config',
+    )
+    expect(screen.getByText(en['batchSuggest.title'])).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: en['batchSuggest.action'] }))
+    expect(actions.select).toHaveBeenCalledWith('ptc')
+  })
+
+  it('offers no Batch suggestion for an ordinary draft or with Developer tools off', () => {
+    renderSeat({ options: [{ id: 'standard' }, { id: 'ptc' }] }, undefined, undefined, true, {}, 'Fix the failing test in login')
+    expect(screen.queryByText(en['batchSuggest.title'])).toBeNull()
+    cleanup()
+    renderSeat(
+      { options: [{ id: 'standard' }, { id: 'ptc' }] },
+      undefined, undefined, false, {},
+      'Check all JSON files in configs/ and list every invalid config',
+    )
+    expect(screen.queryByText(en['batchSuggest.title'])).toBeNull()
   })
 
   it('keeps a named custom preset that overrides a development preset id', () => {

@@ -429,6 +429,8 @@ declare module '@turbo-agent/turbo-client-ui-slots/client' {
 export interface HeroAgentPresetOwnerProps {
   /** Marker field: the occupant owns its roster and staged selection. */
   children?: never
+  /** Current composer draft text, when the owner supplies it for draft-aware hints. */
+  draftText?: string | undefined
 }
 
 /** Header actions derive their state from standard Session props. */

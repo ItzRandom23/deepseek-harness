@@ -12,6 +12,9 @@ export type AgentPresetSettingsKey =
   | 'composerSeatLabel'
   | 'composerNoticeTitle'
   | 'composerNoticeBody'
+  | 'batchSuggest.title'
+  | 'batchSuggest.body'
+  | 'batchSuggest.action'
   | 'headerHint'
   | 'nav'
   | 'sectionIntro'
@@ -47,6 +50,9 @@ export const en: Record<AgentPresetSettingsKey, string> = {
   composerSeatLabel: 'Agent preset: {name}',
   composerNoticeTitle: 'You can switch modes before starting the conversation',
   composerNoticeBody: 'The mode sets the agent’s tools and how it works. Use Forge mode to carry out tasks, or Converse mode for conversation and everyday search.',
+  'batchSuggest.title': 'Bulk task detected',
+  'batchSuggest.body': 'Batch mode runs tools as programs and filters results before they reach the model, which suits bulk work like this.',
+  'batchSuggest.action': 'Use Batch mode',
   headerHint: 'The agent preset chosen when this task started',
   nav: 'Agent presets',
 
@@ -90,6 +96,9 @@ export const zh: Record<AgentPresetSettingsKey, string> = {
   composerSeatLabel: 'Agent 预设：{name}',
   composerNoticeTitle: '开始对话前可以切换模式',
   composerNoticeBody: '会话模式会影响工具调用、工作方式等，执行任务可选用「锻造模式」，聊天和日常搜索可用「对话模式」。',
+  'batchSuggest.title': '检测到批量任务',
+  'batchSuggest.body': '批处理模式以程序方式运行工具，并在结果抵达模型前进行筛选，适合这类批量工作。',
+  'batchSuggest.action': '使用批处理模式',
   headerHint: '本任务的 Agent 预设，在任务开始时确定',
   nav: 'Agent 预设',
 
@@ -139,6 +148,9 @@ export const ja = {
   'composerSeatLabel': 'エージェントプリセット: {name}',
   'composerNoticeTitle': '会話を始める前にモードを切り替えられます',
   'composerNoticeBody': 'モードによって、エージェントのツールと動作が変わります。タスクの実行にはForgeモードを、会話や日常の検索には会話モードを使用してください。',
+  'batchSuggest.title': '一括タスクを検出',
+  'batchSuggest.body': 'バッチモードはツールをプログラムとして実行し、結果をモデルに届く前に絞り込みます。この種の一括作業に適しています。',
+  'batchSuggest.action': 'バッチモードを使う',
   'headerHint': 'このタスクの開始時に選択されたエージェントプリセット',
   'nav': 'エージェントプリセット',
   'setDefault': '新しいタスクの既定に設定',
@@ -174,6 +186,9 @@ export const es = {
   composerSeatLabel: 'Agente preestablecido: {name}',
   composerNoticeTitle: 'Puede cambiar de modo antes de iniciar la conversación',
   composerNoticeBody: 'El modo define las herramientas del agente y cómo funciona. Utilice el modo Forge para realizar tareas o el modo conversación para conversar y hacer búsquedas cotidianas.',
+  'batchSuggest.title': 'Tarea por lotes detectada',
+  'batchSuggest.body': 'El modo por lotes ejecuta las herramientas como programas y filtra los resultados antes de que lleguen al modelo, ideal para este trabajo por lotes.',
+  'batchSuggest.action': 'Usar modo por lotes',
   headerHint: 'El agente preestablecido elegido cuando comenzó esta tarea',
   nav: 'Ajustes preestablecidos del agente',
 
@@ -217,6 +232,9 @@ export const fr = {
   composerSeatLabel: "Préréglage d'agent : {name}",
   composerNoticeTitle: 'Vous pouvez changer de mode avant de commencer la conversation',
   composerNoticeBody: 'Le mode définit les outils de l’agent et son fonctionnement. Utilisez le mode Forge pour réaliser des tâches, ou le mode conversation pour discuter et faire des recherches courantes.',
+  'batchSuggest.title': 'Tâche par lots détectée',
+  'batchSuggest.body': 'Le mode par lots exécute les outils comme des programmes et filtre les résultats avant qu’ils n’atteignent le modèle, ce qui convient à ce travail par lots.',
+  'batchSuggest.action': 'Utiliser le mode par lots',
   headerHint: "Le préréglage d'agent choisi au démarrage de cette tâche",
   nav: "Préréglages d'agent",
 
@@ -260,6 +278,9 @@ export const de = {
   composerSeatLabel: 'Agentenvoreinstellung: {name}',
   composerNoticeTitle: 'Sie können den Modus wechseln, bevor Sie die Unterhaltung beginnen',
   composerNoticeBody: 'Der Modus bestimmt Tools und Verhalten des Agenten. Nutzen Sie den Forge-Modus für Aufgaben oder den Gesprächsmodus für Gespräche und die alltägliche Suche.',
+  'batchSuggest.title': 'Stapelaufgabe erkannt',
+  'batchSuggest.body': 'Der Stapelmodus führt Tools als Programme aus und filtert Ergebnisse, bevor sie das Modell erreichen – passend für diese Stapelarbeit.',
+  'batchSuggest.action': 'Stapelmodus verwenden',
   headerHint: 'Die Agentenvoreinstellung, die beim Start dieser Aufgabe ausgewählt wurde',
   nav: 'Agentenvoreinstellungen',
 
@@ -303,6 +324,9 @@ export const ru = {
   composerSeatLabel: 'Предустановка агента: {name}',
   composerNoticeTitle: 'Перед началом диалога можно сменить режим',
   composerNoticeBody: 'Режим определяет инструменты и поведение агента. Используйте режим Forge для выполнения задач или режим беседы для общения и повседневного поиска.',
+  'batchSuggest.title': 'Обнаружена пакетная задача',
+  'batchSuggest.body': 'Пакетный режим выполняет инструменты как программы и фильтрует результаты до того, как они попадут в модель, что подходит для такой пакетной работы.',
+  'batchSuggest.action': 'Использовать пакетный режим',
   headerHint: 'Предварительная настройка агента, выбранная при запуске этой задачи',
   nav: 'Настройки агента',
 
@@ -346,6 +370,9 @@ export const pt = {
   composerSeatLabel: 'Predefinição de agente: {name}',
   composerNoticeTitle: 'Você pode trocar de modo antes de começar a conversa',
   composerNoticeBody: 'O modo define as ferramentas e o comportamento do agente. Use o modo Forge para executar tarefas ou o modo conversa para conversar e pesquisar no dia a dia.',
+  'batchSuggest.title': 'Tarefa em lote detectada',
+  'batchSuggest.body': 'O modo em lote executa ferramentas como programas e filtra os resultados antes que eles cheguem ao modelo, adequado para este trabalho em lote.',
+  'batchSuggest.action': 'Usar modo em lote',
   headerHint: 'A predefinição do agente escolhida quando esta tarefa foi iniciada',
   nav: 'Predefinições de agente',
 
