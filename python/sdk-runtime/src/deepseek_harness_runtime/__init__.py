@@ -196,8 +196,10 @@ def resolve_office_launch_args() -> tuple[str, str]:
 def main() -> None:
     """Launch the CLI with explicit DSH_HOME; wait on Windows, replace the process on POSIX."""
     if not os.environ.get("DSH_HOME", "").strip():
+        invoked = Path(sys.argv[0]).stem if sys.argv else ""
+        command = invoked if invoked in {"dsh", "turbo-agent", "tbagent"} else "turbo-agent"
         print(
-            "dsh: the Python runtime command requires an explicit DSH_HOME; "
+            f"{command}: the Python runtime command requires an explicit DSH_HOME; "
             "it never uses ~/.dsh implicitly",
             file=sys.stderr,
         )

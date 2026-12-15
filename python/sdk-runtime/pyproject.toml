@@ -18,6 +18,7 @@ Issues = "https://github.com/ItzRandom23/deepseek-harness/issues"
 Source = "https://github.com/ItzRandom23/deepseek-harness"
 
 [project.scripts]
+turbo-agent = "deepseek_harness_runtime:main"
 dsh = "deepseek_harness_runtime:main"
 
 # Include the injected dsh executable and sidecars; exclude the dev-only node closure.

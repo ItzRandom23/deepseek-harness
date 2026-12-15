@@ -39,6 +39,7 @@ First Turbo Agent release. Turbo Agent is an independent fork of DeepSeek Harnes
 - `verify-cordis-config` now resolves symlinked configs and their Windows materialized stubs to targets; the last Windows-only gate failure is fixed (458 configs pass locally).
 - Corrected the Web UI, DeepSeek chat import, network proxy, public deployment, and desktop uninstall guides to name Turbo Agent, use the `turbo-agent` command, and describe the current `~/.turbo` home with legacy `~/.dsh` fallback (import continuation no longer presents DeepSeek sign-in as a model prerequisite).
 - Plugin market surface renamed to Turbo Agent: Discover status and compatibility strings in all eight UI languages, its package README, and the GitHub-review, MCP-memory, plugin-market, and publish guides now use the `turbo-agent` command and current home names (manifest keys such as `engines.dsh` and retained identifiers such as `dsh-base` unchanged).
+- Python SDK runtime wheel now also installs a `turbo-agent` console command beside the retained `dsh` alias (same launcher; its missing-home diagnostic names the invoked command); the SDK references and Python SDK guide use the new primary name.
 
 ### Removed
 
