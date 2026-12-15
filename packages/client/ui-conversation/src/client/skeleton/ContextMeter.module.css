@@ -182,6 +182,13 @@
   color: var(--dsw-alias-label-primary);
 }
 
+.cacheLine {
+  margin-top: 6px;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
 @position-try --dsh-context-window {
   position-area: none;
   top: max(12px, var(--dsh-frame-overlay-top, 12px));

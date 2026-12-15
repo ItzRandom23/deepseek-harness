@@ -34,6 +34,7 @@ First Turbo Agent release. Turbo Agent is an independent fork of DeepSeek Harnes
 - Batch suggestion: on the new-session screen, a bulk-shaped draft (quantified collections, globs, per-item phrasing) on the default preset offers a one-click switch to Batch mode via the preset notice, when Batch is offered. Dismissing it keeps it away for that screen.
 - Curated preset packs: **Code Review** (read-only fs, reports bugs and test gaps with file/line references), **Docs Writer** (documentation-focused editing), and **Log Analyst** (Batch pipeline tuned for log aggregation) join Forge/Converse/Batch in the preset picker.
 - About group in General settings: independence attribution and links to source, MIT license, third-party notices, and changelog.
+- Context meter panel shows the cache-hit share of input tokens from cumulative session usage, so prompt-cache savings are visible alongside occupancy.
 - `verify-cordis-config` now resolves symlinked configs and their Windows materialized stubs to targets; the last Windows-only gate failure is fixed (458 configs pass locally).
 
 ### Removed

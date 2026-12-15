@@ -58,6 +58,7 @@ export interface ContextMeterProps {
 export function ContextMeter({ useProjection, t, Portal }: ContextMeterProps) {
   const pressure = useProjection('contextPressure')
   const breakdown = useProjection('contextBreakdown')
+  const tokenUsage = useProjection('tokenUsage')
   const [open, setOpen] = useState(false)
   const rootRef = useRef<HTMLSpanElement | null>(null)
   const panelRef = useRef<HTMLDivElement | null>(null)
@@ -94,6 +95,12 @@ export function ContextMeter({ useProjection, t, Portal }: ContextMeterProps) {
     ? [{ key: 'total', color: undefined, width: percent }]
     : ROWS.map(row => ({ key: row.key, color: row.color, width: percent * breakdown[row.key] / breakdownTotal }))
   const segments = parts.filter(part => part.width > 0)
+  const inputTokens = tokenUsage === undefined
+    ? 0
+    : tokenUsage.uncachedInputTokens + tokenUsage.cacheReadTokens + tokenUsage.cacheWriteTokens
+  const cachePercent = tokenUsage === undefined || inputTokens === 0
+    ? undefined
+    : Math.round(tokenUsage.cacheReadTokens / inputTokens * 100)
 
   return (
     <span ref={rootRef} style={{ anchorName }} className={css.root}>
@@ -162,6 +169,9 @@ export function ContextMeter({ useProjection, t, Portal }: ContextMeterProps) {
                 </div>
               ))}
             </dl>
+          )}
+          {cachePercent !== undefined && (
+            <div className={css.cacheLine}>{t('context.cacheHits', { percent: `${String(cachePercent)}%` })}</div>
           )}
         </div>
       </Portal>}

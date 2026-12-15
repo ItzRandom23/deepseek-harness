@@ -75,6 +75,16 @@ describe('ContextMeter', () => {
     expect(view.queryByRole('dialog')).toBeNull()
   })
 
+  it('shows the cache-hit share when usage is reported', () => {
+    const view = meter({
+      contextPressure: { pressureTokens: 32_000, contextWindow: 128_000 },
+      contextBreakdown: BREAKDOWN,
+      tokenUsage: { uncachedInputTokens: 25_000, cacheReadTokens: 75_000, cacheWriteTokens: 0, outputTokens: 4_000 },
+    })
+    fireEvent.click(view.getByRole('button', { name: '上下文已用 25%' }))
+    expect(view.queryByRole('dialog')!.textContent).toContain('缓存命中：输入 token 的 75%')
+  })
+
   it('renders its reading tooltip outside the composer subtree', () => {
     vi.useFakeTimers()
     try {
