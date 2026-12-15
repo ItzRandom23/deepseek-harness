@@ -20,6 +20,9 @@ const guides = new Map<string, PresetGuide>([
   ['standard', { name: 'presetStandardName', intro: 'guideStandardIntro', explanation: 'guideStandardExplanation', usage: 'guideStandardUsage' }],
   ['chat', { name: 'presetChatName', intro: 'guideChatIntro', explanation: 'guideChatExplanation', usage: 'guideChatUsage' }],
   ['ptc', { name: 'presetPtcName', intro: 'guidePtcIntro', explanation: 'guidePtcExplanation', usage: 'guidePtcUsage' }],
+  ['code-review', { name: 'presetCodeReviewName', intro: 'guideCodeReviewIntro', explanation: 'guideCodeReviewExplanation', usage: 'guideCodeReviewUsage' }],
+  ['docs-writer', { name: 'presetDocsWriterName', intro: 'guideDocsWriterIntro', explanation: 'guideDocsWriterExplanation', usage: 'guideDocsWriterUsage' }],
+  ['log-analyst', { name: 'presetLogAnalystName', intro: 'guideLogAnalystIntro', explanation: 'guideLogAnalystExplanation', usage: 'guideLogAnalystUsage' }],
 ])
 
 /**

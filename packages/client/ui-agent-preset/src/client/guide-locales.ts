@@ -55,6 +55,42 @@ export const guideEn = {
     '> Analyze the log files in logs/. Group errors by service and error type. Show the ten most frequent groups and one example from each. Save the full counts to a CSV.',
     'Expected output: the top error groups and a complete count table. Intermediate data can be aggregated in the program before the summary reaches the model.',
   ].join('\n\n'),
+  guideCodeReviewIntro: 'Choose Code Review mode when starting a new task that is a review: examine a change, branch, or area and report findings without modifying files.',
+  guideCodeReviewExplanation: [
+    '### What is included',
+    'The full Forge tool set with file writing and editing disabled: search, file reading, terminal checks, and web lookup remain available. The persona directs the agent to prioritize correctness bugs, regressions, security issues, and test gaps, and to cite file paths and line numbers for every finding.',
+    '### When to choose it',
+    'Use it for pull-request review, pre-merge checks, and audits where the answer is a report, not a patch. It cannot edit files through its file tools; if you want fixes applied in the same session, use Forge mode instead.',
+  ].join('\n\n'),
+  guideCodeReviewUsage: [
+    '### Review a pull request',
+    '> Review the changes on this branch against main. Focus on correctness regressions and missing tests. Cite file and line for each finding, ordered by severity.',
+    'Expected output: a prioritized findings list with file and line references. No files are changed.',
+  ].join('\n\n'),
+  guideDocsWriterIntro: 'Choose Docs Writer mode when starting a new task whose deliverable is documentation: pages, READMEs, guides, or comments.',
+  guideDocsWriterExplanation: [
+    '### What is included',
+    "The full Forge tool set with a documentation persona: it prefers editing existing pages, matches the project's existing style and terminology, and keeps everything runnable.",
+    '### When to choose it',
+    'Use it for documentation updates, onboarding guides, and README work. It can still run code to verify examples; choose Forge mode when the task is primarily code changes.',
+  ].join('\n\n'),
+  guideDocsWriterUsage: [
+    '### Document a new command',
+    '> Document the new export command in the README: what it does, its flags, and a runnable example. Match the existing section style.',
+    'Expected output: edited documentation with a working example. Code behavior is unchanged.',
+  ].join('\n\n'),
+  guideLogAnalystIntro: 'Choose Log Analyst mode when starting a new task that is log investigation: find the most frequent errors, group them, and surface likely causes.',
+  guideLogAnalystExplanation: [
+    '### How tools are called',
+    'Log Analyst uses Batch mode: the agent writes programs that scan and aggregate logs, so intermediate counts and samples stay in the program and only the grouped summary reaches the model.',
+    '### When to choose it',
+    'Use it for error budgets, incident triage, and "what is failing most" questions over large log sets. For a single known file, Converse mode with a shell is usually enough.',
+  ].join('\n\n'),
+  guideLogAnalystUsage: [
+    '### Summarize service errors',
+    '> Analyze the logs in logs/. Group errors by service and type, show the ten most frequent groups with one example each, and save full counts to a CSV.',
+    'Expected output: the top error groups with examples and a complete count table, without flooding the conversation with raw log lines.',
+  ].join('\n\n'),
 }
 
 /** Keys merged into the feature’s ordinary locale seat. */
@@ -117,6 +153,42 @@ export const guideZh: Record<PresetGuideKey, string> = {
     '> 分析 logs/ 下的日志，按服务和错误类型统计次数，列出出现最多的十类错误，每类保留一条示例。完整统计另存为 CSV。',
     '预期产出：高频错误摘要和完整统计表。中间数据可以先在程序中聚合，再把汇总交给模型。',
   ].join('\n\n'),
+  guideCodeReviewIntro: '开始一项审查类新任务时请选择代码审查模式：检查一次变更、分支或区域，只报告发现，不修改文件。',
+  guideCodeReviewExplanation: [
+    '### 包含哪些能力',
+    'Forge 的完整工具集，但禁用文件写入与编辑：检索、文件读取、终端检查与联网查询仍可用。角色提示要求 Agent 优先关注正确性缺陷、回归、安全问题与测试缺口，并为每项发现标注文件路径与行号。',
+    '### 什么时候选',
+    '适合拉取请求审查、合并前检查与审计，产出是报告而非补丁。若希望同一会话内直接修复，请改用 Forge 模式。',
+  ].join('\n\n'),
+  guideCodeReviewUsage: [
+    '### 审查拉取请求',
+    '> 审查本分支相对 main 的变更，重点关注正确性回归与缺失的测试。每项发现标注文件与行号，按严重程度排序。',
+    '预期产出：按优先级排列、带文件与行号引用的发现列表。不会修改任何文件。',
+  ].join('\n\n'),
+  guideDocsWriterIntro: '开始一项以文档为交付物（页面、README、指南或注释）的新任务时请选择文档写作模式。',
+  guideDocsWriterExplanation: [
+    '### 包含哪些能力',
+    'Forge 的完整工具集与文档角色：优先编辑已有页面，遵循项目既有风格与术语，并保证示例可运行。',
+    '### 什么时候选',
+    '适合文档更新、新手指南与 README 工作。它仍可运行代码验证示例；任务以代码变更为主时请改用 Forge 模式。',
+  ].join('\n\n'),
+  guideDocsWriterUsage: [
+    '### 为新命令写文档',
+    '> 在 README 中记录新的 export 命令：说明用途、选项与一个可运行示例，风格与现有章节保持一致。',
+    '预期产出：编辑后的文档（含可运行示例）。代码行为不变。',
+  ].join('\n\n'),
+  guideLogAnalystIntro: '开始一项日志调查类新任务时请选择日志分析模式：找出最频繁的错误并分组，给出可能原因。',
+  guideLogAnalystExplanation: [
+    '### 怎样调用工具',
+    '日志分析使用批处理模式：Agent 编写程序扫描与聚合日志，中间计数与样本留在程序中，只有分组汇总交给模型。',
+    '### 什么时候选',
+    '适合错误预算、事故分诊与大日志集上的「什么最常失败」类问题。单个已知文件用对话模式加终端通常足够。',
+  ].join('\n\n'),
+  guideLogAnalystUsage: [
+    '### 汇总服务错误',
+    '> 分析 logs/ 中的日志，按服务与类型分组，列出最频繁的十组并每组保留一条示例，完整计数另存为 CSV。',
+    '预期产出：高频错误分组与示例、完整计数表，不会把原始日志行刷屏。',
+  ].join('\n\n'),
 }
 
 /** Japanese copy, checked against the English keys. */
@@ -149,6 +221,42 @@ export const guideJa = {
   'guidePtcIntro': '新しいタスクを始めるときは バッチモードを選びます。入力ファイル、処理ルール、出力形式を指定してください。コードはエージェントが書きます。',
   'guidePtcExplanation': '### ツールの呼び出され方\n\nバッチモード は Programmatic Tool Calling の略です。この組み込みプリセットでは、エージェントは run_code を使い、生成された SDK 経由でツールを呼び出す TypeScript プログラムを書きます。プログラムではループ、条件分岐、エラー処理、必要に応じて並行呼び出しを利用できます。\n\n### モデルに届くもの\n\nツールの結果はまずプログラムに届き、そこでフィルタリングや結合ができます。モデルが受け取るのはプログラムが出力または返した内容です。画像の結果は別途添付されます。ネストされたツール呼び出しも記録され、ツール権限の対象のままです。\n\n### Forgeモードとの比較\n\nどちらのモードもコーディングや一括処理のタスクを扱えます。Forgeモードは個々のツールを直接公開し、バッチモード はツール呼び出しをコードで整理します。現在の バッチモード プリセットではワークフローツールが無効になっています。速度とトークン消費はタスクやプログラムの結果の扱い方によって変わります。',
   'guidePtcUsage': '### 設定ファイルのセットを検証する\n\n> configs/ 内のすべての JSON ファイルを検査してください。schema.json に基づき、必須フィールドの欠落と無効な値を一覧にしてください。問題ごとに 1 行の CSV を保存してください。読み取れないファイルもレポートに含め、残りの検査は続けてください。元のファイルは変更しないでください。\n\n期待される出力: 問題の要約と CSV レポート。プログラムは同じ検査を繰り返し、個々の失敗に対処し、結果を集約できます。\n\n### エラーログを要約する\n\n> logs/ 内のログファイルを分析してください。エラーをサービスとエラー種別でグループ化し、頻度上位 10 グループと各 1 件の例を示してください。完全な件数を CSV に保存してください。\n\n期待される出力: 上位のエラーグループと完全な件数表。中間データは要約がモデルに届く前にプログラム内で集約できます。',
+  'guideCodeReviewIntro': '変更、ブランチ、領域のレビューを行う新しいタスクではコードレビューモードを選びます。ファイルを変更せず、発見事項だけを報告します。',
+  'guideCodeReviewExplanation': [
+    '### 含まれるもの',
+    'Forgeのツール一式からファイルの書き込みと編集を無効化した構成：検索、ファイル読み取り、ターミナルでの確認、ウェブ検索が使えます。正しさの問題、リグレッション、セキュリティ、テスト不足を優先し、発見にはファイルパスと行番号を付けるよう指示されています。',
+    '### 選ぶ場面',
+    'プルリクエストのレビュー、マージ前チェック、監査に使います。成果物はパッチではなくレポートです。同じセッションで修正まで行いたい場合はForgeモードを選んでください。',
+  ].join('\n\n'),
+  'guideCodeReviewUsage': [
+    '### プルリクエストをレビュー',
+    '> mainに対するこのブランチの変更をレビューしてください。正しさのリグレッションと不足しているテストに重点を置き、各発見にファイルと行番号を付け、重大度順に並べてください。',
+    '期待される出力：ファイルと行番号の参照付きで優先順位付けされた発見事項の一覧。ファイルは変更されません。',
+  ].join('\n\n'),
+  'guideDocsWriterIntro': '成果物がドキュメント（ページ、README、ガイド、コメント）の新しいタスクではドキュメント作成モードを選びます。',
+  'guideDocsWriterExplanation': [
+    '### 含まれるもの',
+    'Forgeのツール一式にドキュメント執筆のペルソナを組み合わせた構成：既存ページの編集を優先し、プロジェクトの文体と用語に合わせ、例は実行可能に保ちます。',
+    '### 選ぶ場面',
+    'ドキュメントの更新、オンボーディングガイド、README作業に使います。例の検証のためにコード実行は可能です。主目的がコード変更の場合はForgeモードを選んでください。',
+  ].join('\n\n'),
+  'guideDocsWriterUsage': [
+    '### 新しいコマンドを文書化',
+    '> 新しいexportコマンドをREADMEに記載してください：用途、フラグ、実行可能な例を含め、既存セクションの文体に合わせてください。',
+    '期待される出力：動作する例を含む編集済みドキュメント。コードの動作は変わりません。',
+  ].join('\n\n'),
+  'guideLogAnalystIntro': 'ログ調査を行う新しいタスクではログ分析モードを選びます：最も頻出するエラーを探し、グループ化し、推定原因を示します。',
+  'guideLogAnalystExplanation': [
+    '### ツールの呼び出し方',
+    'ログ分析はバッチモードを使います：エージェントはログを走査・集計するプログラムを書き、中間のカウントやサンプルはプログラム内に留まり、グループ化した要約だけがモデルに届きます。',
+    '### 選ぶ場面',
+    'エラー予算、障害トリアージ、大量のログに対する「何が最も失敗しているか」という問いに使います。単一の既知ファイルなら、ターミナル付きの会話モードで十分なことが多いです。',
+  ].join('\n\n'),
+  'guideLogAnalystUsage': [
+    '### サービスのエラーを要約',
+    '> logs/ 内のログを分析してください。エラーをサービスと種類でグループ化し、頻出上位10グループと各1件の例を示し、完全な件数をCSVに保存してください。',
+    '期待される出力：代表例付きの主要エラーグループと完全な件数表。生ログ行で会話を埋めません。',
+  ].join('\n\n'),
 } satisfies Record<keyof typeof guideEn, string>
 
 /** Spanish dictionary, checked against the English keys. */
@@ -207,6 +315,42 @@ export const guideEs = {
     '> Analizar los archivos de registro en logs/. Agrupe errores por servicio y tipo de error. Muestra los diez grupos más frecuentes y un ejemplo de cada uno. Guarde los recuentos completos en un CSV.',
     'Resultado esperado: los principales grupos de errores y una tabla de recuento completa. Los datos intermedios se pueden agregar en el programa antes de que el resumen llegue al modelo.',
   ].join('\n\n\n\n'),
+  guideCodeReviewIntro: 'Elige el modo Revisión de código para una nueva tarea de revisión: examina un cambio, una rama o un área e informa de los hallazgos sin modificar archivos.',
+  guideCodeReviewExplanation: [
+    '### Qué se incluye',
+    'El conjunto completo de herramientas de Forge con la escritura y edición de archivos desactivadas: búsqueda, lectura de archivos, comprobaciones en terminal y búsqueda web siguen disponibles. La persona dirige al agente a priorizar errores de corrección, regresiones, problemas de seguridad y lagunas de pruebas, citando archivo y línea en cada hallazgo.',
+    '### Cuándo elegirlo',
+    'Úsalo para revisión de solicitudes de cambio, comprobaciones previas a la fusión y auditorías donde la entrega es un informe, no un parche. No puede editar archivos con sus herramientas de archivo; si quieres aplicar correcciones en la misma sesión, elige el modo Forge.',
+  ].join('\n\n'),
+  guideCodeReviewUsage: [
+    '### Revisar una solicitud de cambio',
+    '> Revisa los cambios de esta rama frente a main. Céntrate en regresiones de corrección y pruebas ausentes. Cita archivo y línea en cada hallazgo, ordenados por gravedad.',
+    'Resultado esperado: una lista de hallazgos priorizada con referencias de archivo y línea. No se modifica ningún archivo.',
+  ].join('\n\n'),
+  guideDocsWriterIntro: 'Elige el modo Redacción de documentos para una nueva tarea cuyo entregable sea documentación: páginas, README, guías o comentarios.',
+  guideDocsWriterExplanation: [
+    '### Qué se incluye',
+    'El conjunto completo de herramientas de Forge con una persona de documentación: prefiere editar páginas existentes, sigue el estilo y la terminología del proyecto y mantiene los ejemplos ejecutables.',
+    '### Cuándo elegirlo',
+    'Úsalo para actualizaciones de documentación, guías de incorporación y trabajo en README. Aún puede ejecutar código para verificar ejemplos; elige el modo Forge cuando la tarea sea principalmente de código.',
+  ].join('\n\n'),
+  guideDocsWriterUsage: [
+    '### Documentar un comando nuevo',
+    '> Documenta el nuevo comando export en el README: qué hace, sus opciones y un ejemplo ejecutable. Sigue el estilo de la sección existente.',
+    'Resultado esperado: documentación editada con un ejemplo funcional. El comportamiento del código no cambia.',
+  ].join('\n\n'),
+  guideLogAnalystIntro: 'Elige el modo Análisis de registros para una nueva tarea de investigación de registros: encuentra los errores más frecuentes, agrúpalos y señala las causas probables.',
+  guideLogAnalystExplanation: [
+    '### Cómo se llaman las herramientas',
+    'El Análisis de registros usa el modo por lotes: el agente escribe programas que escanean y agregan registros, de modo que los conteos intermedios quedan en el programa y solo el resumen agrupado llega al modelo.',
+    '### Cuándo elegirlo',
+    'Úsalo para presupuestos de errores, triaje de incidentes y preguntas de «qué falla más» sobre grandes conjuntos de registros. Para un único archivo conocido, el modo conversación con terminal suele bastar.',
+  ].join('\n\n'),
+  guideLogAnalystUsage: [
+    '### Resumir errores de servicio',
+    '> Analiza los registros en logs/. Agrupa los errores por servicio y tipo, muestra los diez grupos más frecuentes con un ejemplo de cada uno y guarda los conteos completos en un CSV.',
+    'Resultado esperado: los grupos de errores principales con ejemplos y una tabla de conteos completa, sin inundar la conversación con líneas de registro sin procesar.',
+  ].join('\n\n'),
 } satisfies typeof guideEn
 
 /** French dictionary, checked against the English keys. */
@@ -265,6 +409,42 @@ export const guideFr = {
     '> Analysez les fichiers journaux dans logs/. Regroupez les erreurs par service et type d’erreur. Montrez les dix groupes les plus fréquents et un exemple de chacun. Enregistrez les décomptes complets dans un CSV.',
     "Résultat attendu : les principaux groupes d’erreurs et un tableau de décompte complet. Les données intermédiaires peuvent être agrégées dans le programme avant que le résumé n'atteigne le modèle.",
   ].join('\n\n\n\n'),
+  guideCodeReviewIntro: 'Choisissez le mode Revue de code pour une nouvelle tâche de revue : examinez un changement, une branche ou un domaine et rapportez les résultats sans modifier de fichiers.',
+  guideCodeReviewExplanation: [
+    '### Contenu',
+    'L’ensemble complet des outils de Forge, avec l’écriture et l’édition de fichiers désactivées : recherche, lecture de fichiers, vérifications dans le terminal et recherche web restent disponibles. Le persona demande à l’agent de privilégier les bogues de correction, les régressions, les problèmes de sécurité et les lacunes de tests, en citant fichier et ligne pour chaque constat.',
+    '### Quand le choisir',
+    'Utilisez-le pour les revues de demandes d’intégration, les contrôles avant fusion et les audits où le livrable est un rapport, pas un correctif. Il ne peut pas modifier de fichiers via ses outils de fichiers ; pour appliquer des correctifs dans la même session, choisissez le mode Forge.',
+  ].join('\n\n'),
+  guideCodeReviewUsage: [
+    '### Relire une demande d’intégration',
+    '> Relisez les changements de cette branche par rapport à main. Concentrez-vous sur les régressions de correction et les tests manquants. Citez le fichier et la ligne pour chaque constat, par gravité décroissante.',
+    'Résultat attendu : une liste de constats priorisée avec références de fichier et de ligne. Aucun fichier n’est modifié.',
+  ].join('\n\n'),
+  guideDocsWriterIntro: 'Choisissez le mode Rédaction de documentation pour une nouvelle tâche dont le livrable est de la documentation : pages, README, guides ou commentaires.',
+  guideDocsWriterExplanation: [
+    '### Contenu',
+    'L’ensemble complet des outils de Forge avec un persona de documentation : il préfère modifier les pages existantes, suit le style et la terminologie du projet et garde des exemples exécutables.',
+    '### Quand le choisir',
+    'Utilisez-le pour les mises à jour de documentation, les guides d’intégration et le travail sur les README. Il peut toujours exécuter du code pour vérifier les exemples ; choisissez le mode Forge quand la tâche est principalement du code.',
+  ].join('\n\n'),
+  guideDocsWriterUsage: [
+    '### Documenter une nouvelle commande',
+    '> Documentez la nouvelle commande export dans le README : ce qu’elle fait, ses options et un exemple exécutable. Suivez le style de la section existante.',
+    'Résultat attendu : une documentation modifiée avec un exemple fonctionnel. Le comportement du code ne change pas.',
+  ].join('\n\n'),
+  guideLogAnalystIntro: 'Choisissez le mode Analyse de journaux pour une nouvelle tâche d’enquête sur les journaux : trouvez les erreurs les plus fréquentes, regroupez-les et indiquez les causes probables.',
+  guideLogAnalystExplanation: [
+    '### Appel des outils',
+    'Le mode Analyse de journaux utilise le mode par lots : l’agent écrit des programmes qui parcourent et agrègent les journaux, de sorte que les comptages intermédiaires restent dans le programme et seul le résumé groupé atteint le modèle.',
+    '### Quand le choisir',
+    'Utilisez-le pour les budgets d’erreurs, le triage d’incidents et les questions « qu’est-ce qui échoue le plus » sur de grands ensembles de journaux. Pour un seul fichier connu, le mode conversation avec un terminal suffit généralement.',
+  ].join('\n\n'),
+  guideLogAnalystUsage: [
+    '### Résumer les erreurs d’un service',
+    '> Analysez les journaux dans logs/. Regroupez les erreurs par service et par type, montrez les dix groupes les plus fréquents avec un exemple chacun, et enregistrez les comptages complets dans un CSV.',
+    'Résultat attendu : les principaux groupes d’erreurs avec exemples et un tableau de comptages complet, sans inonder la conversation de lignes de journal brutes.',
+  ].join('\n\n'),
 } satisfies typeof guideEn
 
 /** German dictionary, checked against the English keys. */
@@ -323,6 +503,42 @@ export const guideDe = {
     '> Analysieren Sie die Protokolldateien in logs/. Gruppieren Sie Fehler nach Dienst und Fehlertyp. Zeigen Sie die zehn häufigsten Gruppen und jeweils ein Beispiel. Speichern Sie die vollständigen Zählungen in einer CSV-Datei.',
     'Erwartete Ausgabe: die Top-Fehlergruppen und eine vollständige Zähltabelle. Zwischendaten können im Programm aggregiert werden, bevor die Zusammenfassung das Modell erreicht.',
   ].join('\n\n\n\n'),
+  guideCodeReviewIntro: 'Wählen Sie den Code-Review-Modus für eine neue Review-Aufgabe: Prüfen Sie eine Änderung, einen Branch oder einen Bereich und berichten Sie Ergebnisse, ohne Dateien zu verändern.',
+  guideCodeReviewExplanation: [
+    '### Enthalten',
+    'Die vollständige Forge-Werkzeugmenge mit deaktiviertem Schreiben und Bearbeiten von Dateien: Suche, Dateilesen, Terminalprüfungen und Websuche bleiben verfügbar. Die Persona weist den Agenten an, Correctness-Fehler, Regressionen, Sicherheitsprobleme und Testlücken zu priorisieren und bei jedem Befund Datei und Zeile zu zitieren.',
+    '### Wann wählen',
+    'Nutzen Sie ihn für Pull-Request-Reviews, Pre-Merge-Prüfungen und Audits, bei denen das Ergebnis ein Bericht ist, kein Patch. Er kann Dateien über seine Dateitools nicht bearbeiten; sollen Fixes in derselben Sitzung angewendet werden, wählen Sie den Forge-Modus.',
+  ].join('\n\n'),
+  guideCodeReviewUsage: [
+    '### Pull Request prüfen',
+    '> Prüfen Sie die Änderungen dieses Branchs gegenüber main. Konzentrieren Sie sich auf Correctness-Regressionen und fehlende Tests. Zitieren Sie für jeden Befund Datei und Zeile, nach Schweregrad geordnet.',
+    'Erwartetes Ergebnis: eine priorisierte Befundliste mit Datei- und Zeilenverweisen. Keine Datei wird verändert.',
+  ].join('\n\n'),
+  guideDocsWriterIntro: 'Wählen Sie den Modus Dokumentation schreiben für eine neue Aufgabe, deren Ergebnis Dokumentation ist: Seiten, READMEs, Anleitungen oder Kommentare.',
+  guideDocsWriterExplanation: [
+    '### Enthalten',
+    'Die vollständige Forge-Werkzeugmenge mit Dokumentations-Persona: Sie bevorzugt das Bearbeiten bestehender Seiten, folgt Stil und Terminologie des Projekts und hält Beispiele ausführbar.',
+    '### Wann wählen',
+    'Nutzen Sie ihn für Dokumentationsaktualisierungen, Onboarding-Anleitungen und README-Arbeit. Er kann weiterhin Code ausführen, um Beispiele zu prüfen; wählen Sie den Forge-Modus, wenn die Aufgabe hauptsächlich Codeänderungen betrifft.',
+  ].join('\n\n'),
+  guideDocsWriterUsage: [
+    '### Neuen Befehl dokumentieren',
+    '> Dokumentieren Sie den neuen export-Befehl in der README: Zweck, Optionen und ein ausführbares Beispiel. Folgen Sie dem Stil des bestehenden Abschnitts.',
+    'Erwartetes Ergebnis: bearbeitete Dokumentation mit funktionierendem Beispiel. Das Codeverhalten bleibt unverändert.',
+  ].join('\n\n'),
+  guideLogAnalystIntro: 'Wählen Sie den Modus Protokollanalyse für eine neue Aufgabe zur Protokolluntersuchung: Finden Sie die häufigsten Fehler, gruppieren Sie sie und nennen Sie wahrscheinliche Ursachen.',
+  guideLogAnalystExplanation: [
+    '### Wie Tools aufgerufen werden',
+    'Die Protokollanalyse verwendet den Stapelmodus: Der Agent schreibt Programme, die Protokolle durchsuchen und aggregieren, sodass Zwischenzählungen im Programm bleiben und nur die gruppierte Zusammenfassung das Modell erreicht.',
+    '### Wann wählen',
+    'Nutzen Sie ihn für Fehlerbudgets, Incident-Triage und „Was schlägt am häufigsten fehl“-Fragen über große Protokollmengen. Für eine einzelne bekannte Datei genügt meist der Gesprächsmodus mit Terminal.',
+  ].join('\n\n'),
+  guideLogAnalystUsage: [
+    '### Servicefehler zusammenfassen',
+    '> Analysieren Sie die Protokolle in logs/. Gruppieren Sie Fehler nach Service und Typ, zeigen Sie die zehn häufigsten Gruppen mit je einem Beispiel und speichern Sie die vollständigen Zählungen in einer CSV.',
+    'Erwartetes Ergebnis: die häufigsten Fehlergruppen mit Beispielen und eine vollständige Zählungstabelle, ohne die Unterhaltung mit Rohprotokollzeilen zu fluten.',
+  ].join('\n\n'),
 } satisfies typeof guideEn
 
 /** Russian dictionary, checked against the English keys. */
@@ -381,6 +597,42 @@ export const guideRu = {
     '> Проанализируйте файлы журналов в logs/. Группируйте ошибки по сервису и типу ошибки. Покажите десять наиболее часто встречающихся групп и по одному примеру из каждой. Сохраните полные данные в формате CSV.',
     'Ожидаемый результат: основные группы ошибок и полная таблица подсчета. Промежуточные данные могут быть агрегированы в программе до того, как сводка достигнет модели.',
   ].join('\n\n\n\n'),
+  guideCodeReviewIntro: 'Выберите режим ревью кода для новой задачи на ревью: изучите изменение, ветку или область и сообщите результаты, не изменяя файлы.',
+  guideCodeReviewExplanation: [
+    '### Что включено',
+    'Полный набор инструментов Forge с отключёнными записью и редактированием файлов: поиск, чтение файлов, проверки в терминале и веб-поиск остаются доступными. Персона направляет агента приоритетно искать ошибки корректности, регрессии, проблемы безопасности и пробелы в тестах, указывая файл и строку для каждой находки.',
+    '### Когда выбирать',
+    'Используйте его для ревью pull request, проверок перед слиянием и аудитов, где результатом является отчёт, а не патч. Он не может редактировать файлы своими файловыми инструментами; чтобы применять исправления в той же сессии, выберите режим Forge.',
+  ].join('\n\n'),
+  guideCodeReviewUsage: [
+    '### Провести ревью pull request',
+    '> Проверьте изменения этой ветки относительно main. Сосредоточьтесь на регрессиях корректности и отсутствующих тестах. Укажите файл и строку для каждой находки в порядке серьёзности.',
+    'Ожидаемый результат: приоритизированный список находок со ссылками на файл и строку. Файлы не изменяются.',
+  ].join('\n\n'),
+  guideDocsWriterIntro: 'Выберите режим документации для новой задачи, результатом которой является документация: страницы, README, руководства или комментарии.',
+  guideDocsWriterExplanation: [
+    '### Что включено',
+    'Полный набор инструментов Forge с персоной документации: он предпочитает редактировать существующие страницы, следует стилю и терминологии проекта и сохраняет примеры работоспособными.',
+    '### Когда выбирать',
+    'Используйте его для обновлений документации, руководств по онбордингу и работы над README. Он по-прежнему может выполнять код для проверки примеров; выберите режим Forge, если задача в основном о коде.',
+  ].join('\n\n'),
+  guideDocsWriterUsage: [
+    '### Документировать новую команду',
+    '> Документируйте новую команду export в README: что она делает, её параметры и рабочий пример. Следуйте стилю существующего раздела.',
+    'Ожидаемый результат: отредактированная документация с рабочим примером. Поведение кода не меняется.',
+  ].join('\n\n'),
+  guideLogAnalystIntro: 'Выберите режим анализа журналов для новой задачи расследования журналов: найдите самые частые ошибки, сгруппируйте их и укажите вероятные причины.',
+  guideLogAnalystExplanation: [
+    '### Как вызываются инструменты',
+    'Режим анализа журналов использует пакетный режим: агент пишет программы, которые сканируют и агрегируют журналы, поэтому промежуточные подсчёты остаются в программе, а модели достаётся только сгруппированная сводка.',
+    '### Когда выбирать',
+    'Используйте его для бюджетов ошибок, триажа инцидентов и вопросов «что падает чаще всего» по большим наборам журналов. Для одного известного файла обычно достаточно режима беседы с терминалом.',
+  ].join('\n\n'),
+  guideLogAnalystUsage: [
+    '### Суммировать ошибки сервиса',
+    '> Проанализируйте журналы в logs/. Сгруппируйте ошибки по сервису и типу, покажите десять самых частых групп с примером в каждой и сохраните полные подсчёты в CSV.',
+    'Ожидаемый результат: основные группы ошибок с примерами и полная таблица подсчётов, без завала диалога сырыми строками журналов.',
+  ].join('\n\n'),
 } satisfies typeof guideEn
 
 /** Portuguese dictionary, checked against the English keys. */
@@ -439,4 +691,40 @@ export const guidePt = {
     '> Analise os arquivos de log em logs/. Agrupe erros por serviço e tipo de erro. Mostre os dez grupos mais frequentes e um exemplo de cada. Salve as contagens completas em um CSV.',
     'Resultado esperado: os principais grupos de erros e uma tabela de contagem completa. Os dados intermediários podem ser agregados no programa antes que o resumo chegue ao modelo.',
   ].join('\n\n\n\n'),
+  guideCodeReviewIntro: 'Escolha o modo de Revisão de Código para uma nova tarefa de revisão: examine uma alteração, branch ou área e relate os achados sem modificar arquivos.',
+  guideCodeReviewExplanation: [
+    '### O que está incluído',
+    'O conjunto completo de ferramentas do Forge com escrita e edição de arquivos desativadas: busca, leitura de arquivos, verificações no terminal e pesquisa na web continuam disponíveis. A persona orienta o agente a priorizar bugs de correção, regressões, problemas de segurança e lacunas de teste, citando arquivo e linha em cada achado.',
+    '### Quando escolher',
+    'Use-o para revisão de pull requests, verificações pré-merge e auditorias em que a entrega é um relatório, não um patch. Ele não pode editar arquivos com suas ferramentas de arquivo; para aplicar correções na mesma sessão, escolha o modo Forge.',
+  ].join('\n\n'),
+  guideCodeReviewUsage: [
+    '### Revisar um pull request',
+    '> Revise as alterações desta branch em relação ao main. Foque em regressões de correção e testes ausentes. Cite arquivo e linha em cada achado, ordenados por gravidade.',
+    'Resultado esperado: uma lista de achados priorizada com referências de arquivo e linha. Nenhum arquivo é alterado.',
+  ].join('\n\n'),
+  guideDocsWriterIntro: 'Escolha o modo de Escrita de Documentos para uma nova tarefa cuja entrega seja documentação: páginas, READMEs, guias ou comentários.',
+  guideDocsWriterExplanation: [
+    '### O que está incluído',
+    'O conjunto completo de ferramentas do Forge com uma persona de documentação: prefere editar páginas existentes, segue o estilo e a terminologia do projeto e mantém os exemplos executáveis.',
+    '### Quando escolher',
+    'Use-o para atualizações de documentação, guias de onboarding e trabalho em README. Ele ainda pode executar código para verificar exemplos; escolha o modo Forge quando a tarefa for principalmente de código.',
+  ].join('\n\n'),
+  guideDocsWriterUsage: [
+    '### Documentar um novo comando',
+    '> Documente o novo comando export no README: o que ele faz, suas opções e um exemplo executável. Siga o estilo da seção existente.',
+    'Resultado esperado: documentação editada com um exemplo funcional. O comportamento do código não muda.',
+  ].join('\n\n'),
+  guideLogAnalystIntro: 'Escolha o modo de Análise de Logs para uma nova tarefa de investigação de logs: encontre os erros mais frequentes, agrupe-os e indique as causas prováveis.',
+  guideLogAnalystExplanation: [
+    '### Como as ferramentas são chamadas',
+    'A Análise de Logs usa o modo em lote: o agente escreve programas que varrem e agregam logs, de modo que contagens intermediárias ficam no programa e apenas o resumo agrupado chega ao modelo.',
+    '### Quando escolher',
+    'Use-o para orçamentos de erro, triagem de incidentes e perguntas de “o que falha mais” sobre grandes conjuntos de logs. Para um único arquivo conhecido, o modo conversa com terminal geralmente basta.',
+  ].join('\n\n'),
+  guideLogAnalystUsage: [
+    '### Resumir erros de serviço',
+    '> Analise os logs em logs/. Agrupe os erros por serviço e tipo, mostre os dez grupos mais frequentes com um exemplo de cada um e salve as contagens completas em um CSV.',
+    'Resultado esperado: os principais grupos de erros com exemplos e uma tabela de contagens completa, sem inundar a conversa com linhas de log brutas.',
+  ].join('\n\n'),
 } satisfies typeof guideEn

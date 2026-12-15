@@ -194,6 +194,9 @@ it.each([
   ['standard', en.presetStandardName, 'How it works', 'Fix a bug'],
   ['ptc', en.presetPtcName, 'How tools are called', 'Check a set of configuration files'],
   ['chat', en.presetChatName, 'What is included', 'Ask about something current'],
+  ['code-review', en.presetCodeReviewName, 'What is included', 'Review a pull request'],
+  ['docs-writer', en.presetDocsWriterName, 'What is included', 'Document a new command'],
+  ['log-analyst', en.presetLogAnalystName, 'How tools are called', 'Summarize service errors'],
 ])('opens both help sections for %s without changing the default', (id, name, heading, exampleTitle) => {
   const actions = view({ rows: [{ id, isDefault: false }] })
   const trigger = within(rowFor(id)).getByRole('button', { name: `${en.modeExplanation}: ${name}` })
