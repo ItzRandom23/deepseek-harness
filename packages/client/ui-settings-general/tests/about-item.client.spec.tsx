@@ -3,6 +3,7 @@ import { contextMenuHook, responsiveHooks, themeHooks } from '@turbo-agent/turbo
 import type { GlobalStandardProps } from '@turbo-agent/turbo-client-ui-slots/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, render, screen } from '@testing-library/react'
+import type { ComponentProps } from 'react'
 import { allowAllAccess } from '@turbo-agent/turbo-client-test-runtime'
 import { AboutItem } from '../src/client/AboutItem.tsx'
 import { en } from '../src/client/locales.ts'
@@ -20,8 +21,8 @@ const kit = {
   useContextMenu: contextMenuHook(),
   ...responsiveHooks(), ...themeHooks(),
 }
-const t = (key: keyof typeof en, params?: Record<string, unknown>): string => {
-  const template = en[key]
+const t: ComponentProps<typeof AboutItem>['t'] = (key, params) => {
+  const template = en[key as keyof typeof en]
   return params === undefined
     ? template
     : template.replace(/\{(\w+)\}/g, (match, name: string) => name in params ? String(params[name]) : match)
