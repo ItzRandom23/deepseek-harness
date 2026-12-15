@@ -72,7 +72,9 @@
     "clsx": "^2.1.1",
     "@turbo-agent/turbo-client-product-analytics": "workspace:*",
     "@turbo-agent/turbo-util-text-search": "workspace:*",
-    "@turbo-agent/turbo-client-ui-responsive": "workspace:*"
+    "@turbo-agent/turbo-client-ui-responsive": "workspace:*",
+    "@turbo-agent/turbo-token-meter": "workspace:*",
+    "@turbo-agent/turbo-llm": "workspace:*"
   },
   "files": [
     "locale/*.json",
