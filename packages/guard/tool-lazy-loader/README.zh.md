@@ -7,7 +7,7 @@ kind: "package-reference"
 
 [English](README.md) | 中文
 
-## 概要
+## 概述
 
 本包让已配置的重量工具不出现在每个新 agent 的工具列表中，因此在任务真正需要它们之前，其 schema 不产生任何 token 成本。模型通过 `search_tools` 发现延迟工具，并通过 `load_tools` 按确切名称加载；已加载的工具从下一步起加入该 agent 的列表。加载是 agent 级别的：子 agent 与新 agent 一样以相同的延迟集合开始。随附基础 bundle 以空延迟列表挂载本插件，此时它完全不起作用；部署方在自己的 profile patch 中列出工具名即可启用。
 
@@ -93,7 +93,7 @@ kind: "package-reference"
 <a id="model-experience"></a>
 ## 模型体验
 
-### 延迟工具搜索
+### 工具搜索
 
 #### 模型所见
 
@@ -115,7 +115,7 @@ kind: "package-reference"
 
 作为工具结果追加到保留历史中；请求前缀不变。
 
-### 延迟工具加载
+### 工具加载
 
 #### 模型所见
 

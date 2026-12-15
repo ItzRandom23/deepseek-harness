@@ -4,7 +4,7 @@
 
 ## Turbo Agent 0.3.0-turbo.1（首个 Turbo Agent 版本，未发布）
 
-首个 Turbo Agent 版本。Turbo Agent 是 DeepSeek Harness（MIT）的独立 fork，基于上游提交 `bb6cdc3826`。它与 DeepSeek 无隶属、赞助或背书关系。原始 MIT 版权声明在 `LICENSE` 中原样保留，并新增一行 fork 版权。各包清单仍为 `0.3.0-rc.1` 版本；`0.3.0-turbo.1` 版本号尚未盖印，任何内容均未发布。
+首个 Turbo Agent 版本。Turbo Agent 是 DeepSeek Harness（MIT）的独立 fork，基于上游 fork 点提交。它与 DeepSeek 无隶属、赞助或背书关系。原始 MIT 版权声明在 `LICENSE` 中原样保留，并新增一行 fork 版权。各包清单仍为 `0.3.0-rc.1` 版本；`0.3.0-turbo.1` 版本号尚未盖印，任何内容均未发布。
 
 ### 新增
 

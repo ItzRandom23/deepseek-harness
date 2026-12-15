@@ -9,7 +9,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-The `guard/` group keeps the agent loop productive by watching for two common failure patterns. `repeat-tool-reminder` notices when the model repeats the exact same tool call and reminds it to change approach or finish, so a stuck loop stops burning time and tokens. `timeout-policy` puts a time limit on tool calls that declare one, so a hung call returns a clear timed-out error to the model instead of stalling the session. `tool-lazy-loader` keeps configured heavyweight tools out of agent tool lists until the model searches for and loads them, so deferred schemas cost no tokens on requests that never use them. The first two ship enabled in the base bundle; a composition can tune or remove them. The lazy loader mounts inert with an empty defer list a deployment fills in.
+The `guard/` group keeps the agent loop productive against two failure patterns. `repeat-tool-reminder` tells the model when it repeats the exact same tool call, so a stuck loop stops burning time and tokens. `timeout-policy` bounds calls that declare a limit, returning a timed-out error instead of stalling the session. `tool-lazy-loader` keeps configured heavyweight tools out of tool lists until the model searches for and loads them, so unused schemas cost nothing. The reminder and timeout policy ship enabled in the base bundle; the lazy loader mounts inert with an empty defer list.
 
 ## Table of Contents
 

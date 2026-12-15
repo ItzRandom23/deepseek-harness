@@ -13,6 +13,17 @@
 
 ### 自重品牌以来全仓双语配对记录过期
 
-- **症状：** 全仓的 `verify-translation-pairing` 检查（由 `doc-sync` 运行）报告数千个未同步段落，均为自重品牌以来无人编辑过的配对：记录中的段落键仍是重品牌前的标题路径（来自旧的 `@deepseek-ai/dsh-*` 包标题），而文档本身已更名。被 fork 提交触及的配对会在该提交中重新记录，因此暂存区的提交前钩子保持绿色。
+- **症状：** 全仓的 `verify-translation-pairing` 检查（由 `doc-sync` 运行）报告 459 个过期配对文件、8,278 个未同步段落（2026-12-15 测量）：记录中的段落键仍是重品牌前的标题路径（来自旧的 `@deepseek-ai/dsh-*` 包标题），而文档本身已更名。被 fork 提交触及的配对会在该提交中重新记录（Phase B 已重新记录其编辑过的配对），因此暂存区的提交前钩子保持绿色。
 - **不在此处修复的原因：** 全仓重新记录每个配对是一项与任何单个阶段无关的机械清扫；盲目执行还会把重品牌以来积累的任何中英内容漂移一并盖章。它应当作为独立的评审变更落地：先使中文镜像与当前英文对齐，再重新记录。
-- **修复方式：** 对每对过期配对，先使中文镜像跟上当前英文（多数配对只需重新记录哈希），然后在一个专用提交中全仓运行 `pnpm run verify-translation-pairing --write`。
+- **修复方式：** 对每对过期配对，先使中文镜像跟上当前英文（多数配对只需重新记录哈希），然后在一个专用提交中全仓运行 `pnpm run verify-translation-pairing --write`。成本/风险估计（2026-12-15）：需审查 459 个伴随记录文件与 8,278 个段落；盲目 `--write` 会在不对齐中文镜像的情况下盖章重品牌以来积累的任何中英漂移，且生成的 diff 会淹没全仓未来的追责。执行前须经所有者明确批准。
+
+### 上游 PR 治理工作流在本 fork 上尚不能通过（Phase A/B CI）
+
+- **证据（草稿 PR #1，2026-12-15）：** `Policy` 与加权审批工作流以 `startup_failure` 结束，因为基分支定义调用上游内部的 `deepseek-harness-check@master` action，本 fork 访问返回 404。`Issue policy` 因解析 `GET /repos/deepseek-harness/deepseek-harness/pulls/1`（404）失败。`Issue lifecycle` 因“The 'client-id' input must be set”失败，因为本 fork 未配置 GitHub App 凭据。串行 CI 通道（`node 24 / static`、build、coverage）指向自托管 runner 标签 `dsh-ubuntu-24-04-16core`，本 fork 无任何 runner 带有该标签。
+- **不在此处修复的原因：** 每项都需要所有者侧的 GitHub 配置——App 凭据、注册自托管 runner 或设置托管故障转移仓库变量，或决定替换上游内部 action。runner 决策推迟到 Phase G 复审。
+
+### CI Python 运行时构建在 resource helper 处失败（Phase A CI）
+
+- **症状：** CI Python 通道在 linux-x64 与 win-x64 node24 腿上发红：`scripts/build-exe-for-python-sdk.ts` 在“resource helper imports”处失败，暂存的 prepare bundle 抛出 `Cannot find module '../package.json'`（`MODULE_NOT_FOUND`）。
+- **证据：** 草稿 PR #1 的 CI Python 运行日志，2026-12-15。`python/sdk-runtime/src/deepseek_harness_runtime/runtime/node/` 下的暂存运行时树由该构建脚本生成、源码检出中不存在，因此该失败只能通过发布构建路径复现；本环境未捕获该通道在上游基础提交上的 CI 结论。
+- **不在此处修复的原因：** 隔离运行时重品牌后哪个暂存步骤不再将 `package.json` 放到 bundle 旁，属于 Phase B 文档门禁范围之外的打包调查。已跟踪待专门修复。

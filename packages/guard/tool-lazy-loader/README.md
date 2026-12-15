@@ -91,7 +91,7 @@ The plugin is a restriction manager, not a registry fork. On `agent/created` it 
 <a id="model-experience"></a>
 ## Model Experience
 
-### Deferred tool search
+### Tool search
 
 #### What the model sees
 
@@ -111,7 +111,7 @@ One small result per search; the deferred schemas themselves stay out of every r
 
 Append-only tool result in retained history; the request prefix is unchanged.
 
-### Deferred tool loading
+### Tool loading
 
 #### What the model sees
 

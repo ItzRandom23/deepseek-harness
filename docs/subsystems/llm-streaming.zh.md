@@ -366,6 +366,11 @@ interface TokenUsage {
   cacheReadTokens?: number
   cacheWriteTokens?: number
   reasoningTokens?: number
+  /**
+   * Provider-reported billed cost of this response in USD, when the route
+   * reports actuals (catalog estimates never fill this field).
+   */
+  costUsd?: number
 }
 ```
 
@@ -566,6 +571,11 @@ interface LlmModelInfo {
   name: string
   /** Optional user-facing distinction from otherwise similar models. */
   description?: string
+  /**
+   * Catalog token pricing in USD per million tokens, when the adapter's
+   * catalog declares rates. Display estimates only; absent means unknown.
+   */
+  pricing?: LlmModelPricing
   /** Accepted request modalities; absent means unknown, while an explicit omission is negative capability. */
   inputModalities?: readonly ModelModality[]
   /**

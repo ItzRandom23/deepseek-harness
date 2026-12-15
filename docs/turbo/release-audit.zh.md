@@ -2,7 +2,7 @@
 
 [English](release-audit.md) | 中文
 
-针对本 Fork 的 Turbo Agent 从零到生产 playbook 的最终验证审计，于 2026-12-15 在 `turbo-agent-work` 分支的提交 `d258bda52932569d0794b06856bfae38b7d0102b` 上运行。本记录是针对单个提交的证据；发布前须在发布提交上重跑。
+针对本 Fork 的 Turbo Agent 从零到生产 playbook 的最终验证审计，于 2026-12-15 在 `turbo-agent-work` 分支当时的 HEAD 上运行。本记录是针对单个提交的证据；发布前须在发布提交上重跑。
 
 ## 结论
 
@@ -32,17 +32,17 @@
 | 12 | 配置与主目录 | 完成 | `TURBO_HOME` 为主，`DSH_HOME` 继续被尊重，且当 `~/.turbo` 不存在时会使用已有的 `~/.dsh`（`CHANGELOG.md`）；`agent-instructions` 测试将两个标签一并归类。遗留键 `manifest.dsh` 与 `engines.dsh` 作为已记录的兼容标识符保留。 |
 | 13 | 优化项 | 部分 | 配置开关、测试与默认值与[优化说明](optimizations.zh.md)一致：字节稳定的前缀测试（`prefix-stability.spec.ts`）、溢出整形（`shaping.ts`）、压缩去重、可选的 `tool-lazy-loader` 包、重复调用守卫的 `block` 模式，以及默认禁用的廉价子代理行。两个默认启用的变换仅有无密钥证据；不存在实况成功率对等测量（第 14 行）。 |
 | 14 | 基准测试 | 缺口 | 无密钥基线存在且确定性：355 个录制会话、678,417 个未缓存输入令牌、1,073,070 个缓存读取令牌、61.3% 缓存命中率（[基线](baseline.zh.md)）。`docs/turbo/live-results.md` 不存在，尚未运行实况 A/B；−59.9% 的整形数字是合成夹具测量，在[优化说明](optimizations.zh.md)中已标记为启发式估计，不是实测节省。 |
-| 15 | 安全 | 部分 | `SAFETY.md` 明确认真写明实验状态：未进行安全审计，不得视为可供生产使用。已交付的基础捆绑包将文件写入限制在工作区内并在危险操作前征询许可，且 Web 界面默认绑定 `127.0.0.1`。`SECURITY.md`（私有报告渠道与响应时限）与 `docs/security/threat-model.md` 不存在；工作流与发布脚本中未发现 SBOM 或 npm 出处（provenance）配置。 |
+| 15 | 安全 | 部分 | `SAFETY.md` 明确认真写明实验状态：未进行安全审计，不得视为可供生产使用。已交付的基础捆绑包将文件写入限制在工作区内并在危险操作前征询许可，且 Web 界面默认绑定 `127.0.0.1`。`SECURITY.md`（私有报告渠道与响应时限）与 `docs/security/threat-model.md` 不存在；工作流与发布脚本中未发现 SBOM 生成或 npm 签名发布证明配置。 |
 | 16 | 机密 | 缺口 | 未运行全历史机密扫描：`gitleaks` 未安装，仓库无 gitleaks 配置，`.github/workflows/` 中不存在机密扫描、CodeQL 或 Semgrep 步骤。配置中以环境变量名引用密钥；本行内容未由任何扫描器验证。 |
 | 17 | 依赖 | 部分 | 锁文件已提交，`verify-third-party-notices` 通过，且存在 `.github/dependabot.yml`。本次审计未运行 `pnpm audit`，亦未检查 Actions 的 SHA 固定。 |
 | 18 | 遥测 | 完成 | 已交付的基础捆绑包以 `DISABLED` 模式、无端点挂载 `session-telemetry-otel`；部署方通过自备收集器选择启用（`DSH_TELEMETRY_MODE=FEEDBACK_ONLY` 配 `DSH_TELEMETRY_OTLP_URL`），而任一非空的 `DSH_TELEMETRY_DISABLED` 都会强制关闭该行。DeepSeek 会话日志贡献器同样默认禁用。未执行联网监控下的干净配置运行。 |
 | 19 | 测试与 CI | 缺口 | `turbo-agent-work` 不存在 CI 运行记录（`gh run list` 返回空），故该分支无任何通道结论。本地 `test:docs` 有 7 项门禁失败（第 8 行），完整覆盖率通道在本 Windows 机器上因环境原因记录为失败，见[已知问题](known-issues.zh.md)。本地 Node v24.15.0 低于 `^24.22.3` 下限，故本地构建、类型检查、代码检查与测试结果不具权威性。 |
 | 20 | 已知问题 | 完成 | [已知问题](known-issues.zh.md)记录了 Windows 覆盖率通道的环境失败及证据、翻译配对记录过时问题，以及已解决的 app-icons 例外。 |
 | 21 | 产物 | 未验证 | 本次审计未解包扫查任何构建出的安装包或软件包，也未在干净机器上做烟雾测试。继承的打包工作流中存在签名与公证步骤（macOS 公证、Windows Authenticode 选项）；`CHANGELOG.md` 记录该版本未发布。 |
-| 22 | 注册表 | 缺口 | 尚未发布任何内容，`.github/workflows/` 与 `scripts/release/` 中不存在出处（provenance）配置。`@turbo-agent` npm 作用域的归属、双因素认证状态与包名保留情况无法从本检出验证，本次未验证。 |
+| 22 | 注册表 | 缺口 | 尚未发布任何内容，`.github/workflows/` 与 `scripts/release/` 中不存在签名发布证明配置。`@turbo-agent` npm 作用域的归属、双因素认证状态与包名保留情况无法从本检出验证，本次未验证。 |
 | 23 | 回滚 | 未验证 | 不存在已发布的先前版本可供回滚，故在首个版本发布之前回滚路径不可测。 |
 | 24 | 卸载 | 部分 | 桌面端卸载行为记录在 `apps/desktop/README.md` 中，包括默认保留主目录（`~/.dsh` 或 `DSH_HOME`）。本次审计未在干净机器上执行卸载。 |
-| 25 | 更新日志 | 完成 | `CHANGELOG.md` 载有 `0.3.0-turbo.1 (unreleased)` 条目，写明上游基础提交 `bb6cdc3826`（已验证为 HEAD 的祖先），并声明尚未发布任何内容。 |
+| 25 | 更新日志 | 完成 | `CHANGELOG.md` 载有 `0.3.0-turbo.1 (unreleased)` 条目，写明上游基础提交（已验证为 HEAD 的祖先），并声明尚未发布任何内容。 |
 
 ## 扫描结果
 

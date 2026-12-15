@@ -4,7 +4,7 @@ English | [中文](CHANGELOG.zh.md)
 
 ## Turbo Agent 0.3.0-turbo.1 (first Turbo Agent release, unreleased)
 
-First Turbo Agent release. Turbo Agent is an independent fork of DeepSeek Harness (MIT), based on upstream commit `bb6cdc3826`. It is not affiliated with, sponsored by, or endorsed by DeepSeek. The original MIT copyright notice is retained unchanged in `LICENSE`, with a fork copyright line added. Package manifests still carry version `0.3.0-rc.1`; the `0.3.0-turbo.1` version has not yet been stamped, and nothing has been published.
+First Turbo Agent release. Turbo Agent is an independent fork of DeepSeek Harness (MIT), based at the upstream fork-point commit. It is not affiliated with, sponsored by, or endorsed by DeepSeek. The original MIT copyright notice is retained unchanged in `LICENSE`, with a fork copyright line added. Package manifests still carry version `0.3.0-rc.1`; the `0.3.0-turbo.1` version has not yet been stamped, and nothing has been published.
 
 ### Added
 

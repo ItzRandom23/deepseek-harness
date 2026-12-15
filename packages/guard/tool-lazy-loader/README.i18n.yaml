@@ -10,7 +10,7 @@
   zh: 14aab8c6621da421
 /turbo-agent-turbo-tool-lazy-loader/summary:
   en: 3557c82448f01b55
-  zh: 14476fc6e63529d3
+  zh: 85c2f4f1b0473d7d
 /turbo-agent-turbo-tool-lazy-loader/table-of-contents:
   en: d152484eb41ac6b4
   zh: c72b311df185caf1
@@ -41,34 +41,34 @@
 /turbo-agent-turbo-tool-lazy-loader/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/turbo-agent-turbo-tool-lazy-loader/model-experience/deferred-tool-search:
-  en: 4e564cb6aab8e2df
-  zh: 2f27ac10742f2add
-/turbo-agent-turbo-tool-lazy-loader/model-experience/deferred-tool-search/what-the-model-sees:
+/turbo-agent-turbo-tool-lazy-loader/model-experience/tool-search:
+  en: 8370a05c1c28706d
+  zh: 77506ba4bf116176
+/turbo-agent-turbo-tool-lazy-loader/model-experience/tool-search/what-the-model-sees:
   en: c5cb30ed3d1958d5
   zh: 8b5fc824edec8764
-/turbo-agent-turbo-tool-lazy-loader/model-experience/deferred-tool-search/what-the-model-sees/search-result:
+/turbo-agent-turbo-tool-lazy-loader/model-experience/tool-search/what-the-model-sees/search-result:
   en: 76e6c14bfdd0fe82
   zh: ed671dfc16d8bd47
-/turbo-agent-turbo-tool-lazy-loader/model-experience/deferred-tool-search/token-effect:
+/turbo-agent-turbo-tool-lazy-loader/model-experience/tool-search/token-effect:
   en: f319ea23f2113768
   zh: c36bfe03510f86f0
-/turbo-agent-turbo-tool-lazy-loader/model-experience/deferred-tool-search/kv-cache-effect:
+/turbo-agent-turbo-tool-lazy-loader/model-experience/tool-search/kv-cache-effect:
   en: 94161244e606e918
   zh: 772a3e227a016cdd
-/turbo-agent-turbo-tool-lazy-loader/model-experience/deferred-tool-loading:
-  en: 37df8fceba1d4e16
-  zh: ac2b97f182e50bf5
-/turbo-agent-turbo-tool-lazy-loader/model-experience/deferred-tool-loading/what-the-model-sees:
+/turbo-agent-turbo-tool-lazy-loader/model-experience/tool-loading:
+  en: 541b5ccd8d6d0922
+  zh: 228439042461f2a5
+/turbo-agent-turbo-tool-lazy-loader/model-experience/tool-loading/what-the-model-sees:
   en: d8bf9a07c4bd6281
   zh: f142421edf94f69c
-/turbo-agent-turbo-tool-lazy-loader/model-experience/deferred-tool-loading/what-the-model-sees/load-confirmation:
+/turbo-agent-turbo-tool-lazy-loader/model-experience/tool-loading/what-the-model-sees/load-confirmation:
   en: c9914ca5b8b18eb9
   zh: 5e02db251679fd89
-/turbo-agent-turbo-tool-lazy-loader/model-experience/deferred-tool-loading/token-effect:
+/turbo-agent-turbo-tool-lazy-loader/model-experience/tool-loading/token-effect:
   en: fea8ad11c0409ef7
   zh: fa9f9175808259c2
-/turbo-agent-turbo-tool-lazy-loader/model-experience/deferred-tool-loading/kv-cache-effect:
+/turbo-agent-turbo-tool-lazy-loader/model-experience/tool-loading/kv-cache-effect:
   en: 1268472eb9597175
   zh: 5f6ee8ea9945810c
 /turbo-agent-turbo-tool-lazy-loader/known-limitations-and-deferred-work:
