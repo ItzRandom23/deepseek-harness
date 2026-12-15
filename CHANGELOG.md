@@ -37,6 +37,7 @@ First Turbo Agent release. Turbo Agent is an independent fork of DeepSeek Harnes
 - Context meter panel shows the cache-hit share of input tokens from cumulative session usage, so prompt-cache savings are visible alongside occupancy.
 - Provider-billed session cost: pi-ai routes that report actuals (e.g. OpenRouter) now accumulate billed USD in the usage projection (state v3), and the model menu shows the billed total instead of the catalog estimate when present.
 - `verify-cordis-config` now resolves symlinked configs and their Windows materialized stubs to targets; the last Windows-only gate failure is fixed (458 configs pass locally).
+- Corrected the Web UI, DeepSeek chat import, network proxy, public deployment, and desktop uninstall guides to name Turbo Agent, use the `turbo-agent` command, and describe the current `~/.turbo` home with legacy `~/.dsh` fallback (import continuation no longer presents DeepSeek sign-in as a model prerequisite).
 
 ### Removed
 

@@ -2,24 +2,24 @@
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/user/guide/network-proxy.md
-/run-dsh-behind-a-network-proxy:
-  en: 7659888fbb3e2e0d
-  zh: 96c019583f5bf7ab
-/run-dsh-behind-a-network-proxy/export-the-variables:
-  en: 6c92d33cc57ced2a
-  zh: 653b6ffeb4d102b0
-/run-dsh-behind-a-network-proxy/why-your-browser-is-proxied-but-your-terminal-is-not:
-  en: d565b202923482a1
-  zh: 7eb5a36a3d7504d7
-/run-dsh-behind-a-network-proxy/choose-what-stays-direct:
-  en: 307f5b01e6e09661
-  zh: 39eccb0287afc128
-/run-dsh-behind-a-network-proxy/limits-worth-knowing:
-  en: a2d2a969d1a76624
-  zh: 83b06f86d6002275
-/run-dsh-behind-a-network-proxy/what-stays-direct:
-  en: 34b04f98af3e09ae
-  zh: 4c530b755b552942
-/run-dsh-behind-a-network-proxy/check-that-it-worked:
-  en: d7455972489f79a8
-  zh: 1e7295e10a211769
+/run-turbo-agent-behind-a-network-proxy:
+  en: f31c11dc804fe678
+  zh: 00ddf15fcd6385ff
+/run-turbo-agent-behind-a-network-proxy/export-the-variables:
+  en: 5b105e3ad62455eb
+  zh: 7408be879b04a55e
+/run-turbo-agent-behind-a-network-proxy/why-your-browser-is-proxied-but-your-terminal-is-not:
+  en: 7bbabcd039f5470d
+  zh: 003290f4860ad845
+/run-turbo-agent-behind-a-network-proxy/choose-what-stays-direct:
+  en: f63da236583c60e8
+  zh: aa7267e4054985bd
+/run-turbo-agent-behind-a-network-proxy/limits-worth-knowing:
+  en: 784004d31c436bce
+  zh: 08793e43ec177ae6
+/run-turbo-agent-behind-a-network-proxy/what-stays-direct:
+  en: 985239375f00c8f7
+  zh: dc27d9583075ea78
+/run-turbo-agent-behind-a-network-proxy/check-that-it-worked:
+  en: 18b0f114371099a6
+  zh: 0d01492dba301dae

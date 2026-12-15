@@ -3,32 +3,32 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/user/guide/deepseek-chat-import.md
 /import-deepseek-chats:
-  en: 454b38adb177b708
-  zh: 8cbce9b3fbb0ba40
+  en: c2684826b07e4a1f
+  zh: cb4f7bfe8a11ed3e
 /import-deepseek-chats/open-the-import-dialog:
   en: 5e5daa1937eeb2a9
   zh: 177d0eb9523c1462
 /import-deepseek-chats/way-1-import-from-your-account:
-  en: 838403951b24e7e9
-  zh: a725864a2f01eaef
+  en: e2cb36ab45cab34c
+  zh: e086b48c1e875d2b
 /import-deepseek-chats/way-2-upload-a-zip-file:
   en: 6304caa06da644ee
   zh: fc790ff2af5f000f
 /import-deepseek-chats/way-2-upload-a-zip-file/export-your-chat-history-on-the-deepseek-website:
   en: 3dd8c9e184b8979f
   zh: 12ba609cc0fdd1ce
-/import-deepseek-chats/way-2-upload-a-zip-file/upload-it-in-dsh:
-  en: 2dca7997ddc79789
-  zh: 6e2b93a1e9518780
+/import-deepseek-chats/way-2-upload-a-zip-file/upload-it-in-turbo-agent:
+  en: fc431a327ad83d4a
+  zh: 5e3c77c32743ae2c
 /import-deepseek-chats/continue-an-imported-conversation:
-  en: 38394a55b03d6e38
-  zh: 5d33bb71f4859dfd
+  en: e5fff3f8ecac0e47
+  zh: 96ee5855d8397ac1
 /import-deepseek-chats/converse-mode:
-  en: 564c8ae471dae602
-  zh: fd226cc60975c954
+  en: 2b0ef9160a7ef16f
+  zh: f5ae21626bf34448
 /import-deepseek-chats/what-is-imported:
-  en: c945ace6a10e7756
-  zh: d98384094fe0d7a8
+  en: 8006efeff44df9d9
+  zh: 230004bb839fa4e2
 /import-deepseek-chats/common-messages:
-  en: 056f2401576d9eca
-  zh: a95416ed339aec18
+  en: b3cd47b7263a7c9f
+  zh: 91198bcf3fba336a
