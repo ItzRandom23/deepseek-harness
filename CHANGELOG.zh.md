@@ -38,6 +38,7 @@
 - 提供方实际费用：报告实际金额的 pi-ai 路由（如 OpenRouter）现在将实际美元金额累计进用量投影（状态 v3），模型菜单在有实际值时显示实际总费用而非目录估算。
 - `verify-cordis-config` 现在将符号链接配置及其 Windows 实体化存根解析到目标；最后一个仅 Windows 失败的门禁已修复（本地 458 个配置全部通过）。
 - 修正 Web UI、DeepSeek 对话导入、网络代理、公开部署与桌面卸载指南：统一使用 Turbo Agent 名称与 `turbo-agent` 命令，说明当前 `~/.turbo` 主目录与旧版 `~/.dsh` 回退（导入续聊不再把登录 DeepSeek 账号写成模型前提）。
+- 插件市场界面改称 Turbo Agent：八种 UI 语言的发现状态与兼容性文案、其包 README，以及 GitHub 评审、MCP 记忆、插件市场与发布指南均改用 `turbo-agent` 命令与当前主目录名称（`engines.dsh` 等 manifest 键与 `dsh-base` 等保留标识不变）。
 
 ### 移除
 
