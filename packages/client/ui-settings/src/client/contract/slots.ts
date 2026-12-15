@@ -113,6 +113,8 @@ declare module '@turbo-agent/turbo-client-ui-slots/client' {
     'settings.general.group.data.item': { kind: 'list'; scope: 'root'; owner: SettingsGeneralItemOwnerProps }
     /** Connection, upload, and diagnostics facts owned by the declaring package. */
     'settings.general.group.security.item': { kind: 'list'; scope: 'root'; owner: SettingsGeneralItemOwnerProps }
+    /** About and attribution rows owned by the declaring package. */
+    'settings.general.group.about.item': { kind: 'list'; scope: 'root'; owner: SettingsGeneralItemOwnerProps }
     /** Release and update information. */
     'settings.general.group.updates.item': { kind: 'list'; scope: 'root'; owner: SettingsGeneralItemOwnerProps }
     /**
@@ -131,6 +133,7 @@ export type SettingsGeneralGroupItemSlot =
   | 'settings.general.group.notifications.item'
   | 'settings.general.group.data.item'
   | 'settings.general.group.security.item'
+  | 'settings.general.group.about.item'
   | 'settings.general.group.updates.item'
 
 /** A group receives no owner data; labels and ordering live on its registration. */

@@ -43,8 +43,9 @@ import { DesktopUpdateSource } from './desktop-update-source.ts'
 import { CloseLabel, HeaderContent, TriggerContent } from './chrome.tsx'
 import { GeneralSection, type GeneralSectionInjected } from './GeneralSection.tsx'
 import { SettingsSectionView } from './SettingsSectionView.tsx'
-import { GeneralGroup, DisplayGroup, InteractionGroup, NotificationsGroup, DataGroup, UpdatesGroup, SecurityGroup } from './GeneralGroup.tsx'
+import { GeneralGroup, DisplayGroup, InteractionGroup, NotificationsGroup, DataGroup, UpdatesGroup, SecurityGroup, AboutGroup } from './GeneralGroup.tsx'
 import { SecurityItem } from './SecurityItem.tsx'
+import { AboutItem } from './AboutItem.tsx'
 import { CurrentVersionRow, type CurrentVersionRowInjected } from './CurrentVersionRow.tsx'
 import { DeveloperToolsRow, type DeveloperToolsRowInjected } from './DeveloperToolsRow.tsx'
 import { SettingsDocumentAction } from './SettingsDocumentAction.tsx'
@@ -190,6 +191,14 @@ export function apply(ctx: ClientContext): void {
       isLoopback: ctx.remote.$host.isLoopback,
     }),
   }, SecurityItem))
+  ctx.slots.inject('settings.general.group', () => ctx.slots.register({
+    name: 'settings.general.group', id: 'about', order: 70,
+    label: () => t('general.group.about'),
+    children: { 'settings.general.group.about.item': { kind: 'list', scope: 'root' } },
+  }, AboutGroup))
+  ctx.slots.inject('settings.general.group.about.item', () => ctx.slots.register({
+    name: 'settings.general.group.about.item', id: 'about-links', order: 10, locale: NS,
+  }, AboutItem))
   // The shared ConfigForm mirror updates after document commits and reconnects.
   const documentController = ctx.remote.$host.isLoopback
     ? new SettingsDocumentStore(ctx, ctx.configForms.describe())

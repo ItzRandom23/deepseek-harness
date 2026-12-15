@@ -38,3 +38,8 @@ export function UpdatesGroup({ renderSlot }: GroupProps<'settings.general.group.
 export function SecurityGroup({ renderSlot }: GroupProps<'settings.general.group.security.item'>) {
   return renderSlot('settings.general.group.security.item', {})
 }
+
+/** @param props - authorized about renderer. @returns attribution and link rows. */
+export function AboutGroup({ renderSlot }: GroupProps<'settings.general.group.about.item'>) {
+  return renderSlot('settings.general.group.about.item', {})
+}
