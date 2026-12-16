@@ -1797,7 +1797,8 @@ Collect the Timeline installations that can manage one Agent; the nearest one in
  * Collect the Timeline installations that can manage one Agent; the
  * nearest one in the Agent's scope chain owns its planning tools. Each
  * installation answers with its own record.
- * Scope-filtered dispatch (`@turbo-agent/turbo-scope`): an installation in a preset or Agent scope answers only for Agents in that scope.
+ * Scope-filtered dispatch (`@turbo-agent/turbo-scope`): an installation in
+ * a preset or Agent scope answers only for Agents in that scope.
  * @param installations - receives each answering installation's record.
  * @mode emit
  */

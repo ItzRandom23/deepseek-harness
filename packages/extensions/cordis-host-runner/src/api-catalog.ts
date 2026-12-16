@@ -125,10 +125,10 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
     description: 'Owns the default model selection independently of any Host or transport. Each operation reads the owning Config references.',
     methods: [
       {
-        signature: 'currentSelection(): ModelSelection',
+        signature: 'currentSelection(): ModelSelection | undefined',
         description: 'Read the current default model selection.',
         parameters: [],
-        returns: 'a detached provider, model, and optional reasoning selection.',
+        returns: 'a detached provider, model, and optional reasoning selection, or undefined when no default is configured (provider or model omitted).',
       },
       {
         signature: 'async saveSelection(next: ModelSelection): Promise<void>',
@@ -189,7 +189,7 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
         signature: '@Remote(\'list\') async remoteExportList(): Promise<AgentPresetRoster>',
         description: 'Read the selection roster.',
         parameters: [],
-        returns: 'Current presets, each marked when it is the default.',
+        returns: 'Visible presets, each marked when it is the default. Hidden presets stay resolvable for Sessions recorded under them but never enter the roster.',
       },
       {
         signature: 'async resolve(id?: string): Promise<AgentPreset>',
@@ -5759,6 +5759,11 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
     description: 'Replay owner for one service-wide estimator and isolated per-session folds.',
     methods: [
       {
+        signature: 'readonly enabled: boolean',
+        description: 'Whether projections are registered; false keeps only the pure estimate/local-fold reads.',
+        parameters: [],
+      },
+      {
         signature: 'contextPressure(session: Session): Pick<ContextPressureProjection, \'pressureTokens\' | \'contextWindow\'>',
         description: 'Read the latest logged provider prompt size and route capacity.',
         parameters: [{ name: 'session', description: 'Session whose committed usage and request capacity are read.' }],
@@ -5829,7 +5834,7 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
       },
       {
         signature: 'pruneSession(session: Session): PruneResult',
-        description: 'Prune every over-budget tool result from one stable current-surface snapshot. Each replacement preserves the complete event data except for `content`, cites the shadowed node so replay can recover the replacement input, and is immediately preceded by a `compaction/prune` shadow-price event pricing the shadowed node through the injected token meter, so pure consumers can subtract it without per-node state.',
+        description: 'Prune every over-budget tool result from one stable current-surface snapshot. Each replacement preserves the complete event data except for `content`, cites the shadowed node so replay can recover the replacement input, and is immediately preceded by a `compaction/prune` shadow-price event pricing the shadowed node through the injected token meter, so pure consumers can subtract it without per-node state. When dedupe is configured, an earlier copy of an identical text result is stubbed instead of pruned, keeping only the latest copy verbatim.',
         parameters: [{ name: 'session', description: 'session whose current surface is rewritten.' }],
         returns: 'landed replacements and aggregate Unicode-code-point savings.',
         throws: ['when the session rejects a replacement; replacements committed earlier in the pass remain durable.'],
@@ -10311,7 +10316,11 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   },
   {
     name: 'LlmModelInfo',
-    declaration: 'export interface LlmModelInfo {\n    provider: string;\n    id: string;\n    name: string;\n    description?: string;\n    inputModalities?: readonly ModelModality[];\n    badge?: LlmModelBadge;\n}',
+    declaration: 'export interface LlmModelInfo {\n    provider: string;\n    id: string;\n    name: string;\n    description?: string;\n    pricing?: LlmModelPricing;\n    inputModalities?: readonly ModelModality[];\n    badge?: LlmModelBadge;\n}',
+  },
+  {
+    name: 'LlmModelPricing',
+    declaration: 'export interface LlmModelPricing {\n    readonly inputPer1M: number;\n    readonly outputPer1M: number;\n    readonly cacheReadPer1M: number;\n    readonly cacheWritePer1M: number;\n}',
   },
   {
     name: 'LlmModelReasoningInfo',
@@ -10687,7 +10696,7 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   },
   {
     name: 'ModelCatalog',
-    declaration: 'export interface ModelCatalog {\n    readonly default: ModelCatalogSelection;\n    readonly routableProviders: readonly string[];\n    readonly groups: readonly ModelProviderGroup[];\n    readonly failures: readonly ModelCatalogFailure[];\n}',
+    declaration: 'export interface ModelCatalog {\n    readonly default?: ModelCatalogSelection;\n    readonly routableProviders: readonly string[];\n    readonly groups: readonly ModelProviderGroup[];\n    readonly failures: readonly ModelCatalogFailure[];\n}',
   },
   {
     name: 'ModelCatalogFailure',
@@ -10695,7 +10704,7 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   },
   {
     name: 'ModelCatalogModel',
-    declaration: 'export interface ModelCatalogModel {\n    readonly id: string;\n    readonly name: string;\n    readonly description?: string;\n    readonly reasoning?: ModelReasoning;\n    readonly badge?: LlmModelBadge;\n}',
+    declaration: 'export interface ModelCatalogModel {\n    readonly id: string;\n    readonly name: string;\n    readonly description?: string;\n    readonly reasoning?: ModelReasoning;\n    readonly badge?: LlmModelBadge;\n    readonly pricing?: LlmModelPricing;\n}',
   },
   {
     name: 'ModelCatalogSelection',
@@ -11163,7 +11172,7 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   },
   {
     name: 'PresetDefinition',
-    declaration: 'export interface PresetDefinition {\n    readonly id: string;\n    readonly name?: string;\n    readonly description?: string;\n    readonly order?: number;\n    readonly plugins: readonly (Omit<EntryOptions, \'id\' | \'disabled\'> & {\n        id?: string;\n        disabled?: EntryOptions[\'disabled\'] | JsExpr;\n    })[];\n}',
+    declaration: 'export interface PresetDefinition {\n    readonly id: string;\n    readonly name?: string;\n    readonly description?: string;\n    readonly order?: number;\n    readonly hidden?: boolean;\n    readonly plugins: readonly (Omit<EntryOptions, \'id\' | \'disabled\'> & {\n        id?: string;\n        disabled?: EntryOptions[\'disabled\'] | JsExpr;\n    })[];\n}',
   },
   {
     name: 'PresetOption',
@@ -11583,7 +11592,7 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   },
   {
     name: 'ResolvedConfig',
-    declaration: 'export interface ResolvedConfig {\n    readonly thresholdChars: number;\n    readonly headChars: number;\n    readonly tailChars: number;\n}',
+    declaration: 'export interface ResolvedConfig {\n    readonly thresholdChars: number;\n    readonly headChars: number;\n    readonly tailChars: number;\n    readonly dedupeRepeatedResults: boolean;\n    readonly dedupeMinChars: number;\n}',
   },
   {
     name: 'ResolvedCredential',
@@ -13467,7 +13476,7 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   },
   {
     name: 'TokenUsage',
-    declaration: 'export interface TokenUsage {\n    inputTokens: number;\n    outputTokens: number;\n    totalTokens?: number;\n    cacheReadTokens?: number;\n    cacheWriteTokens?: number;\n    reasoningTokens?: number;\n}',
+    declaration: 'export interface TokenUsage {\n    inputTokens: number;\n    outputTokens: number;\n    totalTokens?: number;\n    cacheReadTokens?: number;\n    cacheWriteTokens?: number;\n    reasoningTokens?: number;\n    costUsd?: number;\n}',
   },
   {
     name: 'ToolAdditionBlock',

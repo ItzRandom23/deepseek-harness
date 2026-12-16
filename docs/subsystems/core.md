@@ -515,9 +515,10 @@ Owns the default model selection independently of any Host or transport. Each op
 ```ts cordis-catalog
 /**
  * Read the current default model selection.
- * @returns a detached provider, model, and optional reasoning selection.
+ * @returns a detached provider, model, and optional reasoning selection, or
+ *   undefined when no default is configured (provider or model omitted).
  */
-currentSelection(): ModelSelection
+currentSelection(): ModelSelection | undefined
 
 /**
  * Save the complete default model selection. A deployment without a configuration
@@ -587,7 +588,8 @@ inspectCompositions(ctx?: Context): AgentPresetInspection[]
 async list(): Promise<AgentPreset[]>
 
 /** Read the selection roster.
- * @returns Current presets, each marked when it is the default.
+ * @returns Visible presets, each marked when it is the default. Hidden presets stay
+ * resolvable for Sessions recorded under them but never enter the roster.
  */
 @Remote('list') async remoteExportList(): Promise<AgentPresetRoster>
 

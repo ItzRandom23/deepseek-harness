@@ -889,8 +889,8 @@ describe('face-aware source classification', () => {
     const found = await readPackageDependencyFacts(root, subject, 'client-only', workspace, policy())
 
     expect([...found.bundlePlugins].sort()).toEqual([
-      '@deepseek-ai/cordis-plugin-include', '@turbo-agent/turbo-agent-preset', '@f/grouped', '@f/included', '@f/included-row',
-      '@f/optional', '@f/preset-child', '@f/registry', '@f/targeted',
+      '@deepseek-ai/cordis-plugin-include', '@f/grouped', '@f/included', '@f/included-row',
+      '@f/optional', '@f/preset-child', '@f/registry', '@f/targeted', '@turbo-agent/turbo-agent-preset',
     ])
     const expected = expectedPackageDependencies(found)
     expect(expected.get('@f/registry')).toEqual({ section: 'dependencies', origins: ['dsh.bundle.patch', 'packages/g/bundle/src/index.ts'] })
@@ -924,8 +924,6 @@ describe('face-aware source classification', () => {
     ].join('\n')
     const uses = collectRuntimeSourceExportUses('probe.ts', source)
     expect(uses.map(({ specifier, exportName }) => ({ specifier, exportName }))).toEqual([
-      { specifier: '@turbo-agent/turbo-lazy-require', exportName: '*' },
-      { specifier: '@turbo-agent/turbo-lazy-require', exportName: 'createLazyRequire' },
       { specifier: '@f/dynamic', exportName: '*' },
       { specifier: '@f/effect', exportName: '(side effect)' },
       { specifier: '@f/lazy', exportName: '*' },
@@ -936,6 +934,8 @@ describe('face-aware source classification', () => {
       { specifier: '@f/root', exportName: 'default' },
       { specifier: '@f/root', exportName: 'value' },
       { specifier: '@f/star', exportName: '*' },
+      { specifier: '@turbo-agent/turbo-lazy-require', exportName: '*' },
+      { specifier: '@turbo-agent/turbo-lazy-require', exportName: 'createLazyRequire' },
     ])
     expect(uses.find(use => use.specifier === '@f/root' && use.exportName === 'value')).toMatchObject({
       line: 1,

@@ -113,9 +113,9 @@ describe('RepositoryCleaner', () => {
 
     await new RepositoryCleaner(root).clean()
 
-    expect(readdirSync(join(hoisted, '@deepseek-ai'))).toEqual(['dsh-live'])
-    expect(readdirSync(hoisted)).toEqual(['@deepseek-ai'])
-    expect(readdirSync(join(root, 'node_modules/@deepseek-ai'))).toEqual([])
+    expect(readdirSync(join(hoisted, '@turbo-agent'))).toEqual(['turbo-live'])
+    expect(readdirSync(hoisted)).toEqual(['@turbo-agent'])
+    expect(readdirSync(join(root, 'node_modules/@turbo-agent'))).toEqual([])
     expect(existsSync(join(hoisted, '@turbo-agent/turbo-live/package.json'))).toBe(true)
   })
 

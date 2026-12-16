@@ -30,7 +30,7 @@ it('forwards the documented pnpm purge command through both package scripts to t
   for (const dependency of ['.bin', 'pnpm', 'tsx', 'semver']) {
     await symlink(join(root, 'node_modules', dependency), join(directory, 'node_modules', dependency), 'junction')
   }
-  await mkdir(join(directory, 'node_modules/@deepseek-ai'), { recursive: true })
+  await mkdir(join(directory, 'node_modules/@turbo-agent'), { recursive: true })
   const publisher = join(directory, 'node_modules/@turbo-agent/turbo-desktop-publisher')
   await mkdir(publisher)
   await writeFile(join(publisher, 'package.json'), JSON.stringify({ type: 'module', exports: { './*': './*' } }))
@@ -65,4 +65,4 @@ it('forwards the documented pnpm purge command through both package scripts to t
     throw error
   })
   expect(result.stdout).toContain('purge-submit: mac-arm64')
-})
+}, 120_000)

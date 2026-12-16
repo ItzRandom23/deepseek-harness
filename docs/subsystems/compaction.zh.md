@@ -239,7 +239,9 @@ pruneContent(blocks: readonly ContentBlock[]): ContentBlock[] | null
  * cites the shadowed node so replay can recover the replacement input, and is
  * immediately preceded by a `compaction/prune` shadow-price event pricing the
  * shadowed node through the injected token meter, so pure consumers can
- * subtract it without per-node state.
+ * subtract it without per-node state. When dedupe is configured, an earlier
+ * copy of an identical text result is stubbed instead of pruned, keeping
+ * only the latest copy verbatim.
  * @param session - session whose current surface is rewritten.
  * @returns landed replacements and aggregate Unicode-code-point savings.
  * @throws when the session rejects a replacement; replacements committed

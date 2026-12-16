@@ -86,9 +86,7 @@ describe('exactEditState', () => {
 describe('product identifiers', () => {
   it.each([
     'apps/cli/tests/optional-bundle-transitions.e2e.ts',
-    'apps/web/tests/agent-preset-selection.e2e.ts',
     'apps/web/tests/creator-persona.e2e.ts',
-    'apps/web/tests/developer-tools-settings.e2e.ts',
     'docs/subsystems/extensions.md',
     'docs/subsystems/extensions.zh.md',
     'docs/tool-catalog.md',
@@ -106,11 +104,9 @@ describe('product identifiers', () => {
     'docs/user/guide/schedule.md',
     'docs/user/guide/schedule.zh.md',
     'packages/bundle/web-app/cordis.patch.yml',
-    'packages/client/ui-agent-preset/src/client/CreatePluginMenuItem.tsx',
     'packages/client/ui-agent-preset/src/client/analytics.ts',
     'packages/client/ui-agent-preset/tests/analytics.client.spec.ts',
     'packages/client/ui-agent-preset/tests/components.client.spec.tsx',
-    'packages/client/ui-agent-preset/tests/create-plugin-menu-item.client.spec.tsx',
     'packages/client/ui-agent-preset/tests/section-store.client.spec.ts',
     'packages/client/ui-conversation/src/client/input/submission-analytics.ts',
     'packages/client/ui-conversation/tests/service-orchestration.client.spec.ts',

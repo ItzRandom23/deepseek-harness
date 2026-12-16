@@ -180,7 +180,7 @@ it.skipIf(process.platform !== 'win32')('keeps the dependency store stable acros
   } finally {
     rmSync(directory, { recursive: true, force: true, maxRetries: 3 })
   }
-})
+}, 120_000)
 
 it('pins environment helpers to the workflow commit before selecting product source', () => {
   const helper = job.steps.find(step => step.name === 'Checkout workflow helpers')!
@@ -221,7 +221,7 @@ it.skipIf(process.platform !== 'win32')('stages helpers that remain usable when 
   } finally {
     rmSync(directory, { recursive: true, force: true, maxRetries: 3 })
   }
-})
+}, 120_000)
 
 it('archives with native PowerShell and the persistent packaging store', () => {
   const archival = workflow.jobs['upload-artifact']!

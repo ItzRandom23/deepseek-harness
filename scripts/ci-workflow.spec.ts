@@ -18,13 +18,13 @@ const nativeWindowsPnpmDestination = '${{ runner.temp }}/setup-pnpm-js-${{ githu
 function expectCoverageShardTimingRestore(lanes: Record<string, unknown>[], prefix: string): string {
   const key = prefix + '${{ github.run_id }}-${{ github.run_attempt }}'
   const restore = lanes.findIndex(step => step.name === 'Restore coverage duration history')
-  expect(restore).toBeGreaterThan(lanes.findIndex(step => step.uses === 'actions/checkout@v7.0.1'))
+  expect(restore).toBeGreaterThan(lanes.findIndex(step => step.uses === 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'))
   expect(lanes.findIndex(step => step.run === 'pnpm run check:ci:coverage-shard')).toBeGreaterThan(restore)
   expect(lanes[restore]).toMatchObject({
-    uses: 'actions/cache/restore@v6.1.0',
+    uses: 'actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9',
     with: { path: '.coverage-times.json', key, 'restore-keys': `${prefix}\n` },
   })
-  expect(lanes.filter(step => isRecord(step.with) && step.with.path === '.coverage-times.json' && step.uses === 'actions/cache/save@v6.1.0')).toEqual([])
+  expect(lanes.filter(step => isRecord(step.with) && step.with.path === '.coverage-times.json' && step.uses === 'actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9')).toEqual([])
   return key
 }
 
@@ -454,10 +454,10 @@ describe('CI workflow', () => {
     expect(report[merge]).toMatchObject({ env: { NODE_OPTIONS: '--max-old-space-size=4096' } })
     expect(lanes.find(step => step.name === 'Upload coverage shard blobs')).toMatchObject({ with: { overwrite: true } })
     const save = report.findIndex(step => step.name === 'Save coverage duration history')
-    expect(merge).toBeGreaterThan(report.findIndex(step => step.uses === 'actions/download-artifact@v8.0.1'))
+    expect(merge).toBeGreaterThan(report.findIndex(step => step.uses === 'actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c'))
     expect(save).toBeGreaterThan(merge)
     expect(report[save]).toMatchObject({
-      uses: 'actions/cache/save@v6.1.0',
+      uses: 'actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9',
       if: '${{ !cancelled() }}',
       with: { path: '.coverage-times.json', key },
     })
@@ -474,7 +474,7 @@ describe('CI workflow', () => {
     const lanes = stepsOf('windows-coverage')
     const key = expectCoverageShardTimingRestore(lanes, prefix)
     expect(lanes.find(step => step.name === 'Upload coverage shard blobs')).toMatchObject({
-      uses: 'actions/upload-artifact@v7.0.1',
+      uses: 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a',
       with: {
         name: 'coverage-blobs-${{ matrix.shard }}',
         path: 'coverage/shard/',
@@ -485,7 +485,7 @@ describe('CI workflow', () => {
     expect(report.filter(step => step.name === 'Restore coverage duration history')).toEqual([])
     const download = report.findIndex(step => step.name === 'Download coverage shard blobs')
     expect(report[download]).toMatchObject({
-      uses: 'actions/download-artifact@v8.0.1',
+      uses: 'actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c',
       with: { pattern: 'coverage-blobs-*', path: '${{ runner.temp }}/coverage-shards' },
     })
     const merge = report.findIndex(step => step.run === 'pnpm run test:coverage:merge-shards "$env:RUNNER_TEMP/coverage-shards"')
@@ -497,7 +497,7 @@ describe('CI workflow', () => {
     const save = report.findIndex(step => step.name === 'Save coverage duration history')
     expect(save).toBeGreaterThan(merge)
     expect(report[save]).toMatchObject({
-      uses: 'actions/cache/save@v6.1.0',
+      uses: 'actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9',
       if: '${{ !cancelled() }}',
       with: { path: '.coverage-times.json', key },
     })
@@ -549,7 +549,7 @@ describe('CI workflow', () => {
       if (jobName === 'node-24-web-snapshot') {
         const browserCache: unknown = job.steps.find(step => isRecord(step) && isRecord(step.with)
           && step.with.path === '${{ env.PLAYWRIGHT_BROWSERS_PATH }}')
-        expect(browserCache).toMatchObject({ uses: 'actions/cache/restore@v6.1.0' })
+        expect(browserCache).toMatchObject({ uses: 'actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9' })
       }
       const store: unknown = job.steps.find(step => isRecord(step) && step.name === 'Configure pnpm store path')
       expect(store).toMatchObject({
@@ -968,7 +968,7 @@ describe('CI workflow', () => {
   it('always restores the hosted benchmark pnpm cache', () => {
     const benchmark = workflowJob(loadWorkflow('.github/workflows/ci.yml'), 'node-24-bench')
     if (!Array.isArray(benchmark.steps)) throw new TypeError('benchmark job must define steps')
-    const caches = benchmark.steps.filter(step => isRecord(step) && step.uses === 'actions/cache/restore@v6.1.0')
+    const caches = benchmark.steps.filter(step => isRecord(step) && step.uses === 'actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9')
 
     expect(caches).toHaveLength(1)
     expect(caches[0]).not.toHaveProperty('if')
@@ -992,7 +992,7 @@ describe('CI workflow', () => {
       env: { DSH_GATE_VERBOSE: '1' },
       run: 'pnpm run check:ci:bench-prebuilt',
     })
-    expect(steps[index('Download build output')]).toMatchObject({ uses: 'actions/download-artifact@v8.0.1', with: { name: 'build-output' } })
+    expect(steps[index('Download build output')]).toMatchObject({ uses: 'actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c', with: { name: 'build-output' } })
     expect(index('Download build output')).toBeGreaterThan(index('Install (immutable)'))
     expect(index('Unpack build output')).toBeGreaterThan(index('Download build output'))
     // A restored addon from another runner pool that does not load is rebuilt here.
@@ -1013,7 +1013,7 @@ describe('CI workflow', () => {
     expect(benchmark.steps).toContainEqual({
       name: 'Upload benchmark results',
       if: '${{ !cancelled() }}',
-      uses: 'actions/upload-artifact@v7.0.1',
+      uses: 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a',
       with: {
         name: 'benchmark-results-${{ matrix.shard }}',
         path: 'benchmarks/.dsh-report/',
@@ -1038,7 +1038,7 @@ describe('CI workflow', () => {
     expect(steps[publish]).toEqual({
       name: 'Upload scaled benchmark report',
       if: '${{ !cancelled() }}',
-      uses: 'actions/upload-artifact@v7.0.1',
+      uses: 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a',
       with: {
         name: 'benchmark-report',
         path: 'benchmarks/.dsh-report/',
@@ -1364,7 +1364,7 @@ describe('CI workflow', () => {
     // pinned by scripts/lane-test-budget.spec.ts.
     const config = readFileSync(resolve(root, 'vitest.config.ts'), 'utf8')
 
-    expect(config).toContain('const laneTestBudget = coverageTestTimeoutOptions(process.env[COVERAGE_TEST_TIMEOUT_ENV])')
+    expect(config).toContain('const laneTestBudget = coverageTestTimeoutOptions(\n  process.env[COVERAGE_TEST_TIMEOUT_ENV]')
     expect(config.match(/^ {10}\.\.\.laneTestBudget,$/gm)).toHaveLength(2)
   })
 })
@@ -1482,13 +1482,13 @@ describe('bubblewrap preparation script', () => {
           name: 'Restore verified bubblewrap archive',
           id: 'bubblewrap-cache',
           ...(guard === undefined ? {} : { if: guard }),
-          uses: 'actions/cache/restore@v6.1.0',
+          uses: 'actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9',
           with: cache,
         })
         expect(steps[preparation + 1]).toEqual({
           name: 'Save verified bubblewrap archive',
           if: guard === undefined ? cacheHit : `(${guard}) && ${cacheHit}`,
-          uses: 'actions/cache/save@v6.1.0',
+          uses: 'actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9',
           with: cache,
         })
       }
@@ -1592,7 +1592,7 @@ describe('Python release workflows', () => {
       step => typeof step.uses === 'string' && step.uses.startsWith('actions/checkout@'),
     )).toBe(false)
     expect([...runtimeSteps, ...sdkSteps].filter(
-      step => step.uses === 'pypa/gh-action-pypi-publish@release/v1',
+      step => step.uses === 'pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086',
     )).toHaveLength(2)
     expect(runtimePublish).toMatchObject({
       with: { 'packages-dir': 'dist/runtime/', attestations: false },
@@ -2262,7 +2262,7 @@ describe('Weighted approval machine workflow', () => {
       const step = steps.find(value => typeof value.uses === 'string' && value.uses.startsWith('actions/setup-node@'))
       if (!isRecord(step) || !isRecord(step.with)) throw new TypeError('review Node setup must define with')
       delete step.with.token
-    }, 'review_coverage: actions/setup-node@v7.0.0 must pass the read token explicitly')
+    }, 'review_coverage: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 must pass the read token explicitly')
 
     expect(steps.find(step => step.id === 'target')).toEqual({
       name: 'Resolve review target',
@@ -2294,9 +2294,9 @@ describe('Weighted approval machine workflow', () => {
     expect(steps.find(step => typeof step.uses === 'string' && step.uses.startsWith('actions/setup-node@'))).toMatchObject({
       name: 'Set up Node.js',
       if: "steps.target.outputs.found == 'true' && steps.target.outputs.draft == 'false'",
-      uses: 'actions/setup-node@v7.0.0',
+      uses: 'actions/setup-node@820762786026740c76f36085b0efc47a31fe5020',
       with: {
-        'node-version': '^24.22.3',
+        'node-version-file': '.nvmrc',
         'package-manager-cache': false,
         token: readTokenExpression,
       },

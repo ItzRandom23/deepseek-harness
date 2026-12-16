@@ -291,7 +291,7 @@ describe('packageRoot', () => {
 
   it('uses the resolver search paths when none are supplied', () => {
     expect(packageRoot('@turbo-agent/turbo-experimental-client-ui-forge'))
-      .toMatch(/dsh-experimental-client-ui-forge$/u)
+      .toMatch(/turbo-experimental-client-ui-forge$/u)
     expect(packageRoot('fs')).toBeUndefined()
   })
 })
