@@ -1,4 +1,4 @@
-/** Welcome acknowledgement stored in the plugin configuration. */
+/** Welcome acknowledgement and provider-connect dismissal stored in the plugin configuration. */
 import type {} from '@turbo-agent/turbo-settings'
 
 import type { Volatile, Context } from '@deepseek-ai/cordis'
@@ -9,11 +9,14 @@ import z from '@deepseek-ai/schemastery'
 export interface Config {
   /** Last acknowledged welcome notice version. */
   welcomeNoticeVersion: Volatile<string | undefined>
+  /** Provider-connect prompt dismissal version; exact value means answered “Not now”. */
+  providerConnectDismissedVersion: Volatile<string | undefined>
 }
 
 /** Live welcome preference. */
 export const Config = z.object({
   welcomeNoticeVersion: z.string().volatile(),
+  providerConnectDismissedVersion: z.string().volatile(),
 })
 
 /** The browser consumes the configuration form projection.

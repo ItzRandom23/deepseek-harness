@@ -1,7 +1,8 @@
 /**
  * Models settings and product-onboarding plugin, browser half. It registers
- * the Models page plus the ordered preview-notice and official-DeepSeek
- * onboarding dialogs, whose UI shares this package's modal wrapper. The Host
+ * the Models page plus the ordered provider-connect prompt, preview-notice,
+ * and official-DeepSeek onboarding dialogs, whose UI shares this package's
+ * modal wrapper. The Host
  * settings and credential contracts stay behind their existing wire APIs.
  * Export discipline:
  * packages/client/AGENTS.md.
@@ -25,6 +26,9 @@ import type { DeepSeekOnboardingInjected } from './DeepSeekOnboardingDialog.tsx'
 import { WelcomeNotice } from './WelcomeNotice.tsx'
 import type { WelcomeNoticeInjected } from './WelcomeNotice.tsx'
 import { WelcomeNoticeStore } from './welcome-store.ts'
+import { ProviderConnectPrompt } from './ProviderConnectPrompt.tsx'
+import type { ProviderConnectPromptInjected } from './ProviderConnectPrompt.tsx'
+import { ProviderConnectPromptStore } from './provider-connect-store.ts'
 import { ModelsSettingsStore } from './store.ts'
 import { createModelsOperations } from './operations.ts'
 import { createSettingsSchemaOperations } from './schema-operations.ts'
@@ -83,10 +87,18 @@ export const inject = [
  */
 export function apply(ctx: ClientContext, config: SyncedConfig<ModelsConfig>): void {
   const nativeShell = 'dshDesktop' in globalThis
+  const promptController = new ProviderConnectPromptStore(ctx.configForms.get<Record<string, unknown>>(WELCOME_NOTICE_SETTINGS_NAMESPACE))
   // Whether the official-DeepSeek step opens on its own; the native shell owns its own onboarding.
+  // A durable provider-connect dismissal settles it for good: asking again every
+  // launch is exactly what the dismissal exists to prevent.
   const automatic: ObservableSnapshot<boolean> = {
-    getSnapshot: () => !nativeShell && (config.credentialOnboarding.get() ?? ABSENT_CREDENTIAL_ONBOARDING),
-    subscribe: listener => config.credentialOnboarding.subscribe(listener),
+    getSnapshot: () => !nativeShell && (config.credentialOnboarding.get() ?? ABSENT_CREDENTIAL_ONBOARDING)
+      && !(promptController.store.getSnapshot().status === 'ready' && promptController.store.getSnapshot().dismissed),
+    subscribe: (listener) => {
+      const offConfig = config.credentialOnboarding.subscribe(listener)
+      const offPrompt = promptController.store.subscribe(listener)
+      return () => { offConfig(); offPrompt() }
+    },
   }
   ctx.effect(() => ctx.locale.register(NS, { zh, en, ja, es, fr, de, ru, pt }), 'ui-settings-models: copy dictionaries')
 
@@ -119,6 +131,13 @@ export function apply(ctx: ClientContext, config: SyncedConfig<ModelsConfig>): v
     hooks: { welcome: welcomeController.store },
     t,
   })
+  const providerConnectInjected = (): ProviderConnectPromptInjected => ({
+    controller,
+    hooks: { models: controller.store, prompt: promptController.store },
+    promptController,
+    welcomeController,
+    t,
+  })
 
   // Pushed invalidations converge every open surface without polling. The
   // configForms injection makes ui-settings activate first, and remote
@@ -136,6 +155,7 @@ export function apply(ctx: ClientContext, config: SyncedConfig<ModelsConfig>): v
     ]
     return () => {
       welcomeController.dispose()
+      promptController.dispose()
       for (const dispose of disposers) dispose()
     }
   }, 'ui-settings-models: pushed invalidations')
@@ -157,6 +177,12 @@ export function apply(ctx: ClientContext, config: SyncedConfig<ModelsConfig>): v
     order: -100,
     inject: welcomeInjected,
   }, WelcomeNotice))
+  if (!nativeShell) ctx.slots.inject('settings.onboarding', () => ctx.slots.register({
+    name: 'settings.onboarding',
+    id: 'provider-connect',
+    order: -50,
+    inject: providerConnectInjected,
+  }, ProviderConnectPrompt))
   ctx.slots.inject('settings.onboarding', () => ctx.slots.register({
     name: 'settings.onboarding',
     id: 'deepseek-official',

@@ -13,7 +13,7 @@ import {
   captureStableAria, compareOrRefreshGolden, launchWebScaffold,
   watchConsole, webSnapshotMode, type WebScaffold,
 } from './scaffold.ts'
-import { openSettings, connectFreshWorkspaceZh, saveFailureShot, ZH_BROWSER_LOCALE } from './support.ts'
+import { connectProviderGate, openSettings, connectFreshWorkspaceZh, saveFailureShot, ZH_BROWSER_LOCALE } from './support.ts'
 
 const EXPECTED = fileURLToPath(new URL('./expected/deepseek-messages-settings/', import.meta.url))
 
@@ -225,11 +225,9 @@ it.each([{ name: 'Chromium', engine: chromium }, { name: 'WebKit', engine: webki
       const page = await browser.newPage({ viewport: { width: 1680, height: 1000 }, locale: ZH_BROWSER_LOCALE })
       const tripwire = watchConsole(page)
       await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
-      await page.getByRole('dialog', { name: '开始使用', exact: true }).getByRole('button', { name: '添加 API Key', exact: true }).click()
-      await page.getByRole('dialog', { name: '添加一个 API Key 开始使用' }).getByRole('button', { name: '稍后配置' }).click()
-      await openSettings(page, 'zh')
+      await connectProviderGate(page, 'zh')
       const dialog = page.getByRole('dialog', { name: '设置', exact: true })
-      await dialog.getByRole('button', { name: '模型', exact: true }).click()
+      await dialog.waitFor({ timeout: 10_000 })
       const setup = dialog.getByText('DeepSeek API', { exact: true }).locator('xpath=ancestor::li')
       await dialog.getByRole('button', { name: '添加模型提供商' }).click()
       await dialog.getByRole('tab', { name: '自定义模型 API' }).click()
@@ -283,17 +281,19 @@ describe.skipIf(webSnapshotMode() === 'record')('web e2e: DeepSeek Messages sett
     onTestFailed(() => saveFailureShot(page, 'web-e2e-deepseek-messages-settings'))
     expect(scaffold.ctx.llm.listProviders()).toContainEqual({ id: 'deepseek-official', name: 'DeepSeek API' })
     expect(scaffold.ctx.llm.listProviders().filter(provider => provider.id === 'deepseek-official')).toHaveLength(1)
-    expect(scaffold.ctx.agentDefaultModel.currentSelection()).toEqual({ provider: 'deepseek-official', model: 'deepseek-flash' })
-    await page.getByRole('dialog', { name: '开始使用', exact: true }).getByRole('button', { name: '添加 API Key', exact: true }).click()
-    const onboarding = page.getByRole('dialog', { name: '添加一个 API Key 开始使用' })
-    await onboarding.getByLabel('API 密钥', { exact: true }).fill('sk-messages-onboarding')
-    await onboarding.getByRole('button', { name: '保存并继续' }).click()
-    await onboarding.waitFor({ state: 'detached' })
-    await openSettings(page, 'zh')
+    expect(scaffold.ctx.agentDefaultModel.currentSelection()).toBeUndefined()
+    await connectProviderGate(page, 'zh')
     const dialog = page.getByRole('dialog', { name: '设置', exact: true })
-    await dialog.getByRole('button', { name: '模型', exact: true }).click()
+    await dialog.waitFor({ timeout: 10_000 })
     await dialog.getByText('DeepSeek API', { exact: true }).waitFor()
     expect(await dialog.getByText('DeepSeek API', { exact: true }).count()).toBe(1)
+    const keyBox = dialog.getByRole('textbox', { name: 'API 密钥', exact: true })
+    const editButton = dialog.getByText('DeepSeek API', { exact: true }).locator('xpath=ancestor::li').getByRole('button', { name: '编辑' })
+    await expect.poll(async () => await keyBox.isVisible() || await editButton.isVisible(), { timeout: 10_000 }).toBe(true)
+    if (!await keyBox.isVisible()) await editButton.click()
+    await dialog.getByLabel('API 密钥', { exact: true }).fill('sk-messages-onboarding')
+    await dialog.getByRole('button', { name: '保存', exact: true }).click()
+    await dialog.getByText('已保存 DeepSeek API (deepseek-official)。', { exact: true }).waitFor({ timeout: 15_000 })
     await dialog.getByText('DeepSeek API', { exact: true }).locator('xpath=ancestor::li').getByRole('button', { name: '编辑' }).click()
     const messages = dialog
     const key = messages.getByLabel('API 密钥', { exact: true })
@@ -340,12 +340,12 @@ describe.skipIf(webSnapshotMode() === 'record')('web e2e: DeepSeek Messages sett
     expect(await readFile(join(scaffold.harnessHome, '.credentials.yaml'), 'utf8')).toBe(credentials)
     await page.keyboard.press('Escape')
     await connectFreshWorkspaceZh(page, scaffold.workspaceCwd, 'messages-settings-e2e')
-    await page.getByRole('button', { name: /^选择模型/ }).click()
-    await page.getByRole('menuitem', { name: /模型/ }).click()
+    await page.getByRole('button', { name: '请选择模型', exact: true }).click()
     await page.getByRole('menuitemradio', { name: 'Messages Flash', exact: true }).waitFor()
     await compareOrRefreshGolden(join(EXPECTED, 'picker.expected.md'),
       await captureStableAria(page, '[role="group"][aria-label="模型与推理等级"]', scaffold.workspaceCwd), webSnapshotMode())
-    await page.keyboard.press('Escape')
+    await page.getByRole('menuitemradio', { name: 'Messages Flash', exact: true }).click()
+    await page.getByRole('button', { name: /Messages Flash/ }).click()
     await page.getByRole('menuitem', { name: /推理等级/ }).click()
     // The picker omits `off` on DeepSeek's own routes.
     await expect.poll(() => page.getByRole('menuitemradio').allTextContents()).toEqual(['Low', 'High', 'Max'])
@@ -363,21 +363,29 @@ describe.skipIf(webSnapshotMode() === 'record')('web e2e: DeepSeek Messages sett
     const patchPath = join(scaffold.harnessHome, 'profiles', 'scaffold', 'cordis.patch.yml')
     expect(await readFile(patchPath, 'utf8')).toContain('model: deepseek-v4-flash')
     await page.reload({ waitUntil: 'load' })
+    try {
+      await connectProviderGate(page, 'zh', 'dismiss')
+    } catch (_gateAbsent) {
+      // A usable provider makes the gate complete silently; nothing to answer.
+    }
     const input = page.locator('[data-composer-input]').first()
-    const trigger = page.getByRole('button', { name: '请选择模型', exact: true })
+    const trigger = page.getByRole('button', { name: /Flash|请选择模型/ })
     await trigger.waitFor()
     expect(scaffold.ctx.agentDefaultModel.currentSelection()).toEqual({
       provider: 'deepseek-official', model: 'deepseek-v4-flash',
     })
     await expect.poll(() => input.getAttribute('contenteditable')).toBe('true')
     await trigger.click()
+    await page.getByRole('menuitem', { name: /模型/ }).click()
     await page.getByRole('menuitemradio', { name: 'Messages Flash', exact: true }).click()
     await expect.poll(() => input.getAttribute('contenteditable')).toBe('true')
+    // Picker selection is session-scoped: the saved default is untouched.
     await expect.poll(() => scaffold.ctx.agentDefaultModel.currentSelection()).toMatchObject({
-      provider: 'deepseek-official', model: 'deepseek-flash',
+      provider: 'deepseek-official', model: 'deepseek-v4-flash',
     })
     const settings = await readFile(patchPath, 'utf8')
-    expect(settings).not.toContain('id: agent-default-model')
+    expect(settings).toContain('id: agent-default-model')
+    expect(settings).toContain('model: deepseek-v4-flash')
     expect(tripwire.pageErrors).toEqual([])
   }, 60_000)
 })

@@ -605,7 +605,7 @@ export function ProviderEditor(props: ProviderEditorProps): ReactNode {
             </button>
             {testResult?.kind === 'ok' && (
               <p className={styles['savedNotice']} role="status">
-                {`${t('testConnectionOk')} · ${String(testResult.models)} ${t('testConnectionModels')} · ${String(testResult.ms)} ms`}
+                {`${t('testConnectionOk')}${t('testConnectionSeparator')}${String(testResult.models)} ${t('testConnectionModels')}${t('testConnectionSeparator')}${String(testResult.ms)} ${t('testConnectionMs')}`}
               </p>
             )}
             {testResult?.kind === 'refused' && <p className={styles['error']} role="alert">{testResult.message}</p>}

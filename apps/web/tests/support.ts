@@ -530,6 +530,24 @@ export function credentialOnboardingStarted(page: Page): Promise<Request> {
   return page.waitForRequest(request => new URL(request.url()).pathname === '/api/llm/listConfigurableProviders')
 }
 
+/**
+ * Answer the first-run provider-connect gate with “connect” and wait for it to
+ * advance to the following onboarding step. Only for flows whose fixture has
+ * no usable provider, where the gate is guaranteed to appear.
+ * @param page - page showing the first-run onboarding steps.
+ * @param locale - interface language the gate copy is asserted in.
+ */
+export async function connectProviderGate(page: Page, locale: 'en' | 'zh', choice: 'connect' | 'dismiss' = 'connect'): Promise<void> {
+  const labels = {
+    en: { dialog: 'Connect a provider to get started', yes: 'Connect a provider', no: 'Not now' },
+    zh: { dialog: '连接一个提供商开始使用', yes: '连接提供商', no: '稍后' },
+  } as const
+  const gate = page.getByRole('dialog', { name: labels[locale].dialog, exact: true })
+  await gate.waitFor({ timeout: 15_000 })
+  await gate.getByRole('button', { name: choice === 'dismiss' ? labels[locale].no : labels[locale].yes, exact: true }).click()
+  await gate.waitFor({ state: 'detached', timeout: 15_000 })
+}
+
 /** Open Settings through the sidebar account menu.
  * A panel opened before the first Session-list pull lands closes again when
  * the onboarding coordinator mounts its first-run steps on that pull (#9234),

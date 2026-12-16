@@ -17,3 +17,6 @@
 /turbo-agent-known-issues/ci-python-runtime-build-fails-in-the-resource-helper-phase-a-ci:
   en: bc7f7bf4ff8a0c6d
   zh: 4c2d2e849b1afc6e
+/turbo-agent-known-issues/client-ui-i18n-gate-flags-the-brand-wordmark-pre-existing:
+  en: 7075d87f430ca778
+  zh: 59e523c2bc489a2a

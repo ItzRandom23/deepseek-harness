@@ -27,3 +27,9 @@
 - **症状：** CI Python 通道在 linux-x64 与 win-x64 node24 腿上发红：`scripts/build-exe-for-python-sdk.ts` 在“resource helper imports”处失败，暂存的 prepare bundle 抛出 `Cannot find module '../package.json'`（`MODULE_NOT_FOUND`）。
 - **证据：** 草稿 PR #1 的 CI Python 运行日志，2026-12-15。`python/sdk-runtime/src/deepseek_harness_runtime/runtime/node/` 下的暂存运行时树由该构建脚本生成、源码检出中不存在，因此该失败只能通过发布构建路径复现；本环境未捕获该通道在上游基础提交上的 CI 结论。
 - **不在此处修复的原因：** 隔离运行时重品牌后哪个暂存步骤不再将 `package.json` 放到 bundle 旁，属于 Phase B 文档门禁范围之外的打包调查。已跟踪待专门修复。
+
+### 客户端 UI i18n 门禁标记品牌字标（既有问题）
+
+- **症状：** `pnpm run verify-client-ui-i18n` 报告一处硬编码 UI 字符串：`packages/client/ui-primitives/src/client/BrandWordmark.tsx` 在 SVG 内渲染字面文本 `Turbo Agent`，且该原语不接受标签 prop，因此以语言环境托管的文案无法到达它。
+- **证据：** 2026-12-16 的门禁输出（一处违规，位于 fork 重品牌期间重写、此后无任何变更触及的文件中）；验证器没有品牌美术的允许列表条目。
+- **不在此处修复的原因：** 正确修复是语言环境 prop 重构——为 `BrandWordmark` 增加必填标签 prop 并在 `ui-brand-official` 注册语言环境——与引导工作无关。已跟踪待专门修复。
