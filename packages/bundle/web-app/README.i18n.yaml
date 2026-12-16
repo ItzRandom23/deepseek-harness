@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/bundle/web-app/README.md
 /:
-  en: af2e4e5296596e8f
-  zh: 70c0b5ac93209d00
+  en: f61306288fde3080
+  zh: c2087bd2457f94a4
 /turbo-agent-turbo-web-app:
   en: 41ab2e8d58a49221
   zh: 50cdaa91d6c2ee57
@@ -18,8 +18,8 @@
   en: 1f69a4c52a27e7e5
   zh: e4431a252fb86f7c
 /turbo-agent-turbo-web-app/use-this-package/starting-the-web-gui:
-  en: 532eb3f4c02ae3f0
-  zh: 1ce281f677ec29c7
+  en: 426a803858ca794c
+  zh: 3a03ad6dc7f80b59
 /turbo-agent-turbo-web-app/use-this-package/configuration:
   en: df6c7e20eefc5a80
   zh: 2e5ed338ab471f46
