@@ -3,6 +3,7 @@ import { Context } from '@deepseek-ai/cordis'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, render } from '@testing-library/react'
 import { SlotRegistry } from '@turbo-agent/turbo-client-ui-renderer/client'
+import { LocaleRuntime } from '@turbo-agent/turbo-client-locale/client'
 import { apply, inject } from '../src/client/index.ts'
 import { OfficialBrandMark, OfficialBrandName } from '../src/client/Brand.tsx'
 import { apply as hostApply } from '../src/index.ts'
@@ -25,6 +26,7 @@ const HOLES = [
 async function bench(declare = true) {
   const ctx = new Context()
   await ctx.plugin(SlotRegistry).await()
+  ctx.provide('locale', new LocaleRuntime(ctx))
   const slots = ctx.get('slots') as SlotRegistry
   const declareHoles = () => slots.register({
     name: 'root',
@@ -42,8 +44,8 @@ describe('official browser-brand plugin', () => {
     expect(hostApply).not.toThrow()
   })
 
-  it('declares only the slot registry', () => {
-    expect(inject).toEqual(['slots'])
+  it('declares the slot registry and locale', () => {
+    expect(inject).toEqual(['slots', 'locale'])
   })
 
   it('fills the sidebar brand slots in local builds too', async () => {
@@ -100,7 +102,7 @@ describe('official browser-brand plugin', () => {
   })
 
   it('renders the official name independently from both requested mark sizes', () => {
-    const name = render(<OfficialBrandName />)
+    const name = render(<OfficialBrandName t={() => 'Turbo Agent'} />)
     expect(name.container.querySelector('svg')?.getAttribute('viewBox')).toBe('32 0 118 24')
     name.unmount()
 
