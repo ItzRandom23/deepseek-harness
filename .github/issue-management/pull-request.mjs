@@ -12,22 +12,23 @@ import {
   validatePullRequest,
 } from './rules.mjs'
 
+const DEFAULT_REPOSITORY = `${config.organization}/${config.repository}`
+
 /**
  * Resolve all same-repository body references with REST, excluding pull-request numbers.
  * @param {number} number Pull-request number.
  * @param {{body?: string}} pull Current REST pull-request data.
+ * @param {string} repository Repository in `owner/name` form.
  * @returns {Promise<object>} Issue-only references and placeholder priorities; never reads Project data.
  */
-export async function resolvingReferencesSnapshot(number, pull) {
+export async function resolvingReferencesSnapshot(number, pull, repository = DEFAULT_REPOSITORY) {
   const references = parseReferences({
     body: pull.body ?? '',
-    repository: `${config.organization}/${config.repository}`,
+    repository,
   })
   const issues = new Map()
   for (const issueNumber of references.all) {
-    const issue = await api(
-      `/repos/${config.organization}/${config.repository}/issues/${issueNumber}`,
-    )
+    const issue = await api(`/repos/${repository}/issues/${issueNumber}`)
     if (!issue.pull_request) issues.set(issueNumber, { priority: null })
   }
   return {
@@ -41,10 +42,11 @@ export async function resolvingReferencesSnapshot(number, pull) {
  * Read current PR policy inputs, skipping references for exempt PRs.
  * @param {number} number Pull-request number.
  * @param {boolean} includeProject Read Project Priority for resolving Issues when true.
+ * @param {string} repository Repository in `owner/name` form.
  * @returns {Promise<object>} Policy snapshot; rejects any failed read and performs no writes.
  */
-export async function pullRequestSnapshot(number, includeProject = true) {
-  const pull = await api(`/repos/${config.organization}/${config.repository}/pulls/${number}`)
+export async function pullRequestSnapshot(number, includeProject = true, repository = DEFAULT_REPOSITORY) {
+  const pull = await api(`/repos/${repository}/pulls/${number}`)
   const snapshot = {
     number,
     isDraft: pull.draft,
@@ -57,13 +59,13 @@ export async function pullRequestSnapshot(number, includeProject = true) {
   }
   if (snapshot.isDraft || ['Bot', 'App'].includes(snapshot.authorType)) return snapshot
   const [reviewRequests, reviews] = await Promise.all([
-    api(`/repos/${config.organization}/${config.repository}/pulls/${number}/requested_reviewers`),
-    api(`/repos/${config.organization}/${config.repository}/pulls/${number}/reviews?per_page=100`),
+    api(`/repos/${repository}/pulls/${number}/requested_reviewers`),
+    api(`/repos/${repository}/pulls/${number}/reviews?per_page=100`),
   ])
   snapshot.reviewRequestCount = reviewRequests.users.length + reviewRequests.teams.length
   snapshot.reviewCount = reviews.length
   if (!requiresPullRequestPolicy(snapshot)) return snapshot
-  Object.assign(snapshot, await resolvingReferencesSnapshot(number, pull))
+  Object.assign(snapshot, await resolvingReferencesSnapshot(number, pull, repository))
   if (includeProject) {
     for (const issueNumber of snapshot.references.resolving) {
       const context = await projectContext(issueNumber)
@@ -91,11 +93,12 @@ const EXEMPT_MESSAGE =
 
 /**
  * Determine current policy eligibility and Project access needs without Project credentials.
- * @param {{pull_request: {number: number}}} event GitHub event identifying the PR.
+ * @param {{pull_request: {number: number}, repository?: {full_name: string}}} event GitHub event identifying the PR.
  * @returns {Promise<{eligible: boolean, needsProject: boolean}>} Trusted workflow decisions.
  */
 export async function runPullRequestPreflight(event) {
-  const pull = await pullRequestSnapshot(event.pull_request.number, false)
+  const repository = event.repository?.full_name ?? DEFAULT_REPOSITORY
+  const pull = await pullRequestSnapshot(event.pull_request.number, false, repository)
   const eligible = requiresPullRequestPolicy(pull)
   const needsProject = eligible && pull.references.resolving.length > 0
   if (process.env.GITHUB_OUTPUT) {
@@ -110,11 +113,12 @@ export async function runPullRequestPreflight(event) {
 
 /**
  * Enforce all PR rules against current GitHub state, independently of preflight.
- * @param {{pull_request: {number: number}}} event GitHub event identifying the PR.
+ * @param {{pull_request: {number: number}, repository?: {full_name: string}}} event GitHub event identifying the PR.
  * @returns {Promise<void>} Resolves on success or exemption; rejects policy failures.
  */
 export async function runPullRequestCheck(event) {
-  const pull = await pullRequestSnapshot(event.pull_request.number)
+  const repository = event.repository?.full_name ?? DEFAULT_REPOSITORY
+  const pull = await pullRequestSnapshot(event.pull_request.number, true, repository)
   const errors = validatePullRequest(pull)
   if (errors.length > 0) {
     for (const error of errors) process.stdout.write(`::error::${error}\n`)
