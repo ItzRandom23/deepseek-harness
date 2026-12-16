@@ -59,6 +59,13 @@ describe('desktop welcome presentation', () => {
     await expect(view.copy()).toMatchFileSnapshot(`./expected/welcome/${language}-api-key.expected.txt`)
   })
 
+  it('offers skip on the entry step without visiting the API-key page', async () => {
+    const view = mount()
+    expect(view.button('#skip-entry').textContent).toBe(view.api.messages.welcomeKeyLater)
+    fireEvent.click(view.button('#skip-entry'))
+    await vi.waitFor(() => { expect(view.api.skip).toHaveBeenCalledOnce() })
+  })
+
   it('sends one trimmed key, prevents competing actions, and clears it after saving', async () => {
     const view = mount()
     const saved = Promise.withResolvers<WelcomeSaveResult>()
