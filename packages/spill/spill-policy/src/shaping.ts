@@ -24,14 +24,15 @@ export interface ShapingOptions {
 const ANSI_PATTERN = /\u001B\[[0-?]*[ -/]*[@-~]|\u001B\][^\u0007\u001B]*(?:\u0007|\u001B\\)|\u001B[@-_]/gu
 
 /**
- * Remove ANSI escapes, then keep only the text after the last carriage
- * return on each line: terminal progress updates overwrite with `\r`, so
- * earlier segments of a line are never model-relevant.
+ * Remove ANSI escapes, normalize CRLF line endings, then keep only the text
+ * after the last carriage return on each line: terminal progress updates
+ * overwrite with `\r`, so earlier segments of a line are never
+ * model-relevant.
  * @param text - raw tool-result text.
  * @returns the stripped text.
  */
 function stripAnsiAndProgress(text: string): string {
-  return text.replace(ANSI_PATTERN, '').split('\n')
+  return text.replace(ANSI_PATTERN, '').replaceAll('\r\n', '\n').split('\n')
     .map((line) => {
       const carriageReturn = line.lastIndexOf('\r')
       return carriageReturn >= 0 ? line.slice(carriageReturn + 1) : line

@@ -167,6 +167,14 @@ describe('output shaping', () => {
     expect(textOf(result.content)).toBe(noisy)
   })
 
+  it('preserves CRLF-terminated output while removing progress overwrites', async () => {
+    const { ctx } = await setup({ maxInlineTokens: 100_000 })
+    const windows = 'old progress\rnew progress\r\nv26.15.0\r\nPKG_EXECPATH=ABSENT\r\n'
+    ctx.tools.register(textTool('windows', windows))
+    const result = await executeToolFixture(ctx, exec('windows'))
+    expect(textOf(result.content)).toBe('new progress\nv26.15.0\nPKG_EXECPATH=ABSENT\n')
+  })
+
   it('applies each pass independently', async () => {
     const { ctx } = await setup({ maxInlineTokens: 100_000, stripAnsi: false })
     ctx.tools.register(textTool('noisy', noisy))

@@ -41,7 +41,7 @@ Load a spill backend and set `maxInlineTokens` in estimated tokens:
 | Field | Default | Meaning |
 |---|---|---|
 | `maxInlineTokens` | omitted | Estimated token cap for retained text, images, image descriptions, and notices; omission disables retention and shaping |
-| `stripAnsi` | `true` | Strip ANSI escape sequences and carriage-return progress updates from text results before pricing; `read` results are exempt |
+| `stripAnsi` | `true` | Normalize CRLF output, strip ANSI escape sequences, and remove carriage-return progress updates from text results before pricing; `read` results are exempt |
 | `collapseDuplicateLines` | `true` | Collapse runs of identical consecutive short non-empty lines behind an omission marker before pricing |
 | `collapseDuplicateLineMaxLength` | `60` | Longest line length eligible for collapsing; longer repeated lines stay intact for retention to spill |
 
