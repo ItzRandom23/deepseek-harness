@@ -11,12 +11,9 @@
 /turbo-agent-known-issues/bilingual-pairing-records-are-stale-repo-wide-since-the-rebrand:
   en: cd403e9c09651486
   zh: 978c5978491b4ed1
-/turbo-agent-known-issues/upstream-pr-governance-workflows-cannot-pass-on-this-fork-yet-phase-a-b-ci:
-  en: 915f020033db0974
-  zh: 1e8db9e36f51614a
-/turbo-agent-known-issues/ci-python-runtime-build-fails-in-the-resource-helper-phase-a-ci:
-  en: bc7f7bf4ff8a0c6d
-  zh: 4c2d2e849b1afc6e
+/turbo-agent-known-issues/remaining-upstream-pr-governance-workflows-cannot-pass-on-this-fork-yet-phase-a-b-ci:
+  en: 56ae0a407685f651
+  zh: da557d906fd44723
 /turbo-agent-known-issues/client-catalog-verification-fails-corpus-wide-off-ci-pre-existing:
   en: d5622b95c074093e
   zh: 7a2357c78b213014

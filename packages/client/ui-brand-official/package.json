@@ -47,6 +47,7 @@
     "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
+    "@turbo-agent/turbo-client-locale": "workspace:*",
     "@turbo-agent/turbo-client-ui-primitives": "workspace:*",
     "@turbo-agent/turbo-client-ui-renderer": "workspace:*",
     "@turbo-agent/turbo-client-ui-sidebar": "workspace:*",

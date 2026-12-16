@@ -2,7 +2,9 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
+import { build } from 'tsdown'
 import { afterEach, describe, expect, it } from 'vitest'
+import { resourceHelperBundleOptions } from './build-exe-for-python-sdk-bundle.ts'
 
 const root = resolve(import.meta.dirname, '..')
 const script = resolve(root, 'scripts/build-exe-for-python-sdk.ts')
@@ -123,6 +125,35 @@ describe('Python runtime executable builder CLI', () => {
     expect(bootstrap).toContain('await runCli({ packageManager })')
     expect(bootstrap).toContain("import('@turbo-agent/turbo-subprocess-local/runner')")
     expect(bootstrap).toContain('await runSelectedSubprocessRunner(selection)')
+  })
+
+  it('keeps Turbo Agent workspace packages external in resource helper bundles', async () => {
+    const setup = mkdtempSync(join(tmpdir(), 'dsh-python-helper-bundle-'))
+    temporaryDirectories.push(setup)
+    const packageDirectory = join(setup, 'node_modules', '@turbo-agent', 'turbo-workspace-probe')
+    mkdirSync(packageDirectory, { recursive: true })
+    writeFileSync(join(packageDirectory, 'package.json'), JSON.stringify({
+      name: '@turbo-agent/turbo-workspace-probe',
+      version: '1.2.3',
+      type: 'module',
+      exports: { '.': './index.js' },
+    }))
+    writeFileSync(join(packageDirectory, 'index.js'), [
+      "import { createRequire } from 'node:module'",
+      "export const version = createRequire(import.meta.url)('../package.json').version",
+      '',
+    ].join('\n'))
+    const entry = join(setup, 'entry.ts')
+    writeFileSync(entry, "export { version } from '@turbo-agent/turbo-workspace-probe'\n")
+
+    const bundles = await build({ ...resourceHelperBundleOptions({ probe: entry }, setup), write: false })
+    const output = bundles.flatMap(bundle => bundle.chunks)
+      .filter(chunk => chunk.type === 'chunk')
+      .map(chunk => chunk.code)
+      .join('\n')
+
+    expect(output).toContain('from "@turbo-agent/turbo-workspace-probe"')
+    expect(output).not.toContain('../package.json')
   })
 
   it('runs pnpm through its JavaScript entrypoint without a command shell', () => {
