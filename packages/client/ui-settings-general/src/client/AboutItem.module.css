@@ -22,6 +22,8 @@
   text-decoration: none;
 }
 
-.links a:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .links a:hover {
+    text-decoration: underline;
+  }
 }
