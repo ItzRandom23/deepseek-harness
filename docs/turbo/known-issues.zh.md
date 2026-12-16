@@ -9,6 +9,7 @@
 - **症状：** 在本 Windows 机器上用 Node 24.22.3 运行 `pnpm run test:coverage`，失败集中于 `packages/experimental/client-ui-forge`、`packages/experimental/worktree`、`packages/boot/plugin-market`（repository-cache）与多个桌面套件，即使同一套件单独或小批量运行时通过。
 - **证据：** 相同套件单独运行或小批量运行时通过（`session-telemetry-otel`、`migrate-sessions-to-v4`、废弃 API 清单、app-boot 套件）。残余失败表现为临时目录删除时的 `EBUSY: resource busy or locked`、git/worktree 操作的 5 秒超时，以及 `upload-with-credentials` 需要未安装的 PowerShell 7（`pwsh`，本机只有 Windows PowerShell 5.1）。`scripts/release/pack.spec.ts` 的拒绝还取决于本地构建是否已暂存 `apps/cli/docs`，因此随本地构建状态翻转。
 - **不在此处修复的原因：** 这些是主机环境限制（Windows 文件锁定、缺 `pwsh`、并行 worker 下的磁盘速度），不是 fork 回归；CI 的 POSIX 通道负责该门禁。修复它们意味着削弱上游测试同步，超出更名范围。
+- **全量套件分类（2026-12-16，本机 Node 26）：** `pnpm run test` 报告失败 767 项、通过 68,314 项。按签名：505 项测试超时、87 项 `EBUSY` 锁定失败、16 项与 `pwsh` 相关，另有 `ENOTEMPTY`/`ENOENT` 清理竞态——即上面的环境类别。其余断言失败是负载级联，单独运行均通过（工作流形状规范、打包规范），另有该轮修复的过期期望（typert 横幅快照、打包夹具作用域名称、python-sdk 干运行引号）。该次运行未发现 fork 功能工作相关的问题。
 - **图标例外（已解决）：** 真实 logo 素材已放入 `assets/branding-source/`（母版 `logo-1024.png`）；桌面 tile SVG 现在将栅格母版嵌入渲染管线裁切的阴影/artwork 组中，`apps/web/tests/app-icons.spec.ts` 已通过。若日后需要可缩放源文件，再另行绘制矢量版本。
 
 ### 自重品牌以来全仓双语配对记录过期
