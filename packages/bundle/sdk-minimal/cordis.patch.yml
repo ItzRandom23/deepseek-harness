@@ -19,15 +19,18 @@
 
     - id: session-log-deepseek
       name: '@turbo-agent/turbo-session-log-deepseek'
+      disabled: true
 
     - id: plugin-package-inventory-deepseek
       name: '@turbo-agent/turbo-plugin-package-inventory-deepseek'
 
     - id: deepseek-auth
       name: '@turbo-agent/turbo-deepseek-auth'
+      disabled: true
 
     - id: llm-deepseek
       name: '@turbo-agent/turbo-llm-deepseek-api-key'
+      disabled: true
       config:
         apiKeyEnv: DEEPSEEK_API_KEY
         defaultContextWindow: !!js Number(process.env.DSH_CONTEXT_WINDOW ?? 1000000)

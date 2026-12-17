@@ -1,0 +1,10 @@
+{
+  "feedbackFormUrl": "<FEEDBACK_FORM_URL>",
+  "supportEmail": "<SUPPORT_EMAIL>",
+  "privacyPolicyUrl": "<PRIVACY_POLICY_URL>",
+  "store": {
+    "packageIdentityName": "<STORE_PACKAGE_IDENTITY_NAME>",
+    "publisher": "<STORE_PUBLISHER>",
+    "publisherDisplayName": "<STORE_PUBLISHER_DISPLAY_NAME>"
+  }
+}

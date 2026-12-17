@@ -46,11 +46,16 @@ describe('dsh-base bundle', () => {
     expect(rows.filter(row => row.id === 'subagent-codex')).toHaveLength(0)
     expect(rows.filter(row => row.id === 'subagent-claude-code')).toHaveLength(0)
     expect(rows.find(row => row.id === 'web')?.config).toEqual({ fetchProvider: 'http' })
-    expect(rows.find(row => row.id === 'web-deepseek-api')).toEqual({ id: 'web-deepseek-api', name: '@turbo-agent/turbo-web-deepseek-api' })
+    expect(rows.find(row => row.id === 'web-deepseek-api')).toMatchObject({
+      name: '@turbo-agent/turbo-web-deepseek-api', disabled: true,
+    })
     expect(rows.find(row => row.id === 'web-fetch-http')).toBeDefined()
     expect(rows.find(row => row.id === 'web-search-deepseek')).toMatchObject({
-      name: '@turbo-agent/turbo-web-search-deepseek', config: { apiKeyEnv: 'DEEPSEEK_API_KEY' },
+      name: '@turbo-agent/turbo-web-search-deepseek', disabled: true, config: { apiKeyEnv: 'DEEPSEEK_API_KEY' },
     })
+    for (const id of ['deepseek-account', 'deepseek-auth', 'llm-deepseek', 'llm-deepseek-account', 'command-feedback']) {
+      expect(rows.find(row => row.id === id), `${id} must be opt-in`).toMatchObject({ disabled: true })
+    }
     expect(rows.find(row => row.id === 'tool-web')?.config).toMatchObject({ fetch: true })
     expect(manifest.dependencies).not.toHaveProperty('@turbo-agent/turbo-subagent-codex')
     expect(manifest.dependencies).not.toHaveProperty('@turbo-agent/turbo-subagent-claude-code')

@@ -1,6 +1,7 @@
 /** About rows for General Settings: attribution and project links. */
 import type { PropsLocale, PropsRuntime } from '@turbo-agent/turbo-client-ui-slots/client'
 import css from './AboutItem.module.css'
+import { feedbackFormUrl } from './product-links.ts'
 
 const REPOSITORY = 'https://github.com/ItzRandom23/deepseek-harness'
 
@@ -22,6 +23,14 @@ export function AboutItem({ t }: PropsRuntime<'settings.general.group.about.item
       <div className={css.row}>
         <div className={css.description}>{t('about.basedOn')}</div>
       </div>
+      {feedbackFormUrl === undefined ? null : (
+        <div className={css.row}>
+          <div className={css.links}>
+            <a href={feedbackFormUrl} target="_blank" rel="noopener noreferrer">{t('about.feedback')}</a>
+          </div>
+          <div className={css.description}>{t('about.feedbackHint')}</div>
+        </div>
+      )}
       <div className={css.row}>
         <nav className={css.links} aria-label={t('about.sourceCode')}>
           {LINKS.map(link => (

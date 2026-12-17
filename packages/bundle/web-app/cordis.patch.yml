@@ -54,7 +54,7 @@
       name: '@turbo-agent/turbo-client-product-analytics'
       disabled: !!js "ctx.get('profileContext')?.name !== 'desktop'"
       config:
-        enabled: true
+        enabled: false
         appVersion: !!js process.env.DSH_CLIENT_VERSION
 
     # Host-owned default child route and route authorization, read at each
@@ -65,6 +65,7 @@
 
     - id: message-feedback
       name: '@turbo-agent/turbo-message-feedback'
+      disabled: true
       config:
         maxNoteBytes: 8192
 
@@ -157,9 +158,11 @@
     # reports an actionable error when its settings-domain provider is absent.
     - id: ui-settings-account
       name: '@turbo-agent/turbo-client-ui-settings-account'
+      disabled: true
 
     - id: ui-account-notifications
       name: '@turbo-agent/turbo-client-ui-account-notifications'
+      disabled: true
 
     - id: settings-controller
       name: '@turbo-agent/turbo-api-settings-controller'
@@ -534,6 +537,7 @@
     # acknowledgement toast, over the messageFeedback and sessionFeedback Remotes.
     - id: ui-message-feedback
       name: '@turbo-agent/turbo-client-ui-message-feedback'
+      disabled: true
 
     # Model selection: the /model popupSelect + composer seat over session.models.
     - id: ui-model-selection
@@ -561,6 +565,7 @@
     # restates the directory, or archives go to the system temporary directory.
     - id: deepseek-chat-import
       name: '@turbo-agent/turbo-deepseek-chat-import'
+      disabled: true
       config:
         stagingDirectory: !!js dshHomePath('cache', 'deepseek-chat-import')
 

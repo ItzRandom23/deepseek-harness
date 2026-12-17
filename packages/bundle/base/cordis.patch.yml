@@ -122,12 +122,14 @@
 
     - id: deepseek-account
       name: '@turbo-agent/turbo-deepseek-account'
+      disabled: true
       config:
         desktopPlatform: !!js "ctx.get('profileContext')?.name === 'desktop' && ['darwin', 'win32', 'linux'].includes(process.platform) ? process.platform : null"
 
     # DeepSeek model routes and web providers ask this service for the API key or the account sign-in of each request.
     - id: deepseek-auth
       name: '@turbo-agent/turbo-deepseek-auth'
+      disabled: true
 
     - id: credentials
       name: '@turbo-agent/turbo-credentials-local'
@@ -349,6 +351,7 @@
 
     - id: command-feedback
       name: '@turbo-agent/turbo-command-feedback'
+      disabled: true
 
     - id: goal
       name: '@turbo-agent/turbo-goal'
@@ -469,6 +472,8 @@
       name: '@turbo-agent/turbo-spill-policy'
       config:
         maxInlineTokens: 12500
+        stripAnsi: false
+        collapseDuplicateLines: false
 
     # Durability checkpoints before each model request and top-level dispatch.
     - id: session-checkpoint-policy
@@ -482,7 +487,7 @@
         thresholdChars: 8192
         headChars: 4096
         tailChars: 1024
-        dedupeRepeatedResults: true
+        dedupeRepeatedResults: false
         dedupeMinChars: 40
 
     # When an image-capable route rejects a request as over its image budget,
@@ -551,11 +556,13 @@
 
     - id: web-search-deepseek
       name: '@turbo-agent/turbo-web-search-deepseek'
+      disabled: true
       config:
         apiKeyEnv: DEEPSEEK_API_KEY
 
     - id: web-deepseek-api
       name: '@turbo-agent/turbo-web-deepseek-api'
+      disabled: true
 
     - id: web-fetch-http
       name: '@turbo-agent/turbo-web-fetch-http'
@@ -605,6 +612,8 @@
     # choice.
     - id: llm-deepseek
       name: '@turbo-agent/turbo-llm-deepseek-api-key'
+      disabled: true
 
     - id: llm-deepseek-account
       name: '@turbo-agent/turbo-llm-deepseek-account'
+      disabled: true

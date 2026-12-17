@@ -34,7 +34,7 @@ async function versionCommand(profile: string, args: readonly string[]): Promise
     let request: { packageVersion: string; runtimeVersion: string } | undefined
     if (command !== 'version-exemptions') {
       if (packageVersion === undefined || runtimeVersion === undefined) {
-      throw /* plain-error: Invalid CLI invocation is reported directly to the user. */ new Error(`usage: turbo-agent plugin ${command} <package@version> --dsh-version <exact>${command === 'allow-version' ? ' --accept-risk' : ''}`)
+        throw /* plain-error: Invalid CLI invocation is reported directly to the user. */ new Error(`usage: turbo-agent plugin ${command} <package@version> --dsh-version <exact>${command === 'allow-version' ? ' --accept-risk' : ''}`)
       }
       request = { packageVersion, runtimeVersion }
     }
