@@ -25,7 +25,7 @@ English only while the release process is being stabilised. This is a working se
 | Secret leakage in prompts, logs, sessions, crash reports, or the external feedback form | Bugs, diagnostics, copied environment, or malicious input | Credentials only through managed references; redaction in exports and logging; no environment forwarding by default; no automatic attachments to feedback. |
 | Default outbound traffic to a vendor endpoint | Default profile or telemetry row | No provider or telemetry endpoint is enabled by default; clean-profile network evidence. |
 | Malicious plugin or MCP server executes with agent privileges | Third-party plugin installation | Explicit user action to install/enable; documented privilege; pinned versions where supplied; no auto-install from fetched content. |
-| Malicious or hijacked release artifact | Compromised CI, dependency, or account | Lockfile, dependency review, SHA-pinned Actions, protected release branch, provenance/SBOM, signed artifacts. |
+| Malicious or hijacked release artifact | Compromised CI, dependency, or account | Lockfile, dependency review, SHA-pinned Actions, protected release branch, build attestations and SBOM, signed artifacts. |
 | Local network access to the control server | Another host or local process | Loopback bind by default; authentication token for non-loopback; Host validation; strict CORS/CSRF and CSP. |
 | Desktop renderer compromise | Malicious page or content in an embedded view | Context isolation, no Node integration, sandboxed renderer, validated IPC, restricted navigation and external links. |
 | Deep-link abuse | Malicious website invoking `turbo-agent://` | Parse and validate every field; no automatic privileged action; confirmation for state-changing actions. |
