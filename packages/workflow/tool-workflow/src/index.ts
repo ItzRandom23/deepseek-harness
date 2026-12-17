@@ -17,6 +17,7 @@ import z from '@deepseek-ai/schemastery'
 import { defineTool, ToolArgsError, ToolContextUnavailableError } from '@turbo-agent/turbo-tools'
 import type { ToolCallView, ToolResultView } from '@turbo-agent/turbo-tools'
 import type { Agent } from '@turbo-agent/turbo-agent'
+import { applyTeamworkToolGate } from '@turbo-agent/turbo-agent-team'
 import type { ContentBlock } from '@turbo-agent/turbo-llm'
 import type { JobId, JobOutcome, JobToolCall } from '@turbo-agent/turbo-jobs'
 import type { Session, SessionEventMap } from '@turbo-agent/turbo-session'
@@ -323,12 +324,16 @@ export function apply(ctx: Context, config: Config): void {
   const { toolName, maxResultChars, enableRunInBackground } = config as ResolvedConfig
   const recorder = createWorkflowRecorder(ctx)
   const mirror = createWorkflowRecordMirror(ctx)
+  // Agent teamwork off withholds the orchestration tool from the model and refuses a direct call.
+  const teamwork = applyTeamworkToolGate(ctx, toolName)
   // Usage policy ships with the tool (the master convention: tool guidance
   // lives in tool plugins as prompt sections, not in the deployment persona).
   ctx.systemPrompt.section({
     name: `tool:${toolName}`,
     order: ctx.systemPrompt.getSectionOrder('TOOL_WORKFLOW'),
-    text: `Use the ${toolName} tool ONLY when the user explicitly asks for a workflow or for large multi-agent orchestration: you write a JavaScript script (the tool description documents the exact format) that fans work out across many subagents with phases and structured results. For one or two delegations, prefer plain subagent calls.`,
+    text: ({ agent }) => agent !== undefined && !teamwork.isEnabled(agent)
+      ? ''
+      : `Use the ${toolName} tool ONLY when the user explicitly asks for a workflow or for large multi-agent orchestration: you write a JavaScript script (the tool description documents the exact format) that fans work out across many subagents with phases and structured results. For one or two delegations, prefer plain subagent calls.`,
     retirement: `The ${toolName} tool is no longer available. Its instructions no longer apply.`,
   })
   ctx.tools.register(defineTool({
@@ -418,6 +423,7 @@ export function apply(ctx: Context, config: Config): void {
         // parent to attribute the children to. Fail loud rather than guess.
         throw new ToolContextUnavailableError('workflow tool requires a calling agent (exec.agent was undefined)')
       }
+      teamwork.assertEnabled(parent)
       if (args.run_in_background === true) {
         if (!enableRunInBackground) {
           // The schema omits the field when disabled, so the model corrects by omitting it.

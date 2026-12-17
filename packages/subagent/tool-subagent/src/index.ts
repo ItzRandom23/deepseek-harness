@@ -12,6 +12,7 @@ import type {} from '@turbo-agent/turbo-agent-preset-registry'
 import { defineTool, ToolContextUnavailableError } from '@turbo-agent/turbo-tools'
 import type { ToolDefinition } from '@turbo-agent/turbo-tools'
 import type { AgentOptions } from '@turbo-agent/turbo-agent'
+import { applyTeamworkToolGate } from '@turbo-agent/turbo-agent-team'
 import type { ReasoningEffortId } from '@turbo-agent/turbo-llm/types'
 import type { ContentBlock } from '@turbo-agent/turbo-llm'
 import {
@@ -166,6 +167,9 @@ export function apply(ctx: Context, config: Config): void {
 
   const modelSelectionEnabled = config.modelSelection === true
 
+  // Agent teamwork off withholds the delegation tool from the model and refuses a direct call.
+  const teamwork = applyTeamworkToolGate(ctx, toolName)
+
   const assertSubagentProviderConfiguration = (subagentProvider: SubagentProvider): void => {
     presets.assertProvider(subagentProvider)
     if (ctx.subagents.resolveMaxDepth(config.maxDepth) !== undefined && !subagentProvider.capabilities.depthLimit) {
@@ -291,7 +295,7 @@ export function apply(ctx: Context, config: Config): void {
           // Non-agent callers provide no parent for delegation ownership.
           throw new ToolContextUnavailableError('subagent tool requires a calling agent (exec.agent was undefined)')
         }
-
+        teamwork.assertEnabled(parent)
         const agentPreset = presets.resolve(args as PresetSelectionRequest)
         const modelRequest = delegationModelRequest(args as DelegationModelRequest)
         const settingsRoute = hasDelegationModelRequest(modelRequest) ? undefined : settingsDefaultRoute(subagentProvider)
@@ -384,6 +388,7 @@ export function apply(ctx: Context, config: Config): void {
     order: ctx.systemPrompt.getContextOrder('SUBAGENT_DELEGATION'),
     text: (context) => {
       if (context.agent === undefined || mounted === undefined) return ''
+      if (!teamwork.isEnabled(context.agent)) return ''
       const maxDepth = ctx.subagents.resolveMaxDepth(config.maxDepth)
       if (maxDepth === undefined) return ''
       const depth = delegationDepthOf(context.agent)

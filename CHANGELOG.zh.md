@@ -41,6 +41,10 @@
 - 插件市场界面改称 Turbo Agent：八种 UI 语言的发现状态与兼容性文案、其包 README，以及 GitHub 评审、MCP 记忆、插件市场与发布指南均改用 `turbo-agent` 命令与当前主目录名称（`engines.dsh` 等 manifest 键与 `dsh-base` 等保留标识不变）。
 - Python SDK 运行时 wheel 现同时安装 `turbo-agent` 控制台命令，保留 `dsh` 别名指向同一启动器（缺少主目录时的诊断会显示实际调用的命令名）；SDK 参考与 Python SDK 指南改用新主名称。
 
+### 已修复
+
+- 关闭智能体团队协同时不再启动新智能体：挂载 Agent Teams 服务后，会话所在树关闭团队协同时，`subagent`、`subagent_fork`、`workflow` 以及外部委派工具不会出现在模型的工具列表中，其委派指引会被移除，直接调用也会以 `TEAMWORK_REQUIRED` 错误被拒绝。已在运行的智能体仍可通过控制工具联系，未挂载 Agent Teams 服务的组合仍保留独立委派能力。
+
 ### 移除
 
 - 随附遥测端点：基础包中会话遥测默认 `DISABLED` 且无端点，桌面产品分析需要 `DSH_PRODUCT_ANALYTICS_OTLP_URL`，product-telemetry-otel 的端点/通道默认不再指向 DeepSeek 基础设施，DeepSeek 会话日志贡献者在基础包中默认禁用。未经显式启用，不向外发送任何数据。

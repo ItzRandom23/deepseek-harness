@@ -31,6 +31,10 @@ Mount this tool beside configured external providers, such as [OAR provider inst
 
 Choose this tool when one model-facing entry should select among independent, one-shot providers. It rejects providers that inherit the parent conversation or support continuation. Use the [shared subagent tool](../../subagent/tool-subagent/README.md) for continuable child agents or broader child configuration.
 
+### Agent teamwork
+
+With the Agent Teams service mounted, the caller's tree decides whether this tool can start an external agent. While teamwork is off for the Session, the tool is withheld from the model's tool list and a direct call is refused with the `TEAMWORK_REQUIRED` error; agents that already run stay reachable through the control tools. Without the Agent Teams service the tool is standalone delegation and stays available. The [Team mode contract](../../team/agent-team/README.md#delegation-while-teamwork-is-off) owns this rule.
+
 ### Minimal configuration
 
 With `oar-codex` and `oar-claude` already registered, mount this row in the composition:

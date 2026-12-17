@@ -31,6 +31,10 @@ kind: "package-reference"
 
 当一个模型可见入口需要在独立的单次提供方之间选择时，使用此工具。它拒绝继承父对话或支持继续执行的提供方。需要可继续的子智能体或更多子任务配置时，请使用[共享子智能体工具](../../subagent/tool-subagent/README.zh.md)。
 
+### 智能体团队协作
+
+挂载 Agent Teams 服务后，由调用方所在的树决定该工具能否启动外部智能体。会话关闭团队协同时，该工具不会出现在模型的工具列表中，直接调用也会以 `TEAMWORK_REQUIRED` 错误被拒绝；已在运行的智能体仍可通过控制工具联系。未挂载 Agent Teams 服务时，该工具是独立的委派工具，保持可用。该规则由 [Team 模式约定](../../team/agent-team/README.zh.md#delegation-while-teamwork-is-off) 拥有。
+
 ### 最小配置
 
 在 `oar-codex` 和 `oar-claude` 已注册的情况下，在组合中挂载此行：

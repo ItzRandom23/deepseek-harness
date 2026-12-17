@@ -41,6 +41,10 @@ While the script runs, the parent turn waits: the tool starts the run, awaits it
 
 `run_in_background: true` returns `{ kind: 'background', jobId, runId }` immediately: the run is registered on `ctx.jobs` as an owned `workflow` job, so the session-header job list streams its `phase()`, `log()`, and member lifecycle lines live from the job's output ring, and the row's progress line tracks the current phase. No tool-step signal reaches the run — `job_kill`, the list's stop control, and owner teardown are what cancel it. Settlement is the job's settlement: a completed run carries the same rendered return value as the job's result (the completion notice announces it, the model's first `job_output` after settlement carries it once), a cancelled run settles `killed` with the kill reason, and a failed run settles `failed` with the script's failure message. Without a live job registry and a controller serving the caller the call fails, naming the missing composition pieces.
 
+### Agent teamwork
+
+With the Agent Teams service mounted, the caller's tree decides whether this tool can start agents. While teamwork is off for the Session, the tool is withheld from the model's tool list, its usage guidance is dropped, and a direct call is refused with the `TEAMWORK_REQUIRED` error; agents that already run stay reachable through the control tools. Without the Agent Teams service the tool is standalone orchestration and stays available. The [Team mode contract](../../team/agent-team/README.md#delegation-while-teamwork-is-off) owns this rule.
+
 ### Config
 
 | Field | Default | Meaning |

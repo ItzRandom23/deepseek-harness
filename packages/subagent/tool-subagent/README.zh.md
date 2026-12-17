@@ -55,6 +55,10 @@ kind: "package-reference"
 
 生成的[配置目录](../../../docs/config-catalog.zh.md#turbo-agentturbo-tool-subagent)是每个受支持字段及其 JSDoc 的穷尽式真源。
 
+### 智能体团队协作
+
+挂载 Agent Teams 服务后，由调用方所在的树决定该工具能否启动子级。会话关闭团队协同时，该工具不会出现在模型的工具列表中，其委派指引会被移除，直接调用也会以 `TEAMWORK_REQUIRED` 错误被拒绝；已在运行的智能体仍可通过控制工具联系。未挂载 Agent Teams 服务时，该工具是独立的委派工具，保持可用。该规则由 [Team 模式约定](../../team/agent-team/README.zh.md#delegation-while-teamwork-is-off) 拥有。
+
 ### 受管理的委派
 
 可选的 `name` 参数为子任务命名，在调用方的子级之间唯一，且不能为 `lead`；省略时依次选择 `agent-1`、`agent-2` 等。[subagent 运行时](../subagent/README.zh.md#agent-names)定义名称规则及其错误。运行时接受子任务后，每次调用都会返回 `started subagent <name>`，其中 `<name>` 是子任务从根开始的完整名称，例如 `reviewer/checker`。顶层调用在结果展示 metadata 中持久化 `{ kind: 'activation', name: <name> }`；嵌套 Code 派发将其保存在对应 `tool/ptc-dispatch` 事件的 `meta` 字段中。调用不等待子任务结果。activation 独立于已完成的工具调用拥有这项工作；运行时发送完成通知并释放执行资源。

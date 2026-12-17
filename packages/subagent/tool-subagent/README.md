@@ -55,6 +55,10 @@ Load the subagent service, an in-process or remote backend, and this tool; then 
 
 The generated [configuration catalog](../../../docs/config-catalog.md#turbo-agentturbo-tool-subagent) is the exhaustive source for every accepted field and its JSDoc.
 
+### Agent teamwork
+
+With the Agent Teams service mounted, the caller's tree decides whether this tool can start a child. While teamwork is off for the Session, the tool is withheld from the model's tool list, its delegation guidance is dropped, and a direct call is refused with the `TEAMWORK_REQUIRED` error; agents that already run stay reachable through the control tools. Without the Agent Teams service the tool is standalone delegation and stays available. The [Team mode contract](../../team/agent-team/README.md#delegation-while-teamwork-is-off) owns this rule.
+
 ### Managed delegation
 
 The optional `name` argument names the child, unique among the caller's children and cannot be `lead`; omission selects `agent-1`, `agent-2`, and so on. The [subagent runtime](../subagent/README.md#agent-names) owns the name rule and its errors. Every call returns `started subagent <name>` after the runtime accepts the child, where `<name>` is the child's full name from the root, such as `reviewer/checker`. Top-level calls persist `{ kind: 'activation', name: <name> }` in result presentation metadata; nested Code dispatches retain it in the corresponding `tool/ptc-dispatch` event's `meta` field. It does not wait for the child's result. The activation owns the work independently of the completed tool call; the runtime sends a completion notice and releases execution resources.

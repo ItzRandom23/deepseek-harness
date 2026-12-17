@@ -41,6 +41,10 @@ First Turbo Agent release. Turbo Agent is an independent fork of DeepSeek Harnes
 - Plugin market surface renamed to Turbo Agent: Discover status and compatibility strings in all eight UI languages, its package README, and the GitHub-review, MCP-memory, plugin-market, and publish guides now use the `turbo-agent` command and current home names (manifest keys such as `engines.dsh` and retained identifiers such as `dsh-base` unchanged).
 - Python SDK runtime wheel now also installs a `turbo-agent` console command beside the retained `dsh` alias (same launcher; its missing-home diagnostic names the invoked command); the SDK references and Python SDK guide use the new primary name.
 
+### Fixed
+
+- Agent teamwork off now stops new agents: with the Agent Teams service mounted, the `subagent`, `subagent_fork`, `workflow`, and external delegation tools are withheld from the model's tool list while the Session's tree has teamwork off, their delegation guidance is dropped, and a direct call is refused with the `TEAMWORK_REQUIRED` error. Agents that already run stay reachable through the control tools, and a composition without the Agent Teams service keeps standalone delegation.
+
 ### Removed
 
 - Shipped telemetry endpoints: session telemetry now defaults to `DISABLED` with no endpoint in the base bundle, desktop product analytics requires `DSH_PRODUCT_ANALYTICS_OTLP_URL`, the product-telemetry-otel endpoint/channel defaults no longer point at DeepSeek infrastructure, and the DeepSeek session-log contributor ships disabled in the base bundle. Nothing phones home without explicit opt-in.

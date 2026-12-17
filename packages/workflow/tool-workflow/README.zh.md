@@ -41,6 +41,10 @@ kind: "package-reference"
 
 `run_in_background: true` 会立刻返回 `{ kind: 'background', jobId, runId }`：运行以自有 `workflow` 任务身份注册到 `ctx.jobs`，会话头部任务列表因此从该任务的输出环实时流式显示它的 `phase()`、`log()` 与成员生命周期行，行的进度行跟随当前阶段。没有任何工具步骤信号到达该运行——`job_kill`、列表里的停止控件与 owner 拆除才是取消它的途径。结算即任务的结算：完成的运行把同一份渲染后的返回值作为任务的 result 交出（完成通知宣布它，模型结算后的第一次 `job_output` 携带它一次），被取消的运行以 kill 原因结算为 `killed`，失败的运行以脚本的失败信息结算为 `failed`。没有活体任务注册表与服务于调用方的控制器时调用失败，并点名缺失的组合部件。
 
+### 智能体团队协作
+
+挂载 Agent Teams 服务后，由调用方所在的树决定该工具能否启动智能体。会话关闭团队协同时，该工具不会出现在模型的工具列表中，其使用指引会被移除，直接调用也会以 `TEAMWORK_REQUIRED` 错误被拒绝；已在运行的智能体仍可通过控制工具联系。未挂载 Agent Teams 服务时，该工具是独立的编排工具，保持可用。该规则由 [Team 模式约定](../../team/agent-team/README.zh.md#delegation-while-teamwork-is-off) 拥有。
+
 ### 配置
 
 | 字段 | 默认值 | 含义 |

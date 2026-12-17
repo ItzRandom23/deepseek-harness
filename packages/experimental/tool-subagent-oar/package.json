@@ -33,6 +33,8 @@
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
+    "@turbo-agent/turbo-agent": "workspace:*",
+    "@turbo-agent/turbo-agent-team": "workspace:*",
     "@turbo-agent/turbo-subagent": "workspace:*",
     "@turbo-agent/turbo-tools": "workspace:*"
   },
@@ -43,8 +45,12 @@
     "@turbo-agent/turbo-brand": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
+    "@turbo-agent/turbo-agent": "workspace:*",
     "@turbo-agent/turbo-agent-loop-testkit": "workspace:*",
+    "@turbo-agent/turbo-agent-team": "workspace:*",
     "@turbo-agent/turbo-llm": "workspace:*",
+    "@turbo-agent/turbo-session-persistence-jsonl": "workspace:*",
+    "@turbo-agent/turbo-session-query": "workspace:*",
     "@turbo-agent/turbo-session": "workspace:*",
     "@turbo-agent/turbo-subagent": "workspace:*",
     "@turbo-agent/turbo-tools": "workspace:*",

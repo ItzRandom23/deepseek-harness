@@ -33,6 +33,10 @@ Mode changes take effect without waiting for queued task mutations. Each mutatio
 
 Add this package when subagents need durable shared task ownership and dependencies. Mount it with `@turbo-agent/turbo-tool-agent-team` for model tools.
 
+### Delegation while teamwork is off
+
+`applyTeamworkToolGate` keeps one model-facing delegation tool unavailable while the caller's tree has teamwork off: the tool is withheld from the model's tool list, its delegation guidance is dropped, and the executor refuses a direct call with the `TEAMWORK_REQUIRED` error. Agents that already run stay reachable through the control tools. Without this service mounted the tool is standalone delegation and stays available.
+
 ### When to choose it
 
 Choose it when delegated agents must divide and track shared work. Plain subagents suffice when no shared board is needed. Team does not create isolated working directories, coordinate across processes, or automatically release task owners.

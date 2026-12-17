@@ -41,6 +41,7 @@
   "peerDependencies": {
     "@turbo-agent/turbo-agent": "workspace:*",
     "@turbo-agent/turbo-agent-preset-registry": "workspace:*",
+    "@turbo-agent/turbo-agent-team": "workspace:*",
     "@turbo-agent/turbo-llm": "workspace:*",
     "@turbo-agent/turbo-session": "workspace:*",
     "@turbo-agent/turbo-subagent": "workspace:*",
@@ -60,12 +61,14 @@
   "devDependencies": {
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
     "@turbo-agent/turbo-agent": "workspace:*",
+    "@turbo-agent/turbo-agent-team": "workspace:*",
     "@turbo-agent/turbo-agent-preset-registry": "workspace:*",
     "@turbo-agent/turbo-llm": "workspace:*",
     "@turbo-agent/turbo-session": "workspace:*",
     "@turbo-agent/turbo-session-store": "workspace:*",
     "@turbo-agent/turbo-session-persistence": "workspace:*",
     "@turbo-agent/turbo-session-persistence-jsonl": "workspace:*",
+    "@turbo-agent/turbo-session-query": "workspace:*",
     "@turbo-agent/turbo-subagent": "workspace:*",
     "@turbo-agent/turbo-subagent-spawn-in-process": "workspace:*",
     "@turbo-agent/turbo-system-prompt": "workspace:*",

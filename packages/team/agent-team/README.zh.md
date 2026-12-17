@@ -33,6 +33,11 @@ kind: "package-reference"
 
 当 subagent 需要持久化共享任务归属和依赖关系时，添加此包。与 `@turbo-agent/turbo-tool-agent-team` 一起挂载可提供模型工具。
 
+<a id="delegation-while-teamwork-is-off"></a>
+### 关闭团队协作时的委派
+
+`applyTeamworkToolGate` 会在调用方所在树关闭团队协作时扣留一个面向模型的委派工具：该工具不会出现在模型的工具列表中，其委派指引会被移除，执行器也会以 `TEAMWORK_REQUIRED` 错误拒绝直接调用。已在运行的智能体仍可通过控制工具联系。未挂载本服务时，该工具是独立的委派工具，保持可用。
+
 ### 何时选择
 
 委派 agent 需要划分和跟踪共享工作时选择此包。无需共享任务板时，普通 subagent 已足够。Team 不创建隔离工作目录、不跨进程协调，也不自动释放任务所有者。

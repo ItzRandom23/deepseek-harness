@@ -39,6 +39,8 @@ export type SubagentErrorCode =
   | 'MODEL_DOES_NOT_SUPPORT_IMAGES'
   /** Starting the child would exceed the requested delegation depth; thrown as `SubagentDepthError`. */
   | 'DEPTH_EXCEEDED'
+  /** Agent teamwork is off for the caller's Session, so a model-facing delegation tool cannot start a child. */
+  | 'TEAMWORK_REQUIRED'
   /** A runtime delegation depth is not a non-negative safe integer. */
   | 'INVALID_DEPTH'
   /** An out-of-process child's working directory is relative or not enterable. */

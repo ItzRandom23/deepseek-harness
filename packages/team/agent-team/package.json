@@ -66,7 +66,13 @@
     "@turbo-agent/turbo-session-persistence": "workspace:*",
     "@turbo-agent/turbo-session-projection": "workspace:*",
     "@turbo-agent/turbo-subagent": "workspace:*",
+    "@turbo-agent/turbo-tools": "workspace:*",
     "@turbo-agent/turbo-typert-protocol": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@turbo-agent/turbo-tools": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
@@ -83,6 +89,7 @@
     "@turbo-agent/turbo-subagent": "workspace:*",
     "@turbo-agent/turbo-subagent-fork-in-process": "workspace:*",
     "@turbo-agent/turbo-subagent-spawn-in-process": "workspace:*",
+    "@turbo-agent/turbo-tools": "workspace:*",
     "@turbo-agent/turbo-commands": "workspace:*",
     "@turbo-agent/turbo-typert-protocol": "workspace:*",
     "@turbo-agent/turbo-session-data-persisted": "workspace:*"

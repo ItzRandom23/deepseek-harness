@@ -22,6 +22,8 @@ import type {
 export type * from './types.ts'
 export { TeamId, TeamMessageId, TeamTaskId } from './types.ts'
 export { TeamError } from './error.ts'
+export { applyTeamworkToolGate } from './teamwork-gate.ts'
+export type { TeamworkToolGate } from './teamwork-gate.ts'
 
 declare module '@deepseek-ai/cordis' {
   interface Context {
