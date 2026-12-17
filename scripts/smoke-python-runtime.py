@@ -77,6 +77,7 @@ SPAWN_NODE_COMMAND = (
     else 'node --version; echo "PKG_EXECPATH=${PKG_EXECPATH:-ABSENT}"'
 )
 LEGACY_CUSTOM_DISABLED_ROWS = (
+    "agent-team",
     "agent-instructions",
     "deliverable-file-references",
     "file-reference-local",
@@ -99,6 +100,7 @@ LEGACY_CUSTOM_DISABLED_ROWS = (
     "tool-schedule",
     "tool-skill",
     "tool-str-replace-editor",
+    "tool-agent-team",
     "tool-subagent-control",
     "tool-subagent-fork",
     "tool-todo",
