@@ -117,11 +117,14 @@ export function resolveConfig(config: PlanModeConfig): PlanModeConfig {
   }
   const readOnly = (config as Partial<PlanModeConfig>).readOnly ?? false
   if (typeof readOnly !== 'boolean') {
-    throw new Error('PlanModeConfig.readOnly must be a boolean')
+    throw new PlanModeError('PlanModeConfig.readOnly must be a boolean', 'PLAN_MODE_CONFIG_INVALID')
   }
   const unknown = Object.keys(config).filter(key => key !== 'section' && key !== 'readOnly')
   if (unknown.length > 0) {
-    throw new Error(`PlanModeConfig has unknown key(s) ${unknown.join(', ')} — config is { section, readOnly? }`)
+    throw new PlanModeError(
+      `PlanModeConfig has unknown key(s) ${unknown.join(', ')} — config is { section, readOnly? }`,
+      'PLAN_MODE_CONFIG_INVALID',
+    )
   }
   return readOnly ? { section, readOnly } : { section }
 }
