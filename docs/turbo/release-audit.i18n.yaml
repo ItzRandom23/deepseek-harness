@@ -3,20 +3,20 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/turbo/release-audit.md
 /turbo-agent-release-audit:
-  en: 8dcfcd9abb23f3de
-  zh: 38a2fc79233668ed
+  en: 0002c03fa40c2b71
+  zh: 986bf62736464ae3
 /turbo-agent-release-audit/verdict:
-  en: e80f32081b20ad3c
-  zh: 4c66c946f7797235
+  en: 0c532803ec82ef19
+  zh: a0b9c3b05c7643dc
 /turbo-agent-release-audit/method-and-limits:
-  en: 7c9cf89cf4c75470
-  zh: 2defe72f2eb1c660
+  en: a632d61bd7b2217d
+  zh: 7992cafbbdb6a6a0
 /turbo-agent-release-audit/audit-table:
-  en: 6f636e30d9a2931c
-  zh: 68cdabe6161d4d3d
+  en: a0538002e3afbe5e
+  zh: 2950103282988324
 /turbo-agent-release-audit/sweep-results:
-  en: aa59a8d6114fd05f
-  zh: a93ec866b5ff5de3
+  en: 2669e8a33f2e9e4b
+  zh: e46571fbf3f109b5
 /turbo-agent-release-audit/blockers-and-decisions-needed:
-  en: 15ce4b9827baa5a0
-  zh: 9299f3ff721929fe
+  en: 5680ee9ab6583069
+  zh: 0214e5d293164eae

@@ -23,6 +23,12 @@
 - **证据（草稿 PR #1，2026-12-15）：** `Policy` 与加权审批工作流以 `startup_failure` 结束，因为基分支定义调用上游内部的 `deepseek-harness-check@master` action，本 fork 访问返回 404。`Issue lifecycle` 因“The 'client-id' input must be set”失败，因为本 fork 未配置 GitHub App 凭据。串行 CI 通道（`node 24 / static`、build、coverage）指向自托管 runner 标签 `dsh-ubuntu-24-04-16core`，本 fork 无任何 runner 带有该标签。
 - **不在此处修复的原因：** 这些失败需要所有者侧的 GitHub 配置——App 凭据、注册自托管 runner 或设置托管故障转移仓库变量，或决定替换上游内部 action。runner 决策推迟到 Phase G 复审。
 
+### 智能体团队协作闸门之后，子智能体快照场景需要在 POSIX 上重录（2026-12-17）
+
+- **现象：** `pnpm run test:snapshot -t subagent-spawn-in-process` 的 SDK 与 headless 场景失败：重放的会话现在多出场景团队夹具写入的 `team/mode` 记录与 `team:policy` 提示段落，已提交的夹具与重放结果不再一致。
+- **证据：** 场景运行时（`snapshots/sdk/subagent-spawn-in-process/runtime.cordis.yml`、`snapshots/session/subagent-spawn-in-process/runtime.cordis.yml`）现在挂载 `packages/team/agent-team/tests/enable-team-fixture.ts`，因为关闭智能体团队协同时委派会被扣留。重放已提交夹具时，会话记录多出一条（14 → 15），请求头也随之变化。
+- **为何不在此修复：** 录制需要 `DEEPSEEK_API_KEY`，而在本 Windows 机器上刷新会把机器相关的临时路径（`C:\Users\...\Temp\dsh-log-snap-...`）写入夹具，违反快照语料策略。夹具重录应在干净的 POSIX 检出上完成。
+
 ### 客户端目录验证在 CI 之外全仓失败（既有问题）
 
 - **症状：** `pnpm run verify-client-catalog`（及其生成器）报告 461 项同一类别的契约违规——注册指向没有任何 SlotMap 合并声明的 slot——涉及本 fork 未触及的包，包括 `settings.section` 本身。

@@ -14,6 +14,9 @@
 /turbo-agent-known-issues/remaining-upstream-pr-governance-workflows-cannot-pass-on-this-fork-yet-phase-a-b-ci:
   en: 56ae0a407685f651
   zh: da557d906fd44723
+/turbo-agent-known-issues/subagent-snapshot-scenarios-need-a-posix-re-record-after-the-agent-teamwork-gate-2026-12-17:
+  en: c02530cbd77493a2
+  zh: 8fee2ffacc826f10
 /turbo-agent-known-issues/client-catalog-verification-fails-corpus-wide-off-ci-pre-existing:
   en: d5622b95c074093e
   zh: 7a2357c78b213014

@@ -23,6 +23,12 @@ English | [中文](known-issues.zh.md)
 - **Evidence (draft PR #1, 2026-12-15):** The `Policy` and weighted-approval workflows end in `startup_failure` because the base-branch definitions call the upstream-internal `deepseek-harness-check@master` action, which returns 404 from this fork. `Issue lifecycle` fails with "The 'client-id' input must be set" because this fork has no GitHub App credentials configured. The serial CI lanes (`node 24 / static`, build, coverage) target the self-hosted runner label `dsh-ubuntu-24-04-16core`, which no runner on this fork carries.
 - **Why not fixed here:** These failures need owner-side GitHub configuration — app credentials, a registered self-hosted runner or hosted-failover repository variables, or a decision to replace the upstream-internal actions. The runner decision is deferred to the Phase G re-audit.
 
+### Subagent snapshot scenarios need a POSIX re-record after the agent teamwork gate (2026-12-17)
+
+- **Symptom:** `pnpm run test:snapshot -t subagent-spawn-in-process` fails for the SDK and headless scenarios: the replayed Session now carries the `team/mode` record and the `team:policy` prompt section that the scenario's team fixture adds, so the committed fixture no longer matches the replayed Session.
+- **Evidence:** The scenario runtimes (`snapshots/sdk/subagent-spawn-in-process/runtime.cordis.yml`, `snapshots/session/subagent-spawn-in-process/runtime.cordis.yml`) now mount `packages/team/agent-team/tests/enable-team-fixture.ts`, because delegation is withheld while agent teamwork is off. Replaying the committed fixtures reports one extra Session record (14 → 15) and a changed request header.
+- **Why not fixed here:** Recording needs `DEEPSEEK_API_KEY`, and refreshing on this Windows machine rewrites the fixtures with machine-specific temporary paths (`C:\Users\...\Temp\dsh-log-snap-...`) that the corpus policy forbids. The fixture re-record belongs on a clean POSIX checkout.
+
 ### Client catalog verification fails corpus-wide off CI (pre-existing)
 
 - **Symptom:** `pnpm run verify-client-catalog` (and its generator) report 461 contract violations of one class — registrations targeting slots no SlotMap merge declares — across packages this fork has not touched, including `settings.section` itself.
