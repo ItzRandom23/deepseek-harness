@@ -10,10 +10,23 @@ afterEach(() => {
   for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true })
 })
 
+function tempRoot(): string {
+  const root = mkdtempSync(join(tmpdir(), 'dsh-cordis-config-files-'))
+  roots.push(root)
+  return root
+}
+
+function targetWithProfiles(root: string): string {
+  mkdirSync(join(root, 'snapshots', 'acp'), { recursive: true })
+  mkdirSync(join(root, 'apps', 'cli', 'profiles'), { recursive: true })
+  const target = join(root, 'snapshots', 'acp', 'target.cordis.yml')
+  writeFileSync(target, '[]\n')
+  return target
+}
+
 describe('cordisConfigFiles', () => {
   it('finds Loader YAML without treating translation records as configs', () => {
-    const root = mkdtempSync(join(tmpdir(), 'dsh-cordis-config-files-'))
-    roots.push(root)
+    const root = tempRoot()
     for (const directory of ['.claude', 'apps/cli/config/examples', 'docs', 'node_modules/pkg', 'vendor/pkg']) {
       mkdirSync(join(root, directory), { recursive: true })
     }
@@ -35,11 +48,8 @@ describe('cordisConfigFiles', () => {
   })
 
   it('resolves a materialized symlink stub to its target and collapses the duplicate', () => {
-    const root = mkdtempSync(join(tmpdir(), 'dsh-cordis-config-files-'))
-    roots.push(root)
-    mkdirSync(join(root, 'snapshots', 'acp'), { recursive: true })
-    mkdirSync(join(root, 'apps', 'cli', 'profiles'), { recursive: true })
-    writeFileSync(join(root, 'snapshots', 'acp', 'target.cordis.yml'), '[]\n')
+    const root = tempRoot()
+    targetWithProfiles(root)
     // A Windows checkout without symlink support materializes the link as
     // this stub: the target path as the file's entire content.
     writeFileSync(join(root, 'apps', 'cli', 'profiles', 'stub.cordis.yml'), '../../../snapshots/acp/target.cordis.yml')
@@ -47,14 +57,11 @@ describe('cordisConfigFiles', () => {
   })
 
   it('resolves a symlinked config to its target and collapses the duplicate', () => {
-    const root = mkdtempSync(join(tmpdir(), 'dsh-cordis-config-files-'))
-    roots.push(root)
-    mkdirSync(join(root, 'snapshots', 'acp'), { recursive: true })
-    mkdirSync(join(root, 'apps', 'cli', 'profiles'), { recursive: true })
-    writeFileSync(join(root, 'snapshots', 'acp', 'target.cordis.yml'), '[]\n')
+    const root = tempRoot()
+    const target = targetWithProfiles(root)
     try {
       symlinkSync(
-        join(root, 'snapshots', 'acp', 'target.cordis.yml'),
+        target,
         join(root, 'apps', 'cli', 'profiles', 'link.cordis.yml'),
         'file',
       )

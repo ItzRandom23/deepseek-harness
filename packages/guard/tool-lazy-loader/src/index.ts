@@ -144,6 +144,21 @@ export function apply(ctx: Context, config: Config): void {
     order: 'MCP_SERVERS' as const,
     text: 'Some tools are not in your tool list until loaded. Use search_tools to find deferred tools by keyword, then load_tools with their exact names to make them available from the next step.',
   }
+  const textOutput = (): {
+    schema: {
+      type: 'object'
+      additionalProperties: false
+      properties: { text: { type: 'string'; required: true } }
+    }
+    render: (_args: unknown, value: { text: string }) => [{ type: 'text'; text: string }]
+  } => ({
+    schema: {
+      type: 'object',
+      additionalProperties: false,
+      properties: { text: { type: 'string', required: true } },
+    },
+    render: (_args, value) => [{ type: 'text', text: value.text }],
+  })
 
   ctx.tools.register(defineTool({
     name: SEARCH_TOOL,
@@ -154,16 +169,7 @@ export function apply(ctx: Context, config: Config): void {
     parameters: {
       query: { type: 'string', required: true, description: 'Keyword to match against deferred tool names and descriptions. Empty lists every deferred tool not yet loaded.' },
     },
-    output: {
-      schema: {
-        type: 'object',
-        additionalProperties: false,
-        properties: {
-          text: { type: 'string', required: true },
-        },
-      },
-      render: (_args, value) => [{ type: 'text', text: value.text }],
-    },
+    output: textOutput(),
     // oxlint-disable-next-line typescript/require-await -- the tool contract is promise-returning; the lookup is synchronous
     async execute(args, exec) {
       if (exec.agent === undefined) throw new ToolContextUnavailableError('search_tools requires an agent context')
@@ -186,16 +192,7 @@ export function apply(ctx: Context, config: Config): void {
     parameters: {
       names: { type: 'array', items: { type: 'string' }, required: true, description: 'Exact deferred tool names to load, as returned by search_tools.' },
     },
-    output: {
-      schema: {
-        type: 'object',
-        additionalProperties: false,
-        properties: {
-          text: { type: 'string', required: true },
-        },
-      },
-      render: (_args, value) => [{ type: 'text', text: value.text }],
-    },
+    output: textOutput(),
     // oxlint-disable-next-line typescript/require-await -- the tool contract is promise-returning; the update is synchronous
     async execute(args, exec) {
       if (exec.agent === undefined) throw new ToolContextUnavailableError('load_tools requires an agent context')

@@ -8,7 +8,7 @@
  * provider/settings/credential join as the Models page: any provider the
  * user can already talk to ends the step without asking.
  */
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect } from 'react'
 import type { ReactNode } from 'react'
 import type { SnapshotStore } from '@turbo-agent/turbo-client-store'
 import type { InjectFace, PropsRuntime } from '@turbo-agent/turbo-client-ui-slots/client'
@@ -19,6 +19,7 @@ import type { ProviderConnectPromptState, ProviderConnectPromptStore } from './p
 import type { WelcomeNoticeStore } from './welcome-store.ts'
 import type { en } from './locales.ts'
 import { OnboardingModal } from './OnboardingModal.tsx'
+import { useLoadWhenIdle, useOnboardingCompletion } from './onboarding-step.ts'
 import css from './ProviderConnectPrompt.module.css'
 
 /** Registration-side dependencies of {@link ProviderConnectPrompt}. */
@@ -58,20 +59,9 @@ export function ProviderConnectPrompt(props: ProviderConnectPromptProps): ReactN
   const state = useModels(snapshot => snapshot)
   const prompt = usePrompt(snapshot => snapshot)
   const readiness = onboardingReadiness(state)
-  const finished = useRef(false)
-  const finish = useCallback((): void => {
-    if (finished.current) return
-    finished.current = true
-    complete()
-  }, [complete])
-
-  useEffect(() => {
-    if (state.status === 'idle') void controller.load()
-  }, [controller, state.status])
-
-  useEffect(() => {
-    if (prompt.status === 'idle') void promptController.load()
-  }, [promptController, prompt.status])
+  const { finished, finish } = useOnboardingCompletion(complete)
+  useLoadWhenIdle(state.status, controller)
+  useLoadWhenIdle(prompt.status, promptController)
 
   // The browser-run Desktop profile mounts the account onboarding overlay
   // beside this settings step; that flow owns the first-run ask there.

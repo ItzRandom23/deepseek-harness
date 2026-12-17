@@ -135,18 +135,32 @@ function foldSession(root: string, path: string): SessionTotals {
  * @param sessions - per-session totals.
  * @returns the markdown document.
  */
-function renderBaseline(sessions: readonly SessionTotals[]): string {
+function sessionTotals(sessions: readonly SessionTotals[]): {
+  sum: (pick: (session: SessionTotals) => number) => number
+  uncached: number
+  cacheRead: number
+  cacheWrite: number
+  promptTotal: number
+} {
   const sum = (pick: (session: SessionTotals) => number): number => sessions.reduce((total, s) => total + pick(s), 0)
   const uncached = sum(s => s.uncachedInputTokens)
   const cacheRead = sum(s => s.cacheReadTokens)
   const cacheWrite = sum(s => s.cacheWriteTokens)
-  const promptTotal = uncached + cacheRead + cacheWrite
-  const cacheHitRate = promptTotal === 0 ? 'n/a' : `${(cacheRead / promptTotal * 100).toFixed(1)}%`
-  const ranked = [...sessions]
+  return { sum, uncached, cacheRead, cacheWrite, promptTotal: uncached + cacheRead + cacheWrite }
+}
+
+function rankedSessionRows(sessions: readonly SessionTotals[]): string[] {
+  return [...sessions]
     .sort((a, b) => (b.uncachedInputTokens + b.cacheReadTokens + b.cacheWriteTokens + b.outputTokens)
       - (a.uncachedInputTokens + a.cacheReadTokens + a.cacheWriteTokens + a.outputTokens))
     .slice(0, 15)
-  const rows = ranked.map(s => `| \`${s.path}\` | ${s.assistantMessages} | ${s.uncachedInputTokens} | ${s.cacheReadTokens} | ${s.cacheWriteTokens} | ${s.outputTokens} | ${s.systemTokens} | ${s.toolSchemaTokens} | ${s.toolResultTokens} | ${s.messageTokens} |`)
+    .map(s => `| \`${s.path}\` | ${s.assistantMessages} | ${s.uncachedInputTokens} | ${s.cacheReadTokens} | ${s.cacheWriteTokens} | ${s.outputTokens} | ${s.systemTokens} | ${s.toolSchemaTokens} | ${s.toolResultTokens} | ${s.messageTokens} |`)
+}
+
+function renderBaseline(sessions: readonly SessionTotals[]): string {
+  const { sum, uncached, cacheRead, cacheWrite, promptTotal } = sessionTotals(sessions)
+  const cacheHitRate = promptTotal === 0 ? 'n/a' : `${(cacheRead / promptTotal * 100).toFixed(1)}%`
+  const rows = rankedSessionRows(sessions)
   return `# Turbo Agent token baseline
 
 English | [中文](baseline.zh.md)
@@ -200,17 +214,9 @@ ${rows.join('\n')}
  * @returns the markdown document.
  */
 function renderBaselineZh(sessions: readonly SessionTotals[]): string {
-  const sum = (pick: (session: SessionTotals) => number): number => sessions.reduce((total, s) => total + pick(s), 0)
-  const uncached = sum(s => s.uncachedInputTokens)
-  const cacheRead = sum(s => s.cacheReadTokens)
-  const cacheWrite = sum(s => s.cacheWriteTokens)
-  const promptTotal = uncached + cacheRead + cacheWrite
+  const { sum, uncached, cacheRead, cacheWrite, promptTotal } = sessionTotals(sessions)
   const cacheHitRate = promptTotal === 0 ? '不适用' : `${(cacheRead / promptTotal * 100).toFixed(1)}%`
-  const ranked = [...sessions]
-    .sort((a, b) => (b.uncachedInputTokens + b.cacheReadTokens + b.cacheWriteTokens + b.outputTokens)
-      - (a.uncachedInputTokens + a.cacheReadTokens + a.cacheWriteTokens + a.outputTokens))
-    .slice(0, 15)
-  const rows = ranked.map(s => `| \`${s.path}\` | ${s.assistantMessages} | ${s.uncachedInputTokens} | ${s.cacheReadTokens} | ${s.cacheWriteTokens} | ${s.outputTokens} | ${s.systemTokens} | ${s.toolSchemaTokens} | ${s.toolResultTokens} | ${s.messageTokens} |`)
+  const rows = rankedSessionRows(sessions)
   return `# Turbo Agent token 基线
 
 [English](baseline.md) | 中文
