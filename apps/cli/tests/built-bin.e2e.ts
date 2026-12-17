@@ -212,11 +212,32 @@ function createEnvironmentProbeProfile(home: string, project: string): void {
     dsh: { profile: { bundles: ['@turbo-agent/turbo-base'] } },
   }, undefined, 2))
   writeFileSync(join(profileDir, 'cordis.patch.yml'), [
+    '- id: deepseek-auth',
+    '  disabled: false',
+    '- id: llm-deepseek',
+    '  disabled: false',
     '- insert:',
     '    - id: environment-probe',
     `      name: ${pathToFileURL(pluginFile).href}`,
     '',
   ].join('\n'))
+}
+
+/** Re-enable the opt-in DeepSeek route and select its model for a mock-backed built-bin test. */
+function writeMockModelPatch(home: string): string {
+  const patch = join(home, 'mock-model.patch.yml')
+  writeFileSync(patch, [
+    '- id: deepseek-auth',
+    '  disabled: false',
+    '- id: llm-deepseek',
+    '  disabled: false',
+    '- id: agent-default-model',
+    '  config:',
+    '    provider: deepseek-official',
+    '    model: deepseek-v4-flash',
+    '',
+  ].join('\n'))
+  return patch
 }
 
 interface StartupFixture {
@@ -363,8 +384,8 @@ describe.skipIf(!existsSync(dshBin))('dsh BUILT bin (node lib/bin.js, no tsx)', 
     const help = await runBuiltBin(['--help'])
     expect(help.code).toBe(0)
     await expect(help.stdout).toMatchFileSnapshot('./expected/launcher-help.txt')
-    expect(help.stdout).toContain('dsh --profile web')
-    expect(help.stdout).toContain('dsh plugin --profile')
+    expect(help.stdout).toContain('turbo-agent --profile web')
+    expect(help.stdout).toContain('turbo-agent plugin --profile')
     expect(help.stdout).not.toMatch(/^\s+(?:tui|meta|upgrade)\b/mu)
     for (const removed of [['--config', 'x.yml'], ['-p', 'task'], ['web', '--profile', 'tui']]) {
       const result = await runBuiltBin(removed)
@@ -537,7 +558,8 @@ describe.skipIf(!existsSync(dshBin))('dsh BUILT bin (node lib/bin.js, no tsx)', 
       successText: 'ACP BUILT PROFILE OK',
     })
     const home = mkdtempSync(join(tmpdir(), 'dsh-built-acp-'))
-    const child = execa(process.execPath, [dshBin, '--profile', 'acp'], {
+    const modelPatch = writeMockModelPatch(home)
+    const child = execa(process.execPath, [dshBin, '--profile', 'acp', '--patch', modelPatch], {
       cwd: home,
       reject: false,
       timeout: SPAWN_TIMEOUT_MS,
@@ -623,7 +645,8 @@ describe.skipIf(!existsSync(dshBin))('dsh BUILT bin (node lib/bin.js, no tsx)', 
     })
     const home = mkdtempSync(join(tmpdir(), 'dsh-built-headless-'))
     try {
-      const result = await runBuiltBin(['--profile', 'headless', 'answer', 'from', 'the', 'published', 'entry'], {
+      const modelPatch = writeMockModelPatch(home)
+      const result = await runBuiltBin(['--profile', 'headless', '--patch', modelPatch, 'answer', 'from', 'the', 'published', 'entry'], {
         DSH_HOME: home,
         DSH_TELEMETRY_DISABLED: '1',
         DEEPSEEK_API_KEY: apiKey,

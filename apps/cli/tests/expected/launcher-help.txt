@@ -1,8 +1,8 @@
 Usage: turbo-agent [--profile] <name> [options] [app-args...]
        turbo-agent plugin --profile <name> <pnpm-args...>
 
-Boot a Turbo Agent profile — an ordered stack of plugin-bundle patch
-layers under your own overrides.
+Boot a Turbo Agent profile — an ordered stack of plugin-bundle patch layers
+under your own overrides.
 
 Arguments:
   args                           arguments for the booted profile's app (see:
