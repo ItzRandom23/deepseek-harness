@@ -8,6 +8,12 @@
     "docs/cordis-api/inherited.md",
     "docs/i18n/style-samples.md",
     "docs/i18n/terminology.md",
-    "docs/i18n/translation-prompt.md"
+    "docs/i18n/translation-prompt.md",
+    "docs/security/threat-model.md",
+    "docs/turbo/agent-modes.md",
+    "docs/turbo/decisions.md",
+    "docs/turbo/live-results.md",
+    "docs/turbo/microsoft-store.md",
+    "docs/turbo/store-listing/README.md"
   ]
 }
