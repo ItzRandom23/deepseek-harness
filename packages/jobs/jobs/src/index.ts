@@ -92,7 +92,7 @@ export abstract class JobRegistry extends Service {
     // would register a ctx.jobs with no method implementations and fail far
     // from the misconfiguration. Fail loud at load instead.
     if (new.target === JobRegistry) {
-      throw new Error('@turbo-agent/turbo-jobs is the abstract job registry seam; load an implementation such as @turbo-agent/turbo-jobs-local instead')
+      throw /* plain-error: Direct construction of the abstract service base is a composition error. */ new Error('@turbo-agent/turbo-jobs is the abstract job registry seam; load an implementation such as @turbo-agent/turbo-jobs-local instead')
     }
     super(ctx, 'jobs')
     // Archive admission: the Workspace registry asks what still runs for a

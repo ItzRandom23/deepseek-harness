@@ -21,7 +21,7 @@ import type {
   ToolResultPruneConfig,
 } from './types.ts'
 
-export { codePointLength, DEDUPE_MARKER, DEFAULTS, PRUNE_MARKER, resolveConfig } from './config.ts'
+export { codePointLength, DEFAULTS, PRUNE_MARKER, resolveConfig } from './config.ts'
 export type {
   PrunedEntry,
   PruneResult,

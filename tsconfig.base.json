@@ -488,6 +488,7 @@
       "@turbo-agent/turbo-sdk-protocol": ["./packages/sdk/protocol/src"],
       "@turbo-agent/turbo-sdk-jsonrpc-server": ["./packages/sdk/server/src"],
       "@turbo-agent/turbo-agent-team": ["./packages/team/agent-team/src"],
+      "@turbo-agent/turbo-agent-team/teamwork-gate": ["./packages/team/agent-team/src/teamwork-gate.ts"],
       "@turbo-agent/turbo-agent-team/types": ["./packages/team/agent-team/src/types.ts"],
       "@turbo-agent/turbo-experimental-auto-review": ["./packages/experimental/auto-review/src"],
       "@turbo-agent/turbo-experimental-claude-code-mods": ["./packages/experimental/claude-code-mods/src"],

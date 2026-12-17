@@ -68,7 +68,7 @@ export function apply(ctx: Context, config: Config): void {
   const maxTokens = cap
   const collapseDuplicateLineMaxLength = config.collapseDuplicateLineMaxLength ?? 60
   if (!Number.isSafeInteger(collapseDuplicateLineMaxLength) || collapseDuplicateLineMaxLength < 1) {
-    throw new Error(`spill-policy: collapseDuplicateLineMaxLength must be a positive integer (got ${collapseDuplicateLineMaxLength})`)
+    throw /* plain-error: Invalid plugin configuration is rejected once at load. */ new Error(`spill-policy: collapseDuplicateLineMaxLength must be a positive integer (got ${collapseDuplicateLineMaxLength})`)
   }
   const shaping: ShapingOptions = {
     stripAnsi: config.stripAnsi ?? true,

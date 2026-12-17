@@ -12,7 +12,7 @@ import type {} from '@turbo-agent/turbo-agent-preset-registry'
 import { defineTool, ToolContextUnavailableError } from '@turbo-agent/turbo-tools'
 import type { ToolDefinition } from '@turbo-agent/turbo-tools'
 import type { AgentOptions } from '@turbo-agent/turbo-agent'
-import { applyTeamworkToolGate } from '@turbo-agent/turbo-agent-team'
+import { applyTeamworkToolGate } from '@turbo-agent/turbo-agent-team/teamwork-gate'
 import type { ReasoningEffortId } from '@turbo-agent/turbo-llm/types'
 import type { ContentBlock } from '@turbo-agent/turbo-llm'
 import {

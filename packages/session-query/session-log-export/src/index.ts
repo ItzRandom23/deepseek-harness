@@ -39,7 +39,6 @@ export type {
   SessionLogZipEntry,
 } from './archive.ts'
 export { formatSessionMarkdown } from './markdown.ts'
-export { REDACTED, redactSecrets } from './redact.ts'
 
 export const name = 'session-log-download'
 export const inject = ['commands', 'connection']

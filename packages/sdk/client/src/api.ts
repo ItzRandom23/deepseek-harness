@@ -85,7 +85,7 @@ export class DeepSeekHarness implements AsyncDisposable {
         try {
           await this.clientInstance.close()
         } catch (cleanupError: unknown) {
-          throw new AggregateError(
+          throw /* plain-error: Preserves both the primary failure and its cleanup failure for the caller. */ new AggregateError(
             [error, cleanupError],
             'Turbo Agent initialization and cleanup failed',
           )

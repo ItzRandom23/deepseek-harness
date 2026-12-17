@@ -57,7 +57,7 @@ function resolveRequest(ctx: Context, input: WebhookSessionRequest): ResolvedWeb
   if (model === undefined) {
     const selection = ctx.agentDefaultModel.currentSelection()
     if (selection === undefined) {
-      throw new TypeError('webhook Session request requires a model: set model in the request or configure a default model selection')
+      throw /* plain-error: A verified webhook request is missing a required model choice; the sender receives the failure. */ new TypeError('webhook Session request requires a model: set model in the request or configure a default model selection')
     }
     agentOptions = { ...selection }
   } else {

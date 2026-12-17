@@ -331,12 +331,12 @@ async function run(ctx: Context, config: Config, io: HeadlessIo): Promise<void> 
     ? await internals.readStdin()
     : config.task
   if (task.trim() === '') {
-    throw new Error('a task is required, for example: turbo-agent --profile headless "run the tests"')
+    throw /* plain-error: Invalid CLI invocation is reported directly to the user. */ new Error('a task is required, for example: turbo-agent --profile headless "run the tests"')
   }
 
   const selection = defaultModel.currentSelection()
   if (selection === undefined) {
-    throw new Error(
+    throw /* plain-error: A missing default provider is reported directly to the user with setup steps. */ new Error(
       'headless: no default model is configured; add a provider endpoint and API key, '
       + 'select a model in Settings → Models, or set provider/model on the agent-default-model row in your profile patch',
     )

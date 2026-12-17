@@ -42,6 +42,10 @@ export function redactSecrets(text: string): string {
     .replace(KNOWN_KEYS, REDACTED)
     .replace(AUTHORIZATION, '$1[REDACTED]')
     .replace(BEARER, 'Bearer [REDACTED]')
-    .replace(ASSIGNMENT, (_match, openQuote: string, name: string, closeQuote: string, separator: string, value: string) =>
-      `${openQuote}${name}${closeQuote}${separator}${value.startsWith('"') ? `"${REDACTED}"` : value.startsWith("'") ? `'${REDACTED}'` : REDACTED}`)
+    .replace(ASSIGNMENT, (_match, openQuote: string, name: string, closeQuote: string, separator: string, value: string) => {
+      let replacement = REDACTED
+      if (value.startsWith('"')) replacement = `"${REDACTED}"`
+      else if (value.startsWith("'")) replacement = `'${REDACTED}'`
+      return `${openQuote}${name}${closeQuote}${separator}${replacement}`
+    })
 }

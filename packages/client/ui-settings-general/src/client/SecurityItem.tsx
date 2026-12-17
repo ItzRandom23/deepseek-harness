@@ -47,11 +47,16 @@ export function buildSecurityDiagnostics(input: SecurityDiagnosticsInput): strin
   return JSON.stringify({
     generatedAt: new Date().toISOString(),
     connection: { state: input.connection ?? 'unknown', loopbackOnly: input.isLoopback },
-    sessionLogUpload: input.sessionLogEnabled === undefined ? 'not-configured' : input.sessionLogEnabled ? 'on' : 'off',
+    sessionLogUpload: sessionLogUploadState(input.sessionLogEnabled),
     settingsWritable: input.writable,
     settingsNamespaces: input.namespaces,
     client: { userAgent: input.userAgent, language: input.language },
   }, null, 2)
+}
+
+function sessionLogUploadState(enabled: boolean | undefined): 'not-configured' | 'on' | 'off' {
+  if (enabled === undefined) return 'not-configured'
+  return enabled ? 'on' : 'off'
 }
 
 const CONNECTION_KEYS: Record<ConnectionState, keyof typeof en> = {
@@ -104,6 +109,8 @@ export function SecurityItem({ useConnection, useDocuments, isLoopback, t }:
     URL.revokeObjectURL(url)
   }, [connection, isLoopback, namespaces, upload])
   const connectionKey = connection === undefined ? 'connection.connecting' : CONNECTION_KEYS[connection]
+  let uploadLabel: string | undefined
+  if (upload !== undefined) uploadLabel = upload ? t('security.sessionLog.on') : t('security.sessionLog.off')
   return (
     <>
       <div className={css.row}>
@@ -116,13 +123,13 @@ export function SecurityItem({ useConnection, useDocuments, isLoopback, t }:
           </div>
         </div>
       </div>
-      {upload === undefined ? null : (
+      {uploadLabel === undefined ? null : (
         <div className={css.row}>
           <div>
             <div className={css.title}>{t('security.sessionLog.title')}</div>
             <div className={css.description}>{t('security.sessionLog.description')}</div>
           </div>
-          <div className={css.value}>{upload ? t('security.sessionLog.on') : t('security.sessionLog.off')}</div>
+          <div className={css.value}>{uploadLabel}</div>
         </div>
       )}
       <div className={css.row}>

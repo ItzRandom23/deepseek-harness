@@ -16,12 +16,12 @@ import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
 import TokenMeter from '@turbo-agent/turbo-token-meter'
 import ToolResultPruner, {
   codePointLength,
-  DEDUPE_MARKER,
   DEFAULTS,
   PRUNE_MARKER,
   resolveConfig,
 } from '@turbo-agent/turbo-compaction-tool-result-pruner'
 import type { ToolResultPruneConfig } from '@turbo-agent/turbo-compaction-tool-result-pruner'
+import { DEDUPE_MARKER } from '../src/config.ts'
 
 const MODEL = 'test-model'
 const SMALL: ToolResultPruneConfig = {

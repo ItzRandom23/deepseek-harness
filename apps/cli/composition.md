@@ -164,6 +164,8 @@ flowchart LR
   cfg --> plugin_dsh_base_tool_subagent
   plugin_dsh_base_tool_subagent_fork["tool-subagent-fork<br/>@turbo-agent/turbo-tool-subagent"]
   cfg --> plugin_dsh_base_tool_subagent_fork
+  plugin_dsh_base_tool_subagent_cheap["tool-subagent-cheap<br/>@turbo-agent/turbo-tool-subagent"]
+  cfg --> plugin_dsh_base_tool_subagent_cheap
   plugin_dsh_base_ptc_runtime["ptc-runtime<br/>@turbo-agent/turbo-ptc-runtime-node"]
   cfg --> plugin_dsh_base_ptc_runtime
   plugin_dsh_base_workflow_ptc["workflow-ptc<br/>@turbo-agent/turbo-workflow-ptc"]
@@ -188,6 +190,8 @@ flowchart LR
   cfg --> plugin_dsh_base_tool_goal
   plugin_dsh_base_repeat_tool_reminder["repeat-tool-reminder<br/>@turbo-agent/turbo-repeat-tool-reminder"]
   cfg --> plugin_dsh_base_repeat_tool_reminder
+  plugin_dsh_base_tool_lazy_loader["tool-lazy-loader<br/>@turbo-agent/turbo-tool-lazy-loader"]
+  cfg --> plugin_dsh_base_tool_lazy_loader
   plugin_dsh_base_web["web<br/>@turbo-agent/turbo-web"]
   cfg --> plugin_dsh_base_web
   plugin_dsh_base_web_search_deepseek["web-search-deepseek<br/>@turbo-agent/turbo-web-search-deepseek"]
@@ -298,6 +302,7 @@ flowchart LR
 | `tool-subagent-control` | `@turbo-agent/turbo-tool-subagent-control` |
 | `tool-subagent` | `@turbo-agent/turbo-tool-subagent` |
 | `tool-subagent-fork` | `@turbo-agent/turbo-tool-subagent` |
+| `tool-subagent-cheap` | `@turbo-agent/turbo-tool-subagent` |
 | `ptc-runtime` | `@turbo-agent/turbo-ptc-runtime-node` |
 | `workflow-ptc` | `@turbo-agent/turbo-workflow-ptc` |
 | `tool-workflow` | `@turbo-agent/turbo-tool-workflow` |
@@ -310,6 +315,7 @@ flowchart LR
 | `tool-todo` | `@turbo-agent/turbo-tool-todo` |
 | `tool-goal` | `@turbo-agent/turbo-tool-goal` |
 | `repeat-tool-reminder` | `@turbo-agent/turbo-repeat-tool-reminder` |
+| `tool-lazy-loader` | `@turbo-agent/turbo-tool-lazy-loader` |
 | `web` | `@turbo-agent/turbo-web` |
 | `web-search-deepseek` | `@turbo-agent/turbo-web-search-deepseek` |
 | `web-deepseek-api` | `@turbo-agent/turbo-web-deepseek-api` |

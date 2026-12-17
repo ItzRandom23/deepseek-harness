@@ -43,7 +43,7 @@ export function codePointLength(text: string): number {
 export function resolveConfig(config: ToolResultPruneConfig = {}): ResolvedConfig {
   for (const key of Object.keys(config)) {
     if (!CONFIG_KEYS.has(key)) {
-      throw new Error(
+      throw /* plain-error: Invalid plugin configuration is rejected once at load, with the offending key named. */ new Error(
         `ToolResultPruneConfig: unknown key "${key}" `
         + '(allowed: thresholdChars, headChars, tailChars, dedupeRepeatedResults, dedupeMinChars)',
       )
@@ -61,7 +61,7 @@ export function resolveConfig(config: ToolResultPruneConfig = {}): ResolvedConfi
   assertNonNegativeInteger('headChars', resolved.headChars)
   assertNonNegativeInteger('tailChars', resolved.tailChars)
   if (typeof resolved.dedupeRepeatedResults !== 'boolean') {
-    throw new Error(`ToolResultPruneConfig: dedupeRepeatedResults (${String(resolved.dedupeRepeatedResults)}) must be a boolean`)
+    throw /* plain-error: Invalid plugin configuration is rejected once at load, with the offending key named. */ new Error(`ToolResultPruneConfig: dedupeRepeatedResults (${String(resolved.dedupeRepeatedResults)}) must be a boolean`)
   }
   assertPositiveInteger('dedupeMinChars', resolved.dedupeMinChars)
 

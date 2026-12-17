@@ -41,12 +41,12 @@ function renderItem(options: {
 } = {}) {
   const connection = createSnapshotStore<'connected' | 'connecting' | 'disconnected' | undefined>(options.connection ?? 'connected')
   const documents = view(options.namespaces ?? [{ ns: 'session-log-deepseek', revision: 2, value: { enabled: false } }])
-  const props = {
+  const props: ItemProps = {
     ...kit, t,
     useConnection: bindSnapshotSelector(connection),
     useDocuments: bindSnapshotSelector(documents),
     isLoopback: options.isLoopback ?? true,
-  } as unknown as ItemProps
+  } as never
   return render(<SecurityItem {...props} />)
 }
 

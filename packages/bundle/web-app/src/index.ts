@@ -126,7 +126,7 @@ function resolveDistIndex(): string {
     return join(dirname(require.resolve('@turbo-agent/turbo-web-frontend/package.json')), 'dist', 'index.html')
   } catch {
     /* v8 ignore next 2 -- reachable only when the frontend package is absent from the checkout */
-    throw new Error('web-app: @turbo-agent/turbo-web-frontend is not resolvable from this composition')
+    throw /* plain-error: Missing shipped frontend files make this composition unrecoverable at boot. */ new Error('web-app: @turbo-agent/turbo-web-frontend is not resolvable from this composition')
   }
 }
 

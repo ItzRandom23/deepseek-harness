@@ -61,7 +61,7 @@ export function resolveDshBinFromManifests(dshManifestUrl: string, clientManifes
   const bin = typeof dshManifest.bin === 'object' && dshManifest.bin !== null
     ? (dshManifest.bin as Record<string, unknown>)['turbo-agent'] ?? (dshManifest.bin as Record<string, unknown>).dsh
     : dshManifest.bin
-  if (typeof bin !== 'string' || bin === '') throw new Error('@turbo-agent/turbo declares no dsh executable')
+  if (typeof bin !== 'string' || bin === '') throw /* plain-error: Installed package metadata is broken; launching cannot recover. */ new Error('@turbo-agent/turbo declares no dsh executable')
   return resolve(dirname(fileURLToPath(dshManifestUrl)), bin)
 }
 
@@ -96,7 +96,7 @@ export function resolveDshNodeLaunchFromManifests(
   const sourcePatch = resolve(packageDir, 'src/sdk-source.cordis.patch.yml')
   const sourceTsconfig = resolve(packageDir, 'tsconfig.json')
   if (!existsSync(sourceBin) || !existsSync(sourcePatch) || !existsSync(sourceTsconfig)) {
-    throw new Error(
+    throw /* plain-error: Installed package files are incomplete; launching cannot recover. */ new Error(
       `@turbo-agent/turbo is missing its built executable ${bin} and complete source launch files ${sourceBin}, ${sourcePatch}, ${sourceTsconfig}`,
     )
   }

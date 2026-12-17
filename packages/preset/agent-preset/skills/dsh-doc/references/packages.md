@@ -344,6 +344,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 |---|---|---|
 | `@turbo-agent/turbo-repeat-tool-reminder` | yes | Repeat-tool-call guard plugin: advisory reminders when an agent loops on identical tool calls |
 | `@turbo-agent/turbo-tool-call-timeout-policy` | no | Tool-call timeout policy: a tools/execute wrapper that arms a per-tool deadline on exec.signal and returns TOOL_TIMEOUT when it wins |
+| `@turbo-agent/turbo-tool-lazy-loader` | yes | Lazy tool loading plugin: deferred tools stay out of agent tool lists until the model searches for and loads them |
 
 ## host
 

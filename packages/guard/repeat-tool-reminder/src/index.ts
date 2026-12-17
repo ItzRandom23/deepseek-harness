@@ -188,7 +188,7 @@ export function apply(ctx: Context, config: Config): void {
   const thresholds = validateThresholds(config.thresholds as number[])
   const mode = config.mode
   if (!new Set(['remind', 'block']).has(mode as string)) {
-    throw new Error(`repeat-tool-reminder: invalid mode ${String(mode)} — must be 'remind' or 'block'`)
+    throw /* plain-error: Invalid plugin configuration is rejected once at load. */ new Error(`repeat-tool-reminder: invalid mode ${String(mode)} — must be 'remind' or 'block'`)
   }
   const highestThreshold = thresholds[thresholds.length - 1] as number
   const thresholdSet = new Set(thresholds)

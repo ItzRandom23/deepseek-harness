@@ -14,7 +14,7 @@ function props(
     nodes: { values: () => nodes },
   } as unknown as ChatSnapshot
   const useChat = ((selector: (value: ChatSnapshot) => unknown) => selector(snapshot)) as UseChat
-  return { callId, useChat, t: (key: keyof typeof en) => en[key] } as unknown as Parameters<typeof ApprovalCommand>[0]
+  return { callId, useChat, t: (key: keyof typeof en) => en[key] } as never
 }
 
 describe('commandOf', () => {

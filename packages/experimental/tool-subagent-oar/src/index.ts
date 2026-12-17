@@ -3,7 +3,7 @@
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
 import { defineTool, ToolContextUnavailableError } from '@turbo-agent/turbo-tools'
-import { applyTeamworkToolGate } from '@turbo-agent/turbo-agent-team'
+import { applyTeamworkToolGate } from '@turbo-agent/turbo-agent-team/teamwork-gate'
 import { SubagentError } from '@turbo-agent/turbo-subagent'
 
 export const name = 'experimental-tool-subagent-oar'

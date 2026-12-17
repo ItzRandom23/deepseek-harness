@@ -23,7 +23,7 @@ vi.mock('@turbo-agent/turbo-atomic-write', async (importOriginal) => {
 })
 
 async function setGate(next: Promise<void>): Promise<void> {
-  const mocked = await import('@turbo-agent/turbo-atomic-write') as unknown as { __setGate: (next: Promise<void>) => void }
+  const mocked: { __setGate: (next: Promise<void>) => void } = await import('@turbo-agent/turbo-atomic-write') as never
   mocked.__setGate(next)
 }
 

@@ -41,7 +41,7 @@ export interface ProviderConnectPromptInjected {
 
 /* v8 ignore next 3 -- closed-union defaults only defend future source widening */
 function assertNever(_value: never): never {
-  throw new Error('unexpected provider-connect onboarding state')
+  throw /* plain-error: Closed-union exhaustiveness guard. */ new Error('unexpected provider-connect onboarding state')
 }
 
 /** Slot owner props plus the feature's injected dependencies. */

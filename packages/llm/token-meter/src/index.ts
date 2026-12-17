@@ -73,7 +73,7 @@ function optionalHeaderEquals(
 function validateConfigKeys(config: TokenMeterConfig): void {
   for (const key of Object.keys(config)) {
     if (key !== 'enabled') {
-      throw new Error(`TokenMeterConfig: unknown key "${key}" (only "enabled" is supported)`)
+      throw /* plain-error: Invalid plugin configuration is rejected once at load, with the offending key named. */ new Error(`TokenMeterConfig: unknown key "${key}" (only "enabled" is supported)`)
     }
   }
 }

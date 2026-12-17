@@ -886,7 +886,7 @@ ask_user_question 默认保持原有阻塞行为；设置 `mode: timed` 后才�
 
 PTC 根注册表只向模型公开 run_code，并在生成的 TypeScript SDK 中声明其作用域提供的其他工具。程序绑定按提交顺序进入共享的受守卫工具流水线；并行安全的函数体最多重叠 maxParallelSubCalls 个，嵌套结果保持与外层程序关联。最终超时时间与 maxSubCallsPerMinute 决定调用总额度；超限会终止程序。
 
-<a id="deepseek-aidsh-plan-mode"></a>
+<a id="turbo-agentturbo-plan-mode"></a>
 
 ## `@turbo-agent/turbo-plan-mode`
 

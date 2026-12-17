@@ -10,7 +10,8 @@ import AgentLoop from '@turbo-agent/turbo-agent-loop'
 import * as JsonlSessionPersistence from '@turbo-agent/turbo-session-persistence-jsonl'
 import SessionQueryEngine from '@turbo-agent/turbo-session-query'
 import SubagentService from '@turbo-agent/turbo-subagent'
-import TeamService, { applyTeamworkToolGate } from '../src/index.ts'
+import TeamService from '../src/index.ts'
+import { applyTeamworkToolGate } from '../src/teamwork-gate.ts'
 import { mountWorkingDirectoryFixture } from '../../../subagent/subagent/tests/working-directory-fixture.ts'
 
 const contexts = new Set<Context>()

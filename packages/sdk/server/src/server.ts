@@ -699,7 +699,7 @@ export class HarnessSdkJsonRpcServer {
       case 'shutdown':
         return this.shutdown()
       default:
-        throw new Error(`unknown Turbo Agent SDK runtime method: ${method}`)
+        throw /* plain-error: An unsupported SDK runtime method is an unrecoverable protocol error. */ new Error(`unknown Turbo Agent SDK runtime method: ${method}`)
     }
   }
 

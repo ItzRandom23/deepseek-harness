@@ -340,7 +340,7 @@ describe('checkout instructions and skills through real Loader composition', () 
     expect(contextTexts(switched!, 'runtime-context').at(-1)).toContain(`Current working directory: ${JSON.stringify(local)}.`)
     // Instruction paths name their host.
     expect(contextText(first!, 'agent-instructions')).toContain('Instructions from: AGENTS.md on host "local"\n\nLocal checkout instructions.')
-    expect(contextText(first!, 'agent-instructions')).toContain('Instructions from: $DSH_HOME/AGENTS.md on host "local"\n\nUser-global instructions from the DSH host.')
+    expect(contextText(first!, 'agent-instructions')).toContain('Instructions from: $TURBO_HOME/AGENTS.md on host "local"\n\nUser-global instructions from the DSH host.')
     expect(contextText(first!, 'skill-catalog')).toContain('- `shared-skill`: Local project skill')
     expect(contextText(first!, 'skill-catalog')).toContain('- `installed-skill`: Installed on the DSH host')
     // The request that follows the switch carries the selected checkout's catalog and the one instruction file that

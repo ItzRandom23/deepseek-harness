@@ -11,7 +11,7 @@
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
 import type { Agent } from '@turbo-agent/turbo-agent'
-import { defineTool } from '@turbo-agent/turbo-tools'
+import { defineTool, ToolArgsError, ToolContextUnavailableError } from '@turbo-agent/turbo-tools'
 
 export const name = 'tool-lazy-loader'
 
@@ -66,17 +66,17 @@ function catalogLine(description: string, cap: number): string {
  */
 function validateConfig(defer: readonly string[], cap: number): number {
   if (!Number.isInteger(cap) || cap < 4) {
-    throw new Error(`tool-lazy-loader: invalid catalogDescriptionMaxLength ${cap} — must be an integer >= 4`)
+    throw /* plain-error: Plugin configuration is validated once at load; no caller can recover. */ new Error(`tool-lazy-loader: invalid catalogDescriptionMaxLength ${cap} — must be an integer >= 4`)
   }
   if (defer.some(entry => entry.length === 0)) {
-    throw new Error('tool-lazy-loader: `defer` entries must be non-empty tool names')
+    throw /* plain-error: Plugin configuration is validated once at load; no caller can recover. */ new Error('tool-lazy-loader: `defer` entries must be non-empty tool names')
   }
   if (new Set(defer).size !== defer.length) {
-    throw new Error('tool-lazy-loader: `defer` must not contain duplicates')
+    throw /* plain-error: Plugin configuration is validated once at load; no caller can recover. */ new Error('tool-lazy-loader: `defer` must not contain duplicates')
   }
   for (const loader of [SEARCH_TOOL, LOAD_TOOL]) {
     if (defer.includes(loader)) {
-      throw new Error(`tool-lazy-loader: \`${loader}\` is this plugin's own tool and cannot be deferred`)
+      throw /* plain-error: Plugin configuration is validated once at load; no caller can recover. */ new Error(`tool-lazy-loader: \`${loader}\` is this plugin's own tool and cannot be deferred`)
     }
   }
   return cap
@@ -166,7 +166,7 @@ export function apply(ctx: Context, config: Config): void {
     },
     // oxlint-disable-next-line typescript/require-await -- the tool contract is promise-returning; the lookup is synchronous
     async execute(args, exec) {
-      if (exec.agent === undefined) throw new Error('search_tools requires an agent context')
+      if (exec.agent === undefined) throw new ToolContextUnavailableError('search_tools requires an agent context')
       const state = stateFor(exec.agent)
       const query = args.query.toLowerCase()
       const matches = registeredDeferred().filter(tool => !state.loaded.has(tool.name)
@@ -198,16 +198,16 @@ export function apply(ctx: Context, config: Config): void {
     },
     // oxlint-disable-next-line typescript/require-await -- the tool contract is promise-returning; the update is synchronous
     async execute(args, exec) {
-      if (exec.agent === undefined) throw new Error('load_tools requires an agent context')
+      if (exec.agent === undefined) throw new ToolContextUnavailableError('load_tools requires an agent context')
       const state = stateFor(exec.agent)
       const registered = new Set(registeredDeferred().map(tool => tool.name))
       const requested = [...new Set(args.names)]
       const unknown = requested.filter(toolName => !registered.has(toolName))
       if (unknown.length > 0) {
-        throw new Error(
+        throw new ToolArgsError([
           `load_tools: unknown deferred tool${unknown.length > 1 ? 's' : ''} ${unknown.map(toolName => `"${toolName}"`).join(', ')}; `
           + `deferred tools are: ${[...registered].sort().join(', ') || '(none registered)'}`,
-        )
+        ])
       }
       const newlyLoaded = requested.filter(toolName => !state.loaded.has(toolName))
       for (const toolName of newlyLoaded) state.loaded.add(toolName)

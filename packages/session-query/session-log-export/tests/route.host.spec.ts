@@ -30,7 +30,7 @@ function readHandle(id: string, events: readonly unknown[] = []): SessionHandle 
     access: 'read',
     read: async () => ({ eventState: 'detached', events }),
     close: async () => {},
-  } as unknown as SessionHandle
+  } as never
 }
 
 async function mounted(withServices: boolean, events: readonly unknown[] = []): Promise<{

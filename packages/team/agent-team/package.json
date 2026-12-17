@@ -26,6 +26,10 @@
       "types": "./lib/types/types.d.ts",
       "default": "./lib/types/types.js"
     },
+    "./teamwork-gate": {
+      "types": "./lib/types/teamwork-gate.d.ts",
+      "default": "./lib/types/teamwork-gate.js"
+    },
     "./locale/*.json": "./locale/*.json",
     "./src/*": "./src/*",
     "./package.json": "./package.json",
