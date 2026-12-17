@@ -548,7 +548,7 @@ export async function connectProviderGate(page: Page, locale: 'en' | 'zh', choic
   await gate.waitFor({ state: 'detached', timeout: 15_000 })
 }
 
-/** Open Settings through the sidebar account menu.
+/** Open Settings through the sidebar settings trigger, or the account menu when an opt-in fixture mounts it.
  * A panel opened before the first Session-list pull lands closes again when
  * the onboarding coordinator mounts its first-run steps on that pull (#9234),
  * so a caller that opens Settings right after loading first waits for a state
@@ -559,16 +559,25 @@ export async function connectProviderGate(page: Page, locale: 'en' | 'zh', choic
  */
 export async function openSettings(page: Page, locale: 'en' | 'zh' | 'ja'): Promise<void> {
   const labels = { en: ['Account menu', 'Settings'], zh: ['账号菜单', '设置'], ja: ['アカウントメニュー', '設定'] } as const
-  const trigger = page.getByRole('button', {
+  const accountTrigger = page.getByRole('button', {
     name: labels[locale][0], exact: true, includeHidden: true,
   })
+  const settingsTrigger = page.getByRole('button', {
+    name: labels[locale][1], exact: true, includeHidden: true,
+  })
+  await Promise.race([
+    accountTrigger.waitFor({ state: 'attached' }),
+    settingsTrigger.waitFor({ state: 'attached' }),
+  ])
+  const useAccountMenu = await accountTrigger.count() > 0
+  const trigger = useAccountMenu ? accountTrigger : settingsTrigger
   await trigger.waitFor({ state: 'attached' })
   await revealNavigationDrawer(page, locale)
   if (!await trigger.isVisible()) {
     await page.getByRole('button', { name: { en: 'Open sidebar', zh: '打开侧边栏', ja: 'サイドバーを開く' }[locale], exact: true }).click()
   }
   await trigger.click()
-  await page.getByRole('menuitem', { name: labels[locale][1], exact: true }).click()
+  if (useAccountMenu) await page.getByRole('menuitem', { name: labels[locale][1], exact: true }).click()
 }
 
 /** localStorage key of the Session panel's docking preference, which the header toggle flips. */
