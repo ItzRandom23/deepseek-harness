@@ -6,11 +6,11 @@
   en: c57837ad0a3404b2
   zh: 8d5baff3773859db
 /agent-note-session-data-is-a-service-and-request-state-is-defined-over-it/problem:
-  en: 2f4f0812d68694e7
-  zh: e48eba6e179cd1b9
+  en: 0ccf75a610118d5c
+  zh: 33a7fa00dead94dd
 /agent-note-session-data-is-a-service-and-request-state-is-defined-over-it/decision:
-  en: eb6af3945a7ce985
-  zh: 1e5c2e7b7d7f5e88
+  en: da111cfaa83f9cd2
+  zh: 3a7b1e61a9d54590
 /agent-note-session-data-is-a-service-and-request-state-is-defined-over-it/decision/session-data-objects:
   en: 2a0f74411e96d2a0
   zh: d2fe3684302501e4
@@ -21,8 +21,8 @@
   en: 62a0931b15fff80c
   zh: 0dabd1f8ff1dd006
 /agent-note-session-data-is-a-service-and-request-state-is-defined-over-it/decision/members-contributed-by-module-augmentation:
-  en: 3bc89f341f3587fc
-  zh: ab5cf9993014973a
+  en: 9356c7216154ea66
+  zh: 9911d1c6ad938dbc
 /agent-note-session-data-is-a-service-and-request-state-is-defined-over-it/decision/request-state-as-definitions:
   en: 65d656eabc5b7dd8
   zh: c9003bae650b6167

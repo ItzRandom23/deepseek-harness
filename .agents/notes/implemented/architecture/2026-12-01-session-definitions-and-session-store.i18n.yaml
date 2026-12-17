@@ -6,11 +6,11 @@
   en: dba2142654dda9da
   zh: bd71290b7e3643b9
 /agent-note-session-definitions-and-the-session-store-are-separate-packages/problem:
-  en: eb628971168d9658
-  zh: 24bc6a79b2e92a2d
+  en: f55a3d41b06ba550
+  zh: edd9b57f61dc61fc
 /agent-note-session-definitions-and-the-session-store-are-separate-packages/decision:
-  en: ef52c716b7c4ffc2
-  zh: 1f53993bf90706d6
+  en: 6a332d55f3d5d4ee
+  zh: e569ee8e9c381a2f
 /agent-note-session-definitions-and-the-session-store-are-separate-packages/placement-rules:
   en: 1e31ab07d9a75e47
   zh: a010f1e0c2215a47
@@ -21,35 +21,35 @@
   en: 0d4615ad6a520b5d
   zh: 4a8acd008f8787a9
 /agent-note-session-definitions-and-the-session-store-are-separate-packages/where-each-declaration-lives:
-  en: feeaf23fb2c913e8
-  zh: b57c73aac4f2d80f
+  en: 08ce61ca9187cf1e
+  zh: 305445028c32f61a
 /agent-note-session-definitions-and-the-session-store-are-separate-packages/source-files:
   en: 88395e7efa99e555
   zh: 993bfa7780daa80d
 /agent-note-session-definitions-and-the-session-store-are-separate-packages/tests:
-  en: bc1d59bcf4aae821
-  zh: e6d893cc96fb3308
+  en: e273f60a02a2e64e
+  zh: 5e3b82831aa1cd52
 /agent-note-session-definitions-and-the-session-store-are-separate-packages/entry-points:
-  en: 7f75198a6bcd29b1
-  zh: 781dbc43f6643de9
+  en: 9977c2d5db947613
+  zh: 82f5b4f62af4c9b1
 /agent-note-session-definitions-and-the-session-store-are-separate-packages/importing-from-the-two-packages:
-  en: a40e6dabd299e24c
-  zh: 4f63cfbb57c7e204
+  en: 3eca9b9b88212b9d
+  zh: 2ec4cc91a0ff7b23
 /agent-note-session-definitions-and-the-session-store-are-separate-packages/interfaces-and-classes:
-  en: 1a21887b7bb4e566
-  zh: 426d6694d947f9e6
+  en: 8989c9579f41b054
+  zh: 0484e4f8adeedb39
 /agent-note-session-definitions-and-the-session-store-are-separate-packages/what-the-session-store-imports:
   en: 95322eb3a1d56228
   zh: e953960c9ef09ce6
 /agent-note-session-definitions-and-the-session-store-are-separate-packages/dependencies-between-the-two-packages:
-  en: 339f39a9e97cbad6
-  zh: 12ad80f9d20eae87
+  en: 6b1cbc5e65d19dc7
+  zh: 34c0ffeda0b9ee8b
 /agent-note-session-definitions-and-the-session-store-are-separate-packages/composition:
-  en: 0bed2d26f6576bb6
-  zh: 750c0ed5e74ca1f2
+  en: 96d822e30d7f32f9
+  zh: 71fc43e4e71fdee0
 /agent-note-session-definitions-and-the-session-store-are-separate-packages/callers-that-changed:
-  en: da7a33e1409a190c
-  zh: 88eee719f30c058e
+  en: 14d701e9a65b5d8c
+  zh: d84570d9fb7e9f37
 /agent-note-session-definitions-and-the-session-store-are-separate-packages/edits-that-are-not-moves:
   en: 383162117c9d9c9d
   zh: 2bc426bf67405523

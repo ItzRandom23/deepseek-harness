@@ -5,69 +5,69 @@
 /:
   en: 6fd77b7a27000bf1
   zh: 4a9606aa75285111
-/deepseek-ai-dsh-client-test-runtime:
-  en: c8ace9e40ec1a7a0
-  zh: d952212ed5d6acb6
-/deepseek-ai-dsh-client-test-runtime/summary:
+/turbo-agent-turbo-client-test-runtime:
+  en: 9a4c47f7148502e5
+  zh: 8e7454b4a6f0a56e
+/turbo-agent-turbo-client-test-runtime/summary:
   en: ff69de920b4ab273
   zh: 225437473535326a
-/deepseek-ai-dsh-client-test-runtime/table-of-contents:
+/turbo-agent-turbo-client-test-runtime/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/deepseek-ai-dsh-client-test-runtime/use-this-package:
+/turbo-agent-turbo-client-test-runtime/use-this-package:
   en: 12afbb217bc06678
   zh: c07f001ed8bb3300
-/deepseek-ai-dsh-client-test-runtime/use-this-package/setting-up-a-feature-spec:
+/turbo-agent-turbo-client-test-runtime/use-this-package/setting-up-a-feature-spec:
   en: 5015dc34cf8cb9e5
   zh: 7d4aa41e36ba3398
-/deepseek-ai-dsh-client-test-runtime/use-this-package/local-dom-snapshots:
+/turbo-agent-turbo-client-test-runtime/use-this-package/local-dom-snapshots:
   en: 1abbbed6cc4cf57b
   zh: ab3975178b589653
-/deepseek-ai-dsh-client-test-runtime/use-this-package/scripting-remote-answers-and-failures:
+/turbo-agent-turbo-client-test-runtime/use-this-package/scripting-remote-answers-and-failures:
   en: 6f7316c8e641adc4
   zh: 206a796eee1caecc
-/deepseek-ai-dsh-client-test-runtime/use-this-package/module-resolution:
-  en: aa46f760cd8f6ebf
-  zh: a0f933a8d26579ff
-/deepseek-ai-dsh-client-test-runtime/use-this-package/whole-client-tier:
+/turbo-agent-turbo-client-test-runtime/use-this-package/module-resolution:
+  en: 45497f63caa64957
+  zh: c9e973040f59d777
+/turbo-agent-turbo-client-test-runtime/use-this-package/whole-client-tier:
   en: a0d72c709f6fad43
   zh: 4fadf2e8eb566237
-/deepseek-ai-dsh-client-test-runtime/use-this-package/roster-and-startup-behavior:
-  en: 74f243f8d63a8aca
-  zh: a664a68a8951bba5
-/deepseek-ai-dsh-client-test-runtime/use-this-package/mounting-the-test-react-provider:
-  en: 512a1555e87c6642
-  zh: 62d2ae9080061e16
-/deepseek-ai-dsh-client-test-runtime/use-this-package/when-to-use-it:
+/turbo-agent-turbo-client-test-runtime/use-this-package/roster-and-startup-behavior:
+  en: 823f833e688be690
+  zh: e4f87a3aa364e610
+/turbo-agent-turbo-client-test-runtime/use-this-package/mounting-the-test-react-provider:
+  en: 22ff0492b22d0753
+  zh: 4f6fb786335bece9
+/turbo-agent-turbo-client-test-runtime/use-this-package/when-to-use-it:
   en: eb2f9bc90acb7a62
   zh: cb59a2134bc83106
-/deepseek-ai-dsh-client-test-runtime/use-this-package/what-can-go-wrong:
+/turbo-agent-turbo-client-test-runtime/use-this-package/what-can-go-wrong:
   en: c6bfe837a9221cf5
   zh: 8d8fadea54f9e295
-/deepseek-ai-dsh-client-test-runtime/understand-the-implementation:
+/turbo-agent-turbo-client-test-runtime/understand-the-implementation:
   en: 70d19a7761d06ac9
   zh: 2a3e648ee3dc51c1
-/deepseek-ai-dsh-client-test-runtime/understand-the-implementation/design:
+/turbo-agent-turbo-client-test-runtime/understand-the-implementation/design:
   en: 3264640018c1a0e8
   zh: d777e0b8ad8b602f
-/deepseek-ai-dsh-client-test-runtime/understand-the-implementation/source-map:
+/turbo-agent-turbo-client-test-runtime/understand-the-implementation/source-map:
   en: 995dc4ff618a273d
   zh: 60066b79e4844007
-/deepseek-ai-dsh-client-test-runtime/understand-the-implementation/lifecycle:
+/turbo-agent-turbo-client-test-runtime/understand-the-implementation/lifecycle:
   en: b42779f364504719
   zh: a10bad7ea1161388
-/deepseek-ai-dsh-client-test-runtime/further-exploration:
+/turbo-agent-turbo-client-test-runtime/further-exploration:
   en: 6661077660b61879
   zh: d723bd8ee60e1276
-/deepseek-ai-dsh-client-test-runtime/model-experience:
+/turbo-agent-turbo-client-test-runtime/model-experience:
   en: 53b590e95981d312
   zh: 326a89a5a4e15155
-/deepseek-ai-dsh-client-test-runtime/model-experience/kv-cache-effect:
+/turbo-agent-turbo-client-test-runtime/model-experience/kv-cache-effect:
   en: ca75c51c89c2c9b0
   zh: f57cc48a1b5cbfa9
-/deepseek-ai-dsh-client-test-runtime/known-limitations-and-deferred-work:
+/turbo-agent-turbo-client-test-runtime/known-limitations-and-deferred-work:
   en: da5c7983453b2515
   zh: 7f558354e84abff5
-/deepseek-ai-dsh-client-test-runtime/known-limitations-and-deferred-work/dev-note:
+/turbo-agent-turbo-client-test-runtime/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98
