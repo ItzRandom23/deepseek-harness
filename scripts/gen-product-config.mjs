@@ -4,9 +4,10 @@ import { readFileSync, writeFileSync } from 'node:fs'
 
 const config = JSON.parse(readFileSync('turbo.config.json', 'utf8'))
 const target = 'packages/client/ui-settings-general/src/client/product-config.generated.ts'
+const value = String(config.feedbackFormUrl).replaceAll('\\', '\\\\').replaceAll("'", "\\'").replaceAll('\n', '\\n').replaceAll('\r', '\\r')
 const content = [
   '/** Generated from turbo.config.json by scripts/gen-product-config.mjs. Do not edit by hand. */',
-  `export const feedbackFormUrlRaw = ${JSON.stringify(config.feedbackFormUrl)}`,
+  `export const feedbackFormUrlRaw = '${value}'`,
   '',
 ].join('\n')
 if (process.argv.includes('--check')) {
