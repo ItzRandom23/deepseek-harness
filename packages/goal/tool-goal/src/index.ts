@@ -206,6 +206,7 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
 
   ctx.tools.register(defineTool({
     name: 'get_goal',
+    readOnly: true,
     host: 'independent',
     description: GET_DESCRIPTION,
     parameters: {},

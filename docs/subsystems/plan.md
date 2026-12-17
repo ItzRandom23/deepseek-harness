@@ -23,6 +23,8 @@ The only append point while an agent is running is a prepended `agent/pre-step` 
 interface PlanModeConfig {
   /** Guidance rendered as the `plan:policy` prompt section while plan mode is active. */
   section: string
+  /** When true, this preset always admits only tools marked read-only, whether or not plan mode is active. */
+  readOnly?: boolean
 }
 ```
 

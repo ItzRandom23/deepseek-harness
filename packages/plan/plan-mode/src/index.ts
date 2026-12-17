@@ -32,7 +32,7 @@ import type { Agent, PreStepDecision } from '@turbo-agent/turbo-agent'
 import { createUserMessage } from '@turbo-agent/turbo-llm'
 import type { ContextFormed } from '@turbo-agent/turbo-llm'
 import type { Session, UserMessage } from '@turbo-agent/turbo-session'
-import { defineTool, ToolArgsError, ToolContextUnavailableError } from '@turbo-agent/turbo-tools'
+import { defineTool, RUN_CODE_NAME, ToolArgsError, ToolContextUnavailableError } from '@turbo-agent/turbo-tools'
 import { AgentToolRegistry } from '@turbo-agent/turbo-tools/pipeline'
 import { UserQuestionError, type AskUserQuestionAnswer } from '@turbo-agent/turbo-user-questions'
 import type { CommandDefinitionId, CommandId } from '@turbo-agent/turbo-commands'
@@ -73,6 +73,8 @@ export const EXIT_PLAN_MODE = 'exit_plan_mode'
 export interface PlanModeConfig {
   /** Guidance rendered as the `plan:policy` prompt section while plan mode is active. */
   section: string
+  /** When true, this preset always admits only tools marked read-only, whether or not plan mode is active. */
+  readOnly?: boolean
 }
 
 /** The review question's id, echoed in the answer this tool reads. */
@@ -113,11 +115,15 @@ export function resolveConfig(config: PlanModeConfig): PlanModeConfig {
   if (section.trim() === '') {
     throw new Error('PlanModeConfig needs a non-empty `section`')
   }
-  const unknown = Object.keys(config).filter(key => key !== 'section')
-  if (unknown.length > 0) {
-    throw new Error(`PlanModeConfig has unknown key(s) ${unknown.join(', ')} — config is { section }`)
+  const readOnly = (config as Partial<PlanModeConfig>).readOnly ?? false
+  if (typeof readOnly !== 'boolean') {
+    throw new Error('PlanModeConfig.readOnly must be a boolean')
   }
-  return { section }
+  const unknown = Object.keys(config).filter(key => key !== 'section' && key !== 'readOnly')
+  if (unknown.length > 0) {
+    throw new Error(`PlanModeConfig has unknown key(s) ${unknown.join(', ')} — config is { section, readOnly? }`)
+  }
+  return readOnly ? { section, readOnly } : { section }
 }
 
 const planUnitStateSchema: ZodType<PlanUnitState> = zod.object({
@@ -180,6 +186,8 @@ export class PlanModeController extends Service {
 
   /** Validated deployment-owned guidance. */
   private readonly section: string
+  /** Whether this preset always enforces the read-only tool guard. */
+  private readonly readOnly: boolean
   private planProjectionHandle: ProjectionHandle<PlanUnitState> | undefined
   /** The exit tool, added for each Agent whose plan mode has been selected or entered. */
   private readonly exitTool: AgentToolRegistry
@@ -193,7 +201,9 @@ export class PlanModeController extends Service {
 
   constructor(ctx: Context, config: PlanModeConfig = { section: '' }) {
     super(ctx, 'planMode')
-    this.section = resolveConfig(config).section
+    const resolved = resolveConfig(config)
+    this.section = resolved.section
+    this.readOnly = resolved.readOnly === true
     this.exitTool = new AgentToolRegistry()
   }
 
@@ -228,6 +238,18 @@ export class PlanModeController extends Service {
       },
     })
     this.planProjectionHandle = await ctx.sessionProjections.register(planProjectionDefinition)
+    ctx.tools.guard((exec) => {
+      const active = this.readOnly || (exec.agent !== undefined && this.selectedActive(exec.agent.session))
+      if (!active) return undefined
+      // Program dispatch stays available in read-only modes: every nested tool call returns through the
+      // same guard, so PTC cannot bypass the restriction by calling a denied tool from a program.
+      if (exec.name === EXIT_PLAN_MODE || exec.name === RUN_CODE_NAME) return undefined
+      if (exec.definition?.readOnly === true) return undefined
+      if (exec.agent === undefined) {
+        return 'This read-only mode requires a calling Agent; no mutating tool is accepted without one.'
+      }
+      return `This read-only mode denies the "${exec.name}" tool. Use read-only tools or ask the user to leave the mode first.`
+    })
     let disposed = false
     // Pre-step is outside Session.append publication, so it can append the
     // log-only mode event inside an open turn without re-entering the session.

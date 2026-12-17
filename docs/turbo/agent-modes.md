@@ -11,7 +11,7 @@ The default Web and Desktop profile sets `standard` as the first preset. Hidden 
 | `standard` | Forge mode | Everyday workspace agent | Full filesystem and shell, web, skills, planning, subagents, workflow, goals, plugin management. Default session permission is `workspace-write` with approval `ask`. |
 | `chat` | Converse mode | Lightweight conversation and lookup | Web, read-only filesystem configuration with image reading, persistent shell; it can run commands, so it is not side-effect-free. |
 | `ptc` | Batch mode | Programmatic bulk tool use | Forge capabilities through typed programs rather than one call per model turn; same write and shell exposure as Forge. |
-| `code-review` | Code Review mode | Review code and report findings | Filesystem writes and edits are disabled in configuration, but shell tools and delegation remain enabled. The read-only label is therefore not enforced for shell side effects. |
+| `code-review` | Code Review mode | Review code and report findings | The preset sets `readOnly: true` on plan-mode. A tool-execution guard denies every tool not explicitly marked `readOnly`; shell, delegation, network mutation, package installation, and unmarked plugin/MCP tools cannot execute even if they remain in the catalog. |
 | `docs-writer` | Docs Writer mode | Edit documentation | Filesystem edits and shell capabilities are available; approval is inherited from the session permission state. |
 | `log-analyst` | Log Analyst mode | Aggregate and analyse logs | Programmatic tools and filesystem access; approval is inherited from the session permission state. |
 | `minimal` | hidden | Minimal smoke or embedded composition | Narrow tool set; not listed in the picker. |
@@ -22,19 +22,20 @@ Preset definitions live under [packages/bundle/web-app/presets](../../packages/b
 ## Defaults and persistence
 
 - The base profile's `agent-default-model` row preselects no provider or model. Users choose a configured provider/model in Settings.
-- The base sandbox policy is workspace-write and approval policy is `ask`; a user can change the permission preset. A preset does not independently reset those session-level permissions.
+- The first-run sandbox policy is workspace-write with approval policy `ask`; Read Only, Full access, and explicit permission changes remain available from the permission picker. Workspace-write is the safest useful default because it gates mutations while still allowing normal repository work.
 - The selected preset is logged as `agent-preset/selected`. A blank Session can change preset; a Session whose turn has started is locked. A saved default setting affects later Sessions.
 - No preset currently supplies its own reasoning-effort default. The model selection inherits the provider default unless the user or deployment configures an effort. This is a gap against the per-mode reasoning-effort requirement.
 
 ## Plan mode
 
-The `/plan` command and `exit_plan_mode` tool live in [packages/plan/plan-mode](../../packages/plan/plan-mode). They add guidance and an approval flow, but they do not themselves change sandbox or approval policy. The base permission state remains whatever the Session selected. Therefore plan mode is **not enforced read-only** today. A reliable fix needs to restrict write/shell tools and network-writing paths at execution, not add more prompt text.
+The `/plan` command and `exit_plan_mode` tool live in [packages/plan/plan-mode](../../packages/plan/plan-mode). While plan mode is selected or committed, a `ctx.tools.guard` checks every execution and denies tools whose definition is not marked `readOnly: true`. Tools marked read-only include file reads, image reads, glob/grep, web fetch/search, questions, skill loading, and read-only MCP resource calls. File writes/edits/deletes, shell (`bash`/`pwsh`), terminal mutation, package installation, git mutation, subagent/workflow delegation, and unmarked plugin/MCP tools are denied. Shell is blocked entirely rather than allow-listed because arbitrary shell commands cannot be classified reliably. `run_code` remains available as a dispatcher, but its nested tool calls return through the same guard; a shell or write call from a PTC program is denied. `exit_plan_mode` stays admitted to submit a plan.
+
+The guard is an execution check, not prompt text or catalog filtering: the model can still see the tool catalog for prompt-cache stability, but direct calls through Native and PTC execution fail. A preset can set `readOnly: true` on the plan-mode row (Code Review does) to enforce this guard continuously, whether or not `/plan` is active. The state is read from the session projection, so resume, fork, and reload re-apply the restriction; leaving the mode removes only that guard. The guard also checks a pending `/plan` selection before the next step is accepted.
 
 ## Required fixes before a production-grade mode claim
 
-1. Enforce a real read-only capability set for plan mode and Code Review mode, including direct tool calls and delegated children.
-2. Define per-mode reasoning effort in configuration and document its defaults.
-3. Add per-mode tests proving allowed and denied file, shell, network, and permission paths.
-4. Re-check switching after a turn starts, Session persistence on reload, and that a previous mode's permissions cannot leak into the next mode.
+1. Define per-mode reasoning effort in configuration and document its defaults.
+2. Add broader execution tests for a real filesystem write through symlinks and a PTC-dispatched shell call in a full preset composition.
+3. Re-check switching after a turn starts, Session persistence on reload, and that a previous mode's permissions cannot leak into the next mode.
 
 The current release audit therefore records the mode requirement as incomplete rather than claiming the prompt text provides enforcement.

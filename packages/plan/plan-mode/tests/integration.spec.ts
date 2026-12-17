@@ -97,7 +97,7 @@ function findEvent<T extends SessionEvent['type']>(
 }
 
 describe('plan mode through the agent loop', () => {
-  it('a pre-turn set() makes the FIRST header plan-shaped, and a non-shell call is guidance-constrained only', async () => {
+  it('a pre-turn set() makes the FIRST header plan-shaped and denies a mutating tool at execution', async () => {
     const adapter = new MockAdapter([
       toolCallResponse('call-1', 'write', {}, 'Writing during plan.'),
       textResponse('Noted in the plan.'),
@@ -123,11 +123,12 @@ describe('plan mode through the agent loop', () => {
     expect(agent.session.surface.nodes[0]).toBe(systemNode.seq)
     expect(systemText(agent)).toContain('plan mode')
 
-    // No tool gate: the write RUNS — plan restrains by the section's
-    // guidance alone (enforcement lives on the independent sandbox/approval
-    // axes). The mode itself stays plan throughout.
+    // The tool catalog stays stable, but the execution guard denies writes
+    // while plan mode is active. The mode itself stays plan throughout.
     const result = findEvent(log, 'tool/result')
-    expect(result.data.message.isError).toBe(false)
+    expect(result.data.message.isError).toBe(true)
+    expect(JSON.stringify(result.data.message.content)).toContain('read-only mode denies')
+    expect(JSON.stringify(result.data.message.content)).toContain('write')
     expect(planActive(ctx, agent)).toBe(true)
     expect(log.filter(event => event.type === 'user/message').filter(event => event.data.source.kind === 'plan-mode')
       .map(event => event.data.content)).toEqual([

@@ -433,6 +433,7 @@ export function apply(ctx: Context, config: Config): void {
 
   ctx.tools.register(defineTool({
     name: 'job_output',
+    readOnly: true,
     host: 'independent',
     description: 'Read a background job: output since the previous read for stream jobs, or the result of a finished final-output job.',
     // A timed-out wait returns job state rather than a TOOL_TIMEOUT error, so
@@ -549,6 +550,7 @@ export function apply(ctx: Context, config: Config): void {
 
   ctx.tools.register(defineTool({
     name: 'job_list',
+    readOnly: true,
     host: 'independent',
     description: 'List your background jobs (running and finished) with their ids, kinds, and statuses.',
     parameters: {},

@@ -395,6 +395,7 @@ function registerScheduleTools(ctx: Context): void {
 
   ctx.tools.register(defineTool({
     name: 'schedule_list',
+    readOnly: true,
     host: 'independent',
     description: LIST_DESCRIPTION,
     parameters: {
@@ -421,6 +422,7 @@ function registerScheduleTools(ctx: Context): void {
 
   ctx.tools.register(defineTool({
     name: 'schedule_view',
+    readOnly: true,
     host: 'independent',
     description: VIEW_DESCRIPTION,
     parameters: {

@@ -172,10 +172,11 @@ function noticeTexts(session: Session): string[] {
     .map(event => (event.data as { content: { type: string; text?: string }[] }).content.map(block => block.text ?? '').join(''))
 }
 
-function registerNamedTools(ctx: Context, names: string[]): void {
+function registerNamedTools(ctx: Context, names: string[], readOnlyNames: readonly string[] = []): void {
   for (const name of names) {
     ctx.tools.register(defineContentToolFixture({
       name,
+      ...(readOnlyNames.includes(name) ? { readOnly: true } : {}),
       description: `test tool ${name}`,
       parameters: {},
       execute: () => Promise.resolve([{ type: 'text', text: `ran ${name}` }]),
@@ -194,11 +195,11 @@ function expectPlanPtcSdkBindings(sdk: string): void {
 }
 
 let callCounter = 0
-function execute(ctx: Context, name: string, agent?: Agent) {
+function execute(ctx: Context, name: string, agent?: Agent, args: Record<string, unknown> = {}) {
   return executeToolFixture(ctx, {
     callId: brandString<ToolCallId>(`call-${++callCounter}`),
     name,
-    arguments: {},
+    arguments: args,
     signal: new AbortController().signal,
     ...agent ? { agent } : {},
   })
@@ -223,7 +224,7 @@ describe('resolveConfig', () => {
 
   it('rejects fields outside the plan policy config', () => {
     expect(() => resolveConfig({ section: TEST_PLAN_SECTION, tools: ['read'] } as unknown as PlanModeConfig))
-      .toThrow('unknown key(s) tools — config is { section }')
+      .toThrow('unknown key(s) tools — config is { section, readOnly? }')
   })
 })
 
@@ -596,7 +597,7 @@ describe('the soft layer', () => {
   })
 })
 
-describe('no execution gating beyond the exit tool', () => {
+describe('read-only execution guard', () => {
   it('passes agent-less and default-mode executions through', async () => {
     const ctx = await setup()
     registerNamedTools(ctx, ['write'])
@@ -607,14 +608,73 @@ describe('no execution gating beyond the exit tool', () => {
     expect(defaulted.isError).toBe(false)
   })
 
-  it('runs every call in plan mode untouched — guidance and enforcement are separate axes', async () => {
+  it('denies mutating tools in plan mode and allows only tools marked read-only', async () => {
     const ctx = await setup()
-    registerNamedTools(ctx, ['read', 'write', 'bash'])
+    registerNamedTools(ctx, ['read', 'write', 'bash'], ['read'])
     const agent = await agentWithSession(ctx, 'agent-1', { active: true })
-    for (const name of ['read', 'write', 'bash']) {
+    expect((await execute(ctx, 'read', agent)).isError).toBe(false)
+    for (const name of ['write', 'bash']) {
       const result = await execute(ctx, name, agent)
-      expect(result.isError).toBe(false)
+      expect(result.isError).toBe(true)
+      expect(JSON.stringify(result)).toContain('read-only mode denies')
+      expect(JSON.stringify(result)).toContain(name)
     }
+  })
+
+  it('enforces read-only continuously for a code-review preset without plan mode active', async () => {
+    const ctx = await setup({ section: TEST_PLAN_SECTION, readOnly: true })
+    registerNamedTools(ctx, ['read', 'write'], ['read'])
+    const agent = await agentWithSession(ctx, 'agent-review')
+    expect((await execute(ctx, 'read', agent)).isError).toBe(false)
+    expect((await execute(ctx, 'write', agent)).isError).toBe(true)
+    expect(await execute(ctx, 'write')).toMatchObject({ isError: true })
+  })
+
+  it('denies an unmarked plugin or MCP tool even when a mutation path is relative, absolute, or a symlink', async () => {
+    const ctx = await setup()
+    registerNamedTools(ctx, ['plugin_mutate', 'mcp_write'], [])
+    const agent = await agentWithSession(ctx, 'agent-bypass', { active: true })
+    for (const target of ['../escape.txt', '/tmp/escape.txt', '/tmp/link-to-workspace/file.txt']) {
+      const result = await execute(ctx, 'plugin_mutate', agent, { path: target })
+      expect(result.isError).toBe(true)
+    }
+    expect((await execute(ctx, 'mcp_write', agent)).isError).toBe(true)
+  })
+
+  it('denies a mutating tool dispatched by a PTC program while plan mode is active', async () => {
+    class NestedWriteRuntime extends PtcRuntime {
+      resolve(request: PtcRunRequest) {
+        return { ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: request.timeoutMs ?? 120_000 }
+      }
+
+      readonly language = 'typescript'
+      readonly isolation = 'fake'
+      async run(request: PtcRunRequest): Promise<PtcRunResult> {
+        const write = request.bindings[0]?.functions.write
+        if (write === undefined) throw new Error('missing write binding')
+        const resolved = await write({})
+        return { output: [], value: resolved instanceof PtcInspectableValue ? resolved.value : resolved }
+      }
+    }
+    const ctx = new Context()
+    await mountProjectionSeam(ctx)
+    await ctx.plugin(SystemPrompt)
+    await ctx.plugin(ToolRuntime)
+    await ctx.plugin(PtcToolRegistry)
+    await ctx.plugin(NestedWriteRuntime)
+    provideWorkingDirectoryFixture(ctx)
+    await ctx.plugin(PlanModeController, PLAN_CONFIG)
+    registerNamedTools(ctx, ['read', 'write'], ['read'])
+    const agent = await agentWithSession(ctx, 'ptc-denied-write', { active: true })
+    const result = await executeModelToolFixture(ctx, {
+      toolStep: ToolStep.capture(ctx.tools, agent),
+      callId: brandString<ToolCallId>(`call-${++callCounter}`),
+      name: RUN_CODE_NAME,
+      arguments: { code: 'await tools.write({})', description: 'try a denied write' },
+      signal: new AbortController().signal,
+      agent,
+    })
+    expect(JSON.stringify(result)).toContain('read-only')
   })
 })
 

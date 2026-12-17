@@ -3847,6 +3847,8 @@ export interface Config {
 export interface PlanModeConfig {
   /** Guidance rendered as the `plan:policy` prompt section while plan mode is active. */
   section: string
+  /** When true, this preset always admits only tools marked read-only, whether or not plan mode is active. */
+  readOnly?: boolean
 }
 ```
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-plan-mode -->

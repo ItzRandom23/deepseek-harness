@@ -91,6 +91,12 @@ interface ToolDefinition extends ToolSchema {
    */
   readonly host?: ToolHostMode
   /**
+   * Whether `execute` performs no persistent or externally visible mutation.
+   * A read-only agent mode admits only definitions explicitly marked true;
+   * omitting this field means the tool may mutate and is denied there.
+   */
+  readonly readOnly?: boolean
+  /**
    * The definition a host registry derived this entry from, such as
    * a copy it offers on an execution host. A consumer that recognizes
    * its own entry, such as a PTC root's prompt sections, follows this chain.
