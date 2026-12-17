@@ -1,6 +1,6 @@
 /** Product links sourced from the single repository configuration file. */
 
-import productConfig from '../../../../../turbo.config.json'
+import { feedbackFormUrlRaw } from './product-config.generated.ts'
 
 /**
  * Accept only one absolute HTTPS URL for the feedback destination.
@@ -18,4 +18,4 @@ export function httpsProductLink(value: string): string | undefined {
 }
 
 /** Configured external feedback form, absent while the placeholder is unfilled. */
-export const feedbackFormUrl = httpsProductLink(productConfig.feedbackFormUrl)
+export const feedbackFormUrl = httpsProductLink(feedbackFormUrlRaw)

@@ -7,7 +7,7 @@
  */
 import { describe, expect, onTestFinished, vi } from 'vitest'
 import type {} from '@turbo-agent/turbo-client-ui-renderer/client'
-import { createClientTest, type TestClient, webApp } from '@turbo-agent/turbo-client-test-runtime/src/assembly/index.ts'
+import { createClientTest, type TestClient, webAppWithAccount } from '@turbo-agent/turbo-client-test-runtime/src/assembly/index.ts'
 import { inject } from '../src/client/index.ts'
 import type { SettingsRootInjected } from '../src/client/shell-contract.ts'
 import { SettingsRoot } from '../src/client/SettingsRoot.tsx'
@@ -15,8 +15,8 @@ import type { DesktopUpdatePresentation } from '../src/types.ts'
 
 const SELF = '@turbo-agent/turbo-client-ui-settings-general'
 const SIDEBAR = '@turbo-agent/turbo-client-ui-sidebar'
-const it = createClientTest({ roster: webApp })
-const withoutSettingsAccess = createClientTest({ roster: webApp }, { access: action => action !== 'settings/describe' })
+const it = createClientTest({ roster: webAppWithAccount })
+const withoutSettingsAccess = createClientTest({ roster: webAppWithAccount }, { access: action => action !== 'settings/describe' })
 /** The whole roster's first boot pays the cold module transform of every plugin package. */
 const COLD_BOOT_TIMEOUT_MS = 60_000
 

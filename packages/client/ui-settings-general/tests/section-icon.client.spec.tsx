@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import type { Context } from '@deepseek-ai/cordis'
 import type { PropsRuntime } from '@turbo-agent/turbo-client-ui-slots/client'
-import { createClientTest, webApp } from '@turbo-agent/turbo-client-test-runtime/src/assembly/index.ts'
+import { createClientTest, webAppWithAccount } from '@turbo-agent/turbo-client-test-runtime/src/assembly/index.ts'
 import { usePinnedBrowserLanguages } from '@turbo-agent/turbo-client-test-runtime'
 import { act, fireEvent, screen } from '@testing-library/react'
 import { expect, onTestFinished } from 'vitest'
@@ -9,7 +9,7 @@ import { expect, onTestFinished } from 'vitest'
 usePinnedBrowserLanguages('en-US')
 
 const it = createClientTest({
-  roster: webApp.without(['@turbo-agent/turbo-client-ui-settings-models']),
+  roster: webAppWithAccount.without(['@turbo-agent/turbo-client-ui-settings-models']),
 }, { mount: true })
 
 function Section() { return null }

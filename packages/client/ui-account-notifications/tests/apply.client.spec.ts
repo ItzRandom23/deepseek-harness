@@ -3,7 +3,7 @@
 import { afterEach, beforeEach, expect, onTestFinished, vi } from 'vitest'
 import { ok } from '@turbo-agent/turbo-remote-mock'
 import { RemoteError } from '@turbo-agent/turbo-typert-protocol'
-import { createClientTest, type TestClient, webApp } from '@turbo-agent/turbo-client-test-runtime/src/assembly/index.ts'
+import { createClientTest, type TestClient, webAppWithAccount } from '@turbo-agent/turbo-client-test-runtime/src/assembly/index.ts'
 import type { AccountNotificationBatch, AccountNotificationId, AccountDetails, AccountView, SignInAttemptId } from '@turbo-agent/turbo-deepseek-account/types'
 import type { AccountSectionInjected } from '@turbo-agent/turbo-client-ui-settings-account/client'
 import type { AccountNotificationsInjected } from '../src/client/AccountNotifications.tsx'
@@ -13,9 +13,9 @@ import { apply as notificationsApply, inject as notificationsInject } from '../s
 import type { AccountNotificationsConfig } from '../src/types.ts'
 import { notification } from './notification-fixture.ts'
 
-const it = createClientTest({ roster: webApp })
+const it = createClientTest({ roster: webAppWithAccount })
 /** The same composition with a one-second initial polling delay synced from the Host. */
-const itWithInterval = createClientTest({ roster: webApp, provide: {
+const itWithInterval = createClientTest({ roster: webAppWithAccount, provide: {
   '@turbo-agent/turbo-client-ui-account-notifications': { inject: notificationsInject, apply: (ctx: Context) => {
     notificationsApply(ctx, syncedConfig<AccountNotificationsConfig>({ notificationPollIntervalMs: 1_000 }))
   } },

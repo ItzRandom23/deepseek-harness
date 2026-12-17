@@ -66,6 +66,8 @@
     "test:coverage": "pnpm run build:native-system && vitest run --coverage",
     "sbom": "node scripts/gen-sbom.mjs",
     "verify-turbo-config": "node scripts/verify-turbo-config.mjs",
+    "gen-product-config": "node scripts/gen-product-config.mjs",
+    "verify-product-config-sync": "node scripts/gen-product-config.mjs --check",
     "build:native-system": "tsx native/system/scripts/build.ts --host-addon-only",
     "test:coverage:partitioned": "tsx scripts/run-coverage-partitions.ts",
     "test:coverage:merge-shards": "tsx scripts/merge-coverage-shards.ts",

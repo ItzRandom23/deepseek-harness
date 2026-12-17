@@ -5,7 +5,7 @@ import type { PropsRenderSlots, PropsRuntime } from '@turbo-agent/turbo-client-u
 import { act, fireEvent, screen, within } from '@testing-library/react'
 import { afterAll, beforeAll, expect, vi } from 'vitest'
 import {
-  ClientRoster, createClientTest, webApp, type TestClient,
+  ClientRoster, createClientTest, webAppWithAccount, type TestClient,
 } from '@turbo-agent/turbo-client-test-runtime/src/assembly/index.ts'
 import { ok } from '@turbo-agent/turbo-remote-mock'
 import { LOCALE_SETTINGS_NAMESPACE, LocaleSettingsSchema } from '@turbo-agent/turbo-client-locale/src/locale-settings.ts'
@@ -50,7 +50,7 @@ function DisplayRow() { return <span>Targeted display preference</span> }
 
 const it = createClientTest({
   roster: ClientRoster.of([
-    ...webApp.rows,
+    ...webAppWithAccount.rows,
     { name: GROUP_OWNER, inject: [], immediately: false },
     { name: ROW_OWNER, inject: [], immediately: false },
   ]),

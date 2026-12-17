@@ -3,7 +3,7 @@
 import { afterEach, beforeEach, expect, onTestFinished, vi } from 'vitest'
 import { ok } from '@turbo-agent/turbo-remote-mock'
 import { RemoteError } from '@turbo-agent/turbo-typert-protocol'
-import { createClientTest, type TestClient, webApp } from '@turbo-agent/turbo-client-test-runtime/src/assembly/index.ts'
+import { createClientTest, type TestClient, webAppWithAccount } from '@turbo-agent/turbo-client-test-runtime/src/assembly/index.ts'
 import type {
   AccountDetails, AccountUserId, AccountView, SignInAttemptId,
 } from '@turbo-agent/turbo-deepseek-account/types'
@@ -22,8 +22,8 @@ import type { AccountPlatformHostInjected } from '../src/client/AccountPlatformH
 import { AccountQuotaNotice } from '../src/client/AccountQuotaNotice.tsx'
 import type { AccountQuotaNoticeInjected } from '../src/client/AccountQuotaNotice.tsx'
 
-const it = createClientTest({ roster: webApp })
-const withoutAccountAccess = createClientTest({ roster: webApp }, { access: action => action !== 'account/watch' })
+const it = createClientTest({ roster: webAppWithAccount })
+const withoutAccountAccess = createClientTest({ roster: webAppWithAccount }, { access: action => action !== 'account/watch' })
 const SELF = '@turbo-agent/turbo-client-ui-settings-account'
 const view: AccountView = {
   status: 'signed-out', attempt: null,
