@@ -13,15 +13,16 @@ English only. Prepared 17 December 2026 from Microsoft's public documentation; t
 
 Use an MSIX package built from a clean CI checkout and upload the generated `.msixupload` manually through Partner Center. This is the safest route for an Electron desktop app because the Store handles updates and re-signing, while the existing desktop runtime retains its local host and full-trust process requirements.
 
-Investigate Electron Builder's current AppX/MSIX target and the Microsoft Store Developer CLI (`msstore`) as build alternatives. Do not use the legacy NSIS installer as the Store package. The Store build must not run a self-updater; updates come from the Store.
+The installed Electron Builder 26.17 provides an AppX target. The AppX tile images are now in `apps/desktop/build/appx`, ready for that target. A Store-only builder configuration that selects `appx` and supplies the identity fields is still required; `package-target.ts` currently selects the NSIS target. The Microsoft Store Developer CLI (`msstore`) is a submission alternative. Do not use the legacy NSIS installer as the Store package. The Store build must not run a self-updater; updates come from the Store.
 
 ## Manifest and identity
 
-The unresolved values are in `turbo.config.json`:
+The reserved values are in `turbo.config.json`:
 
-- `store.packageIdentityName` — Partner Center Package/Identity/Name.
-- `store.publisher` — Partner Center Publisher (exact subject string).
-- `store.publisherDisplayName` — public publisher display name.
+- `store.packageIdentityName` — `IRInteractiveStudios.TurboAgent`.
+- `store.publisher` — `CN=012BB390-D5CA-4AFD-958F-C33F547A48BB`.
+- `store.publisherDisplayName` — `IR Interactive Studios`.
+- `store.storeProductId` — `9MXRJ813SVRH`.
 - Display name: **Turbo Agent**.
 
 The manifest must declare Windows Desktop (`TargetDeviceFamily Name="Windows.Desktop"`), a supported minimum Windows version, `x64` (and `arm64` only if the native build supports it), a `turbo-agent://` protocol handler, and the required tile/logo assets from `assets/branding-source/`. If the Electron host requires `runFullTrust`, the Partner Center justification must say that Turbo Agent is a local coding-agent desktop app that needs its user-approved filesystem and shell tools to run in the user's workspace.
@@ -31,14 +32,14 @@ The manifest must declare Windows Desktop (`TargetDeviceFamily Name="Windows.Des
 - No sign-in is required and no provider is configured by default.
 - The first-run path opens Settings → Models with no provider selected; a tester can add an OpenAI-compatible, Anthropic-style, local Ollama/LM Studio, or custom endpoint without an account.
 - The packaged app starts without a model request until the tester configures a provider.
-- `turbo.config.json` Store identity and feedback/privacy values must be resolved; placeholders block release.
+- `turbo.config.json` feedback URL, support email, and privacy URL must be resolved; those three placeholders block release. The Store identity values are already reserved and filled.
 - In-app auto-update is disabled in the Store build.
 - Config and Session paths under MSIX package virtualization resolve through the app's `TURBO_HOME`; the legacy `~/.dsh` fallback and migration still work.
 - Shell-command and child-process features work from the packaged path; the WACK and a clean Windows VM smoke cover install, launch, update, and uninstall.
 
 ## Owner steps before submission
 
-1. Reserve the name and create the application in Partner Center; copy the exact identity and publisher values into `turbo.config.json`.
+1. Confirm the reserved Partner Center identity and publisher values against `turbo.config.json`; the values in that file were supplied by the owner.
 2. Host the privacy policy at the resolved URL and confirm the Google Form and support email.
 3. Decide whether certification testers receive a limited, disposable test provider key. Never commit or reuse a personal key. If no key is supplied, the certification notes must explain the provider-free first-run path and the tester must be able to verify the UI without a model call.
 4. Build the `.msixupload` in CI from the release commit, run WACK, smoke-test install/update/uninstall, and attach hashes/SBOM.
