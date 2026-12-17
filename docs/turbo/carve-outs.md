@@ -1,8 +1,8 @@
 # Turbo Agent compatibility carve-outs
 
-English | [中文](carve-outs.zh.md)
+Names this fork deliberately keeps from upstream DeepSeek Harness, and why. Every other user-visible name follows the Turbo Agent naming standard: display name “Turbo Agent”, bins `turbo-agent`/`tbagent`, npm scope `@turbo-agent`, home variables `TURBO_HOME` and `TURBO_AGENTS_HOME` with documented `DSH_*` compatibility names, and the `turbo-agent://` deep-link scheme. There is no `TURBO_AGENT_*` environment prefix. An entry leaves this list only when its compatibility reason is gone and a migration test proves old data still loads.
 
-Names this fork deliberately keeps from upstream DeepSeek Harness, and why. Every other user-visible name follows the Turbo Agent naming standard: display name “Turbo Agent”, bins `turbo-agent`/`tbagent`, npm scope `@turbo-agent`, environment prefix `TURBO_AGENT_*` with `TURBO_HOME` primary, and the `turbo-agent://` deep-link scheme. An entry leaves this list only when its compatibility reason is gone and a migration test proves old data still loads.
+The shipped app has no sign-in and no default provider. DeepSeek account and provider rows are disabled by default in the shipped bundles; a user who wants a DeepSeek model must add or enable it explicitly with their own credential. Account sign-in is not an optional route. The legacy `DEEPSEEK_API_KEY` and `DEEPSEEK_BASE_URL` variable names remain only for that explicit DeepSeek adapter configuration.
 
 ## Carve-outs
 

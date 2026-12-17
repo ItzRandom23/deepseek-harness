@@ -67,7 +67,7 @@ Turbo Agent 与上游 DeepSeek Harness 的差异包括：品牌（Turbo Agent �
 
 ## Token 优化
 
-Turbo Agent 随附 [docs/turbo/optimizations.zh.md](docs/turbo/optimizations.zh.md) 所述的 token 节省功能——提示词缓存稳定性、工具输出整形、压缩时去重、工具按需加载与模型路由——以及 [docs/turbo/baseline.zh.md](docs/turbo/baseline.zh.md) 中的可复现无密钥基线。每轮 token 统计（系统提示词、工具 schema、历史、工具结果、缓存与未缓存输入）由 token meter 内置提供，并在 Web UI 的上下文计量器中展示。
+Turbo Agent 随附 [docs/turbo/optimizations.md](docs/turbo/optimizations.md) 所述的 token 节省功能——提示词缓存稳定性、工具输出整形、压缩时去重、工具按需加载与模型路由——以及 [docs/turbo/baseline.md](docs/turbo/baseline.md) 中的可复现无密钥基线。每轮 token 统计（系统提示词、工具 schema、历史、工具结果、缓存与未缓存输入）由 token meter 内置提供，并在 Web UI 的上下文计量器中展示。
 
 ## 基于
 

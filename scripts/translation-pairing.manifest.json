@@ -11,9 +11,15 @@
     "docs/i18n/translation-prompt.md",
     "docs/security/threat-model.md",
     "docs/turbo/agent-modes.md",
+    "docs/turbo/baseline.md",
+    "docs/turbo/carve-outs.md",
     "docs/turbo/decisions.md",
+    "docs/turbo/known-issues.md",
     "docs/turbo/live-results.md",
     "docs/turbo/microsoft-store.md",
-    "docs/turbo/store-listing/README.md"
+    "docs/turbo/optimizations.md",
+    "docs/turbo/release-audit.md",
+    "docs/turbo/store-listing/README.md",
+    "docs/turbo/TURBO_AGENT_ZERO_TO_PRODUCTION.md"
   ]
 }

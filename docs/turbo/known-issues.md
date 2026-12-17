@@ -2,8 +2,6 @@
 
 Issues found in this fork that are not fixed here, with evidence. Anything fixed during a phase is committed with that phase instead of landing here.
 
-English | [中文](known-issues.zh.md)
-
 ### Full coverage lane is red on this Windows machine for environment reasons (Phase 5)
 
 - **Symptom:** `pnpm run test:coverage` under Node 24.22.3 on this Windows machine finishes with hundreds of failures concentrated in `packages/experimental/client-ui-forge`, `packages/experimental/worktree`, `packages/boot/plugin-market` (repository-cache), and several desktop suites, even though the same suites pass individually or in smaller batches.

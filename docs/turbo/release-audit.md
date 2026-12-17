@@ -1,7 +1,5 @@
 # Turbo Agent release audit
 
-English | [中文](release-audit.zh.md)
-
 Final-verification audit of this fork against the Turbo Agent zero-to-production playbook, run 2026-12-17 on branch `turbo-agent-work` at its HEAD then, plus the uncommitted agent-teamwork gate in the working tree. This record is evidence for one tree state; re-run it at the release commit before shipping.
 
 ## Verdict
