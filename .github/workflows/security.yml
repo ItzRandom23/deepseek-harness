@@ -32,9 +32,8 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: pnpm install --frozen-lockfile
-      - name: Report known dependency advisories
-        run: pnpm audit --audit-level high
-        continue-on-error: true
+      - name: Block new high or critical production advisories
+        run: pnpm run verify-production-advisories
 
   sbom:
     name: CycloneDX SBOM

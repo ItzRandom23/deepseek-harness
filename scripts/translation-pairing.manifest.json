@@ -11,6 +11,7 @@
     "docs/i18n/terminology.md",
     "docs/i18n/translation-prompt.md",
     "docs/security/threat-model.md",
+    "docs/security/accepted-advisories.md",
     "docs/turbo/agent-modes.md",
     "docs/turbo/baseline.md",
     "docs/turbo/carve-outs.md",

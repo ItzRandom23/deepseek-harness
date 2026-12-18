@@ -4,7 +4,6 @@ import { createHash } from 'node:crypto'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { Readable } from 'node:stream'
-import { pipeline } from 'node:stream/promises'
 import type { ReadableStream } from 'node:stream/web'
 import type { UpstreamSkillSelection, UpstreamSkillSet } from './types.ts'
 
@@ -35,48 +34,46 @@ export async function readArchive(archive: Readable, selection: UpstreamSkillSel
   let failure: Error | undefined
   const fail = (error: Error): void => {
     failure ??= error
-    archive.destroy(failure)
+    throw failure
   }
   // Loaded at the first download: the experimental Web preview's browser worker cannot evaluate node-tar, and the Service loads there.
-  const { t: list } = await import('tar')
-  const parser = list({
-    strict: true,
-    onReadEntry: (entry) => {
-      if (failure !== undefined) return
-      const segments = entry.path.replace(/\/$/u, '').split('/')
-      if (segments.some(segment => segment === '' || segment === '.' || segment === '..' || segment.includes('\\'))) {
-        fail(new Error(`the archive holds the unsafe path ${entry.path}`))
-        return
-      }
-      const [top, ...rest] = segments
-      root ??= top
-      if (top !== root) {
-        fail(new Error(`the archive holds ${entry.path} outside its top-level directory ${String(root)}`))
-        return
-      }
-      const path = rest.join('/')
-      if (rest.length === 0 || !isKept(selection, path) || entry.type === 'Directory') return
-      if (!FILE_TYPES.has(entry.type)) {
-        fail(new Error(`the archive holds ${path} as a ${entry.type}, not a regular file`))
-        return
-      }
-      if (seen.has(path)) {
-        fail(new Error(`the archive holds ${path} twice`))
-        return
-      }
-      seen.add(path)
-      bytes += entry.size
-      if (bytes > maxBytes) {
-        fail(new Error(`the kept files of the archive exceed ${String(maxBytes)} bytes`))
-        return
-      }
-      const chunks: Buffer[] = []
-      entry.on('data', (chunk: Buffer) => { chunks.push(chunk) })
-      entry.on('end', () => { files.set(path, Buffer.concat(chunks)) })
-    },
-  })
+  const { list } = await import('tar')
   try {
-    await pipeline(archive, parser)
+    await list({
+      input: archive,
+      strict: true,
+      onEntry: async (entry) => {
+        if (failure !== undefined) return
+        const segments = entry.path.replace(/\/$/u, '').split('/')
+        if (segments.some(segment => segment === '' || segment === '.' || segment === '..' || segment.includes('\\'))) {
+          fail(new Error(`the archive holds the unsafe path ${entry.path}`))
+          return
+        }
+        const [top, ...rest] = segments
+        root ??= top
+        if (top !== root) {
+          fail(new Error(`the archive holds ${entry.path} outside its top-level directory ${String(root)}`))
+          return
+        }
+        const path = rest.join('/')
+        if (rest.length === 0 || !isKept(selection, path) || entry.type === 'Directory') return
+        if (!FILE_TYPES.has(entry.type)) {
+          fail(new Error(`the archive holds ${path} as a ${entry.type}, not a regular file`))
+          return
+        }
+        if (seen.has(path)) {
+          fail(new Error(`the archive holds ${path} twice`))
+          return
+        }
+        seen.add(path)
+        bytes += entry.size
+        if (bytes > maxBytes) {
+          fail(new Error(`the kept files of the archive exceed ${String(maxBytes)} bytes`))
+          return
+        }
+        files.set(path, Buffer.from(await entry.bytes()))
+      },
+    })
   } catch (error) {
     throw failure ?? error
   }

@@ -66,6 +66,7 @@
     "test:coverage": "pnpm run build:native-system && vitest run --coverage",
     "sbom": "node scripts/gen-sbom.mjs",
     "verify-turbo-config": "node scripts/verify-turbo-config.mjs",
+    "verify-production-advisories": "node scripts/verify-production-advisories.mjs",
     "migrate:legacy-account": "tsx scripts/migrate-legacy-account-credentials.ts",
     "gen-product-config": "node scripts/gen-product-config.mjs",
     "verify-product-config-sync": "node scripts/gen-product-config.mjs --check",
