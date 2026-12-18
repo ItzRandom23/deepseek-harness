@@ -21,6 +21,7 @@
     "docs/turbo/microsoft-store.md",
     "docs/turbo/optimizations.md",
     "docs/turbo/release-audit.md",
+    "docs/turbo/local-verification.md",
     "docs/turbo/store-listing/README.md",
     "docs/turbo/TURBO_AGENT_ZERO_TO_PRODUCTION.md"
   ]

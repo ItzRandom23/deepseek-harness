@@ -1,56 +1,53 @@
 # Turbo Agent release audit
 
-Audited 18 December 2026 on `turbo-agent-work`. This record is a snapshot; rerun the listed checks at the release commit.
+Audited 18 December 2026 on `turbo-agent-work`. This record contains local evidence only. **CI evidence is unavailable because GitHub Actions is disabled on the fork by GitHub**; no CI lane is claimed green.
 
 ## Verdict
 
-**NOT READY.** The owner product placeholders are unresolved, CI has no run for the latest head, the Store MSIX was not produced, and two Windows real-Claude-SDK tests failed after the dependency upgrade. The live benchmark was skipped. Mode enforcement, reasoning-effort defaults, the legacy credential migration, and the production high/critical advisory backlog are implemented and tested as described below.
+**NOT READY.** Local install, build, typecheck, lint, docs, advisory, SBOM, and gitleaks checks passed in the clean-clone runs recorded in `local-verification.md`. The full coverage gate did not pass, the Windows Store MSIX was not produced, two real-Claude-SDK tests remain unresolved, and several requested phase items are unfinished. The owner placeholders also remain unresolved. Branch protection was not enabled.
 
-## Done with evidence
+## Local evidence
 
 | Area | Evidence |
 |---|---|
-| MIT attribution | `LICENSE` retains the original DeepSeek copyright line and the fork line; README and About credit DeepSeek Harness (MIT) and state no affiliation or endorsement. |
-| CI runner defaults | `ci.yml`, `ci-windows.yml`, and `plugin-compat.yml` default to `ubuntu-24.04` / `windows-2025` and accept `DSH_CI_LINUX_RUNNER` / `DSH_CI_WINDOWS_RUNNER` overrides. |
-| Node lanes | `.nvmrc` and `.node-version` pin 24.22.3; the compatibility matrix keeps 24.22.3 and Node 26 lanes. |
-| Typecheck and docs | After the dependency and mode work, `pnpm run typecheck` passed 5/5 and `pnpm run test:docs` passed 22/22. |
-| No default account or provider | `packages/bundle/base/tests/product-defaults.spec.ts` loads the shipped base and web-app patches and fails if account/auth/provider/model rows or DeepSeek endpoints are enabled, if telemetry/log upload/product analytics are on, or if the generated feedback URL differs from `turbo.config.json`. Four tests pass. |
-| Feedback | About reads the single `turbo.config.json` value, accepts only an absolute HTTPS URL, and opens it externally with `noopener noreferrer`. `product-defaults.spec.ts` covers config-to-generated-module agreement; `product-links.client.spec.ts` covers URL validation. |
-| Product config | `turbo.config.json` holds the real Owner-supplied Store identity (`IRInteractiveStudios.TurboAgent`, Publisher `CN=012BB390-D5CA-4AFD-958F-C33F547A48BB`, display name `IR Interactive Studios`, product ID `9MXRJ813SVRH`). The feedback form URL, support email, and privacy URL remain placeholders. `pnpm run verify-turbo-config` exits 1 naming those three values. |
-| Logo vectors and exports | `assets/branding-source/logo.svg`, `logo-mono.svg`, 68 PNG exports (33 core plus 35 AppX scale/targetsize assets), and the light/dark contact sheet are present. `python scripts/render-brand-variants.py` reproduces them. |
-| Frozen Store assets | The 35 AppX assets are in `apps/desktop/build/appx`: five base names, five scale steps per tile, and `Square44x44Logo.targetsize-16/24/32/48/256`. They are not yet exercised by a built MSIX. |
-| Mode read-only enforcement | `ToolDefinition` carries optional `readOnly`; read-only built-ins include file/image reads, glob/grep, web fetch/search, user questions, skill loading, read-only job/goal/schedule/MCP queries, and runtime inspection. Plan mode installs `ctx.tools.guard`: non-readOnly tools are denied at execution; Code Review sets `plan-mode.readOnly: true`. Shell is blocked entirely; `run_code` is a guarded dispatcher. |
-| Mode tests | `packages/plan/plan-mode/tests`: 98 tests pass, including write/shell/plugin/MCP/path/PTC-denial checks, Code Review mode, real PTC exit, and the plan raise/restore behavior of reasoning effort. `packages/fs/fs-sandbox/tests/fs-sandbox.spec.ts`: 29 tests pass, including a real workspace symlink to outside that cannot be written in read-only mode. |
-| Windows shell verification | On this Windows x64 machine, `apps/cli/tests/profiles/headless/tests/keyless-smoke.e2e.ts` passed: the shipped headless profile selects its `pwsh` tool and runs it through the production shell path. The guard tests explicitly cover the `pwsh` tool name in plan mode and Code Review. |
-| Reasoning-effort defaults | `PlanModeConfig` has optional `reasoningEffort` and `planReasoningEffort`. Shipped presets: standard/ptc/docs-writer/cordis `low`; code-review/log-analyst `high`; plan mode defaults to `high`; chat/minimal configure none. Exact adapter ids and names win, aliases (`minimal`, `max`, `deep`) map canonical levels, ordered numeric scales use documented order, and missing/unknown metadata keeps the provider default without failing the turn. Pure tests in `reasoning-effort.spec.ts` and the integration raise/restore test pass. |
-| Legacy account credential cleanup | `pnpm run migrate:legacy-account` uses `scripts/migrate-legacy-account-credentials.ts` to delete `deepseek-account-platform/*` records from `$TURBO_HOME/.credentials.yaml`, preserving API keys, unrelated records, settings, and chat history. It is idempotent, reports missing files as no-ops, and leaves corrupt YAML untouched without logging values. `scripts/migrate-legacy-account-credentials.spec.ts`: 4 tests pass. `CHANGELOG.md` and `CHANGELOG.zh.md` document the upgrade command. The fork ships only a file-backed credentials provider; no OS credential-store provider exists to clean. |
-| Production high/critical advisories | `pnpm audit --prod --json` went from 70 advisories (2 critical, 33 high, 29 moderate, 6 low) to 25 (0 critical, 0 high, 20 moderate, 5 low) through `pnpm-workspace.yaml` overrides for cross-spawn, vite, @modelcontextprotocol/sdk/server, body-parser, happy-dom, tar, and ws. `docs/security/accepted-advisories.md` classifies all 70 rows by exposure and status. `docs/security/accepted-advisories.json` accepts no high/critical entries. |
-| Advisory CI policy | `scripts/verify-production-advisories.mjs` fails CI on any high or critical production advisory whose package+GHSA pair is not in `docs/security/accepted-advisories.json`. The Security workflow now calls `pnpm run verify-production-advisories`; it passed on the current tree with zero blocking advisories. |
-| Tar v8 compatibility | The tar override required source updates: `upstream-skills` and the plugin-market generator now use tar 8 `list({ input, onEntry })` and await `entry.bytes()`. The affected suites passed 1,613 tests, 1 skipped, with 2 unresolved Windows real-Claude-SDK failures (below). |
-| Security documents and CI | Added `SECURITY.md`, threat model, code of conduct, code owners, citation, privacy draft, gitleaks config, SBOM generation, and Security workflow jobs for gitleaks, CodeQL, SBOM, and dependency audit. Full-history gitleaks was clean at 20,763 commits. SBOM produced 1,865 components. |
-| Optimizations | Base bundle sets `stripAnsi: false`, `collapseDuplicateLines: false`, and `dedupeRepeatedResults: false`. `live-results.md` records that no provider key was available. |
-| Browser snapshots | Built-bin tests opt into the DeepSeek auth/provider rows in test-only patches; worker `alwaysBundle` filters cover `@turbo-agent`; the launcher help snapshot and stale `dsh` assertions were refreshed. Full `built-bin.e2e.ts`: 39 passed, 1 skipped. The migration worker and headless keyless smoke pass. |
-| Governance workflows | At the GitHub repository level, `Issue policy`, three `Policy` workflows, `weighted-approval`, and `weighted-approval-machine` are disabled manually. The decision is recorded in `decisions.md`; they are not required checks. |
+| Clean-clone install | In `node:24.22.3-bookworm`, `pnpm install --frozen-lockfile` passed in 1m9.5s after the repository was cloned inside the container filesystem. The same command had passed on the Windows bind mount in 10m26.8s. |
+| Build | Linux Node 24.22.3: `pnpm run build` passed 10/10 gates in 490.37s, including Host Typert, both compilers and aggregates, both bundles, and the Web build. |
+| Typecheck | Linux Node 24.22.3: `pnpm run typecheck` passed 5/5 in 21.61s. Windows Node 26.15.0 re-run after final code edits also passed 5/5. |
+| Lint | Linux Node 24.22.3 initially failed on a non-null assertion in `reasoning-effort.ts`; that was a branch defect. It was replaced with optional chaining and the rerun passed with 0 warnings and 0 errors. Windows Node 26.15.0 also passed lint on 8,796 files. |
+| Coverage | Linux Node 24.22.3 `pnpm run test:coverage` **failed**: 3,331 files passed, 93 failed; 71,292 tests passed, 255 failed, 1 expected fail. 139 messages were 5-second timeouts and 14 reported `sandbox-unavailable`; the run overlapped the verify sweep and packaging work. Changed-area tests passed. This is an unresolved failure, not a green gate. |
+| Docs | `pnpm run test:docs` passed 22/22 on Windows Node 26.15.0. Linux `pnpm run docs:build` and `verify-doc-site-fragments` passed; 5,824 fragment references resolve. |
+| Verify-* sweep | All 83 scripts were started from the root manifest. After fixing stale generated files and retrying in Linux/alone, 79 pass; the exceptions are recorded below. Full per-command rows are in `local-verification.md`. |
+| Pre-existing verify failure | `verify-client-domain-graph` fails on CSS sibling imports in UI files. The same failure occurs in a detached worktree at the upstream base before this branch's changes. |
+| Security checks | `pnpm run sbom` passed with 1,868 components. `verify-production-advisories` passed with 0 unaccepted high/critical npm production advisories. Full-history gitleaks scanned 517,955,706 bytes in 5m0s: no leaks found. |
+| Production advisories | The npm production audit is down from 70 advisories (2 critical, 33 high, 29 moderate, 6 low) to 25 (0 critical, 0 high, 20 moderate, 5 low). All 70 original rows are classified in `docs/security/accepted-advisories.md`. Reachable moderate advisories were not reduced further. |
+| NuGet advisories | `System.Text.Json` was updated from 11.0.0 to 11.0.1 in both CuaProtocol and CuaAnimator. `dotnet list package --vulnerable --include-transitive` reported no vulnerable packages for CuaWindows, CuaProtocol, Protocol.Tests, and CuaAnimator. |
+| Startup legacy cleanup | The base bundle now mounts `@turbo-agent/turbo-deepseek-account/legacy-cleanup` immediately after the credentials service. It deletes `deepseek-account-platform/*` records through the credential seam before provider services; it does not log values. Two integration tests pass, including preservation of unrelated API keys and a no-op second load. |
+| Legacy cleanup CLI | `pnpm run migrate:legacy-account` remains for offline cleanup. Its four file-format tests passed, including idempotence, missing and corrupt files, and preservation of unrelated records. No OS credential-store provider ships in the fork. |
+| Mode enforcement | The `readOnly` tool metadata and plan/Code Review execution guard are present, including the PTC dispatcher check and shell denial. `packages/plan/plan-mode/tests` passed 98 tests; `fs-sandbox.spec.ts` passed 29 including a real escaping symlink. |
+| Reasoning effort | Per-preset low/high values, plan-mode `high`, alias/quantile mapping, and restore behavior are implemented. `reasoning-effort.spec.ts` and the integration test passed inside the Linux run. |
+| Earlier focus runs | The shipped headless keyless smoke passed on Windows, selecting and running its real `pwsh` tool. Full shipped-preset Plan and Code Review end-to-end coverage was not added. |
+| Store builder | `DSH_DESKTOP_STORE_BUILD=1` selects the AppX target and the real frozen Store identity, with 35 AppX assets and `runFullTrust` declared. The builder config was not validated in a produced MSIX. Developer Mode is enabled on this host; the symlink privilege is not granted. |
+| Store result | The build passed 11/11 build gates, native helpers, and runtime preparation, then failed twice in `prepare:dsh` with `EPERM` when pnpm created its project junction. Node 24.22.3 and Node 26.15.0 both reproduced it. No MSIX exists, so PFN, signing, install, launch, first-run provider setup, shell, deep link, uninstall, and WACK were not verified. |
+| Actions | A final check of the pushed head returned 0 workflow runs; PR 1 is open at that head. GitHub Support is being contacted by the owner because GitHub disabled Actions on the fork. |
 
-## Blockers
+## Blockers: agent can fix
 
-1. **Unresolved product placeholders.** `turbo.config.json` still has `<FEEDBACK_FORM_URL>`, `<SUPPORT_EMAIL>`, and `<PRIVACY_POLICY_URL>`. `pnpm run verify-turbo-config` exits 1 until the owner fills them.
-2. **CI not green on the latest head.** Pushes after the previous head produced no GitHub Actions runs; the last completed CI on that earlier head failed, including static, both coverage shards, benchmark shard 2/2, snapshot artifacts, and both Web snapshot shards. No workflow run exists for the current head, so no lane is claimed green and branch protection is not enabled. The fork-broken governance workflows are not required checks.
-3. **Windows real-Claude-SDK regression.** After the dependency override batch, 2 tests in `packages/subagent/subagent-claude-code/tests/real-product.spec.ts` fail because the fixture does not create the expected output files. The other 1,613 tests in the affected suites passed. The failure has not been root-caused against the prior lockfile.
-4. **Store MSIX build blocked.** `DSH_DESKTOP_STORE_BUILD=1` was added to the Electron Builder factory for an unsigned Windows AppX with the real identity, package assets, `runFullTrust`, and protocol metadata. The build advanced through the full workspace, native helpers (after locally installing .NET 10), Office checks, and `prepare-runtime`, then failed in `prepare:dsh` with `EPERM` creating a pnpm project junction. No `.msix` was produced, so the PFN, certificate signature, install, launch, first-run provider setup, shell tool, deep-link, uninstall, and WACK checks were not run. The temporary certificate is in the current-user certificate store and was not committed; no package was uploaded.
-5. **Stale UI/docs paths remain.** The Store icon pipeline and AppX manifest output were not observed in a built package. The final brand/naming sweep and some inherited CI snapshot expectations remain unresolved.
-6. **New .NET advisory surface.** The Windows helper restore reported two high-severity NuGet advisories for `System.Text.Json` 11.0.0. These are outside the npm production audit and are unfixed.
-7. **Live benchmark skipped.** No provider key was present; no live success or cost claim is made.
-8. **Branch protection and repository metadata** remain pending until required lanes are green.
+1. **Coverage is red.** 255 Linux tests failed, dominated by timeouts and sandbox-unavailable errors, while the verify sweep and packaging jobs ran concurrently. The run must be repeated alone, and any remaining failures must be classified against upstream. The changed-area tests passed, but that does not make the coverage gate green.
+2. **Windows Store build stops before MSIX.** `prepare:dsh` still cannot create the pnpm project junction on this host. The real certificate subject is `CN=012BB390-D5CA-4AFD-958F-C33F547A48BB`; no certificate was committed and no package was uploaded.
+3. **Two real-Claude-SDK tests fail.** `packages/subagent/subagent-claude-code/tests/real-product.spec.ts` still reports missing `max-turns.txt` and `bypass.txt` files on Windows. The cause has not been established against the prior lockfile.
+4. **Requested phase extras are incomplete.** The shipped-preset Plan/Code Review e2e test, the secondary security tests, the final brand sweep, and reduction of reachable moderate advisories were not completed. Store workflow files remain untested.
+5. **Argument-only verify commands.** `verify-compiler-parity` and `verify-v3-event-vocabulary` require their documented arguments and are not green/red results when run bare. `verify-tool-catalog` and `verify-doc-site-fragments` passed in Linux after their required preparation.
 
-## Rollback
+## Blockers: needs the owner
 
-Not applicable for the first release. The first stable promotion must be gated on a rollback drill in the beta channel.
+1. **GitHub Actions and the Support case.** GitHub disabled Actions on the fork; the owner is contacting GitHub Support. CI evidence is unavailable and branch protection must stay off until a green required check set exists. Do not add the fork-broken governance workflows as required checks.
+2. **Product placeholders.** `turbo.config.json` still has unresolved `feedbackFormUrl`, `supportEmail`, and `privacyPolicyUrl`. `verify-turbo-config` exits 1 until the owner supplies real values. Never invent them.
+3. **Store submission.** After the local build and test blockers are resolved, the owner must submit the listing; this agent must not submit to Partner Center or publish packages, tags, or releases.
+4. **Legal/privacy and support content.** The owner must confirm support contact, privacy policy URL, and any certification test-provider arrangements.
 
-## Owner steps
+## Decisions
 
-1. Fill the three remaining placeholders in `turbo.config.json`, then host `PRIVACY_POLICY.md` at the resolved URL and decide whether certification testers get a disposable test provider key. Never commit a real key.
-2. Re-enable CI or dispatch it for the current head, confirm all required lanes green, then enable branch protection without adding the disabled fork-only workflows.
-3. Resolve the two Windows real-Claude-SDK test failures and the Store build `EPERM` junction blocker, then build the unsigned TEST-ONLY MSIX, inspect the PFN, sign with a temporary Publisher-matching certificate, and run WACK plus install/launch/provider/shell/deep-link/uninstall checks in a disposable environment.
-4. Re-run `pnpm audit --prod`, the advisory gate, gitleaks, SBOM, typecheck, docs gates, and the Store/build checks at the release commit. Keep the verdict NOT READY unless all rows have fresh evidence.
-5. Submit the Store listing manually only after a READY audit; this agent must not publish packages, tags, releases, or Partner Center submissions.
+- The startup cleanup is a normal base-bundle plugin, ordered before provider services. The legacy CLI remains documented for offline cleanup.
+- Node-tar was upgraded to 8 for both package consumers, with source and tests updated; the workspace override remains as the enforcement point.
+- System.Text.Json is pinned to 11.0.1 in both C# projects and lockfiles.
+- No branch protection change was made.
