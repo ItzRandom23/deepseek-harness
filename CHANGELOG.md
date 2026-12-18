@@ -47,7 +47,7 @@ First Turbo Agent release. Turbo Agent is an independent fork of DeepSeek Harnes
 
 ### Removed
 
-- Legacy DeepSeek account data: run `pnpm run migrate:legacy-account` before first launch to delete stored `deepseek-account-platform/*` grants and device records from `$TURBO_HOME/.credentials.yaml`. API keys, unrelated credential records, settings, and chat history are kept. A missing file is a no-op; malformed YAML is left untouched and reported without printing values. The fork ships no OS credential-store provider, so there is no OS vault entry to delete; the migration is safe to rerun.
+- Legacy DeepSeek account data: new builds delete stored `deepseek-account-platform/*` grants and device records automatically at startup before provider services mount. API keys, unrelated credential records, settings, and chat history are kept. `pnpm run migrate:legacy-account` remains available for an offline pre-launch cleanup. A missing file is a no-op; malformed YAML is left untouched and reported without printing values. The fork ships no OS credential-store provider, so there is no OS vault entry to delete; the migration is safe to rerun.
 - Shipped telemetry endpoints: session telemetry now defaults to `DISABLED` with no endpoint in the base bundle, desktop product analytics requires `DSH_PRODUCT_ANALYTICS_OTLP_URL`, the product-telemetry-otel endpoint/channel defaults no longer point at DeepSeek infrastructure, and the DeepSeek session-log contributor ships disabled in the base bundle. Nothing phones home without explicit opt-in.
 - DeepSeek whale renderer, its DeepSeek-sourced frame atlas, and the remaining DeepSeek homepage imagery from the shipped brand package.
 

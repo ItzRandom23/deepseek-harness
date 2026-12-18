@@ -53,6 +53,9 @@ describe('shipped product defaults', () => {
     ]) {
       expect(byId(webRows, id).disabled, `${id} must remain opt-in`).toBe(true)
     }
+    const ids = baseRows.map(row => row.id)
+    expect(ids).toContain('deepseek-account-legacy-cleanup')
+    expect(ids.indexOf('deepseek-account-legacy-cleanup')).toBeLessThan(ids.indexOf('llm-deepseek'))
   })
 
   it('ships no default provider, model, or DeepSeek endpoint', () => {

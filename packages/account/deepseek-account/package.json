@@ -26,6 +26,10 @@
       "types": "./lib/types/client-metadata.d.ts",
       "default": "./lib/types/client-metadata.js"
     },
+    "./legacy-cleanup": {
+      "types": "./lib/types/legacy-cleanup.d.ts",
+      "default": "./lib/types/legacy-cleanup.js"
+    },
     "./src/*": "./src/*",
     "./package.json": "./package.json",
     "./locale/*.json": "./locale/*.json",
