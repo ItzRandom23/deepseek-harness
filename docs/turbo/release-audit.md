@@ -1,6 +1,6 @@
 # Turbo Agent release audit
 
-Audited 18 December 2026 on `turbo-agent-work`. This record contains local evidence only. **CI evidence is unavailable because GitHub Actions is disabled on the fork by GitHub**; no CI lane is claimed green.
+Audited 18 December 2026 on `turbo-agent-work`. This record is based on local evidence. GitHub Actions had been disabled on the fork by GitHub, then accepted runs again after the verification head was pushed. At the last observation those runs were incomplete; Build PR preview and Release (dsh) had failed and Release (vendor) had passed. **No CI lane is claimed green.**
 
 ## Verdict
 
@@ -28,7 +28,7 @@ Audited 18 December 2026 on `turbo-agent-work`. This record contains local evide
 | Earlier focus runs | The shipped headless keyless smoke passed on Windows, selecting and running its real `pwsh` tool. Full shipped-preset Plan and Code Review end-to-end coverage was not added. |
 | Store builder | `DSH_DESKTOP_STORE_BUILD=1` selects the AppX target and the real frozen Store identity, with 35 AppX assets and `runFullTrust` declared. The builder config was not validated in a produced MSIX. Developer Mode is enabled on this host; the symlink privilege is not granted. |
 | Store result | The build passed 11/11 build gates, native helpers, and runtime preparation, then failed twice in `prepare:dsh` with `EPERM` when pnpm created its project junction. Node 24.22.3 and Node 26.15.0 both reproduced it. No MSIX exists, so PFN, signing, install, launch, first-run provider setup, shell, deep link, uninstall, and WACK were not verified. |
-| Actions | A final check of the pushed head returned 0 workflow runs; PR 1 is open at that head. GitHub Support is being contacted by the owner because GitHub disabled Actions on the fork. |
+| Actions | GitHub had disabled Actions on the fork. After the verification head was pushed, runs were accepted again. Last observation: Build PR preview failed; Release (dsh) failed; Release (vendor) passed; E2E and plugin-compat skipped; CI and Node Addon queued; CI Python, CI Windows, and Security still in progress. No result was available for the remaining lanes when this record was written. GitHub Support is being contacted by the owner. |
 
 ## Blockers: agent can fix
 
@@ -40,7 +40,7 @@ Audited 18 December 2026 on `turbo-agent-work`. This record contains local evide
 
 ## Blockers: needs the owner
 
-1. **GitHub Actions and the Support case.** GitHub disabled Actions on the fork; the owner is contacting GitHub Support. CI evidence is unavailable and branch protection must stay off until a green required check set exists. Do not add the fork-broken governance workflows as required checks.
+1. **GitHub Actions and the Support case.** GitHub disabled Actions on the fork; the owner is contacting GitHub Support. Runs were accepted again after the verification head was pushed, but Build PR preview and Release (dsh) failed and the remaining lanes had no result when this record was written. Branch protection must stay off until a green required check set exists. Do not add the fork-broken governance workflows as required checks.
 2. **Product placeholders.** `turbo.config.json` still has unresolved `feedbackFormUrl`, `supportEmail`, and `privacyPolicyUrl`. `verify-turbo-config` exits 1 until the owner supplies real values. Never invent them.
 3. **Store submission.** After the local build and test blockers are resolved, the owner must submit the listing; this agent must not submit to Partner Center or publish packages, tags, or releases.
 4. **Legal/privacy and support content.** The owner must confirm support contact, privacy policy URL, and any certification test-provider arrangements.
