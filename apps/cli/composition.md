@@ -60,6 +60,8 @@ flowchart LR
   cfg --> plugin_dsh_base_deepseek_auth
   plugin_dsh_base_credentials["credentials<br/>@turbo-agent/turbo-credentials-local"]
   cfg --> plugin_dsh_base_credentials
+  plugin_dsh_base_deepseek_account_legacy_cleanup["deepseek-account-legacy-cleanup<br/>@turbo-agent/turbo-deepseek-account/legacy-cleanup"]
+  cfg --> plugin_dsh_base_deepseek_account_legacy_cleanup
   plugin_dsh_base_llm_pi_ai["llm-pi-ai<br/>@turbo-agent/turbo-llm-pi-ai"]
   cfg --> plugin_dsh_base_llm_pi_ai
   plugin_dsh_base_session_persistence_jsonl["session-persistence-jsonl<br/>@turbo-agent/turbo-session-persistence-jsonl"]
@@ -250,6 +252,7 @@ flowchart LR
 | `deepseek-account` | `@turbo-agent/turbo-deepseek-account` |
 | `deepseek-auth` | `@turbo-agent/turbo-deepseek-auth` |
 | `credentials` | `@turbo-agent/turbo-credentials-local` |
+| `deepseek-account-legacy-cleanup` | `@turbo-agent/turbo-deepseek-account/legacy-cleanup` |
 | `llm-pi-ai` | `@turbo-agent/turbo-llm-pi-ai` |
 | `session-persistence-jsonl` | `@turbo-agent/turbo-session-persistence-jsonl` |
 | `session-data-persisted` | `@turbo-agent/turbo-session-data-persisted` |

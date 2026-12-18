@@ -159,8 +159,8 @@
   en: 4294f78d26ed985b
   zh: 4294f78d26ed985b
 /session-persistence-event-catalog/events/plan/plan-mode-log-only:
-  en: 2f20a31e8a56f4ce
-  zh: 967822a4cfbfa8ac
+  en: 45373bbfbb06d90b
+  zh: b593160ac3b86ba9
 /session-persistence-event-catalog/events/request:
   en: a8df82440ebdf5f8
   zh: a8df82440ebdf5f8
@@ -1377,8 +1377,8 @@
   en: 0080c345c319a4b5
   zh: de1a8b3ed621ce21
 /session-persistence-event-catalog/resolved-persistence-types/toolrestriction:
-  en: 8c1c4f0d7815d57d
-  zh: b6baf82a21adb015
+  en: 692e46c3821551bd
+  zh: a2944f56f4501fc3
 /session-persistence-event-catalog/resolved-persistence-types/toolresultmessage:
   en: 9258f30a9c4e2a3a
   zh: c44d997d719e863c
@@ -1497,8 +1497,8 @@
   en: a74e3dfa51c987af
   zh: 6c3c87974d7a7260
 /session-persistence-event-catalog/resolved-persistence-types/active~2:
-  en: 9b1052ccb6ac9048
-  zh: 7232a791aad84083
+  en: 0de8172b5097cc35
+  zh: 91115a517b4f14fd
 /session-persistence-event-catalog/resolved-persistence-types/agentpreset:
   en: 40fd368913abd3f1
   zh: f2606d7be66dc0fd
