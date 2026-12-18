@@ -70,6 +70,11 @@ export function createElectronBuilderConfig(
   const packagesWindows = resolvedPlatform === 'win32'
   const policy = !packagesWindows && unsigned ? undefined : resolveDesktopPolicyEnvironment(env)
   if (resolvedPlatform === 'win32') installWindowsDirectoryInstaller()
+  const storeBuild = env.DSH_DESKTOP_STORE_BUILD === '1'
+  if (storeBuild) {
+    if (resolvedPlatform !== 'win32') throw new Error('desktop package: Store build targets Windows only')
+    if (!unsigned) throw new Error('desktop package: Store builds are unsigned locally; the Store re-signs them')
+  }
   const macOSSigning = packagesMacOS && !unsigned ? resolveMacOSSigningEnvironment(env) : undefined
   if (packagesMacOS && !unsigned && !skipNotarization) resolveMacOSNotarizationEnvironment(env)
   const buildPaths = desktopTargetBuildPaths(resolveDesktopBuildTarget(env, hostPlatform, hostArch), env)
@@ -115,6 +120,27 @@ export function createElectronBuilderConfig(
   const productVersion = JSON.parse(readFileSync(fileURLToPath(new URL('../package.json', import.meta.url)), 'utf8')).version
   const buildVersion = resolveDesktopBuildVersion(env, productVersion)
   const packaged = resolveDesktopBuildCommit(env)
+  let appx
+  if (storeBuild) {
+    const product = JSON.parse(readFileSync(new URL('../../../turbo.config.json', import.meta.url), 'utf8'))
+    const store = product.store ?? {}
+    const fields = [store.packageIdentityName, store.publisher, store.publisherDisplayName]
+    if (fields.some(value => typeof value !== 'string' || value.trim() === '' || /^<.*>$/.test(value.trim()))) {
+      throw new Error('desktop package: Store identity is unresolved in turbo.config.json')
+    }
+    appx = {
+      applicationId: 'TurboAgent',
+      identityName: store.packageIdentityName,
+      publisher: store.publisher,
+      publisherDisplayName: store.publisherDisplayName,
+      displayName: product.store.productName ?? 'Turbo Agent',
+      backgroundColor: '#050806',
+      languages: ['en-US'],
+      capabilities: ['runFullTrust'],
+      minVersion: '10.0.19041.0',
+      maxVersionTested: '10.0.26100.0',
+    }
+  }
   return {
     appId,
     protocols: [{ name: 'Turbo Agent', schemes: ['turbo-agent', 'dsh'] }],
@@ -129,7 +155,9 @@ export function createElectronBuilderConfig(
     // The default copyright uses author.name; this line names the product instead.
     copyright: `Copyright © ${new Date().getFullYear()} \${productName}`,
     // Unsigned builds carry their own suffix so a shared file can never pass for a release artifact.
-    artifactName: `deepseek-harness-\${version}-\${os}-\${arch}${output.suffix}.\${ext}`,
+    artifactName: storeBuild
+      ? 'Turbo-Agent-Store-TEST-${version}-${os}-${arch}.${ext}'
+      : `deepseek-harness-\${version}-\${os}-\${arch}${output.suffix}.\${ext}`,
     directories: { output: output.directory },
     asar: true,
     electronDist: buildPaths.electron,
@@ -262,10 +290,11 @@ export function createElectronBuilderConfig(
         publisherName: windowsSigner === undefined ? undefined : resolveWindowsUpdatePublisher(env.DSH_DESKTOP_WINDOWS_CER_FILE),
         signingHashAlgorithms: ['sha256'],
       },
-      target: ['nsis'],
+      target: storeBuild ? ['appx'] : ['nsis'],
     },
     // The static AppImage runtime avoids libfuse2. Recheck first launch as a regular user after upgrades.
     ...(resolvedPlatform === 'linux' ? { toolsets: { appimage: '1.0.3' } } : {}),
+    ...(appx === undefined ? {} : { appx }),
     linux: {
       executableName: 'deepseek-harness',
       executableArgs: [],
