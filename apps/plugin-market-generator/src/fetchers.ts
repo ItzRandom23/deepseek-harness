@@ -81,7 +81,7 @@ async function unpack(bytes: Uint8Array, label: string, maxBytes: number): Promi
       },
     })
   } catch (error: unknown) {
-    throw new Error(`${label}: ${error instanceof Error ? error.message : String(error)}`)
+    throw /* plain-error: tar reports an archive read error; this generator adds the package label. */ new Error(`${label}: ${error instanceof Error ? error.message : String(error)}`)
   }
   return new PackageFiles(files)
 }
