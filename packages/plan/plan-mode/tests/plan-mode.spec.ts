@@ -224,7 +224,7 @@ describe('resolveConfig', () => {
 
   it('rejects fields outside the plan policy config', () => {
     expect(() => resolveConfig({ section: TEST_PLAN_SECTION, tools: ['read'] } as unknown as PlanModeConfig))
-      .toThrow('unknown key(s) tools — config is { section, readOnly? }')
+      .toThrow('unknown key(s) tools — config is { section, readOnly?, reasoningEffort?, planReasoningEffort? }')
   })
 })
 
@@ -610,10 +610,10 @@ describe('read-only execution guard', () => {
 
   it('denies mutating tools in plan mode and allows only tools marked read-only', async () => {
     const ctx = await setup()
-    registerNamedTools(ctx, ['read', 'write', 'bash'], ['read'])
+    registerNamedTools(ctx, ['read', 'write', 'bash', 'pwsh'], ['read'])
     const agent = await agentWithSession(ctx, 'agent-1', { active: true })
     expect((await execute(ctx, 'read', agent)).isError).toBe(false)
-    for (const name of ['write', 'bash']) {
+    for (const name of ['write', 'bash', 'pwsh']) {
       const result = await execute(ctx, name, agent)
       expect(result.isError).toBe(true)
       expect(JSON.stringify(result)).toContain('read-only mode denies')
@@ -623,10 +623,11 @@ describe('read-only execution guard', () => {
 
   it('enforces read-only continuously for a code-review preset without plan mode active', async () => {
     const ctx = await setup({ section: TEST_PLAN_SECTION, readOnly: true })
-    registerNamedTools(ctx, ['read', 'write'], ['read'])
+    registerNamedTools(ctx, ['read', 'write', 'pwsh'], ['read'])
     const agent = await agentWithSession(ctx, 'agent-review')
     expect((await execute(ctx, 'read', agent)).isError).toBe(false)
     expect((await execute(ctx, 'write', agent)).isError).toBe(true)
+    expect((await execute(ctx, 'pwsh', agent)).isError).toBe(true)
     expect(await execute(ctx, 'write')).toMatchObject({ isError: true })
   })
 

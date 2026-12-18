@@ -3838,7 +3838,7 @@ export interface Config {
 ## `@turbo-agent/turbo-plan-mode`
 
 - `inject`: `tools` · `systemPrompt` · `sessionProjections` · `agents`
-- `source`: [`packages/plan/plan-mode/src/index.ts:73`](../packages/plan/plan-mode/src/index.ts)
+- `source`: [`packages/plan/plan-mode/src/index.ts:75`](../packages/plan/plan-mode/src/index.ts)
 
 ```ts config-catalog
 /** Deployment-owned plan guidance. */
@@ -3847,6 +3847,10 @@ export interface PlanModeConfig {
   section: string
   /** When true, this preset always admits only tools marked read-only, whether or not plan mode is active. */
   readOnly?: boolean
+  /** Canonical default reasoning effort for this preset while plan mode is inactive; omitted keeps the provider default. */
+  reasoningEffort?: string
+  /** Canonical reasoning effort while plan mode is active; defaults to `high`. */
+  planReasoningEffort?: string
 }
 ```
 <!-- END GENERATED config-catalog:@turbo-agent/turbo-plan-mode -->

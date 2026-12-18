@@ -41,6 +41,8 @@ import type {} from '@turbo-agent/turbo-session-projection'
 import type { ProjectionDefinition, ProjectionHandle } from '@turbo-agent/turbo-session-projection'
 import type { PlanProjection, PlanUnitState } from './types.ts'
 import { PlanModeError } from './error.ts'
+import { selectReasoningEffort } from './reasoning-effort.ts'
+import type { ReasoningEffortId } from '@turbo-agent/turbo-llm'
 declare module '@turbo-agent/turbo-llm' {
   interface MessageSourceMap {
     'plan-mode': { kind: 'plan-mode' } & ContextFormed
@@ -75,6 +77,10 @@ export interface PlanModeConfig {
   section: string
   /** When true, this preset always admits only tools marked read-only, whether or not plan mode is active. */
   readOnly?: boolean
+  /** Canonical default reasoning effort for this preset while plan mode is inactive; omitted keeps the provider default. */
+  reasoningEffort?: string
+  /** Canonical reasoning effort while plan mode is active; defaults to `high`. */
+  planReasoningEffort?: string
 }
 
 /** The review question's id, echoed in the answer this tool reads. */
@@ -119,14 +125,26 @@ export function resolveConfig(config: PlanModeConfig): PlanModeConfig {
   if (typeof readOnly !== 'boolean') {
     throw new PlanModeError('PlanModeConfig.readOnly must be a boolean', 'PLAN_MODE_CONFIG_INVALID')
   }
-  const unknown = Object.keys(config).filter(key => key !== 'section' && key !== 'readOnly')
+  const reasoningEffort = (config as Partial<PlanModeConfig>).reasoningEffort
+  const planReasoningEffort = (config as Partial<PlanModeConfig>).planReasoningEffort
+  for (const [name, value] of [['reasoningEffort', reasoningEffort], ['planReasoningEffort', planReasoningEffort]] as const) {
+    if (value !== undefined && (typeof value !== 'string' || value.trim() === '')) {
+      throw new PlanModeError(`PlanModeConfig.${name} must be a non-empty string`, 'PLAN_MODE_CONFIG_INVALID')
+    }
+  }
+  const unknown = Object.keys(config).filter(key => !['section', 'readOnly', 'reasoningEffort', 'planReasoningEffort'].includes(key))
   if (unknown.length > 0) {
     throw new PlanModeError(
-      `PlanModeConfig has unknown key(s) ${unknown.join(', ')} — config is { section, readOnly? }`,
+      `PlanModeConfig has unknown key(s) ${unknown.join(', ')} — config is { section, readOnly?, reasoningEffort?, planReasoningEffort? }`,
       'PLAN_MODE_CONFIG_INVALID',
     )
   }
-  return readOnly ? { section, readOnly } : { section }
+  return {
+    section,
+    ...readOnly ? { readOnly } : {},
+    ...reasoningEffort === undefined ? {} : { reasoningEffort },
+    ...planReasoningEffort === undefined ? {} : { planReasoningEffort },
+  }
 }
 
 const planUnitStateSchema: ZodType<PlanUnitState> = zod.object({
@@ -191,6 +209,16 @@ export class PlanModeController extends Service {
   private readonly section: string
   /** Whether this preset always enforces the read-only tool guard. */
   private readonly readOnly: boolean
+  /** Canonical default effort for this preset while plan mode is inactive. */
+  private readonly reasoningEffort: string | undefined
+  /** Canonical effort for this preset while plan mode is active. */
+  private readonly planReasoningEffort: string
+  /** Effort this controller selected; a different recorded value is a user choice and stays untouched. */
+  private readonly managedEffort = new WeakMap<Agent, ReasoningEffortId>()
+  /** Serialized effort lookups so a slower provider response cannot overwrite a newer mode change. */
+  private readonly effortSyncs = new WeakMap<Agent, Promise<void>>()
+  /** True only while this controller appends its own model selection. */
+  private readonly applyingEffort = new WeakSet<Agent>()
   private planProjectionHandle: ProjectionHandle<PlanUnitState> | undefined
   /** The exit tool, added for each Agent whose plan mode has been selected or entered. */
   private readonly exitTool: AgentToolRegistry
@@ -207,6 +235,8 @@ export class PlanModeController extends Service {
     const resolved = resolveConfig(config)
     this.section = resolved.section
     this.readOnly = resolved.readOnly === true
+    this.reasoningEffort = resolved.reasoningEffort
+    this.planReasoningEffort = resolved.planReasoningEffort ?? 'high'
     this.exitTool = new AgentToolRegistry()
   }
 
@@ -267,6 +297,7 @@ export class PlanModeController extends Service {
       let narration: UserMessage | undefined
       try {
         narration = this.onBoundary(agent.session)
+        this.syncReasoningEffort(agent)
       } catch (error) {
         ctx.logger.warn('dsh-plan-mode: failed to append selected plan mode at step start: %o', error)
         return decision
@@ -278,11 +309,24 @@ export class PlanModeController extends Service {
     })
     ctx.effect(() => () => { disposed = true }, 'dsh-plan-mode: close service lifetime')
     ctx.on('agent/created', ({ agent }) => { this.offerExit(agent) })
+    ctx.on('agent/created', ({ agent }) => { this.syncReasoningEffort(agent) })
     // A blank Session's preset change moves its live Agent into this service's scope without a creation event.
     ctx.on('session/event', (session, event) => {
-      if (event.type !== 'agent-preset/selected') return
+      if (event.type === 'agent-preset/selected') {
+        const agent = ctx.agents.get(session.id)
+        if (agent !== undefined) {
+          this.offerExit(agent)
+          this.managedEffort.delete(agent)
+          this.syncReasoningEffort(agent)
+        }
+        return
+      }
+      if (event.type !== 'model/selection') return
       const agent = ctx.agents.get(session.id)
-      if (agent !== undefined) this.offerExit(agent)
+      if (agent === undefined) return
+      if (this.applyingEffort.has(agent)) return
+      this.managedEffort.delete(agent)
+      this.syncReasoningEffort(agent)
     })
 
     // The command child activates only when a command registry is composed.
@@ -473,6 +517,53 @@ export class PlanModeController extends Service {
   }
 
   /**
+   * Queue an idempotent update of the Agent's model effort from this mode's configuration.
+   * The provider's exact effort metadata is authoritative; unknown or missing metadata leaves
+   * the selection untouched rather than failing the turn.
+   */
+  private syncReasoningEffort(agent: Agent): void {
+    const previous = this.effortSyncs.get(agent) ?? Promise.resolve()
+    const next = previous.then(
+      () => this.applyReasoningEffort(agent),
+      () => this.applyReasoningEffort(agent),
+    ).catch((error: unknown) => {
+      this.ctx.logger.warn('dsh-plan-mode: could not apply the configured reasoning effort: %o', error)
+    })
+    this.effortSyncs.set(agent, next)
+  }
+
+  private async applyReasoningEffort(agent: Agent): Promise<void> {
+    const requested = this.selectedActive(agent.session) ? this.planReasoningEffort : this.reasoningEffort
+    if (requested === undefined) return
+    const current = agent.model.current()
+    if (current === undefined) return
+    const managed = this.managedEffort.get(agent)
+    if (current.reasoningEffort !== undefined && current.reasoningEffort !== managed) return
+    const llm = this.ctx.get('llm')
+    if (llm === undefined) return
+    let reasoning: Awaited<ReturnType<typeof llm.resolveModelInfo>>['reasoning']
+    try {
+      reasoning = (await llm.resolveModelInfo(current.provider, current.model)).reasoning
+    } catch (error: unknown) {
+      this.ctx.logger.warn('dsh-plan-mode: could not read reasoning effort metadata: %o', error)
+      return
+    }
+    const latest = agent.model.current()
+    if (latest === undefined || latest.provider !== current.provider || latest.model !== current.model) return
+    const currentManaged = this.managedEffort.get(agent)
+    if (latest.reasoningEffort !== undefined && latest.reasoningEffort !== currentManaged) return
+    const next = selectReasoningEffort(requested, reasoning)
+    if (next === undefined || next === latest.reasoningEffort) return
+    this.applyingEffort.add(agent)
+    try {
+      agent.model.select({ provider: latest.provider, model: latest.model, reasoningEffort: next })
+      this.managedEffort.set(agent, next)
+    } finally {
+      this.applyingEffort.delete(agent)
+    }
+  }
+
+  /**
    * Read the logged plan state and any selected state awaiting the next
    * accepted in-turn pre-step.
    *
@@ -510,6 +601,7 @@ export class PlanModeController extends Service {
     if (this.hasOpenTurn(session)) {
       this.pendingIntents.set(session, { active, narrate: true })
       this.offerExit(agent)
+      this.syncReasoningEffort(agent)
       return this.loggedActive(session) === active ? 'cancelled' : 'queued'
     }
     // No open turn: commit now. Delete only after append succeeds so a
@@ -517,11 +609,13 @@ export class PlanModeController extends Service {
     if (active === this.loggedActive(session)) {
       this.pendingIntents.delete(session)
       this.offerExit(agent)
+      this.syncReasoningEffort(agent)
       return 'cancelled'
     }
     session.append('plan/mode', { active })
     this.pendingIntents.delete(session)
     this.offerExit(agent)
+    this.syncReasoningEffort(agent)
     agent.inject(this.narration(active))
     return 'committed'
   }

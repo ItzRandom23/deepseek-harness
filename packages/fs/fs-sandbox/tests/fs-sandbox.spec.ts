@@ -98,6 +98,14 @@ describe('read-only', () => {
     await writeFile(path, 'hello')
     expect(await fs.readText(await target(path))).toBe('hello')
   })
+
+  it('denies a write through a real workspace symlink that points outside in read-only mode', async () => {
+    await symlink(outside, join(workspace, 'readonly-link'))
+    const path = join(workspace, 'readonly-link', 'escaped.txt')
+    await expect(fs.writeText(await target(path), 'must not land'))
+      .rejects.toMatchObject({ code: 'FS_SANDBOX_DENIED' })
+    expect(existsSync(join(outside, 'escaped.txt'))).toBe(false)
+  })
 })
 
 describe('workspace-write containment', () => {

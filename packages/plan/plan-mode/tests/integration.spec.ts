@@ -1,9 +1,9 @@
 import * as NativeToolRegistry from '@turbo-agent/turbo-tool-registry-native'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import AgentPresets from '@turbo-agent/turbo-agent-preset-registry'
-import LlmRuntime, { createUserMessage, type GenerateOptions, type Message, type StreamChunk } from '@turbo-agent/turbo-llm'
+import LlmRuntime, { createUserMessage, type GenerateOptions, type Message, type ReasoningEffortId, type StreamChunk } from '@turbo-agent/turbo-llm'
 import { type SessionId, type SessionEvent } from '@turbo-agent/turbo-session'
 import SessionStore from '@turbo-agent/turbo-session-store'
 import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
@@ -28,7 +28,7 @@ const PLAN_CONFIG = { section: 'Test plan mode instructions.' }
  * Only the model is mocked; the loop, the session log, and the plugin are
  * real.
  */
-async function harness(adapter: MockAdapter): Promise<Context> {
+async function harness(adapter: MockAdapter, config: { section: string; reasoningEffort?: string } = PLAN_CONFIG): Promise<Context> {
   const ctx = new Context()
   await ctx.plugin(LlmRuntime)
   await ctx.plugin(SessionStore)
@@ -39,7 +39,7 @@ async function harness(adapter: MockAdapter): Promise<Context> {
   await ctx.plugin(NativeToolRegistry)
   await ctx.plugin(AgentRegistry)
   await ctx.plugin(AgentLoop, {})
-  await ctx.plugin(PlanModeController, PLAN_CONFIG)
+  await ctx.plugin(PlanModeController, config)
   ctx.llm.registerAdapter(['mock'], adapter)
   for (const name of ['read', 'write']) {
     ctx.tools.register(defineContentToolFixture({
@@ -97,6 +97,22 @@ function findEvent<T extends SessionEvent['type']>(
 }
 
 describe('plan mode through the agent loop', () => {
+  it('applies a low preset effort on creation, raises it in plan mode, and lowers it again on exit', async () => {
+    const adapter = new MockAdapter([textResponse('short reply')], {
+      efforts: [
+        { id: brandString<ReasoningEffortId>('minimal'), name: 'Minimal' },
+        { id: brandString<ReasoningEffortId>('deep'), name: 'Deep' },
+      ],
+    })
+    const ctx = await harness(adapter, { section: PLAN_CONFIG.section, reasoningEffort: 'low' })
+    const agent = await ctx.agentLoop.create(brandString<SessionId>('it-effort'), { provider: 'mock', model: 'mock' })
+    await vi.waitFor(() => { expect(agent.model.current()?.reasoningEffort).toBe('minimal') })
+    ctx.planMode.set(agent, true)
+    await vi.waitFor(() => { expect(agent.model.current()?.reasoningEffort).toBe('deep') })
+    ctx.planMode.set(agent, false)
+    await vi.waitFor(() => { expect(agent.model.current()?.reasoningEffort).toBe('minimal') })
+  })
+
   it('a pre-turn set() makes the FIRST header plan-shaped and denies a mutating tool at execution', async () => {
     const adapter = new MockAdapter([
       toolCallResponse('call-1', 'write', {}, 'Writing during plan.'),

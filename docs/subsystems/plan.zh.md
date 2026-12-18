@@ -25,6 +25,10 @@ interface PlanModeConfig {
   section: string
   /** When true, this preset always admits only tools marked read-only, whether or not plan mode is active. */
   readOnly?: boolean
+  /** Canonical default reasoning effort for this preset while plan mode is inactive; omitted keeps the provider default. */
+  reasoningEffort?: string
+  /** Canonical reasoning effort while plan mode is active; defaults to `high`. */
+  planReasoningEffort?: string
 }
 ```
 
