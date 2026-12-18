@@ -47,6 +47,7 @@
 
 ### 移除
 
+- 旧 DeepSeek 账号数据：首次启动前运行 `pnpm run migrate:legacy-account`，从 `$TURBO_HOME/.credentials.yaml` 删除已停用的 `deepseek-account-platform/*` 授权和设备记录。API 密钥、无关凭据记录、设置和聊天记录会保留。文件缺失时无操作；损坏的 YAML 会原样保留并报告，且不会打印其中的值。本分支没有随附 OS 凭据存储提供方，因此没有 OS 凭据库条目需要删除；迁移可安全重复运行。
 - 随附遥测端点：基础包中会话遥测默认 `DISABLED` 且无端点，桌面产品分析需要 `DSH_PRODUCT_ANALYTICS_OTLP_URL`，product-telemetry-otel 的端点/通道默认不再指向 DeepSeek 基础设施，DeepSeek 会话日志贡献者在基础包中默认禁用。未经显式启用，不向外发送任何数据。
 - 随附品牌包中的 DeepSeek 鲸鱼渲染器、源自 DeepSeek 的帧图以及其余 DeepSeek 首页图像。
 
