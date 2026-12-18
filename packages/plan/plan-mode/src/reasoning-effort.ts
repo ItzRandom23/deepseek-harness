@@ -50,5 +50,5 @@ export function selectReasoningEffort(
     || /^-?\d+(?:\.\d+)?$/.test(effort.name.trim()))
   if (!numeric && aliases.length === 0) return undefined
   // Unknown labels and numeric scales are documented as least-to-greatest.
-  return efforts[Math.round((efforts.length - 1) * quantile)]!.id
+  return efforts[Math.round((efforts.length - 1) * quantile)]?.id
 }
