@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-api-workspace-files",
+  "name": "@turbo-agent/turbo-api-workspace-files",
   "description": "Workspace file service and Client resource provider: bounded reads, directory listing, and live metadata over the workspaceFiles Remote namespace, plus verified native desktop opening over desktopFiles",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ItzRandom23/deepseek-harness.git",
     "directory": "packages/api/workspace-files"
   },
   "type": "module",
@@ -41,8 +41,8 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-gateway",
-        "@deepseek-ai/dsh-client-resources"
+        "@turbo-agent/turbo-api-gateway",
+        "@turbo-agent/turbo-client-resources"
       ],
       "platform": "web"
     }
@@ -53,38 +53,38 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-deque": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
+    "@turbo-agent/turbo-deque": "workspace:*",
+    "@turbo-agent/turbo-typert-protocol": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "zod": "4.6.6",
-    "@deepseek-ai/dsh-util-ripgrep": "workspace:*"
+    "@turbo-agent/turbo-util-ripgrep": "workspace:*"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-native-command": "workspace:*"
+    "@turbo-agent/turbo-native-command": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
+    "@turbo-agent/turbo-brand": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-api-gateway": "workspace:*",
-    "@deepseek-ai/dsh-api-remote-access": "workspace:*",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-client-resources": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-fs-local": "workspace:*",
-    "@deepseek-ai/dsh-native-command": "workspace:*",
-    "@deepseek-ai/dsh-remote-mock": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/dsh-subprocess-local": "workspace:*",
-    "@deepseek-ai/dsh-util-workspace-path": "workspace:*",
-    "@deepseek-ai/dsh-working-directory": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*"
+    "@turbo-agent/turbo-api-gateway": "workspace:*",
+    "@turbo-agent/turbo-api-remote-access": "workspace:*",
+    "@turbo-agent/turbo-client-connection": "workspace:*",
+    "@turbo-agent/turbo-client-resources": "workspace:*",
+    "@turbo-agent/turbo-client-ui-slots": "workspace:*",
+    "@turbo-agent/turbo-fs": "workspace:*",
+    "@turbo-agent/turbo-fs-local": "workspace:*",
+    "@turbo-agent/turbo-native-command": "workspace:*",
+    "@turbo-agent/turbo-remote-mock": "workspace:*",
+    "@turbo-agent/turbo-sandbox-policy": "workspace:*",
+    "@turbo-agent/turbo-session": "workspace:*",
+    "@turbo-agent/turbo-session-store": "workspace:*",
+    "@turbo-agent/turbo-session-persistence": "workspace:*",
+    "@turbo-agent/turbo-session-projection": "workspace:*",
+    "@turbo-agent/turbo-subprocess": "workspace:*",
+    "@turbo-agent/turbo-subprocess-local": "workspace:*",
+    "@turbo-agent/turbo-util-workspace-path": "workspace:*",
+    "@turbo-agent/turbo-working-directory": "workspace:*",
+    "@turbo-agent/turbo-agent-loop-testkit": "workspace:*"
   },
   "files": [
     "locale/*.json",

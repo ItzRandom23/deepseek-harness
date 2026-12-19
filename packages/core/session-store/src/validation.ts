@@ -1,10 +1,10 @@
 /**
  * Complete session log validation without constructing a Session.
- * @module @deepseek-ai/dsh-session-store/validation
+ * @module @turbo-agent/turbo-session-store/validation
  */
 
-import { checkSessionLog, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionHeader, SessionMessageProjection, SessionSeedEventState, SurfaceTransitionValidator } from '@deepseek-ai/dsh-session'
+import { checkSessionLog, SessionLogOffset } from '@turbo-agent/turbo-session'
+import type { SessionEvent, SessionHeader, SessionMessageProjection, SessionSeedEventState, SurfaceTransitionValidator } from '@turbo-agent/turbo-session'
 import { SurfaceManager } from './surface.ts'
 
 /**

@@ -8,10 +8,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   type SessionId, TOOL_OUTCOME_UNKNOWN, interruptedTurnClosers,
   type SessionEvent,
-} from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import { brandString } from '@deepseek-ai/dsh-brand'
+} from '@turbo-agent/turbo-session'
+import SessionStore from '@turbo-agent/turbo-session-store'
+import * as JsonlSessionPersistence from '@turbo-agent/turbo-session-persistence-jsonl'
+import { brandString } from '@turbo-agent/turbo-brand'
 
 const repoRoot = fileURLToPath(new URL('../../../../', import.meta.url))
 const childScript = fileURLToPath(new URL('./fixtures/crash-child.ts', import.meta.url))

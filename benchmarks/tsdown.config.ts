@@ -32,7 +32,8 @@ const shared = {
   fixedExtension: false,
   dts: false,
   deps: {
-    neverBundle: (id: string): boolean => id.startsWith('@deepseek-ai/') && !isDynamicClientSubpath(id),
+    neverBundle: (id: string): boolean =>
+      (id.startsWith('@deepseek-ai/') || id.startsWith('@turbo-agent/')) && !isDynamicClientSubpath(id),
     onlyBundle: false as const,
   },
 }

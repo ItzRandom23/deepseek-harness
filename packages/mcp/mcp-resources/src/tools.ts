@@ -1,12 +1,12 @@
 /**
  * Three shared tools adapt model arguments to scoped resource operations.
  *
- * @module @deepseek-ai/dsh-mcp-resources
+ * @module @turbo-agent/turbo-mcp-resources
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import { defineTool, type ToolExecution } from '@deepseek-ai/dsh-tools'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import { defineTool, type ToolExecution } from '@turbo-agent/turbo-tools'
+import type { JsonValue } from '@turbo-agent/turbo-util-values'
 import type { McpResourceRequest } from './index.ts'
 import { renderResourceResult } from './render.ts'
 
@@ -33,6 +33,7 @@ export function registerResourceTools(ctx: Context, request: RequestResource): (
   const dispose = ctx.effect(function* () {
     yield ctx.tools.register(defineTool({
       name: 'list_mcp_resources',
+      readOnly: true,
       description: 'List resources available from an MCP server.',
       parameters: listParameters,
       output,
@@ -43,6 +44,7 @@ export function registerResourceTools(ctx: Context, request: RequestResource): (
     }))
     yield ctx.tools.register(defineTool({
       name: 'list_mcp_resource_templates',
+      readOnly: true,
       description: 'List parameterized resource URI templates from an MCP server.',
       parameters: listParameters,
       output,
@@ -53,6 +55,7 @@ export function registerResourceTools(ctx: Context, request: RequestResource): (
     }))
     yield ctx.tools.register(defineTool({
       name: 'read_mcp_resource',
+      readOnly: true,
       description: 'Read an MCP resource by URI from the named server. Use a listed URI or an expanded resource template.',
       parameters: {
         server: listParameters.server,

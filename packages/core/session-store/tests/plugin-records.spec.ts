@@ -1,19 +1,19 @@
 import { memoryContext } from './context.ts'
-import { MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { MemorySessionDataService } from '@turbo-agent/turbo-agent-loop-testkit'
 import { fixtureLive, fixtureRestored, fixtureSession } from './fixtures.ts'
 import { describe, expect, it, onTestFinished } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
+import { createUserMessage } from '@turbo-agent/turbo-llm'
 import {
   buildForkSeed,
   type SessionId,
   SessionLogOffset,
   SessionSeq,
-} from '@deepseek-ai/dsh-session'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
-import SessionStore, { appendPluginRecord, pluginRecordOf, Session } from '@deepseek-ai/dsh-session-store'
+} from '@turbo-agent/turbo-session'
+import type { SessionEvent } from '@turbo-agent/turbo-session'
+import SessionStore, { appendPluginRecord, pluginRecordOf, Session } from '@turbo-agent/turbo-session-store'
 import type { PluginRequestFixture } from './plugin-records.type-test.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@turbo-agent/turbo-brand'
 
 /** One user turn opening, so a record lands between model-visible events. */
 function openTurn(session: Session): void {

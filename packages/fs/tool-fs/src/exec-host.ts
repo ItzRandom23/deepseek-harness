@@ -3,16 +3,16 @@
  * the exec host's files through `ctx.execHosts` for a call that targets a non-local exec host. A mutation on
  * an exec host passes the call's sandbox policy, mapped onto that machine's own paths, so the daemon enforces
  * exactly what a local call under the same policy leaves to this host.
- * @module @deepseek-ai/dsh-tool-fs/exec-host
+ * @module @turbo-agent/turbo-tool-fs/exec-host
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type { ExecHostRegistry } from '@deepseek-ai/dsh-exec-host'
-import type { FileSystem } from '@deepseek-ai/dsh-fs'
-import type { EscalationHost, SandboxExecutionPolicy } from '@deepseek-ai/dsh-sandbox'
-import { remoteSandboxPolicy } from '@deepseek-ai/dsh-sandbox'
-import { HostUnavailableError, type ToolHostTarget, type ToolExecution } from '@deepseek-ai/dsh-tools'
-import { ExecHostFiles, type ExecHostFileOperations } from '@deepseek-ai/dsh-fs-exec-host'
+import type { ExecHostRegistry } from '@turbo-agent/turbo-exec-host'
+import type { FileSystem } from '@turbo-agent/turbo-fs'
+import type { EscalationHost, SandboxExecutionPolicy } from '@turbo-agent/turbo-sandbox'
+import { remoteSandboxPolicy } from '@turbo-agent/turbo-sandbox'
+import { HostUnavailableError, type ToolHostTarget, type ToolExecution } from '@turbo-agent/turbo-tools'
+import { ExecHostFiles, type ExecHostFileOperations } from '@turbo-agent/turbo-fs-exec-host'
 import { sessionResolveOptions } from './session-cwd.ts'
 
 /** The filesystem operations of the file tools. */

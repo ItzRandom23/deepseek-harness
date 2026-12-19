@@ -4,31 +4,31 @@ import { Readable } from 'node:stream'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
+import { brandString } from '@turbo-agent/turbo-brand'
+import AgentRegistry from '@turbo-agent/turbo-agent'
 import type {
   Agent,
   AgentHandle,
   AssistantStreamFrame,
   CreateAgentOptions,
   ResumeAgentOptions,
-} from '@deepseek-ai/dsh-agent'
-import AgentDefaultModelConfig from '@deepseek-ai/dsh-agent-default-model'
-import AgentPresets, { agentPresetProjectionDefinition } from '@deepseek-ai/dsh-agent-preset-registry'
-import { type LlmAttemptId, type ReasoningEffortId, type ToolCallId, createAssistantMessage, createToolResultMessage, createUserMessage, type MessageId, type StreamChunk } from '@deepseek-ai/dsh-llm'
-import { SessionLogOffset } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SandboxPolicyService from '@deepseek-ai/dsh-sandbox-policy'
-import ApprovalService, { setApprovalPolicy, type ApprovalPolicy } from '@deepseek-ai/dsh-user-approval'
-import type { Session, SessionId, UserMessage } from '@deepseek-ai/dsh-session'
-import { SessionQueryError } from '@deepseek-ai/dsh-session-query'
-import { AgentModel, modelSelectionProjectionDefinition } from '@deepseek-ai/dsh-agent'
+} from '@turbo-agent/turbo-agent'
+import AgentDefaultModelConfig from '@turbo-agent/turbo-agent-default-model'
+import AgentPresets, { agentPresetProjectionDefinition } from '@turbo-agent/turbo-agent-preset-registry'
+import { type LlmAttemptId, type ReasoningEffortId, type ToolCallId, createAssistantMessage, createToolResultMessage, createUserMessage, type MessageId, type StreamChunk } from '@turbo-agent/turbo-llm'
+import { SessionLogOffset } from '@turbo-agent/turbo-session'
+import SessionStore from '@turbo-agent/turbo-session-store'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import SandboxPolicyService from '@turbo-agent/turbo-sandbox-policy'
+import ApprovalService, { setApprovalPolicy, type ApprovalPolicy } from '@turbo-agent/turbo-user-approval'
+import type { Session, SessionId, UserMessage } from '@turbo-agent/turbo-session'
+import { SessionQueryError } from '@turbo-agent/turbo-session-query'
+import { AgentModel, modelSelectionProjectionDefinition } from '@turbo-agent/turbo-agent'
 import {
   MemorySessionDataService, createInboxStub, createLiveSession, provideWorkingDirectoryFixture,
-} from '@deepseek-ai/dsh-agent-loop-testkit'
+} from '@turbo-agent/turbo-agent-loop-testkit'
 import { apply, Config } from '../src/index.ts'
-import SubagentRuntime from '@deepseek-ai/dsh-subagent'
+import SubagentRuntime from '@turbo-agent/turbo-subagent'
 import { internals } from '../src/runner-internals.ts'
 
 const originalInternals = { ...internals }
@@ -814,7 +814,7 @@ describe('headless runner', () => {
     })
     expect(await test.run()).toMatchObject({
       code: 1,
-      err: 'dsh: a task is required, for example: dsh --profile headless "run the tests"\n',
+      err: 'dsh: a task is required, for example: turbo-agent --profile headless "run the tests"\n',
     })
     await test.ctx.fiber.dispose()
   })

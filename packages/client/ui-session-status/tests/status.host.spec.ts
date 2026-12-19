@@ -1,19 +1,19 @@
 import { Context } from '@deepseek-ai/cordis'
-import { SessionId, type SessionEvent } from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import Projections from '@deepseek-ai/dsh-session-projection'
-import RemoteAccess from '@deepseek-ai/dsh-api-remote-access'
-import Typert from '@deepseek-ai/dsh-typert-registry'
-import { Peer } from '@deepseek-ai/dsh-client-connection'
+import { SessionId, type SessionEvent } from '@turbo-agent/turbo-session'
+import type { Session as SessionInterface } from '@turbo-agent/turbo-session'
+import SessionStore from '@turbo-agent/turbo-session-store'
+import Projections from '@turbo-agent/turbo-session-projection'
+import RemoteAccess from '@turbo-agent/turbo-api-remote-access'
+import Typert from '@turbo-agent/turbo-typert-registry'
+import { Peer } from '@turbo-agent/turbo-client-connection'
 import { afterEach, expect, it, vi } from 'vitest'
-import { remoteMethods, type RemoteInvocation } from '@deepseek-ai/dsh-typert-protocol'
-import { createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { remoteMethods, type RemoteInvocation } from '@turbo-agent/turbo-typert-protocol'
+import { createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@turbo-agent/turbo-agent-loop-testkit'
 import SessionStatusService from '../src/index.ts'
 import { SessionReadFollower } from '../src/feed.ts'
 import type { SessionReadState, SessionReadFrame } from '../src/types.ts'
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@turbo-agent/turbo-typert-protocol' {
   interface PrincipalMap {
     'reading-test': { readonly kind: 'reading-test' }
   }

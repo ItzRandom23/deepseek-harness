@@ -1,15 +1,15 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { AttachmentId, ImageVariantId } from '@deepseek-ai/dsh-attachment'
-import type { AttachmentStore, ImageAttachmentRef, ImageRequestTarget, RequestImageAttachment } from '@deepseek-ai/dsh-attachment'
-import { createToolResultMessage, createUserMessage, type ToolCallId, CONTEXT_WINDOW_EXCEEDED_CODE, EMPTY_RESPONSE_CODE, createMessage, resolveRetryPolicy } from '@deepseek-ai/dsh-llm'
-import type { ContentBlock, StreamChunk } from '@deepseek-ai/dsh-llm'
+import type { AttachmentId, ImageVariantId } from '@turbo-agent/turbo-attachment'
+import type { AttachmentStore, ImageAttachmentRef, ImageRequestTarget, RequestImageAttachment } from '@turbo-agent/turbo-attachment'
+import { createToolResultMessage, createUserMessage, type ToolCallId, CONTEXT_WINDOW_EXCEEDED_CODE, EMPTY_RESPONSE_CODE, createMessage, resolveRetryPolicy } from '@turbo-agent/turbo-llm'
+import type { ContentBlock, StreamChunk } from '@turbo-agent/turbo-llm'
 import type { AssistantMessage, AssistantMessageEvent, Usage } from '@earendil-works/pi-ai'
 import { transformMessages } from '@earendil-works/pi-ai/api/transform-messages'
 import { getBuiltinModels } from '@earendil-works/pi-ai/providers/all'
 import { toPiContext } from '../src/context.ts'
 import { toPiReplayState } from '../src/replay.ts'
 import { mapStopReason, mapUsage, toStreamChunks } from '../src/stream.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@turbo-agent/turbo-brand'
 
 function usage(input = 0, output = 0, cacheRead = 0, cacheWrite = 0): Usage {
   return {
@@ -1161,6 +1161,13 @@ describe('mapStopReason / mapUsage', () => {
       cacheWriteTokens: 2,
     })
     expect(mapUsage(usage(10, 5))).toEqual({ inputTokens: 10, outputTokens: 5, totalTokens: 15 })
+  })
+
+  it('carries provider-billed cost only when pi-ai marks the total reported', () => {
+    const billed = { ...usage(10, 5), cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total: 0.42, totalFromProvider: true } }
+    expect(mapUsage(billed)).toEqual({ inputTokens: 10, outputTokens: 5, totalTokens: 15, costUsd: 0.42 })
+    const estimated = { ...usage(10, 5), cost: { input: 1, output: 2, cacheRead: 0, cacheWrite: 0, total: 0.01 } }
+    expect(mapUsage(estimated)).toEqual({ inputTokens: 10, outputTokens: 5, totalTokens: 15 })
   })
 })
 

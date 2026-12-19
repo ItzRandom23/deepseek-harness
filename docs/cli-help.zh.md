@@ -26,19 +26,19 @@
 调用方式: `dsh --help`
 
 ```text
-Usage: dsh [--profile] <name> [options] [app-args...]
-       dsh plugin --profile <name> <pnpm-args...>
+Usage: turbo-agent [--profile] <name> [options] [app-args...]
+       turbo-agent plugin --profile <name> <pnpm-args...>
 
-dsh: boot a DeepSeek Harness profile — an ordered stack of plugin-bundle patch
-layers under your own overrides.
+Boot a Turbo Agent profile — an ordered stack of plugin-bundle patch layers
+under your own overrides.
 
 Arguments:
   args                           arguments for the booted profile's app (see:
-                                 dsh --profile <name> --help)
+                                 turbo-agent --profile <name> --help)
 
 Options:
   -V, --version                  output the version number
-  --profile <name>               the profile under $DSH_HOME/profiles to boot
+  --profile <name>               the profile under $TURBO_HOME/profiles to boot
   --from-default-profile <name>  replace a custom profile with a fresh copy of a
                                  shipped profile template
   --patch <path>                 extra patch-list overlay applied after the
@@ -50,14 +50,15 @@ Options:
                                  or --patch overlays and exit
 
 Examples:
-  dsh web                                   boot the web profile (same as: dsh --profile web)
-  dsh rescue --from-default-profile web
+  turbo-agent web                           boot the web profile (same as: turbo-agent --profile web)
+  turbo-agent rescue --from-default-profile web
                                             recreate rescue from the shipped web template, then boot it
-  dsh headless "run the tests"              answer one task, print the result, and exit
-  dsh tui --patch ./extra.yml               boot a custom profile with one extra overlay
-  dsh tui --resume <session>                arguments after the launcher flags reach the app
-  dsh web --help                            the web app's own flags and help
-  dsh plugin --profile tui add <package>    install a plugin into the tui profile
+  turbo-agent headless "run the tests"      answer one task, print the result, and exit
+  turbo-agent tui --patch ./extra.yml       boot a custom profile with one extra overlay
+  turbo-agent tui --resume <session>        arguments after the launcher flags reach the app
+  turbo-agent web --help                    the web app's own flags and help
+  turbo-agent plugin --profile tui add <package>
+                                            install a plugin into the tui profile
 
 ```
 
@@ -67,7 +68,7 @@ Examples:
 调用方式: `dsh plugin --help`
 
 ```text
-Usage: dsh plugin [options] [args...]
+Usage: turbo-agent plugin [options] [args...]
 
 manage a profile's plugins by forwarding the remaining arguments to pnpm in the
 profile directory
@@ -145,7 +146,7 @@ Examples:
 ```text
 Usage: dsh --profile sdk [options]
 
-Serve DeepSeek Harness SDK clients over stdio JSON-RPC.
+Serve Turbo Agent SDK clients over stdio JSON-RPC.
 
 Options:
   -h, --help  show this help
@@ -163,7 +164,7 @@ Example:
 ```text
 Usage: dsh --profile sdk-minimal [options]
 
-Serve DeepSeek Harness SDK clients over stdio JSON-RPC.
+Serve Turbo Agent SDK clients over stdio JSON-RPC.
 
 Options:
   -h, --help  show this help
@@ -181,7 +182,7 @@ Example:
 ```text
 Usage: dsh --profile sdk-preset [options]
 
-Serve DeepSeek Harness SDK clients over stdio JSON-RPC.
+Serve Turbo Agent SDK clients over stdio JSON-RPC.
 
 Options:
   -h, --help  show this help
@@ -199,7 +200,7 @@ Example:
 ```text
 Usage: dsh --profile web [options]
 
-Serve the DeepSeek Harness browser UI.
+Serve the Turbo Agent browser UI.
 
 Options:
   --host <host>                  bind address: one concrete IPv4 or IPv6 literal

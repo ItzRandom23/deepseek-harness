@@ -1,27 +1,27 @@
 /**
- * Unit + real-load-path coverage for @deepseek-ai/dsh-tool-call-timeout-policy. The
+ * Unit + real-load-path coverage for @turbo-agent/turbo-tool-call-timeout-policy. The
  * timeout-wins cases drive the deadline under fake timers (deterministic — no
  * wall-clock race) and use a COOPERATIVE tool that settles only when its
  * `exec.signal` aborts, mirroring how a real capability forwards the signal and
  * reaches quiescence.
  */
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import { executeToolFixture } from '@turbo-agent/turbo-tool-testkit'
 
-import * as NativeRoot from '@deepseek-ai/dsh-tool-registry-native'
+import * as NativeRoot from '@turbo-agent/turbo-tool-registry-native'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm/types'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { TOOL_ABORTED, type ToolExecutionInput, type PostToolDecision } from '@deepseek-ai/dsh-tools'
-import { NativeToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as timeoutPolicy from '@deepseek-ai/dsh-tool-call-timeout-policy'
-import { TOOL_TIMEOUT } from '@deepseek-ai/dsh-tool-call-timeout-policy'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { ToolCallId } from '@turbo-agent/turbo-llm/types'
+import { HarnessError } from '@turbo-agent/turbo-llm'
+import SystemPrompt from '@turbo-agent/turbo-system-prompt'
+import ToolRuntime, { TOOL_ABORTED, type ToolExecutionInput, type PostToolDecision } from '@turbo-agent/turbo-tools'
+import { NativeToolRegistry } from '@turbo-agent/turbo-tools/pipeline'
+import { defineContentToolFixture } from '@turbo-agent/turbo-tool-testkit'
+import * as timeoutPolicy from '@turbo-agent/turbo-tool-call-timeout-policy'
+import { TOOL_TIMEOUT } from '@turbo-agent/turbo-tool-call-timeout-policy'
 
 const testToolSignal = new AbortController().signal
 

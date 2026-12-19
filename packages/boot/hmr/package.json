@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-hmr",
+  "name": "@turbo-agent/turbo-hmr",
   "description": "Coordinated module and profile configuration hot reload",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ItzRandom23/deepseek-harness.git",
     "directory": "packages/boot/hmr"
   },
   "type": "module",
@@ -37,8 +37,8 @@
     "@deepseek-ai/cordis": "workspace:~",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
     "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-cmdline": "workspace:*"
+    "@turbo-agent/turbo-app-boot": "workspace:*",
+    "@turbo-agent/turbo-cmdline": "workspace:*"
   },
   "dependencies": {
     "@babel/code-frame": "^7.29.0",
@@ -55,8 +55,8 @@
     "@deepseek-ai/cordis": "workspace:~",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
     "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-cmdline": "workspace:*",
-    "@deepseek-ai/dsh-atomic-write": "workspace:*"
+    "@turbo-agent/turbo-app-boot": "workspace:*",
+    "@turbo-agent/turbo-cmdline": "workspace:*",
+    "@turbo-agent/turbo-atomic-write": "workspace:*"
   }
 }

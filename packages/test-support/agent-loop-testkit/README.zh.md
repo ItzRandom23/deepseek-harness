@@ -3,7 +3,7 @@ description: "为测试提供先决依赖挂载、生产 AgentLoop 驱动、职�
 kind: "package-library"
 ---
 
-# @deepseek-ai/dsh-agent-loop-testkit
+# @turbo-agent/turbo-agent-loop-testkit
 
 [English](README.md) | 中文
 
@@ -35,12 +35,12 @@ kind: "package-library"
 
 ```ts
 import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { SessionId, UserMessage } from '@deepseek-ai/dsh-session'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { SessionId, UserMessage } from '@turbo-agent/turbo-session'
 import {
   mountAgentLoopTestDependencies,
   mountAgentLoopTestHarness,
-} from '@deepseek-ai/dsh-agent-loop-testkit'
+} from '@turbo-agent/turbo-agent-loop-testkit'
 
 const ctx = new Context()
 
@@ -60,7 +60,7 @@ const admitted = harness.claim(agent, 'next-turn', 1)
 
 ```ts
 import { Context } from '@deepseek-ai/cordis'
-import { MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { MemorySessionDataService } from '@turbo-agent/turbo-agent-loop-testkit'
 
 const ctx = new Context()
 await ctx.plugin(MemorySessionDataService)
@@ -80,9 +80,9 @@ await ctx.plugin(MemorySessionDataService)
 
 ```ts
 import { Context } from '@deepseek-ai/cordis'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import { createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { SessionId } from '@turbo-agent/turbo-session'
+import SessionStore from '@turbo-agent/turbo-session-store'
+import { createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@turbo-agent/turbo-agent-loop-testkit'
 
 const ctx = new Context()
 await ctx.plugin(MemorySessionDataService)
@@ -100,7 +100,7 @@ live.append('turn/start', { turn: 1 })
 当测试对象需要可变的待处理列表，但不测试持久性、投影校验、实时 Inbox 通知或驱动的认领策略时，使用 `createInboxStub()`。该桩通过两个进程内数组实现公开队列操作，且绝不会写入 Session。当测试对象不应访问待处理输入时，使用 `unsupportedInbox()`；每次变更都会在首个意外依赖处抛错。当测试不读取或更改模型选择时，使用 `unsupportedModel()`；它的所有操作都会抛错。
 
 ```ts
-import { createInboxStub, unsupportedModel } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { createInboxStub, unsupportedModel } from '@turbo-agent/turbo-agent-loop-testkit'
 
 const agent = {
   // ...

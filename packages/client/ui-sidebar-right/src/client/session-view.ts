@@ -1,9 +1,9 @@
 /** One Sidebar view's Session reference, retained bodies and committed mount lifetime. */
-import type { ISessions, SessionReference } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { TabId } from '@deepseek-ai/dsh-client-ui-dockkit/client'
+import type { ISessions, SessionReference } from '@turbo-agent/turbo-api-session-controller/client'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
+import type { TabId } from '@turbo-agent/turbo-client-ui-dockkit/client'
 
-declare module '@deepseek-ai/dsh-api-session-controller/client' {
+declare module '@turbo-agent/turbo-api-session-controller/client' {
   interface SessionReferenceSourceMap {
     sidebarView: unknown
   }

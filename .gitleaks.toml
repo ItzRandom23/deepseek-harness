@@ -1,0 +1,21 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Synthetic test fixtures, generated docs/artifacts, and translation-pairing hashes; no production credentials are allowlisted."
+paths = [
+  '''\.i18n\.yaml$''',
+  '''^\.agents/notes/archived/.*\.i18n\.yaml$''',
+  '''^\.agents/skills/dsh-speed-up-perf/references/pr-evidence\.md$''',
+  '''^apps/.*/tests/''',
+  '''^examples/desktop/src/renderer/tracing-index-model\.js$''',
+  '''(^|/)lib/''',
+  '''^packages/.*/tests/''',
+  '''^packages/client/ui-settings-web-search/src/client/locales\.ts$''',
+  '''^packages/session-projection/session-projection/src/index\.ts$''',
+  '''^patches/''',
+  '''^scripts/.*/tests/''',
+  '''^scripts/vendor-im/upstream\.json$''',
+  '''^vendor/.*/tests/''',
+  '''^website/tests/''',
+]

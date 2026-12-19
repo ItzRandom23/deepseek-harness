@@ -1,8 +1,8 @@
 /** Remote form operations over real Cordis profile configuration. */
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { remoteErrorOf, remoteMethods } from '@deepseek-ai/dsh-typert-protocol'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
+import { remoteErrorOf, remoteMethods } from '@turbo-agent/turbo-typert-protocol'
+import LlmRuntime from '@turbo-agent/turbo-llm'
 import SettingsController from '../src/index.ts'
 import { configurationFixture } from '../../../settings/settings/tests/configuration-fixture.ts'
 
@@ -42,7 +42,7 @@ describe('settings Remote', () => {
     const model = describe.namespaces.find(row => row.ns === 'default-model')!
     const saved = await controller.mutate(model.ns, [{ op: 'set', path: ['model'], value: 'next' }], model.revision)
     expect(saved.value).toEqual({ provider: 'test', model: 'next' })
-    expect(ctx.agentDefaultModel.currentSelection().model).toBe('next')
+    expect(ctx.agentDefaultModel.currentSelection()!.model).toBe('next')
     await expect(controller.update(model.ns, { model: 'stale' }, model.revision)).rejects.toMatchObject({ code: 'settings/conflict' })
     await expect(controller.update('first', { count: 0 }, undefined)).rejects.toMatchObject({ code: 'settings/rejected' })
     await expect(controller.update('', {}, undefined)).rejects.toMatchObject({ code: 'gateway/bad-request' })

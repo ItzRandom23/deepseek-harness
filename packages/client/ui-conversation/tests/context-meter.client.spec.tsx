@@ -2,9 +2,9 @@
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
-import { makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
-import { createDocumentPortal } from '@deepseek-ai/dsh-client-ui-renderer/src/client/document-portal.tsx'
-import { en as commonEn, zh as commonZh } from '@deepseek-ai/dsh-client-locale/src/locales/index.ts'
+import { makeTranslate } from '@turbo-agent/turbo-client-test-runtime'
+import { createDocumentPortal } from '@turbo-agent/turbo-client-ui-renderer/src/client/document-portal.tsx'
+import { en as commonEn, zh as commonZh } from '@turbo-agent/turbo-client-locale/src/locales/index.ts'
 import { ContextMeter, type ContextMeterProps } from '../src/client/skeleton/ContextMeter.tsx'
 import { contextOccupancy } from '../src/client/context-occupancy.ts'
 import css from '../src/client/skeleton/ContextMeter.module.css'
@@ -18,7 +18,7 @@ const Portal = createDocumentPortal(document)
 const t = makeTranslate(zh, commonZh) as ContextMeterProps['t']
 const tEn = makeTranslate(en, commonEn) as ContextMeterProps['t']
 
-const BREAKDOWN = { systemTokens: 120, toolsTokens: 21_500, messageTokens: 477_000 }
+const BREAKDOWN = { systemTokens: 120, toolsTokens: 21_500, messageTokens: 477_000, toolResultTokens: 45_000 }
 
 const segmentClass = css.segment
 if (segmentClass === undefined) throw new Error('segment class missing from ContextMeter.module.css')
@@ -67,11 +67,22 @@ describe('ContextMeter', () => {
     expect(panel.textContent).toContain('系统提示词~120')
     expect(panel.textContent).toContain('工具定义~21.5K')
     expect(panel.textContent).toContain('对话消息~477K')
+    expect(panel.textContent).toContain('工具结果~45K')
     // The occupancy bar splits into one colored segment per composition row.
-    expect(panel.getElementsByClassName(segmentClass)).toHaveLength(3)
+    expect(panel.getElementsByClassName(segmentClass)).toHaveLength(4)
     // Clicking the trigger again toggles the panel shut.
     fireEvent.click(trigger)
     expect(view.queryByRole('dialog')).toBeNull()
+  })
+
+  it('shows the cache-hit share when usage is reported', () => {
+    const view = meter({
+      contextPressure: { pressureTokens: 32_000, contextWindow: 128_000 },
+      contextBreakdown: BREAKDOWN,
+      tokenUsage: { uncachedInputTokens: 25_000, cacheReadTokens: 75_000, cacheWriteTokens: 0, outputTokens: 4_000 },
+    })
+    fireEvent.click(view.getByRole('button', { name: '上下文已用 25%' }))
+    expect(view.queryByRole('dialog')!.textContent).toContain('缓存命中：输入 token 的 75%')
   })
 
   it('renders its reading tooltip outside the composer subtree', () => {

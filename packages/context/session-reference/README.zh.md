@@ -3,7 +3,7 @@ description: "跨会话快照引用与持久的不受信任模型上下文，供
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-session-reference
+# @turbo-agent/turbo-session-reference
 
 [English](README.md) | 中文
 
@@ -30,7 +30,7 @@ kind: "package-reference"
 <a id="mention-syntax"></a>
 ### mention 语法
 
-规范 mention 是 Markdown 形式的 `@[label](dsh-session:<base64url 编码的 id>)`，或裸 `dsh-session:` URI；每个 JavaScript 字符串会话 id 都能精确往返。服务会把 mention 改写为消息中可读的 `@label` 文本，并返回结构化引用。显式 Markdown mention 会拒绝格式错误的 URI；空或只含标点符号的 scheme mention 仍是普通讨论文本。已经知道会话 id 的浏览器代码通过 `@deepseek-ai/dsh-session-reference/grammar` 入口格式化同样的 mention，该入口不携带宿主运行时。
+规范 mention 是 Markdown 形式的 `@[label](dsh-session:<base64url 编码的 id>)`，或裸 `dsh-session:` URI；每个 JavaScript 字符串会话 id 都能精确往返。服务会把 mention 改写为消息中可读的 `@label` 文本，并返回结构化引用。显式 Markdown mention 会拒绝格式错误的 URI；空或只含标点符号的 scheme mention 仍是普通讨论文本。已经知道会话 id 的浏览器代码通过 `@turbo-agent/turbo-session-reference/grammar` 入口格式化同样的 mention，该入口不携带宿主运行时。
 
 ### agent（智能体）能得到什么
 
@@ -53,7 +53,7 @@ kind: "package-reference"
 
 自动预算为每个来源 `max(65536, floor(contextWindow × 4 × referenceContextFraction))` 字节。模型上下文容量以 token 计量；每个 token 四字节是容量估算，不是精确的 token 换算。缺少 LLM（大语言模型）服务、适配器或容量时使用 64 KiB；其他模型元数据查询错误与取消会使准备失败。
 
-生成的[配置目录](../../../docs/config-catalog.zh.md#deepseek-aidsh-session-reference)是每个受支持字段及其 JSDoc 的穷尽式真源。
+生成的[配置目录](../../../docs/config-catalog.zh.md#turbo-agentturbo-session-reference)是每个受支持字段及其 JSDoc 的穷尽式真源。
 
 -----
 
@@ -103,7 +103,7 @@ kind: "package-reference"
 - [历史会话引用 spill 复用](../../../.agents/notes/archived/bug-fix/2026-09-05-session-reference-spill-reuse.md)——快照身份、省略通知、存储归属与替代方案。
 - [会话查询子系统](../../../docs/subsystems/session-query.zh.md)——提供会话表层的读取服务。
 - [上下文组地图](../README.zh.md)——相邻的请求上下文包。
-- [生成的配置目录](../../../docs/config-catalog.zh.md#deepseek-aidsh-session-reference)——每个受支持配置字段及其源声明。
+- [生成的配置目录](../../../docs/config-catalog.zh.md#turbo-agentturbo-session-reference)——每个受支持配置字段及其源声明。
 
 -----
 

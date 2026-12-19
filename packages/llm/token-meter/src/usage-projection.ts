@@ -3,11 +3,11 @@
  */
 
 import { z } from 'zod'
-import { lastAssistantStreamChunk, type TokenUsage } from '@deepseek-ai/dsh-llm'
-import type {} from '@deepseek-ai/dsh-llm-retry/types'
-import { SessionSeq } from '@deepseek-ai/dsh-session'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
-import type { ProjectionDefinition } from '@deepseek-ai/dsh-session-projection'
+import { lastAssistantStreamChunk, type TokenUsage } from '@turbo-agent/turbo-llm'
+import type {} from '@turbo-agent/turbo-llm-retry/types'
+import { SessionSeq } from '@turbo-agent/turbo-session'
+import type { SessionEvent } from '@turbo-agent/turbo-session'
+import type { ProjectionDefinition } from '@turbo-agent/turbo-session-projection'
 import type { ContextPressureProjection, TokenUsageProjection } from './projection.ts'
 import { foldSurfaceProjection } from './surface-projection.ts'
 
@@ -23,6 +23,7 @@ const bucketsFrom = (usage: TokenUsage): TokenUsageProjection => ({
   outputTokens: usage.outputTokens,
   cacheReadTokens: usage.cacheReadTokens ?? 0,
   cacheWriteTokens: usage.cacheWriteTokens ?? 0,
+  ...usage.costUsd === undefined ? {} : { billedCostUsd: usage.costUsd },
 })
 
 const bucketsEqual = (left: TokenUsageProjection, right: TokenUsageProjection): boolean =>
@@ -30,6 +31,7 @@ const bucketsEqual = (left: TokenUsageProjection, right: TokenUsageProjection): 
   && left.outputTokens === right.outputTokens
   && left.cacheReadTokens === right.cacheReadTokens
   && left.cacheWriteTokens === right.cacheWriteTokens
+  && left.billedCostUsd === right.billedCostUsd
 
 const addReplacing = (
   totals: TokenUsageProjection,
@@ -40,6 +42,11 @@ const addReplacing = (
   outputTokens: totals.outputTokens - (previous?.outputTokens ?? 0) + next.outputTokens,
   cacheReadTokens: totals.cacheReadTokens - (previous?.cacheReadTokens ?? 0) + next.cacheReadTokens,
   cacheWriteTokens: totals.cacheWriteTokens - (previous?.cacheWriteTokens ?? 0) + next.cacheWriteTokens,
+  ...totals.billedCostUsd === undefined && previous?.billedCostUsd === undefined && next.billedCostUsd === undefined
+    ? {}
+    : {
+      billedCostUsd: (totals.billedCostUsd ?? 0) - (previous?.billedCostUsd ?? 0) + (next.billedCostUsd ?? 0),
+    },
 })
 
 const projectionSchema = z.object({
@@ -47,6 +54,7 @@ const projectionSchema = z.object({
   outputTokens: z.number().int().nonnegative(),
   cacheReadTokens: z.number().int().nonnegative(),
   cacheWriteTokens: z.number().int().nonnegative(),
+  billedCostUsd: z.number().nonnegative().optional(),
 }).strict()
 
 /**
@@ -110,7 +118,7 @@ export type ContextPressureState = z.infer<typeof contextPressureStateSchema>
  */
 export const tokenUsageProjectionDefinition = {
   key: 'tokenUsage',
-  stateVersion: 2,
+  stateVersion: 3,
   stateSchema: tokenUsageStateSchema,
   init: () => ({ totals: zeroBuckets(), last: null }),
   apply: (state, event) => {

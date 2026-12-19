@@ -1,15 +1,15 @@
 /**
  * Authenticated, cancellation-aware Client access to paced read-aloud. The Client asks for one segment of a reply at
  * a time, so text the listener has not reached is never submitted for synthesis.
- * @module @deepseek-ai/dsh-read-aloud
+ * @module @turbo-agent/turbo-read-aloud
  */
 import { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-session-persistence'
-import { SpeechSynthesisError } from '@deepseek-ai/dsh-text-to-speech'
-import type { SynthesisProviderView, SynthesisSnapshot } from '@deepseek-ai/dsh-text-to-speech/types'
-import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
+import type {} from '@turbo-agent/turbo-session'
+import type {} from '@turbo-agent/turbo-session-persistence'
+import { SpeechSynthesisError } from '@turbo-agent/turbo-text-to-speech'
+import type { SynthesisProviderView, SynthesisSnapshot } from '@turbo-agent/turbo-text-to-speech/types'
+import { Remote, RemoteError, TypertRemoteService } from '@turbo-agent/turbo-typert-protocol'
 import { pcmFrames } from './frames.ts'
 import { findReply, replyAt, type StoredReply } from './message.ts'
 import { segmentSpeech, type SegmentRule } from './segments.ts'

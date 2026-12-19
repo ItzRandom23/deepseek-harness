@@ -1,5 +1,5 @@
-import { prepareStoredSession, createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import OTel, { type ExecutionEnvironmentSnapshot } from '@deepseek-ai/dsh-otel'
+import { prepareStoredSession, createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@turbo-agent/turbo-agent-loop-testkit'
+import OTel, { type ExecutionEnvironmentSnapshot } from '@turbo-agent/turbo-otel'
 /**
  * OTel backend unit tier: wire assertions against a scripted `node:http`
  * mock collector through the SDK's REAL pipeline (BatchLogRecordProcessor →
@@ -15,21 +15,21 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { gunzipSync } from 'node:zlib'
 import { Context } from '@deepseek-ai/cordis'
-import { getOrCreateAnonymousUserId } from '@deepseek-ai/dsh-anonymous-user-id'
+import { getOrCreateAnonymousUserId } from '@turbo-agent/turbo-anonymous-user-id'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { recordFeedback } from '@deepseek-ai/dsh-command-feedback'
-import { createAssistantMessage, type ReasoningEffortId } from '@deepseek-ai/dsh-llm'
+import { recordFeedback } from '@turbo-agent/turbo-command-feedback'
+import { createAssistantMessage, type ReasoningEffortId } from '@turbo-agent/turbo-llm'
 import {
   buildForkSeed, buildSessionHeader, SESSION_FORMAT_VERSION, type SessionId, SessionLogOffset, SessionSeq,
-} from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import MessageFeedbackService from '@deepseek-ai/dsh-message-feedback'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import * as JsonlPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
+} from '@turbo-agent/turbo-session'
+import type { Session as SessionInterface } from '@turbo-agent/turbo-session'
+import SessionStore from '@turbo-agent/turbo-session-store'
+import MessageFeedbackService from '@turbo-agent/turbo-message-feedback'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import * as JsonlPersistence from '@turbo-agent/turbo-session-persistence-jsonl'
 import OpenTelemetrySessionBackend, { Config, DEFAULT_TELEMETRY_MODE, SessionTelemetryMode } from '../src/index.ts'
 import { SessionLogBatcher } from '../src/batch.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@turbo-agent/turbo-brand'
 
 interface Capture {
   headers: import('node:http').IncomingHttpHeaders
@@ -210,7 +210,7 @@ describe('OpenTelemetrySessionBackend wire', () => {
     const records = allRecords(captures)
     expect(records).toHaveLength(1)
     const { scope, record } = records[0]!
-    expect(scope).toBe('@deepseek-ai/dsh-session-telemetry-otel')
+    expect(scope).toBe('@turbo-agent/turbo-session-telemetry-otel')
     expect(record).toMatchObject({ eventName: 'session-log', severityNumber: 17, severityText: 'ERROR' })
     const submitted = session.snapshotEvents()
     expect(deliveryAttribute(record, 'session.format_version')).toEqual({ intValue: SESSION_FORMAT_VERSION })

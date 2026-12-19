@@ -1,8 +1,8 @@
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import { createUnpublishedSession, MemorySessionDataService, unsupportedModel } from '@deepseek-ai/dsh-agent-loop-testkit'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import { executeToolFixture } from '@turbo-agent/turbo-tool-testkit'
+import * as NativeToolRegistry from '@turbo-agent/turbo-tool-registry-native'
+import { createUnpublishedSession, MemorySessionDataService, unsupportedModel } from '@turbo-agent/turbo-agent-loop-testkit'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 
@@ -13,20 +13,20 @@ async function memoryFixtureContext(): Promise<Context> {
   await fixtureCtx.plugin(MemorySessionDataService)
   return fixtureCtx
 }
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createToolResultMessage, type ToolCallId, type ToolSchema } from '@deepseek-ai/dsh-llm'
-import AgentRegistry, { type Agent } from '@deepseek-ai/dsh-agent'
-import { type SessionId, SessionSeq, SESSION_FORMAT_VERSION, type SessionEvent } from '@deepseek-ai/dsh-session'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { projectToolSchema } from '@deepseek-ai/dsh-tools'
+import { brandString } from '@turbo-agent/turbo-brand'
+import { createToolResultMessage, type ToolCallId, type ToolSchema } from '@turbo-agent/turbo-llm'
+import AgentRegistry, { type Agent } from '@turbo-agent/turbo-agent'
+import { type SessionId, SessionSeq, SESSION_FORMAT_VERSION, type SessionEvent } from '@turbo-agent/turbo-session'
+import SystemPrompt from '@turbo-agent/turbo-system-prompt'
+import ToolRuntime, { projectToolSchema } from '@turbo-agent/turbo-tools'
 import UserQuestionService, {
   isTimedAskUserQuestionSchema,
   type AskUserQuestionAnswer,
   type AskUserQuestionRequest,
-} from '@deepseek-ai/dsh-user-questions'
+} from '@turbo-agent/turbo-user-questions'
 // The fold is the projection's own reader of a recorded result, not a service method.
-import { foldUserQuestions } from '@deepseek-ai/dsh-user-questions/src/projection.ts'
-import * as toolAskUser from '@deepseek-ai/dsh-tool-ask-user'
+import { foldUserQuestions } from '@turbo-agent/turbo-user-questions/src/projection.ts'
+import * as toolAskUser from '@turbo-agent/turbo-tool-ask-user'
 
 const testToolSignal = new AbortController().signal
 

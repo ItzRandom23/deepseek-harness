@@ -5,25 +5,25 @@
  * happened to register in. Registration order is a concurrent loading artifact
  * and must not leak downstream.
  */
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
+import * as NativeToolRegistry from '@turbo-agent/turbo-tool-registry-native'
+import { createUserMessage } from '@turbo-agent/turbo-llm'
 
 import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
-import type { EpochHeader, SessionEvent, SessionId } from '@deepseek-ai/dsh-session'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionStore, { canonicalHeader } from '@deepseek-ai/dsh-session-store'
-import SystemPrompt, { TOOL_ORDER_REST } from '@deepseek-ai/dsh-system-prompt'
-import type { Config as SystemPromptConfig } from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import AgentRegistry, { type Agent } from '@deepseek-ai/dsh-agent'
+import LlmRuntime from '@turbo-agent/turbo-llm'
+import type { EpochHeader, SessionEvent, SessionId } from '@turbo-agent/turbo-session'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import SessionStore, { canonicalHeader } from '@turbo-agent/turbo-session-store'
+import SystemPrompt, { TOOL_ORDER_REST } from '@turbo-agent/turbo-system-prompt'
+import type { Config as SystemPromptConfig } from '@turbo-agent/turbo-system-prompt'
+import ToolRuntime from '@turbo-agent/turbo-tools'
+import { defineContentToolFixture } from '@turbo-agent/turbo-tool-testkit'
+import AgentRegistry, { type Agent } from '@turbo-agent/turbo-agent'
 
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import AgentLoop from '@turbo-agent/turbo-agent-loop'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
 import { MockAdapter, textResponse } from './mock-adapter.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@turbo-agent/turbo-brand'
 
 async function harness(adapter: MockAdapter, toolOrder?: SystemPromptConfig['toolOrder']) {
   const ctx = new Context()

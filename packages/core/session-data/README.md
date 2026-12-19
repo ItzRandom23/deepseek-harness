@@ -3,7 +3,7 @@ description: "Session data layer for package authors: the read-only and writable
 kind: "package-library"
 ---
 
-# @deepseek-ai/dsh-session-data
+# @turbo-agent/turbo-session-data
 
 English | [中文](README.zh.md)
 
@@ -31,8 +31,8 @@ Reach for this package when code implements Session storage or reads Session dat
 ### Entry point
 
 ```ts
-import { ArraySessionData, SessionDataService, SESSION_DATA_READONLY } from '@deepseek-ai/dsh-session-data'
-import type { ReadonlySessionData, SessionData, SessionStateDefinition } from '@deepseek-ai/dsh-session-data'
+import { ArraySessionData, SessionDataService, SESSION_DATA_READONLY } from '@turbo-agent/turbo-session-data'
+import type { ReadonlySessionData, SessionData, SessionStateDefinition } from '@turbo-agent/turbo-session-data'
 ```
 
 `ctx.sessionData.create(id, meta?, options?)` builds and validates a new Session's header and seed; `create(header, options?)` accepts a complete header instead and returns writable `SessionData` that no Session has been built from yet. `ctx.sessionData.open(id, { mode: 'write' })` returns writable data for a stored Session resumed for writing; `open(id, { mode: 'read' })` returns a `ReadonlySessionData` snapshot whose `persistedEventCount` counts only stored events.
@@ -49,8 +49,8 @@ A `SessionStateDefinition` is a key, the state of the empty log, and a pure tran
 
 ```ts
 import type { Context } from '@deepseek-ai/cordis'
-import type { Session } from '@deepseek-ai/dsh-session'
-import type { SessionStateDefinition } from '@deepseek-ai/dsh-session-data'
+import type { Session } from '@turbo-agent/turbo-session'
+import type { SessionStateDefinition } from '@turbo-agent/turbo-session-data'
 
 declare const ctx: Context
 declare const session: Session

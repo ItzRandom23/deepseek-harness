@@ -13,18 +13,18 @@
  * its inputs: the Remote listing and watch bindings, and `canOpenOf`; the
  * search's binding lives in `search-workspace.ts`.
  */
-import type { ClientRemote, RemoteResult } from '@deepseek-ai/dsh-api-remotes/client'
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { PaneId, TabId } from '@deepseek-ai/dsh-client-ui-dockkit/client'
-import type { SidebarRightTabDefinition, SidebarRightTabNavigation } from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
-import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { relativeDirectoryUnder, sessionFileAddress } from '@deepseek-ai/dsh-util-workspace-path'
+import type { ClientRemote, RemoteResult } from '@turbo-agent/turbo-api-remotes/client'
+import { createSnapshotStore, type SnapshotStore } from '@turbo-agent/turbo-client-store'
+import type { PaneId, TabId } from '@turbo-agent/turbo-client-ui-dockkit/client'
+import type { SidebarRightTabDefinition, SidebarRightTabNavigation } from '@turbo-agent/turbo-client-ui-sidebar-right/client'
+import type { HostObservable } from '@turbo-agent/turbo-client-ui-slots/client'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
+import { relativeDirectoryUnder, sessionFileAddress } from '@turbo-agent/turbo-util-workspace-path'
 import {
   childPath, locateFile, relativeFileOf, type DirLevel, type FilesSearchResult, type FilesStoreInstance,
 } from './store.ts'
-import type { WorkspaceFileWatchFrame } from '@deepseek-ai/dsh-api-workspace-files/types'
-import { RemoteError, remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
+import type { WorkspaceFileWatchFrame } from '@turbo-agent/turbo-api-workspace-files/types'
+import { RemoteError, remoteErrorOf } from '@turbo-agent/turbo-typert-protocol'
 import { DirectoryNode } from './directory-node.ts'
 import { FILL_BELOW, FULLSCREEN_QUERY } from './navigator-layout.ts'
 import type { WorkspaceSearchPreferenceBook } from './search-preferences.ts'

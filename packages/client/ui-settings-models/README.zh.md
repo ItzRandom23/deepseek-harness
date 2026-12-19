@@ -3,7 +3,7 @@ description: "dsh Web 客户端的模型设置与产品引导插件：提供商�
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-client-ui-settings-models
+# @turbo-agent/turbo-client-ui-settings-models
 
 [English](README.md) | 中文
 
@@ -39,7 +39,7 @@ kind: "package-reference"
 
 应用设置并关闭编辑器后，当前提供商、settings 与凭据快照就绪时才显示保存状态。打开任一行的编辑器、添加提供商和打开移除确认都会等待该刷新。新打开的 Models 区域或页面加载失败后的重试会等到 ready 快照后才挂载编辑器。后台刷新期间，只要编辑器仍挂载，已打开的草稿就会保留用户的修改；页面加载失败或提供商被移除可能关闭编辑器。
 
-Host 配置 `credentialOnboarding` 默认为 `true`。Electron preload 标记会抑制自动凭证引导和 Web 欢迎须知；模型设置页与显式 API Key 编辑仍然可用。[账号插件](../ui-settings-account/README.zh.md#desktop-onboarding)负责 Desktop 引导。其他原生壳可以通过 `credentialOnboarding: false` 仅禁用凭证步骤。该字段是 volatile 字段，经插件的[同步 Config](../modules/README.zh.md#synced-plugin-configuration) 送达浏览器：修改决定尚未挂载的凭证步骤是否自动打开，已挂载的步骤保留其决定，因此已打开的步骤不会被收回。浏览器未收到值时使用 `true`。该字段是配置，不是持久化的完成标记。
+Host 配置 `credentialOnboarding` 默认为 `true`。Electron preload 标记会抑制自动凭证引导和 Web 欢迎须知；模型设置页与显式 API Key 编辑仍然可用。[账号插件](../ui-settings-account/README.zh.md#desktop-onboarding)负责 Desktop 引导。其他原生壳可以通过 `credentialOnboarding: false` 仅禁用凭证步骤。该字段是 volatile 字段，经插件的[同步 Config](../modules/README.zh.md#synced-plugin-configuration) 送达浏览器：修改决定尚未挂载的凭证步骤是否自动打开，已挂载的步骤保留其决定，因此已打开的步骤不会被收回。浏览器未收到值时使用 `true`。该字段是配置，不是持久化的完成标记。提供商连接提示位于预览须知之后、凭证步骤之前：首次运行且无可用提供商时，它询问是否连接提供商（与 `credentialOnboarding` 设置无关），选择连接会打开模型设置区，回答“稍后”会持久化地不再自动提示，直到用户明确重新打开引导。
 
 ### API 密钥
 
@@ -103,7 +103,7 @@ Models 页面包含 **DeepSeek 账号**（`deepseek-account`，英文为 **DeepS
 
 ### 校验
 
-键入的 API 密钥按其自身字段判定：去除首尾空白后必须非空，且每个字符都必须是可打印 ASCII（`[\x21-\x7E]`），这正是 HTTP 头值能够携带的字符集——与 `@deepseek-ai/dsh-credentials` 中的 `normalizeApiKey` 互为镜像，此处复刻是因为源平面拆分禁止导入它。与粘贴的 `NAME=value` 环境行一致或包裹在匹配引号内的值，会作为同样的格式失败被拒绝。空 id、重复 id、空显式名称以及不可读、非正数或小数的容量都会在任何写入之前失败。重试字段来自命名空间发布的 `retryPolicy` schema：每个 union 分支是一种模式，数字字段成为输入框，其整数步长、最小值和最大值按 schema 检查，字符串列表成为错误码勾选列表，嵌套对象成为折叠区，其他类型的字段不显示。标签、提示、错误消息和错误码名称是本页面拥有的文案；没有标签的字段显示其 schema 键名。`@deepseek-ai/dsh-llm` 中 `resolveRetryPolicy` 在字段上限之外还强制执行两条规则：初始延迟不大于最大延迟、错误码不重复，出于同样原因在此复刻，因为 `llm-deepseek` 对它拒绝的实时策略只记录警告。卡片按字段写入策略，因此未修改的继承字段保持继承。DeepSeek 的 `models` 是一个按值整体替换的数组：编辑器先显示继承的有效行，直到第一次模型编辑把完整数组物化进用户层，重置则取消该覆盖。
+键入的 API 密钥按其自身字段判定：去除首尾空白后必须非空，且每个字符都必须是可打印 ASCII（`[\x21-\x7E]`），这正是 HTTP 头值能够携带的字符集——与 `@turbo-agent/turbo-credentials` 中的 `normalizeApiKey` 互为镜像，此处复刻是因为源平面拆分禁止导入它。与粘贴的 `NAME=value` 环境行一致或包裹在匹配引号内的值，会作为同样的格式失败被拒绝。空 id、重复 id、空显式名称以及不可读、非正数或小数的容量都会在任何写入之前失败。重试字段来自命名空间发布的 `retryPolicy` schema：每个 union 分支是一种模式，数字字段成为输入框，其整数步长、最小值和最大值按 schema 检查，字符串列表成为错误码勾选列表，嵌套对象成为折叠区，其他类型的字段不显示。标签、提示、错误消息和错误码名称是本页面拥有的文案；没有标签的字段显示其 schema 键名。`@turbo-agent/turbo-llm` 中 `resolveRetryPolicy` 在字段上限之外还强制执行两条规则：初始延迟不大于最大延迟、错误码不重复，出于同样原因在此复刻，因为 `llm-deepseek` 对它拒绝的实时策略只记录警告。卡片按字段写入策略，因此未修改的继承字段保持继承。DeepSeek 的 `models` 是一个按值整体替换的数组：编辑器先显示继承的有效行，直到第一次模型编辑把完整数组物化进用户层，重置则取消该覆盖。
 
 ### 并发与凭据
 

@@ -1,8 +1,8 @@
 /** Initial module manifests; owned Client libraries are compiled before shell assembly. */
 import * as Cordis from '@deepseek-ai/cordis'
 import * as Zod from 'zod'
-import * as ClientStore from '@deepseek-ai/dsh-client-store'
-import type { DshClientModuleManifest } from '@deepseek-ai/dsh-package-manifest'
+import * as ClientStore from '@turbo-agent/turbo-client-store'
+import type { DshClientModuleManifest } from '@turbo-agent/turbo-package-manifest'
 import { STATIC_MODULE_MANIFEST_EXPORT, type PlatformModule } from './platform.ts'
 
 /** Read the manifest a `staticLinked` library exports beside its ordinary exports. */
@@ -31,6 +31,6 @@ export function getStaticModules(): readonly DshClientModuleManifest[] {
   return Object.values({
     '@deepseek-ai/cordis': platform('@deepseek-ai/cordis', Cordis),
     'zod': platform('zod', Zod),
-    '@deepseek-ai/dsh-client-store': compiledModule('@deepseek-ai/dsh-client-store', ClientStore),
+    '@turbo-agent/turbo-client-store': compiledModule('@turbo-agent/turbo-client-store', ClientStore),
   } satisfies Partial<Record<PlatformModule, DshClientModuleManifest>>)
 }

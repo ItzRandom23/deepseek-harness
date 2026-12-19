@@ -1,15 +1,15 @@
 /**
  * Browser-safe failure vocabulary and model catalog values of the configuration
  * surfaces this package serves. The redacted views live with their seam in
- * `@deepseek-ai/dsh-settings/types`, whose Cordis event declarations already
+ * `@turbo-agent/turbo-settings/types`, whose Cordis event declarations already
  * register that file for the Client compilation face.
  *
- * @module @deepseek-ai/dsh-api-settings-controller/types
+ * @module @turbo-agent/turbo-api-settings-controller/types
  */
 
-import type { LlmModelBadge } from '@deepseek-ai/dsh-llm/types'
+import type { LlmModelBadge, LlmModelPricing } from '@turbo-agent/turbo-llm/types'
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@turbo-agent/turbo-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /**
      * Every seam refusal that is not a stale write: an unregistered or malformed
@@ -60,6 +60,8 @@ export interface ModelCatalogModel {
   readonly reasoning?: ModelReasoning
   /** Provider-authored label shown beside the name; display data only. */
   readonly badge?: LlmModelBadge
+  /** Catalog token pricing (USD per million) for cost estimates, when declared. */
+  readonly pricing?: LlmModelPricing
 }
 
 /** One provider and its successfully loaded model catalog. */
@@ -85,7 +87,8 @@ export interface ModelCatalogSelection {
 
 /** Host-generation model catalog and the default used by unconfigured Sessions. */
 export interface ModelCatalog {
-  readonly default: ModelCatalogSelection
+  /** Deployment default selection; absent when none is configured. */
+  readonly default?: ModelCatalogSelection
   /** Provider routes with at least one currently available catalog model. */
   readonly routableProviders: readonly string[]
   readonly groups: readonly ModelProviderGroup[]

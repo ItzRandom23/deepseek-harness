@@ -71,6 +71,22 @@
   font-weight: 400;
 }
 
+.action {
+  grid-column: 2;
+  justify-self: start;
+  margin-top: 8px;
+  padding: 4px 10px;
+  border: 1px solid var(--dsh-composer-notice-edge);
+  border-radius: var(--dsw-radius-md);
+  background: var(--dsw-alias-state-business-primary);
+  color: var(--dsw-alias-label-primary-foreground);
+  font: inherit;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
 .close {
   position: absolute;
   top: 6px;

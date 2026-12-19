@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-action-cards",
+  "name": "@turbo-agent/turbo-action-cards",
   "description": "Optional action cards below answers: card state, user actions and status notices",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ItzRandom23/deepseek-harness.git",
     "directory": "packages/interaction/action-cards"
   },
   "type": "module",
@@ -37,30 +37,30 @@
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*"
+    "@turbo-agent/turbo-typert-protocol": "workspace:*",
+    "@turbo-agent/turbo-llm": "workspace:*",
+    "@turbo-agent/turbo-session": "workspace:*",
+    "@turbo-agent/turbo-session-store": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-api-remote-access": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/dsh-skill": "workspace:*",
+    "@turbo-agent/turbo-typert-protocol": "workspace:*",
+    "@turbo-agent/turbo-llm": "workspace:*",
+    "@turbo-agent/turbo-agent": "workspace:*",
+    "@turbo-agent/turbo-agent-loop": "workspace:*",
+    "@turbo-agent/turbo-agent-loop-testkit": "workspace:*",
+    "@turbo-agent/turbo-session": "workspace:*",
+    "@turbo-agent/turbo-session-store": "workspace:*",
+    "@turbo-agent/turbo-session-projection": "workspace:*",
+    "@turbo-agent/turbo-api-remote-access": "workspace:*",
+    "@turbo-agent/turbo-sandbox-policy": "workspace:*",
+    "@turbo-agent/turbo-util-values": "workspace:*",
+    "@turbo-agent/turbo-skill": "workspace:*",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
     "@deepseek-ai/cosmokit": "workspace:~"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
+    "@turbo-agent/turbo-brand": "workspace:*",
     "zod": "4.6.6",
     "@deepseek-ai/schemastery": "workspace:~"
   },

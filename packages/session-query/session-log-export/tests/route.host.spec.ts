@@ -1,8 +1,8 @@
 import { Context } from '@deepseek-ai/cordis'
-import { ConnectionAuthentication, HostConnectionService } from '@deepseek-ai/dsh-client-connection'
-import { SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
-import type { SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionHandle } from '@deepseek-ai/dsh-session-persistence'
+import { ConnectionAuthentication, HostConnectionService } from '@turbo-agent/turbo-client-connection'
+import { SESSION_FORMAT_VERSION } from '@turbo-agent/turbo-session'
+import type { SessionHeader, SessionId } from '@turbo-agent/turbo-session'
+import type { SessionHandle } from '@turbo-agent/turbo-session-persistence'
 import { strFromU8, unzipSync } from 'fflate'
 import { describe, expect, it } from 'vitest'
 import {
@@ -15,7 +15,7 @@ import {
 
 const sid = (value: string): SessionId => value as SessionId
 
-function readHandle(id: string): SessionHandle {
+function readHandle(id: string, events: readonly unknown[] = []): SessionHandle {
   const header: SessionHeader = {
     version: SESSION_FORMAT_VERSION,
     id: sid(id),
@@ -28,12 +28,12 @@ function readHandle(id: string): SessionHandle {
     id: header.id,
     header,
     access: 'read',
-    read: async () => ({ eventState: 'detached', events: [] }),
+    read: async () => ({ eventState: 'detached', events }),
     close: async () => {},
-  } as unknown as SessionHandle
+  } as never
 }
 
-async function mounted(withServices: boolean): Promise<{
+async function mounted(withServices: boolean, events: readonly unknown[] = []): Promise<{
   readonly connection: HostConnectionService
   readonly dispose: () => Promise<void>
 }> {
@@ -44,8 +44,8 @@ async function mounted(withServices: boolean): Promise<{
       traceSession: async () => ({ descendants: [] }),
     } as never)
     ctx.provide('sessionPersistence', {
-      stat: async (id: SessionId) => ({ header: readHandle(String(id)).header }),
-      open: async (id: SessionId) => readHandle(String(id)),
+      stat: async (id: SessionId) => ({ header: readHandle(String(id), events).header }),
+      open: async (id: SessionId) => readHandle(String(id), events),
     } as never)
     ctx.provide('attachments', {
       readImage: async () => { throw new Error('fixture has no images') },
@@ -81,6 +81,37 @@ describe('Session log export Fetch route', () => {
     expect((await shared.fetch(new Request(
       `http://host${SESSION_LOG_EXPORT_PATH}?sessionId=session-1`,
     ), connection.browserPeer)).status).toBe(404)
+  })
+
+  it('redacts secrets from the ZIP only when redact=true', async () => {
+    const events = [{
+      seq: 0, time: 1, type: 'user/message',
+      data: { content: [{ type: 'text', text: 'my key is sk-secretseeded1 ok' }] },
+    }]
+    const { connection, dispose } = await mounted(true, events)
+    try {
+      const shared = connection.createSharedFetchHandler('/api')
+      const plain = await shared.fetch(new Request(
+        `http://host${SESSION_LOG_EXPORT_PATH}?sessionId=session-1`,
+      ), connection.browserPeer)
+      const plainFiles = unzipSync(new Uint8Array(await plain.arrayBuffer()))
+      expect(strFromU8(plainFiles[SESSION_LOG_FILENAME] as Uint8Array)).toContain('sk-secretseeded1')
+
+      const redacted = await shared.fetch(new Request(
+        `http://host${SESSION_LOG_EXPORT_PATH}?sessionId=session-1&redact=true`,
+      ), connection.browserPeer)
+      const redactedFiles = unzipSync(new Uint8Array(await redacted.arrayBuffer()))
+      const text = strFromU8(redactedFiles[SESSION_LOG_FILENAME] as Uint8Array)
+      expect(text).not.toContain('sk-secretseeded1')
+      expect(text).toContain('[REDACTED]')
+
+      const invalid = await shared.fetch(new Request(
+        `http://host${SESSION_LOG_EXPORT_PATH}?sessionId=session-1&redact=yes`,
+      ), connection.browserPeer)
+      expect(invalid.status).toBe(400)
+    } finally {
+      await dispose()
+    }
   })
 
   it('validates the query before reporting missing export services', async () => {

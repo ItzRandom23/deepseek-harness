@@ -6,10 +6,10 @@
 
 import type { Context, Fiber } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ComputerUseProviderName } from '@deepseek-ai/dsh-computer-use/types'
-import * as McpClient from '@deepseek-ai/dsh-mcp-client'
-import type {} from '@deepseek-ai/dsh-computer-use'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { ComputerUseProviderName } from '@turbo-agent/turbo-computer-use/types'
+import * as McpClient from '@turbo-agent/turbo-mcp-client'
+import type {} from '@turbo-agent/turbo-computer-use'
 
 /** Cordis plugin identity for the installed Cua Driver provider. */
 export const name = 'experimental-computer-use-cua-driver-mcp'

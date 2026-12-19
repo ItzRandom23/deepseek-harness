@@ -10,28 +10,28 @@
  */
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
 // Type-only: pulls the remoteAccess service merge (ctx.remoteAccess).
-import type {} from '@deepseek-ai/dsh-api-remote-access/client'
+import type {} from '@turbo-agent/turbo-api-remote-access/client'
 // Type-only: pulls the ctx.remote merge and its fixed Host facts.
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
-import type { ConnectionHandle } from '@deepseek-ai/dsh-client-connection/client'
+import type {} from '@turbo-agent/turbo-api-remotes/client'
+import type { ConnectionHandle } from '@turbo-agent/turbo-client-connection/client'
 // Type-only: pulls the ctx.modules merge.
-import type {} from '@deepseek-ai/dsh-client-modules/client'
-import { resolveSlotLabel } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { closeTopModal } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type {} from '@turbo-agent/turbo-client-modules/client'
+import { resolveSlotLabel } from '@turbo-agent/turbo-client-ui-slots/client'
+import { createSnapshotStore } from '@turbo-agent/turbo-client-store'
+import { closeTopModal } from '@turbo-agent/turbo-client-ui-primitives/client'
 // Type-only: the settings slot declarations plus the ctx.configForms Context
 // merge. Cross-plugin collaboration goes through the service, never a value
 // import (client bundle purity gate).
-import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
+import type {} from '@turbo-agent/turbo-client-ui-settings/client'
 // Type-only: pulls ctx.locale into this program.
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-session/client'
-import type {} from '@deepseek-ai/dsh-client-product-analytics/client'
+import type {} from '@turbo-agent/turbo-client-locale/client'
+import type {} from '@turbo-agent/turbo-client-ui-renderer/client'
+import type {} from '@turbo-agent/turbo-client-ui-session/client'
+import type {} from '@turbo-agent/turbo-client-product-analytics/client'
 import type {
   SettingsOnboardingStep, SettingsRootInjected, SettingsSectionRow,
 } from './shell-contract.ts'
-import type { ShortcutCommandId } from '@deepseek-ai/dsh-client-shortcuts/client'
+import type { ShortcutCommandId } from '@turbo-agent/turbo-client-shortcuts/client'
 import { compareGroupOrder } from './group-order.ts'
 import { createSettingsShellStore } from './shell-store.ts'
 import { SettingsRoot } from './SettingsRoot.tsx'
@@ -43,7 +43,9 @@ import { DesktopUpdateSource } from './desktop-update-source.ts'
 import { CloseLabel, HeaderContent, TriggerContent } from './chrome.tsx'
 import { GeneralSection, type GeneralSectionInjected } from './GeneralSection.tsx'
 import { SettingsSectionView } from './SettingsSectionView.tsx'
-import { GeneralGroup, DisplayGroup, InteractionGroup, NotificationsGroup, DataGroup, UpdatesGroup } from './GeneralGroup.tsx'
+import { GeneralGroup, DisplayGroup, InteractionGroup, NotificationsGroup, DataGroup, UpdatesGroup, SecurityGroup, AboutGroup } from './GeneralGroup.tsx'
+import { SecurityItem } from './SecurityItem.tsx'
+import { AboutItem } from './AboutItem.tsx'
 import { CurrentVersionRow, type CurrentVersionRowInjected } from './CurrentVersionRow.tsx'
 import { DeveloperToolsRow, type DeveloperToolsRowInjected } from './DeveloperToolsRow.tsx'
 import { SettingsDocumentAction } from './SettingsDocumentAction.tsx'
@@ -63,7 +65,7 @@ export type { SettingsDocumentState } from './settings-document-store.ts'
 export { SettingsDocumentStore } from './settings-document-store.ts'
 export type { SettingsKey } from './locales.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@turbo-agent/turbo-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Shell chrome + shell-owned General section copy. */
     settings: SettingsKey
@@ -177,6 +179,26 @@ export function apply(ctx: ClientContext): void {
     label: () => t('general.group.updates'),
     children: { 'settings.general.group.updates.item': { kind: 'list', scope: 'root' } },
   }, UpdatesGroup))
+  ctx.slots.inject('settings.general.group', () => ctx.slots.register({
+    name: 'settings.general.group', id: 'security', order: 55,
+    label: () => t('general.group.security'),
+    children: { 'settings.general.group.security.item': { kind: 'list', scope: 'root' } },
+  }, SecurityGroup))
+  ctx.slots.inject('settings.general.group.security.item', () => ctx.slots.register({
+    name: 'settings.general.group.security.item', id: 'security-facts', order: 10, locale: NS,
+    inject: () => ({
+      hooks: { connection: connection.state, documents: ctx.configForms.describe() },
+      isLoopback: ctx.remote.$host.isLoopback,
+    }),
+  }, SecurityItem))
+  ctx.slots.inject('settings.general.group', () => ctx.slots.register({
+    name: 'settings.general.group', id: 'about', order: 70,
+    label: () => t('general.group.about'),
+    children: { 'settings.general.group.about.item': { kind: 'list', scope: 'root' } },
+  }, AboutGroup))
+  ctx.slots.inject('settings.general.group.about.item', () => ctx.slots.register({
+    name: 'settings.general.group.about.item', id: 'about-links', order: 10, locale: NS,
+  }, AboutItem))
   // The shared ConfigForm mirror updates after document commits and reconnects.
   const documentController = ctx.remote.$host.isLoopback
     ? new SettingsDocumentStore(ctx, ctx.configForms.describe())

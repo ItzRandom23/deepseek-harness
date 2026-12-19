@@ -2,12 +2,12 @@
 
 import { expect, it, onTestFinished } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import Tools from '@deepseek-ai/dsh-tools'
-import { NativeToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
-import { McpClientHost, type ConfigInput } from '@deepseek-ai/dsh-mcp-client'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import SystemPrompt from '@turbo-agent/turbo-system-prompt'
+import Tools from '@turbo-agent/turbo-tools'
+import { NativeToolRegistry } from '@turbo-agent/turbo-tools/pipeline'
+import { McpClientHost, type ConfigInput } from '@turbo-agent/turbo-mcp-client'
 import { authorize, oauthWorld } from './oauth-fixture.ts'
 import { startHttpMcpFixture } from './http-fixture.ts'
 

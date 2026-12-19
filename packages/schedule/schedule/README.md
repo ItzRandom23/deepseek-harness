@@ -3,7 +3,7 @@ description: "Create and manage scheduled instructions, with delivery to existin
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-schedule
+# @turbo-agent/turbo-schedule
 
 English | [中文](README.zh.md)
 
@@ -58,7 +58,7 @@ The service requires `agents`, `sessions`, `storageDomain`, and `sessionPersiste
 | `deliveryHistoryRecords` | `200` | Retain the newest 1–10,000 receipts per task. |
 | `newSessionIntervalSeconds` | `60` | Delivery floor for `new` targets, from 60 through 604,800 seconds. |
 
-The [configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-schedule) defines all fields. Remote `deliveryLimits()` exposes the effective new-Session interval for UI hints.
+The [configuration catalog](../../../docs/config-catalog.md#turbo-agentturbo-schedule) defines all fields. Remote `deliveryLimits()` exposes the effective new-Session interval for UI hints.
 
 Create with `create({ title, prompt, timing, target? }, actorSessionId?, signal?)`. `timing.kind` selects `after`, `at`, `every`, `daily`, `weekly`, `cron`, or `rrule`; only its corresponding selector is accepted. The [Schedule reference](../../../docs/subsystems/schedule.md#recurrence-rules) defines each selector and its bounds. For example:
 
@@ -193,8 +193,8 @@ Construct producers inside their owning `ctx.effect`. In this example, the integ
 
 ```ts
 import type { Context } from '@deepseek-ai/cordis'
-import type { AutomationCandidate } from '@deepseek-ai/dsh-schedule'
-import type { ScheduleId } from '@deepseek-ai/dsh-schedule/client'
+import type { AutomationCandidate } from '@turbo-agent/turbo-schedule'
+import type { ScheduleId } from '@turbo-agent/turbo-schedule/client'
 
 class ObservationSource {
   constructor(private readonly submit: (candidate: AutomationCandidate) => Promise<void>) {}
@@ -245,7 +245,7 @@ Target, provider, and persistence failures propagate to the source without deliv
 
 #### What the model sees
 
-The [generated tool catalog](../../../docs/tool-catalog.md#deepseek-aidsh-tool-schedule) contains the descriptions and schemas for `schedule_create`, `schedule_list`, `schedule_view`, and `schedule_edit`, which [`@deepseek-ai/dsh-tool-schedule`](../tool-schedule/README.md) contributes to the presets that mount it.
+The [generated tool catalog](../../../docs/tool-catalog.md#turbo-agentturbo-tool-schedule) contains the descriptions and schemas for `schedule_create`, `schedule_list`, `schedule_view`, and `schedule_edit`, which [`@turbo-agent/turbo-tool-schedule`](../tool-schedule/README.md) contributes to the presets that mount it.
 
 #### Token effect
 

@@ -5,8 +5,8 @@ import {
   IconApiOutlineRegular,
   IconChevronRightOutlineRegular,
   Tooltip,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
+} from '@turbo-agent/turbo-client-ui-primitives/client'
+import type { ObservableSnapshot } from '@turbo-agent/turbo-client-store'
 import type { ChatViewSlotProps } from '../contract/slots.ts'
 import type { CompactionSummaryNode } from '../contract/snapshot.ts'
 import a11yCss from './accessibility.module.css'

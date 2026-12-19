@@ -30,7 +30,15 @@ describe('dsh-base bundle', () => {
     expect(rows.some(row => row.id === 'agent-loop')).toBe(true)
     expect(rows.find(row => row.id === 'session-telemetry-otel')?.disabled).toBeUndefined()
     expect(rows.find(row => row.id === 'session-telemetry-otel')?.config?.['mode']).toEqual({
-      __jsExpr: "process.env.DSH_TELEMETRY_MODE || 'FEEDBACK_ONLY'",
+      __jsExpr: "process.env.DSH_TELEMETRY_MODE || 'DISABLED'",
+    })
+    expect(rows.find(row => row.id === 'tool-subagent-cheap')).toMatchObject({
+      disabled: true,
+      config: {
+        provider: 'spawn',
+        toolName: 'subagent_cheap',
+        agentOptions: { provider: 'deepseek-official', model: 'deepseek-flash', reasoningEffort: 'low' },
+      },
     })
     expect(rows.find(row => row.id === 'hmr')).toMatchObject({
       config: { root: [] },
@@ -38,17 +46,22 @@ describe('dsh-base bundle', () => {
     expect(rows.filter(row => row.id === 'subagent-codex')).toHaveLength(0)
     expect(rows.filter(row => row.id === 'subagent-claude-code')).toHaveLength(0)
     expect(rows.find(row => row.id === 'web')?.config).toEqual({ fetchProvider: 'http' })
-    expect(rows.find(row => row.id === 'web-deepseek-api')).toEqual({ id: 'web-deepseek-api', name: '@deepseek-ai/dsh-web-deepseek-api' })
+    expect(rows.find(row => row.id === 'web-deepseek-api')).toMatchObject({
+      name: '@turbo-agent/turbo-web-deepseek-api', disabled: true,
+    })
     expect(rows.find(row => row.id === 'web-fetch-http')).toBeDefined()
     expect(rows.find(row => row.id === 'web-search-deepseek')).toMatchObject({
-      name: '@deepseek-ai/dsh-web-search-deepseek', config: { apiKeyEnv: 'DEEPSEEK_API_KEY' },
+      name: '@turbo-agent/turbo-web-search-deepseek', disabled: true, config: { apiKeyEnv: 'DEEPSEEK_API_KEY' },
     })
+    for (const id of ['deepseek-account', 'deepseek-auth', 'llm-deepseek', 'llm-deepseek-account', 'command-feedback']) {
+      expect(rows.find(row => row.id === id), `${id} must be opt-in`).toMatchObject({ disabled: true })
+    }
     expect(rows.find(row => row.id === 'tool-web')?.config).toMatchObject({ fetch: true })
-    expect(manifest.dependencies).not.toHaveProperty('@deepseek-ai/dsh-subagent-codex')
-    expect(manifest.dependencies).not.toHaveProperty('@deepseek-ai/dsh-subagent-claude-code')
-    expect(manifest.dependencies).toHaveProperty('@deepseek-ai/dsh-web-fetch-http')
-    expect(manifest.dependencies).toHaveProperty('@deepseek-ai/dsh-web-deepseek-api')
-    expect(manifest.dependencies).toHaveProperty('@deepseek-ai/dsh-web-search-deepseek')
+    expect(manifest.dependencies).not.toHaveProperty('@turbo-agent/turbo-subagent-codex')
+    expect(manifest.dependencies).not.toHaveProperty('@turbo-agent/turbo-subagent-claude-code')
+    expect(manifest.dependencies).toHaveProperty('@turbo-agent/turbo-web-fetch-http')
+    expect(manifest.dependencies).toHaveProperty('@turbo-agent/turbo-web-deepseek-api')
+    expect(manifest.dependencies).toHaveProperty('@turbo-agent/turbo-web-search-deepseek')
   })
 
   it('gates each shell stack by platform with a symmetric disabled expression', () => {

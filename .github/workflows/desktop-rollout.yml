@@ -57,7 +57,7 @@ jobs:
     steps:
       - name: Require master for publication
         run: node -e "if (process.env.GITHUB_REF !== 'refs/heads/master') throw new Error('Desktop publication must be dispatched from master')"
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Reject debugging packages before dependency installation
@@ -65,11 +65,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node apps/desktop-publisher/src/preflight-desktop-publish.mjs
-      - uses: pnpm/action-setup@v5.0.0
-      - uses: actions/setup-node@v7.0.0
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5.0.0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: '^24.22.3'
-      - run: pnpm --filter @deepseek-ai/dsh-desktop-publisher --fail-if-no-match install --prod --frozen-lockfile --ignore-scripts
+          node-version-file: .nvmrc
+      - run: pnpm --filter @turbo-agent/turbo-desktop-publisher --fail-if-no-match install --prod --frozen-lockfile --ignore-scripts
       - name: Resolve original package and machine
         id: route
         env:
@@ -100,22 +100,22 @@ jobs:
       DESKTOP_UPLOAD_WEBSITE: ${{ inputs.upload_website }}
       DSH_TELEMETRY_DISABLED: '1'
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           clean: false
           path: desktop-rollout
-      - uses: pnpm/action-setup@v5.0.0
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5.0.0
         with:
           package_json_file: desktop-rollout/package.json
           dest: ${{ runner.temp }}/publish-pnpm-${{ github.run_id }}-${{ github.run_attempt }}
-      - uses: actions/setup-node@v7.0.0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: '^24.22.3'
+          node-version-file: .nvmrc
       - name: Check local publication configuration before dependency installation
         working-directory: desktop-rollout
         run: node apps/desktop-publisher/src/preflight-desktop-publish-local.mjs
-      - run: pnpm --filter @deepseek-ai/dsh-desktop-publisher --fail-if-no-match install --prod --frozen-lockfile --ignore-scripts
+      - run: pnpm --filter @turbo-agent/turbo-desktop-publisher --fail-if-no-match install --prod --frozen-lockfile --ignore-scripts
         working-directory: desktop-rollout
       - name: Resolve retained package and approval environment
         id: local
@@ -150,22 +150,22 @@ jobs:
       DESKTOP_PUBLISH_ROUTE: ${{ needs.prepare.outputs.route }}
       DSH_TELEMETRY_DISABLED: '1'
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           clean: false
           path: desktop-rollout
-      - uses: pnpm/action-setup@v5.0.0
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5.0.0
         with:
           package_json_file: desktop-rollout/package.json
           dest: ${{ runner.temp }}/publish-pnpm-${{ github.run_id }}-${{ github.run_attempt }}
-      - uses: actions/setup-node@v7.0.0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: '^24.22.3'
+          node-version-file: .nvmrc
       - name: Check local publication configuration before dependency installation
         working-directory: desktop-rollout
         run: node apps/desktop-publisher/src/preflight-desktop-publish-local.mjs
-      - run: pnpm --filter @deepseek-ai/dsh-desktop-publisher --fail-if-no-match install --prod --frozen-lockfile --ignore-scripts
+      - run: pnpm --filter @turbo-agent/turbo-desktop-publisher --fail-if-no-match install --prod --frozen-lockfile --ignore-scripts
         working-directory: desktop-rollout
       - name: Verify initial publication and metadata without upload credentials
         id: check
@@ -178,7 +178,7 @@ jobs:
       - name: Retain publication audit
         continue-on-error: true
         if: always() && steps.publish.outputs.record != ''
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: desktop-publication-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ steps.publish.outputs.records || format('{0}/', steps.publish.outputs.record) }}
@@ -205,22 +205,22 @@ jobs:
       DESKTOP_ROLLOUT_PERCENTAGE: ${{ inputs.rollout_percentage }}
       DESKTOP_UPLOAD_WEBSITE: ${{ inputs.upload_website }}
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           clean: false
           path: website-rollout
-      - uses: pnpm/action-setup@v5.0.0
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5.0.0
         with:
           package_json_file: website-rollout/package.json
           dest: ${{ runner.temp }}/website-pnpm-${{ github.run_id }}-${{ github.run_attempt }}
-      - uses: actions/setup-node@v7.0.0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: '^24.22.3'
+          node-version-file: .nvmrc
       - name: Check local publication configuration
         working-directory: website-rollout
         run: node apps/desktop-publisher/src/preflight-desktop-publish-local.mjs
-      - run: pnpm --filter @deepseek-ai/dsh-desktop-publisher --fail-if-no-match install --prod --frozen-lockfile --ignore-scripts
+      - run: pnpm --filter @turbo-agent/turbo-desktop-publisher --fail-if-no-match install --prod --frozen-lockfile --ignore-scripts
         working-directory: website-rollout
       - name: Upload website installer
         id: website
@@ -229,7 +229,7 @@ jobs:
       - name: Archive website publication diagnostics
         if: always() && steps.website.outputs.record != ''
         continue-on-error: true
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: website-upload-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ steps.website.outputs.record }}/
@@ -249,22 +249,22 @@ jobs:
       DESKTOP_WEBSITE_APPROVAL: ${{ needs.prepare.outputs.website-approval }}
       DESKTOP_UPLOAD_WEBSITE: ${{ inputs.upload_website }}
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           clean: false
           path: website-rollout
-      - uses: pnpm/action-setup@v5.0.0
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5.0.0
         with:
           package_json_file: website-rollout/package.json
           dest: ${{ runner.temp }}/website-pnpm-${{ github.run_id }}-${{ github.run_attempt }}
-      - uses: actions/setup-node@v7.0.0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: '^24.22.3'
+          node-version-file: .nvmrc
       - name: Check local publication configuration
         working-directory: website-rollout
         run: node apps/desktop-publisher/src/preflight-desktop-publish-local.mjs
-      - run: pnpm --filter @deepseek-ai/dsh-desktop-publisher --fail-if-no-match install --prod --frozen-lockfile --ignore-scripts
+      - run: pnpm --filter @turbo-agent/turbo-desktop-publisher --fail-if-no-match install --prod --frozen-lockfile --ignore-scripts
         working-directory: website-rollout
       - name: Recover and observe website cache purge
         id: website
@@ -273,7 +273,7 @@ jobs:
       - name: Archive website publication diagnostics
         if: always() && steps.website.outputs.record != ''
         continue-on-error: true
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: website-purge-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ steps.website.outputs.record }}/

@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-goal",
-  "description": "Event-sourced same-session goal state and lifecycle service for the DeepSeek Harness",
+  "name": "@turbo-agent/turbo-goal",
+  "description": "Event-sourced same-session goal state and lifecycle service for the Turbo Agent",
   "version": "0.3.0-rc.1",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ItzRandom23/deepseek-harness.git",
     "directory": "packages/goal/goal"
   },
   "type": "module",
@@ -54,35 +54,35 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
+    "@turbo-agent/turbo-agent": "workspace:*",
+    "@turbo-agent/turbo-session-projection": "workspace:*",
+    "@turbo-agent/turbo-llm": "workspace:*",
+    "@turbo-agent/turbo-scope": "workspace:*",
+    "@turbo-agent/turbo-session": "workspace:*",
+    "@turbo-agent/turbo-typert-protocol": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
+    "@turbo-agent/turbo-brand": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "zod": "4.6.6"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-bash-local": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-loader-smoke": "workspace:*",
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-store": "workspace:*",
-    "@deepseek-ai/dsh-session-checkpoint-policy": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence-jsonl": "workspace:*",
-    "@deepseek-ai/dsh-subprocess-local": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
+    "@turbo-agent/turbo-agent": "workspace:*",
+    "@turbo-agent/turbo-agent-loop": "workspace:*",
+    "@turbo-agent/turbo-agent-loop-testkit": "workspace:*",
+    "@turbo-agent/turbo-bash-local": "workspace:*",
+    "@turbo-agent/turbo-session-projection": "workspace:*",
+    "@turbo-agent/turbo-llm": "workspace:*",
+    "@turbo-agent/turbo-loader-smoke": "workspace:*",
+    "@turbo-agent/turbo-scope": "workspace:*",
+    "@turbo-agent/turbo-session": "workspace:*",
+    "@turbo-agent/turbo-session-store": "workspace:*",
+    "@turbo-agent/turbo-session-checkpoint-policy": "workspace:*",
+    "@turbo-agent/turbo-session-persistence-jsonl": "workspace:*",
+    "@turbo-agent/turbo-subprocess-local": "workspace:*",
+    "@turbo-agent/turbo-typert-protocol": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-session-data-persisted": "workspace:*"
+    "@turbo-agent/turbo-session-data-persisted": "workspace:*"
   }
 }

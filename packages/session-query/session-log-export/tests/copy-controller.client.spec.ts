@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
 import {
   SessionMarkdownCopyController,
   type SessionMarkdownClipboard,
@@ -77,6 +77,17 @@ describe('SessionMarkdownCopyController', () => {
     await controller.copy(OTHER)
     expect(fetcher).toHaveBeenCalledTimes(2)
     expect(fetcher.mock.calls[1]?.[0]).toBe(`api/session.markdown?sessionId=${OTHER}`)
+  })
+
+  it('asks the host to redact when the redacted copy is requested', async () => {
+    const fetcher = vi.fn(async (_input: string | URL, _init?: RequestInit) => new Response('markdown'))
+    const controller = new SessionMarkdownCopyController(fetcher, {
+      supportsDeferredWrite: () => false,
+      writeDeferred: async () => {},
+      writeText: vi.fn(async () => true),
+    })
+    await controller.copy(SID, true)
+    expect(fetcher.mock.calls[0]?.[0]).toBe(`api/session.markdown?sessionId=${SID}&redact=true`)
   })
 
   it('falls back to writing prepared text only when deferred APIs are missing', async () => {

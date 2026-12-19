@@ -1,9 +1,9 @@
 /** Deterministic keyless LLM for the real-profile acceptance base: one file write, then text. */
 
 import { existsSync, writeFileSync } from 'node:fs'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { LlmAdapter } from '@deepseek-ai/dsh-llm'
-/** @import { ToolCallId } from '@deepseek-ai/dsh-llm/types' */
+import { brandString } from '@turbo-agent/turbo-brand'
+import { LlmAdapter } from '@turbo-agent/turbo-llm'
+/** @import { ToolCallId } from '@turbo-agent/turbo-llm/types' */
 
 let nextCall = 0
 let callCount = 0

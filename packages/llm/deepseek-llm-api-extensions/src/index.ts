@@ -1,7 +1,7 @@
 /**
  * Plugins contribute top-level fields and `x-deepseek-harness-` headers to official
  * DeepSeek requests. The adapter prepares and accepts the body fields together.
- * @module @deepseek-ai/dsh-deepseek-llm-api-extensions
+ * @module @turbo-agent/turbo-deepseek-llm-api-extensions
  */
 
 import { Context, Service } from '@deepseek-ai/cordis'

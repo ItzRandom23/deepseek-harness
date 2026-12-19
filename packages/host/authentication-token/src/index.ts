@@ -1,12 +1,12 @@
 /** Default token authentication, HTTP exchanges, and entry URL contribution. */
 import { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-credentials'
-import type {} from '@deepseek-ai/dsh-device-hub'
-import type { LogoutFailure, LogoutMode } from '@deepseek-ai/dsh-device-hub/types'
-import { CONNECT_PATH } from '@deepseek-ai/dsh-client-connection'
-import type { ConnectionTrustRequest, PeerScope } from '@deepseek-ai/dsh-client-connection'
-import type {} from '@deepseek-ai/dsh-host-webserver'
+import type {} from '@turbo-agent/turbo-credentials'
+import type {} from '@turbo-agent/turbo-device-hub'
+import type { LogoutFailure, LogoutMode } from '@turbo-agent/turbo-device-hub/types'
+import { CONNECT_PATH } from '@turbo-agent/turbo-client-connection'
+import type { ConnectionTrustRequest, PeerScope } from '@turbo-agent/turbo-client-connection'
+import type {} from '@turbo-agent/turbo-host-webserver'
 import { BrowserAuth, browserDeviceIdentity } from './browser-auth.ts'
 import { TokenLogins } from './login-management.ts'
 import { TokenLoginPeers } from './login-peers.ts'
@@ -198,6 +198,6 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
     })
   })
   ctx.on('webserver/entry-url', (baseUrl, entries) => {
-    entries.push({ label: 'dsh web', url: auth.authenticatedUrl(baseUrl), open: true })
+    entries.push({ label: 'turbo-agent web', url: auth.authenticatedUrl(baseUrl), open: true })
   })
 }

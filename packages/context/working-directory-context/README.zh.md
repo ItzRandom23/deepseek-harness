@@ -3,7 +3,7 @@ description: "在每次模型请求中给出 Session 工作目录的必需运行
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-working-directory-context
+# @turbo-agent/turbo-working-directory-context
 
 [English](README.md) | 中文
 
@@ -25,10 +25,10 @@ kind: "package-reference"
 <a id="use-this-package"></a>
 ## 使用本包
 
-在包含 `@deepseek-ai/dsh-working-directory` 与 `@deepseek-ai/dsh-system-prompt` 的组合中挂载此插件；它注入的正是这两个服务。它不接受任何配置。
+在包含 `@turbo-agent/turbo-working-directory` 与 `@turbo-agent/turbo-system-prompt` 的组合中挂载此插件；它注入的正是这两个服务。它不接受任何配置。
 
 ```yaml
-- name: '@deepseek-ai/dsh-working-directory-context'
+- name: '@turbo-agent/turbo-working-directory-context'
 ```
 
 该行给出经验证后由 `ctx.workingDirectory.get(session)` 报告的目录。使用实验性的 [`dsh-tool-exec-host`](../../experimental/tool-exec-host/README.zh.md) 插件且 `allowHostSwitch: false` 时，Session 选定的执行主机就是 Agent 唯一的机器，该行改为给出该主机上的目录。

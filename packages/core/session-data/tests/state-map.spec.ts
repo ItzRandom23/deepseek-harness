@@ -4,11 +4,11 @@
  * registered definitions, and the base service decodes no rows without a log.
  */
 import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { buildSessionHeader, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionData, SessionStateRegistration, SessionStoredStateRows } from '@deepseek-ai/dsh-session-data'
+import { brandString } from '@turbo-agent/turbo-brand'
+import { MemorySessionDataService } from '@turbo-agent/turbo-agent-loop-testkit'
+import { buildSessionHeader, SessionLogOffset, SessionSeq } from '@turbo-agent/turbo-session'
+import type { SessionEvent, SessionId } from '@turbo-agent/turbo-session'
+import type { SessionData, SessionStateRegistration, SessionStoredStateRows } from '@turbo-agent/turbo-session-data'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { z } from 'zod'
 

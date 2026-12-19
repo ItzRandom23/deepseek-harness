@@ -1,11 +1,11 @@
 /** Account-route quota classification stays separate from API-key and third-party quota. */
 import { Context } from '@deepseek-ai/cordis'
-import { BlockAssembler, LlmRuntime } from '@deepseek-ai/dsh-llm'
+import { BlockAssembler, LlmRuntime } from '@turbo-agent/turbo-llm'
 import { accountStub } from '../../../account/deepseek-account/tests/account-stub.ts'
-import * as ApiKey from '@deepseek-ai/dsh-llm-deepseek-api-key'
+import * as ApiKey from '@turbo-agent/turbo-llm-deepseek-api-key'
 import { afterEach, expect, it, vi } from 'vitest'
 import * as Account from '../src/index.ts'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
+import DeepSeekAuth from '@turbo-agent/turbo-deepseek-auth'
 
 const contexts: Context[] = []
 afterEach(async () => {

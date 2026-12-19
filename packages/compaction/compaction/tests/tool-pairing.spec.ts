@@ -1,16 +1,16 @@
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { createUserMessage, type ToolCallId , createMessage, createToolResultMessage } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { CompactionId } from '@deepseek-ai/dsh-compaction/types'
-import { compactCheckpointSource, toolPairingBalancedAfter, toolPairingBalancedBefore } from '@deepseek-ai/dsh-compaction'
-import { type SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Session } from '@deepseek-ai/dsh-session-store'
-import { createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { SessionEvent, SessionSeq as SessionSeqType } from '@deepseek-ai/dsh-session'
+import { createUserMessage, type ToolCallId , createMessage, createToolResultMessage } from '@turbo-agent/turbo-llm'
+import type { ContextFormed } from '@turbo-agent/turbo-llm'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { CompactionId } from '@turbo-agent/turbo-compaction/types'
+import { compactCheckpointSource, toolPairingBalancedAfter, toolPairingBalancedBefore } from '@turbo-agent/turbo-compaction'
+import { type SessionId, SessionSeq } from '@turbo-agent/turbo-session'
+import type { Session } from '@turbo-agent/turbo-session-store'
+import { createUnpublishedSession, MemorySessionDataService } from '@turbo-agent/turbo-agent-loop-testkit'
+import type { SessionEvent, SessionSeq as SessionSeqType } from '@turbo-agent/turbo-session'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@turbo-agent/turbo-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

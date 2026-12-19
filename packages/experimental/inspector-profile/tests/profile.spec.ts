@@ -14,19 +14,19 @@ describe('Inspector profile bundle', () => {
     expect(manifest.publishConfig.access).toBe('public')
     expect(manifest.dsh.bundle.patch).toBe('./cordis.patch.yml')
     expect(manifest.dependencies).toEqual({
-      '@deepseek-ai/dsh-experimental-client-ui-stats': 'workspace:*',
-      '@deepseek-ai/dsh-experimental-inspector': 'workspace:*',
-      '@deepseek-ai/dsh-client-ui-slot-inspector': 'workspace:*',
-      '@deepseek-ai/dsh-experimental-session-inspector': 'workspace:*',
+      '@turbo-agent/turbo-experimental-client-ui-stats': 'workspace:*',
+      '@turbo-agent/turbo-experimental-inspector': 'workspace:*',
+      '@turbo-agent/turbo-client-ui-slot-inspector': 'workspace:*',
+      '@turbo-agent/turbo-experimental-session-inspector': 'workspace:*',
     })
     expect(parseEntryYaml(readFileSync(new URL(`../${manifest.dsh.bundle.patch}`, import.meta.url), 'utf8'))).toEqual([{ insert: [
       {
-        id: 'experimental-inspector', name: '@deepseek-ai/dsh-experimental-inspector',
+        id: 'experimental-inspector', name: '@turbo-agent/turbo-experimental-inspector',
         disabled: false, config: { captureFetch: true },
       },
-      { id: 'session-inspector', name: '@deepseek-ai/dsh-experimental-session-inspector' },
-      { id: 'client-ui-stats', name: '@deepseek-ai/dsh-experimental-client-ui-stats' },
-      { id: 'slot-inspector', name: '@deepseek-ai/dsh-client-ui-slot-inspector' },
+      { id: 'session-inspector', name: '@turbo-agent/turbo-experimental-session-inspector' },
+      { id: 'client-ui-stats', name: '@turbo-agent/turbo-experimental-client-ui-stats' },
+      { id: 'slot-inspector', name: '@turbo-agent/turbo-client-ui-slot-inspector' },
     ] }])
   })
 })

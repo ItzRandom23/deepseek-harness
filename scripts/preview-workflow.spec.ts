@@ -25,7 +25,7 @@ describe('PR preview workflow', () => {
     expect(preview['runs-on']).toContain('DSH_CI_FAILOVER_LINUX')
     expect(workflow.on).toEqual({ pull_request: { types: ['opened', 'synchronize', 'reopened'] } })
     expect(workflow.permissions).toEqual({ contents: 'read', 'pull-requests': 'write' })
-    expect(preview.steps.find(step => step.uses === 'actions/checkout@v7.0.1')?.with).toEqual({ 'persist-credentials': false, 'fetch-depth': 2 })
+    expect(preview.steps.find(step => step.uses === 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1')?.with).toEqual({ 'persist-credentials': false, 'fetch-depth': 2 })
   })
 
   it('fails the check only for build failures and warns about publication', () => {
@@ -43,18 +43,18 @@ describe('PR preview workflow', () => {
   })
 
   it('keeps the immutable complete artifact build and restore-only dependency cache', () => {
-    expect(workflow.env.PRIMARY_NODE_VERSION).toBe('^24.22.3')
+    expect(workflow.env.PRIMARY_NODE_VERSION).toBe('24.22.3')
     expect(workflow.env.DSH_TELEMETRY_DISABLED).toBe('1')
     const commands = preview.steps.map(step => step.run)
     expect(commands).toContain('pnpm install --frozen-lockfile')
     expect(commands).toContain('pnpm run build')
-    expect(commands).toContain('pnpm --filter @deepseek-ai/dsh-web-frontend run build:preview')
-    expect(commands.indexOf('pnpm run build')).toBeLessThan(commands.indexOf('pnpm --filter @deepseek-ai/dsh-web-frontend run build:preview'))
+    expect(commands).toContain('pnpm --filter @turbo-agent/turbo-web-frontend run build:preview')
+    expect(commands.indexOf('pnpm run build')).toBeLessThan(commands.indexOf('pnpm --filter @turbo-agent/turbo-web-frontend run build:preview'))
     // The complete build also runs the aggregate type checks the required
     // consumers dropped.
     expect(commands).not.toContain('pnpm run build:check')
     expect(preview.steps.filter(step => step.uses?.startsWith('actions/cache'))).toHaveLength(1)
-    expect(preview.steps.find(step => step.uses === 'actions/cache/restore@v6.1.0')?.with).toMatchObject({
+    expect(preview.steps.find(step => step.uses === 'actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9')?.with).toMatchObject({
       key: "${{ runner.os }}-node-${{ env.PRIMARY_NODE_VERSION }}-pnpm-${{ hashFiles('pnpm-lock.yaml') }}",
     })
   })

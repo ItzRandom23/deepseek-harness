@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
 import { AgentPresetSectionController } from '../src/client/section-store.ts'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { ConfigFormSnapshot } from '@deepseek-ai/dsh-client-ui-settings/client'
-import type { AgentPresetRow } from '@deepseek-ai/dsh-agent-preset-registry/types'
+import { createSnapshotStore } from '@turbo-agent/turbo-client-store'
+import type { ConfigFormSnapshot } from '@turbo-agent/turbo-client-ui-settings/client'
+import type { AgentPresetRow } from '@turbo-agent/turbo-agent-preset-registry/types'
 import { en } from '../src/client/locales.ts'
 
 function fixture() {
@@ -114,7 +114,7 @@ describe('the preset roster', () => {
 })
 
 describe('Coding Tools default reconciliation', () => {
-  function setup(defaultId = 'minimal', name?: string) {
+  function setup(defaultId = 'ptc', name?: string) {
     const f = fixture()
     let rows: AgentPresetRow[] = [
       { id: 'standard', isDefault: defaultId === 'standard' },
@@ -128,7 +128,7 @@ describe('Coding Tools default reconciliation', () => {
     return { ...f, rows: () => rows, setRows: (next: AgentPresetRow[]) => { rows = next } }
   }
 
-  it.each(['ptc', 'minimal'])('saves Standard instead of built-in %s with the accepted revision', async (id) => {
+  it.each(['ptc'])('saves Standard instead of built-in %s with the accepted revision', async (id) => {
     const f = setup(id)
     await f.controller.reconcileCodingTools(() => true)
     expect(f.remote.settings.update).toHaveBeenCalledExactlyOnceWith('agent-preset-registry', { selectedDefault: 'standard' }, 7)
@@ -159,14 +159,14 @@ describe('Coding Tools default reconciliation', () => {
 
   it.each([false, true])('waits for a pending default write and checks the latest toggle (re-enabled: %s)', async (reEnabled) => {
     const f = setup('standard')
-    f.setRows([{ id: 'standard', isDefault: true }, { id: 'minimal', isDefault: false }])
+    f.setRows([{ id: 'standard', isDefault: true }, { id: 'ptc', isDefault: false }])
     const reply = Promise.withResolvers<undefined>()
     f.remote.settings.update.mockImplementationOnce(async () => {
       await reply.promise
-      f.setRows([{ id: 'standard', isDefault: false }, { id: 'minimal', isDefault: true }])
+      f.setRows([{ id: 'standard', isDefault: false }, { id: 'ptc', isDefault: true }])
       return { ok: true, value: {} }
     })
-    const pending = f.controller.makeDefault('minimal')
+    const pending = f.controller.makeDefault('ptc')
     let off = true
     const reconcile = f.controller.reconcileCodingTools(() => off)
     expect(f.remote.settings.update).toHaveBeenCalledOnce()
@@ -174,7 +174,7 @@ describe('Coding Tools default reconciliation', () => {
     reply.resolve(undefined)
     await Promise.all([pending, reconcile])
     expect(f.remote.settings.update).toHaveBeenCalledTimes(reEnabled ? 1 : 2)
-    expect(f.state().rows.find(row => row.isDefault)?.id).toBe(reEnabled ? 'minimal' : 'standard')
+    expect(f.state().rows.find(row => row.isDefault)?.id).toBe(reEnabled ? 'ptc' : 'standard')
   })
 
   it('rechecks the toggle after a roster read', async () => {
@@ -191,11 +191,11 @@ describe('Coding Tools default reconciliation', () => {
 
   it.each([false, true])('reports unavailable Standard without a default write (broken: %s)', async (broken) => {
     const f = setup()
-    f.setRows([{ id: 'minimal', isDefault: true }, ...(broken ? [{ id: 'standard', isDefault: false, broken: 'Missing plugin' }] : [])])
+    f.setRows([{ id: 'ptc', isDefault: true }, ...(broken ? [{ id: 'standard', isDefault: false, broken: 'Missing plugin' }] : [])])
     await f.controller.reconcileCodingTools(() => true)
     expect(f.remote.settings.update).not.toHaveBeenCalled()
     expect(f.state().error).toBe(en.standardUnavailable)
-    expect(f.state().rows.find(row => row.isDefault)?.id).toBe('minimal')
+    expect(f.state().rows.find(row => row.isDefault)?.id).toBe('ptc')
   })
 
   it('reports one refused reset without hiding the actual default or retrying itself', async () => {
@@ -204,6 +204,6 @@ describe('Coding Tools default reconciliation', () => {
     await f.controller.reconcileCodingTools(() => true)
     expect(f.remote.settings.update).toHaveBeenCalledOnce()
     expect(f.state()).toMatchObject({ saving: false, error: 'Revision changed' })
-    expect(f.state().rows.find(row => row.isDefault)?.id).toBe('minimal')
+    expect(f.state().rows.find(row => row.isDefault)?.id).toBe('ptc')
   })
 })

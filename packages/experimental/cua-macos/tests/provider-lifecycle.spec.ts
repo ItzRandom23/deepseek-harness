@@ -1,8 +1,8 @@
 /** Native helper replacement is synchronized with Agent and provider disposal. */
 import { randomUUID } from 'node:crypto'
 import { PassThrough } from 'node:stream'
-import { executeModelToolFixture, executeDefinitionFixture, executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import type { ToolDefinition } from '@deepseek-ai/dsh-tools'
+import { executeModelToolFixture, executeDefinitionFixture, executeToolFixture } from '@turbo-agent/turbo-tool-testkit'
+import type { ToolDefinition } from '@turbo-agent/turbo-tools'
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -11,39 +11,39 @@ import { setImmediate } from 'node:timers/promises'
 import { Context, FiberState } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Timer from '@deepseek-ai/cordis-plugin-timer'
-import { initProfile, mountRootInclude, readProfilePatches, type ProfileContext } from '@deepseek-ai/dsh-app-boot'
-import ConfigEditor from '@deepseek-ai/dsh-config-editor'
-import Settings from '@deepseek-ai/dsh-settings'
-import Storage from '@deepseek-ai/dsh-storage'
-import * as StorageJson from '@deepseek-ai/dsh-storage-json'
-import * as StorageDomain from '@deepseek-ai/dsh-storage-domain'
-import Hmr from '@deepseek-ai/dsh-hmr'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import ComputerUseRegistry from '@deepseek-ai/dsh-computer-use'
-import { COMMON_GUIDANCE, PLATFORM_INPUT_NOTES } from '@deepseek-ai/dsh-cua/guidance'
-import * as Cua from '@deepseek-ai/dsh-cua'
-import { CuaConfig, installCua, type CuaOperationPrepareEvent, type CuaOperationSubmitEvent } from '@deepseek-ai/dsh-cua'
-import { createConfigProjector } from '@deepseek-ai/dsh-app-boot/src/config-schema/projector.ts'
-import LocalAttachmentStore from '@deepseek-ai/dsh-attachment-local'
-import FileSystem from '@deepseek-ai/dsh-fs-local'
-import UserQuestions, { UserQuestionError } from '@deepseek-ai/dsh-user-questions'
-import NodeRuntime, { type Config as NodeRuntimeConfig } from '@deepseek-ai/dsh-ptc-runtime-node'
-import { PtcToolRegistry } from '@deepseek-ai/dsh-tool-registry-ptc'
-import Sandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicy from '@deepseek-ai/dsh-sandbox-policy'
-import { LlmAdapter, LlmError, type ToolCallId, type LlmResolvedModelInfo, type StreamChunk, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import Subprocess from '@deepseek-ai/dsh-subprocess'
-import SubprocessLocal from '@deepseek-ai/dsh-subprocess-local'
+import { initProfile, mountRootInclude, readProfilePatches, type ProfileContext } from '@turbo-agent/turbo-app-boot'
+import ConfigEditor from '@turbo-agent/turbo-config-editor'
+import Settings from '@turbo-agent/turbo-settings'
+import Storage from '@turbo-agent/turbo-storage'
+import * as StorageJson from '@turbo-agent/turbo-storage-json'
+import * as StorageDomain from '@turbo-agent/turbo-storage-domain'
+import Hmr from '@turbo-agent/turbo-hmr'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@turbo-agent/turbo-agent-loop-testkit'
+import ComputerUseRegistry from '@turbo-agent/turbo-computer-use'
+import { COMMON_GUIDANCE, PLATFORM_INPUT_NOTES } from '@turbo-agent/turbo-cua/guidance'
+import * as Cua from '@turbo-agent/turbo-cua'
+import { CuaConfig, installCua, type CuaOperationPrepareEvent, type CuaOperationSubmitEvent } from '@turbo-agent/turbo-cua'
+import { createConfigProjector } from '@turbo-agent/turbo-app-boot/src/config-schema/projector.ts'
+import LocalAttachmentStore from '@turbo-agent/turbo-attachment-local'
+import FileSystem from '@turbo-agent/turbo-fs-local'
+import UserQuestions, { UserQuestionError } from '@turbo-agent/turbo-user-questions'
+import NodeRuntime, { type Config as NodeRuntimeConfig } from '@turbo-agent/turbo-ptc-runtime-node'
+import { PtcToolRegistry } from '@turbo-agent/turbo-tool-registry-ptc'
+import Sandbox from '@turbo-agent/turbo-sandbox-local'
+import SandboxPolicy from '@turbo-agent/turbo-sandbox-policy'
+import { LlmAdapter, LlmError, type ToolCallId, type LlmResolvedModelInfo, type StreamChunk, createUserMessage } from '@turbo-agent/turbo-llm'
+import type { SessionId } from '@turbo-agent/turbo-session'
+import Subprocess from '@turbo-agent/turbo-subprocess'
+import SubprocessLocal from '@turbo-agent/turbo-subprocess-local'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import sharp from 'sharp'
-import type { ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
+import type { ImageAttachmentRef } from '@turbo-agent/turbo-attachment'
 import { watchWindowActivity } from '../src/recent-activity.ts'
-import { StateResult } from '@deepseek-ai/dsh-cua/protocol'
+import { StateResult } from '@turbo-agent/turbo-cua/protocol'
 import * as NativeProvider from '../src/index.ts'
-import { NativeError, NativeClient, type NativePrepare } from '@deepseek-ai/dsh-cua/native-client'
+import { NativeError, NativeClient, type NativePrepare } from '@turbo-agent/turbo-cua/native-client'
 import type { NativeBuildSpec } from '../src/native-build.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@turbo-agent/turbo-brand'
 
 const native = vi.hoisted(() => ({
   connect: vi.fn<typeof import('../src/shared-native.ts')['createSharedNativeChannel']>(),
@@ -59,8 +59,8 @@ vi.mock('../src/native-build.ts', async importOriginal => ({
   nativeHostArchitecture: native.architecture,
   prepareNativeExecutable: native.prepare,
 }))
-vi.mock('@deepseek-ai/dsh-cua/native-client', async importOriginal => ({
-  ...await importOriginal<typeof import('@deepseek-ai/dsh-cua/native-client')>(),
+vi.mock('@turbo-agent/turbo-cua/native-client', async importOriginal => ({
+  ...await importOriginal<typeof import('@turbo-agent/turbo-cua/native-client')>(),
   NativeClient: class {
     disposed = false
     cleanupSettled = false
@@ -244,7 +244,7 @@ async function setup(
 async function thinkingTurn(f: Awaited<ReturnType<typeof setup>>) {
   const entered: PromiseWithResolvers<void> = Promise.withResolvers()
   class WaitingModel extends LlmAdapter {
-    async * stream(options: import('@deepseek-ai/dsh-llm').GenerateOptions): AsyncIterable<StreamChunk> {
+    async * stream(options: import('@turbo-agent/turbo-llm').GenerateOptions): AsyncIterable<StreamChunk> {
       entered.resolve()
       await new Promise<void>((resolve) => {
         if (options.signal?.aborted) resolve()
@@ -1345,7 +1345,7 @@ it('stores revocation without entering the HMR configuration queue', async () =>
   onTestFinished(() => { release.resolve(undefined) })
   const blocked = f.ctx.hmr.runExclusive(async () => { acquired.resolve(undefined); await release.promise })
   await acquired.promise
-  await f.ctx.cuaAccess.revoke(grant.id as import('@deepseek-ai/dsh-cua/types').CuaApplicationId)
+  await f.ctx.cuaAccess.revoke(grant.id as import('@turbo-agent/turbo-cua/types').CuaApplicationId)
   expect((await f.ctx.cuaAccess.applications()).allowedApps).toEqual([])
   expect(await readFile(f.profile.patchPath, 'utf8')).toBe(before)
   release.resolve(undefined)

@@ -1,25 +1,25 @@
 /**
  * Log-backed session title service, deterministic fallback, and provider contract.
- * @module @deepseek-ai/dsh-session-title
+ * @module @turbo-agent/turbo-session-title
  */
 
 import { Context, FiberState, Service, type Fiber } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
 import { z as zod } from 'zod'
 import type { ZodType } from 'zod'
-import type { Branded } from '@deepseek-ai/dsh-brand'
-import { extractTextContent } from '@deepseek-ai/dsh-llm/message'
-import { isAgentLoopRequest } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions } from '@deepseek-ai/dsh-llm'
-import { assertNever, deepFreeze } from '@deepseek-ai/dsh-util-values'
+import type { Branded } from '@turbo-agent/turbo-brand'
+import { extractTextContent } from '@turbo-agent/turbo-llm/message'
+import { isAgentLoopRequest } from '@turbo-agent/turbo-llm'
+import type { GenerateOptions } from '@turbo-agent/turbo-llm'
+import { assertNever, deepFreeze } from '@turbo-agent/turbo-util-values'
 import type {
   Session,
   SessionEvent,
-} from '@deepseek-ai/dsh-session'
-import { SessionSeq } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-session-projection'
-import type { ProjectionDefinition, ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import type {} from '@deepseek-ai/dsh-agent'
+} from '@turbo-agent/turbo-session'
+import { SessionSeq } from '@turbo-agent/turbo-session'
+import type {} from '@turbo-agent/turbo-session-projection'
+import type { ProjectionDefinition, ProjectionHandle } from '@turbo-agent/turbo-session-projection'
+import type {} from '@turbo-agent/turbo-agent'
 export type {
   SessionTitleEventData,
   SessionTitleModelIdentity,
@@ -69,7 +69,7 @@ declare module '@deepseek-ai/cordis' {
   }
 }
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@turbo-agent/turbo-session/types' {
   interface SessionEventMap {
     /**
      * Latest-wins session title snapshot. Log-only: it never enters the model

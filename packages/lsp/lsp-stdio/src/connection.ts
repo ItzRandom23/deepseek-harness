@@ -7,13 +7,13 @@
  * fatal close, and exposes managed-range termination through the handle so the
  * instance owns teardown; platform mechanics live in the subprocess
  * Service Provider.
- * @module @deepseek-ai/dsh-lsp-stdio/connection
+ * @module @turbo-agent/turbo-lsp-stdio/connection
  */
 
 import type { Writable } from 'node:stream'
-import { LspError } from '@deepseek-ai/dsh-lsp'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import type { SubprocessHandle, SubprocessSpawnSpec } from '@deepseek-ai/dsh-subprocess'
+import { LspError } from '@turbo-agent/turbo-lsp'
+import { HarnessError } from '@turbo-agent/turbo-error'
+import type { SubprocessHandle, SubprocessSpawnSpec } from '@turbo-agent/turbo-subprocess'
 import { encodeMessage, MessageDecoder } from './framing.ts'
 
 /** How to launch the server and answer its config requests. */

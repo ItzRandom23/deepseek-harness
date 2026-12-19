@@ -4,11 +4,11 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
 import { describe, expect, it } from 'vitest'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import WorkingDirectory from '@deepseek-ai/dsh-working-directory'
-import { createLiveSession, mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { Session, SessionId } from '@deepseek-ai/dsh-session'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import LocalFileSystem from '@turbo-agent/turbo-fs-local'
+import WorkingDirectory from '@turbo-agent/turbo-working-directory'
+import { createLiveSession, mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@turbo-agent/turbo-agent-loop-testkit'
+import type { Session, SessionId } from '@turbo-agent/turbo-session'
+import { brandString } from '@turbo-agent/turbo-brand'
 
 async function fixture() {
   const scratch = await realpath(await mkdtemp(join(tmpdir(), 'dsh-stored-changes-')))

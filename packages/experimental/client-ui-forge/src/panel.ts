@@ -2,14 +2,14 @@
 
 import { isDeepStrictEqual } from 'node:util'
 import type { Context } from '@deepseek-ai/cordis'
-import type { ChangeRequestRef, ChangeRequestSnapshot, ForgeReadiness, ForgeRepository } from '@deepseek-ai/dsh-experimental-forge'
-import type { SessionChangeRequest } from '@deepseek-ai/dsh-experimental-forge-session'
-import type {} from '@deepseek-ai/dsh-experimental-worktree'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
-import { pluginRecordOf } from '@deepseek-ai/dsh-session-store'
-import type { Session, SessionEvent } from '@deepseek-ai/dsh-session'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import { deadline } from '@deepseek-ai/dsh-timeout'
+import type { ChangeRequestRef, ChangeRequestSnapshot, ForgeReadiness, ForgeRepository } from '@turbo-agent/turbo-experimental-forge'
+import type { SessionChangeRequest } from '@turbo-agent/turbo-experimental-forge-session'
+import type {} from '@turbo-agent/turbo-experimental-worktree'
+import type {} from '@turbo-agent/turbo-sandbox-policy'
+import { pluginRecordOf } from '@turbo-agent/turbo-session-store'
+import type { Session, SessionEvent } from '@turbo-agent/turbo-session'
+import type { ProjectionHandle } from '@turbo-agent/turbo-session-projection'
+import { deadline } from '@turbo-agent/turbo-timeout'
 import { gitIn, hasBranch, inspectCheckout } from './git.ts'
 import type { GitConfig, Inspection } from './git.ts'
 import { localChanges } from './local-diff.ts'
@@ -19,7 +19,7 @@ import type {
   ForgeCheckoutState, ForgeLocalChanges, ForgeMissingWorktree, ForgePanelChangeRequest, ForgePanelState, ForgePanelWorktree,
   ForgeWorktreeBlocker, ForgeWorktreeState,
 } from './types.ts'
-import type {} from '@deepseek-ai/dsh-working-directory'
+import type {} from '@turbo-agent/turbo-working-directory'
 import { within, WORKTREE_RECORD } from './worktree.ts'
 import type { WorktreeCreations } from './worktree.ts'
 

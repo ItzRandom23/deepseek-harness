@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-office-kit",
+  "name": "@turbo-agent/turbo-office-kit",
   "description": "Shared Office rendering, conversion, and recalculation with bounded queues and caching",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -11,7 +11,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ItzRandom23/deepseek-harness.git",
     "directory": "packages/document/office-kit"
   },
   "exports": {
@@ -56,18 +56,18 @@
     "@deepseek-ai/cordis": "workspace:~",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
     "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/dsh-api-workspace-files": "workspace:*",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-subprocess-local": "workspace:*"
+    "@turbo-agent/turbo-api-workspace-files": "workspace:*",
+    "@turbo-agent/turbo-fs": "workspace:*",
+    "@turbo-agent/turbo-session": "workspace:*",
+    "@turbo-agent/turbo-subprocess-local": "workspace:*"
   },
   "dependencies": {
     "@deepseek-ai/libreoffice-kit": "0.2.5",
     "@deepseek-ai/schemastery": "workspace:~",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
+    "@turbo-agent/turbo-brand": "workspace:*",
+    "@turbo-agent/turbo-typert-protocol": "workspace:*",
+    "@turbo-agent/turbo-subprocess": "workspace:*",
     "zod": "4.6.6",
-    "@deepseek-ai/dsh-home-paths": "workspace:*"
+    "@turbo-agent/turbo-home-paths": "workspace:*"
   }
 }

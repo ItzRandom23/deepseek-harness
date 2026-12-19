@@ -1,18 +1,18 @@
 import { describe, expect, expectTypeOf, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { AssistantStreamAccumulator, createAssistantMessage, createUserMessage, createSystemMessage, type ToolCallId, createMessage } from '@deepseek-ai/dsh-llm'
-import type { ContentBlock, Message, TokenUsage } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import { type SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
-import SessionStore, { type Session, canonicalHeader } from '@deepseek-ai/dsh-session-store'
-import type { EpochHeader, SessionEvent, SessionSeq as SessionSeqType } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import TokenMeter from '@deepseek-ai/dsh-token-meter'
-import type { TokenMeasurement, TokenMeterConfig } from '@deepseek-ai/dsh-token-meter'
-import { checkpointRowsOf, createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { brandString } from '@turbo-agent/turbo-brand'
+import { AssistantStreamAccumulator, createAssistantMessage, createUserMessage, createSystemMessage, type ToolCallId, createMessage } from '@turbo-agent/turbo-llm'
+import type { ContentBlock, Message, TokenUsage } from '@turbo-agent/turbo-llm'
+import type { ContextFormed } from '@turbo-agent/turbo-llm'
+import { type SessionId, SessionSeq } from '@turbo-agent/turbo-session'
+import SessionStore, { type Session, canonicalHeader } from '@turbo-agent/turbo-session-store'
+import type { EpochHeader, SessionEvent, SessionSeq as SessionSeqType } from '@turbo-agent/turbo-session'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import TokenMeter from '@turbo-agent/turbo-token-meter'
+import type { TokenMeasurement, TokenMeterConfig } from '@turbo-agent/turbo-token-meter'
+import { checkpointRowsOf, createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@turbo-agent/turbo-agent-loop-testkit'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@turbo-agent/turbo-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }
@@ -126,7 +126,7 @@ function expectSurfaceTotal(measurement: TokenMeasurement): void {
 }
 
 describe('TokenMeter configuration and registration', () => {
-  it('exposes an empty public configuration type', () => {
+  it('exposes only the enabled public configuration type', () => {
     expectTypeOf<{}>().toExtend<TokenMeterConfig>()
     expectTypeOf<{ contextWindow: number }>().not.toExtend<TokenMeterConfig>()
   })
@@ -134,10 +134,24 @@ describe('TokenMeter configuration and registration', () => {
   it.each(['models', 'contextWindow', 'contextWidow'])(
     'rejects stale or unknown top-level config key %s',
     (key) => {
-      expect(() => meter({ [key]: {} } as TokenMeterConfig))
+      expect(() => meter({ [key]: {} }))
         .toThrow(`TokenMeterConfig: unknown key "${key}"`)
     },
   )
+
+  it('defaults enabled and publishes no projections when disabled', async () => {
+    expect(meter().enabled).toBe(true)
+    const ctx = new Context()
+    await ctx.plugin(SessionStore)
+    await ctx.plugin(MemorySessionDataService)
+    await ctx.plugin(SessionProjectionRegistry)
+    await ctx.plugin(TokenMeter, { enabled: false })
+    const session = await createLiveSession(ctx, { id: brandString<SessionId>('token-meter-disabled') })
+    const values = ctx.sessionProjections.getProjections(session).values
+    expect(values).not.toHaveProperty('tokenUsage')
+    expect(values).not.toHaveProperty('contextBreakdown')
+    expect(ctx.tokenMeter.contextPressure(session)).toEqual({})
+  })
 
   it('registers and unregisters ctx.tokenMeter with its plugin fiber', async () => {
     const ctx = new Context()

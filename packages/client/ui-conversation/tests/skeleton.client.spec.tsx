@@ -1,21 +1,21 @@
 // @vitest-environment jsdom
-import { contextMenuHook, responsiveHooks, themeHooks } from '@deepseek-ai/dsh-client-test-runtime'
-import type { GlobalStandardProps, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { contextMenuHook, responsiveHooks, themeHooks } from '@turbo-agent/turbo-client-test-runtime'
+import type { GlobalStandardProps, PropsRuntime } from '@turbo-agent/turbo-client-ui-slots/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createContext, useContext, type ReactNode } from 'react'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import type { Context } from '@deepseek-ai/cordis'
-import type { SessionListState, SessionSnapshot } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { WorkspaceSnapshot, WorkspaceView } from '@deepseek-ai/dsh-api-workspace-controller/client'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
+import type { SessionListState, SessionSnapshot } from '@turbo-agent/turbo-api-session-controller/client'
+import type { WorkspaceSnapshot, WorkspaceView } from '@turbo-agent/turbo-api-workspace-controller/client'
+import { createSnapshotStore } from '@turbo-agent/turbo-client-store'
 import {
   allowAllAccess, bindSnapshotSelector, makeTranslate, RemoteError, sessionSnapshot as sessionFixture,
-} from '@deepseek-ai/dsh-client-test-runtime'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { SessionStatusSnapshot } from '@deepseek-ai/dsh-client-ui-session-status/client'
-import type { WorkspaceId } from '@deepseek-ai/dsh-workspace/types'
-import { en as commonEn } from '@deepseek-ai/dsh-client-locale/src/locales/en.ts'
-import { zh as commonZh } from '@deepseek-ai/dsh-client-locale/src/locales/zh.ts'
+} from '@turbo-agent/turbo-client-test-runtime'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
+import type { SessionStatusSnapshot } from '@turbo-agent/turbo-client-ui-session-status/client'
+import type { WorkspaceId } from '@turbo-agent/turbo-workspace/types'
+import { en as commonEn } from '@turbo-agent/turbo-client-locale/src/locales/en.ts'
+import { zh as commonZh } from '@turbo-agent/turbo-client-locale/src/locales/zh.ts'
 import { EMPTY_CONVERSATION_SNAPSHOT } from '../src/client/contract/snapshot.ts'
 import type { ConversationSnapshot } from '../src/client/contract/snapshot.ts'
 import { createConversationStore } from '../src/client/stores.ts'
@@ -435,11 +435,11 @@ function mount(
 }
 
 describe('Hero chrome', () => {
-  it('renders the English preview badge through the hero locale seat', () => {
+  it('renders the configured Beta badge through the hero', () => {
     const renderSlot = vi.fn<(key: string, owner: object, opts?: { fallback?: ReactNode }) => ReactNode>(() => null)
     const view = render(<HeroShell t={makeTranslate(en, commonEn)} renderSlot={renderSlot as never} />)
-    expect(view.getByText('Into the Unknown')).toBeTruthy()
-    expect(view.getByText('Preview')).toBeTruthy()
+    expect(view.getByText('Ready when you are')).toBeTruthy()
+    expect(view.getByText('Beta')).toBeTruthy()
     expect(renderSlot).toHaveBeenCalledOnce()
     expect(renderSlot.mock.calls[0]?.[0]).toBe('conversation.hero.brand.mark')
     // The occupant receives only the requested edge; it styles its own mark.
@@ -450,7 +450,7 @@ describe('Hero chrome', () => {
   it('shows an owner headline instead of the default headline and preview badge', () => {
     const view = render(<HeroShell t={makeTranslate(en, commonEn)} renderSlot={(() => null) as never} headline="Review demo #42" />)
     expect(view.getByText('Review demo #42')).toBeTruthy()
-    expect(view.queryByText('Into the Unknown')).toBeNull()
+    expect(view.queryByText('Ready when you are')).toBeNull()
     expect(view.queryByText('Preview')).toBeNull()
   })
 })
@@ -499,9 +499,12 @@ describe('ConversationRoot resident composer', () => {
     // The model seat stays live. Locking it too would leave the composer
     // asking for the one thing it prevents — every block this contract has is
     // cleared by choosing a model.
-    const seat = (key: string) => b.seatOwners.filter(call => call.key === key).at(-1)?.owner
-    expect(seat('conversation.input.model')).toEqual({ locked: false })
-    expect(seat('conversation.input.plan')).toEqual({ locked: true })
+    const modelSeatOwner = b.seatOwners.filter(call => call.key === 'conversation.input.model').at(-1)?.owner
+    expect(modelSeatOwner).toMatchObject({ locked: false })
+    expect(Object.keys(modelSeatOwner as object).sort()).toEqual(['locked', 'useProjection'])
+    expect(typeof (modelSeatOwner as { useProjection?: unknown }).useProjection).toBe('function')
+    expect(b.seatOwners.filter(call => call.key === 'conversation.input.plan').at(-1)?.owner)
+      .toEqual({ locked: true })
   })
 
   it('lets the no-workspace posture win over a block', () => {
@@ -517,7 +520,9 @@ describe('ConversationRoot resident composer', () => {
     expect(box.getAttribute('aria-haspopup')).toBe('menu')
     expect(box.getAttribute('data-placeholder')).not.toBe('select a model first')
     const modelSeat = b.seatOwners.filter(call => call.key === 'conversation.input.model').at(-1)?.owner
-    expect(modelSeat).toEqual({ locked: true })
+    expect(modelSeat).toMatchObject({ locked: true })
+    expect(Object.keys(modelSeat as object).sort()).toEqual(['locked', 'useProjection'])
+    expect(typeof (modelSeat as { useProjection?: unknown }).useProjection).toBe('function')
   })
 
   it('keeps composer text in the machine, mirrors to the Conversation store, and submits through the sink', () => {
@@ -619,8 +624,8 @@ describe('ConversationRoot resident composer', () => {
     expect(b.slotCalls).not.toContain('conversation.session.header.utilities')
     expect(b.headerFactory).not.toHaveBeenCalled()
     expect(b.slotCalls).not.toContain('conversation.session.header.actions')
-    expect(b.view.getByText('探索未至之境')).toBeTruthy()
-    expect(b.view.getByText('预览版')).toBeTruthy()
+    expect(b.view.getByText('Ready when you are')).toBeTruthy()
+    expect(b.view.getByText('Beta')).toBeTruthy()
     expect(b.view.queryByTestId('view-chat')).toBeNull()
     // The same machine-backed textarea is live in the hero, and the
     // persistence mirror stays bound (ConversationSession mounts chrome-hidden
@@ -653,7 +658,7 @@ describe('ConversationRoot resident composer', () => {
     expect(conversationPhase(failed, EMPTY_CONVERSATION_SNAPSHOT)).toBe('engaging')
     const b = mount(failed, undefined, undefined, { summaryBlank: true })
     expect(b.view.container.querySelector('[data-phase]')?.getAttribute('data-phase')).toBe('active')
-    expect(b.view.queryByText('探索未至之境')).toBeNull()
+    expect(b.view.queryByText('Ready when you are')).toBeNull()
   })
 
   it('settling phase: a summary that does not prove the session blank hides the composer while it opens', () => {
@@ -685,7 +690,7 @@ describe('ConversationRoot resident composer', () => {
     // blank the column for the history round-trip.
     const root = b.view.container.querySelector('[data-phase]')
     expect(root?.getAttribute('data-phase')).toBe('hero')
-    expect(b.view.getByText('探索未至之境')).toBeTruthy()
+    expect(b.view.getByText('Ready when you are')).toBeTruthy()
     expect(b.view.getByRole('textbox')).toBeTruthy()
   })
 

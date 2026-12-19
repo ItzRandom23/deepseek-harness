@@ -7,9 +7,9 @@
  * activation hook source.
  */
 
-import type { RemoteResult } from '@deepseek-ai/dsh-api-remotes/client'
-import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { GoalActivation, GoalId } from '@deepseek-ai/dsh-goal/client'
+import type { RemoteResult } from '@turbo-agent/turbo-api-remotes/client'
+import type { HostObservable } from '@turbo-agent/turbo-client-ui-slots/client'
+import type { GoalActivation, GoalId } from '@turbo-agent/turbo-goal/client'
 
 /**
  * The one failure the strip reports without a wire call: the session projects

@@ -10,20 +10,20 @@ import { z } from 'zod'
 import { Context, type Fiber } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
-import ExecHostRegistry, { type ExecHostHandle } from '@deepseek-ai/dsh-exec-host'
-import LocalSubprocess from '@deepseek-ai/dsh-subprocess-local'
-import LocalSandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicy from '@deepseek-ai/dsh-sandbox-policy'
-import * as SshExecHost from '@deepseek-ai/dsh-exec-host-ssh'
-import * as Bootstrap from '@deepseek-ai/dsh-exec-host-ssh/src/bootstrap/daemon.ts'
-import {  } from '@deepseek-ai/dsh-exec-host'
-import { daemonSourceHook } from '@deepseek-ai/dsh-exec-host-local/src/launch.ts'
+import ExecHostRegistry, { type ExecHostHandle } from '@turbo-agent/turbo-exec-host'
+import LocalSubprocess from '@turbo-agent/turbo-subprocess-local'
+import LocalSandbox from '@turbo-agent/turbo-sandbox-local'
+import SandboxPolicy from '@turbo-agent/turbo-sandbox-policy'
+import * as SshExecHost from '@turbo-agent/turbo-exec-host-ssh'
+import * as Bootstrap from '@turbo-agent/turbo-exec-host-ssh/src/bootstrap/daemon.ts'
+import {  } from '@turbo-agent/turbo-exec-host'
+import { daemonSourceHook } from '@turbo-agent/turbo-exec-host-local/src/launch.ts'
 import * as SshConfigExecHost from '../src/index.ts'
 import { DirectoryWatch } from '../src/watch.ts'
 
 // No pinned ripgrep build matches this host, so a connection never downloads one.
-vi.mock('@deepseek-ai/dsh-exec-host/bootstrap-releases', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@deepseek-ai/dsh-exec-host/bootstrap-releases')>()
+vi.mock('@turbo-agent/turbo-exec-host/bootstrap-releases', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@turbo-agent/turbo-exec-host/bootstrap-releases')>()
   return { ...actual, BOOTSTRAP_RELEASES: [actual.BOOTSTRAP_RELEASES[0], { name: 'ripgrep', version: '0.0.0-test', builds: [] }] }
 })
 

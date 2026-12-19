@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { UserMessage } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
+import { createUserMessage } from '@turbo-agent/turbo-llm'
+import type { UserMessage } from '@turbo-agent/turbo-llm'
+import type { ContextFormed } from '@turbo-agent/turbo-llm'
 import {
   deriveBrowserTimeZoneContext,
   renderBrowserTimeZoneContext,
   reportedBrowserTimeZone,
 } from '../src/request-zone.ts'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@turbo-agent/turbo-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

@@ -8,20 +8,20 @@ import { z } from 'zod'
 import { Context } from '@deepseek-ai/cordis'
 import Include from '@deepseek-ai/cordis-plugin-include'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { HarnessError, ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { SandboxExecutionPolicy } from '@deepseek-ai/dsh-sandbox'
-import LocalSandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicyService from '@deepseek-ai/dsh-sandbox-policy'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import ToolRuntime, { defineTool } from '@deepseek-ai/dsh-tools'
+import { HarnessError, ToolCallId } from '@turbo-agent/turbo-llm'
+import type { SandboxExecutionPolicy } from '@turbo-agent/turbo-sandbox'
+import LocalSandbox from '@turbo-agent/turbo-sandbox-local'
+import SandboxPolicyService from '@turbo-agent/turbo-sandbox-policy'
+import LocalSubprocessRuntime from '@turbo-agent/turbo-subprocess-local'
+import * as NativeToolRegistry from '@turbo-agent/turbo-tool-registry-native'
+import { executeToolFixture } from '@turbo-agent/turbo-tool-testkit'
+import SystemPrompt from '@turbo-agent/turbo-system-prompt'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import ToolRuntime, { defineTool } from '@turbo-agent/turbo-tools'
 import { daemonHome } from '../src/daemon.ts'
 import { ExecHostHandle } from '../src/handle.ts'
-import { daemonLaunchArgv } from '@deepseek-ai/dsh-exec-host-local/src/launch.ts'
+import { daemonLaunchArgv } from '@turbo-agent/turbo-exec-host-local/src/launch.ts'
 import ExecHostRegistry, {
   type Config, type ExecHostConfirmation, type ExecHostDefineOptions, type ExecHostErrorCode, type ExecHostFunction,
   type ExecHostHandlers, type ExecHostOpenContext, type ExecHostRunner, type ExecHostValue,
@@ -110,22 +110,22 @@ async function boot(command: readonly string[], config: Partial<Config> & { exec
   root = await realpath(await mkdtemp(join(tmpdir(), 'dsh-exec-host-')))
   const { execHost = 'local', ...limits } = config
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/dsh-session-data-persisted', PersistedSessionDataService],
-    ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
-    ['@deepseek-ai/dsh-system-prompt', SystemPrompt],
-    ['@deepseek-ai/dsh-tools', ToolRuntime],
-    ['@deepseek-ai/dsh-tool-registry-native', NativeToolRegistry],
-    ['@deepseek-ai/dsh-subprocess-local', LocalSubprocessRuntime],
-    ['@deepseek-ai/dsh-sandbox-local', LocalSandbox],
-    ['@deepseek-ai/dsh-sandbox-policy', SandboxPolicyService],
-    ['@deepseek-ai/dsh-exec-host', ExecHostRegistry],
+    ['@turbo-agent/turbo-session-data-persisted', PersistedSessionDataService],
+    ['@turbo-agent/turbo-session-projection', SessionProjectionRegistry],
+    ['@turbo-agent/turbo-system-prompt', SystemPrompt],
+    ['@turbo-agent/turbo-tools', ToolRuntime],
+    ['@turbo-agent/turbo-tool-registry-native', NativeToolRegistry],
+    ['@turbo-agent/turbo-subprocess-local', LocalSubprocessRuntime],
+    ['@turbo-agent/turbo-sandbox-local', LocalSandbox],
+    ['@turbo-agent/turbo-sandbox-policy', SandboxPolicyService],
+    ['@turbo-agent/turbo-exec-host', ExecHostRegistry],
     ['test-read-tracked', readTracked],
     ['test-stdio-transport', StdioTransport],
   ])
   const lines = [...modules.keys()].flatMap(name => [
     `- name: 'cordis:${name}'`,
-    ...name === '@deepseek-ai/dsh-sandbox-policy' ? ['  config:', '    mode: danger-full-access'] : [],
-    ...name === '@deepseek-ai/dsh-exec-host' ? ['  config:', `    ${JSON.stringify(limits)}`] : [],
+    ...name === '@turbo-agent/turbo-sandbox-policy' ? ['  config:', '    mode: danger-full-access'] : [],
+    ...name === '@turbo-agent/turbo-exec-host' ? ['  config:', `    ${JSON.stringify(limits)}`] : [],
     ...name === 'test-stdio-transport' ? ['  config:', `    ${JSON.stringify({ execHost: 'local', command, cwd: cwd ?? root })}`] : [],
   ])
   const configPath = join(root, 'cordis.yml')

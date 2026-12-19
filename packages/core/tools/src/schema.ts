@@ -1,9 +1,9 @@
 /** Unified JSON-value schema DSL, inference, compilation, and tool definition helpers. @module dsh-tools/schema */
 
-import { HarnessError } from '@deepseek-ai/dsh-llm'
-import type { ContentBlock, ToolSchema } from '@deepseek-ai/dsh-llm'
-import { snapshotJsonValue } from '@deepseek-ai/dsh-util-values'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import { HarnessError } from '@turbo-agent/turbo-llm'
+import type { ContentBlock, ToolSchema } from '@turbo-agent/turbo-llm'
+import { snapshotJsonValue } from '@turbo-agent/turbo-util-values'
+import type { JsonValue } from '@turbo-agent/turbo-util-values'
 import type { ToolDefinition, ToolHostMode, ToolExecution, ToolExecutionResult, ToolGuidance, ToolRunContext, ToolResult } from './contracts.ts'
 import { assertSupportedJsonSchema, isJsonSchemaRecord, isPlainJsonArray, JsonSchemaError, validateJsonSchemaValue } from './json-schema.ts'
 import type { JsonSchemaNode, JsonSchemaScalar, ObjectJsonSchema } from './json-schema.ts'
@@ -497,12 +497,14 @@ export interface DefineToolOptions<S extends ParameterSchemaSpec, O extends Valu
     /** Pure replayable presentation metadata for native and nested calls. */
     presentationMeta?(args: InferArgs<S>, value: InferValue<NoInfer<O>>): JsonValue
   }
-  /** Requests deferred loading of the tool definition; see {@link @deepseek-ai/dsh-llm#ToolSchema.deferLoading}. */
+  /** Requests deferred loading of the tool definition; see {@link @turbo-agent/turbo-llm#ToolSchema.deferLoading}. */
   readonly deferLoading?: true
   /** Optional positive cooperative timeout budget in milliseconds. */
   readonly timeoutMs?: number
   /** How `execute` relates to the machine a call runs on; see {@link ToolDefinition.host}. */
   readonly host?: ToolHostMode
+  /** Whether `execute` performs no mutation; see {@link ToolDefinition.readOnly}. */
+  readonly readOnly?: boolean
   /** Existing prompt guidance; see {@link ToolDefinition.guidance}. */
   readonly guidance?: ToolGuidance
   /**
@@ -601,6 +603,7 @@ export function defineTool<const S extends ParameterSchemaSpec, const O extends 
     ...(options.timeoutMs !== undefined ? { timeoutMs: options.timeoutMs } : {}),
     ...(options.guidance !== undefined ? { guidance: options.guidance } : {}),
     ...(options.host !== undefined ? { host: options.host } : {}),
+    ...(options.readOnly === true ? { readOnly: true } : {}),
     async execute(args: unknown, exec: ToolRunContext): Promise<JsonValue> {
       const violations = validate(args)
       if (violations.length > 0) throw new ToolArgsError(violations)

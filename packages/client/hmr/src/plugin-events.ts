@@ -1,9 +1,9 @@
 /** Host `pluginEvents` Remote service: an authenticated baseline-and-increment stream of graph and rebuild changes. */
 import type { Context } from '@deepseek-ai/cordis'
-import { Deque } from '@deepseek-ai/dsh-deque'
-import { principalOf, Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import type { Principal } from '@deepseek-ai/dsh-typert-protocol'
-import type {} from '@deepseek-ai/dsh-client-modules'
+import { Deque } from '@turbo-agent/turbo-deque'
+import { principalOf, Remote, TypertRemoteService } from '@turbo-agent/turbo-typert-protocol'
+import type { Principal } from '@turbo-agent/turbo-typert-protocol'
+import type {} from '@turbo-agent/turbo-client-modules'
 import type { PluginsEventFrame, PluginsEventIncrement } from './types.ts'
 
 /** Ordered increments of one stream generation; closing wakes the waiting reader. */

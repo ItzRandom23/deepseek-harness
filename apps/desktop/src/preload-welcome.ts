@@ -1,4 +1,4 @@
-import type { AccountView, SignInAttemptId } from '@deepseek-ai/dsh-deepseek-account/types'
+import type { AccountView, SignInAttemptId } from '@turbo-agent/turbo-deepseek-account/types'
 /** Localized welcome copy and write-only credential actions. */
 
 import { contextBridge, ipcRenderer } from 'electron'
@@ -25,5 +25,6 @@ const api: WelcomeApi = {
   },
   saveApiKey: (value: string) => ipcRenderer.invoke(WELCOME_IPC.saveApiKey, value) as Promise<WelcomeSaveResult>,
   skip: () => ipcRenderer.invoke(WELCOME_IPC.skip) as Promise<void>,
+  openProviderSetup: () => ipcRenderer.invoke(WELCOME_IPC.openProviderSetup) as Promise<void>,
 }
 contextBridge.exposeInMainWorld('dshWelcome', api)

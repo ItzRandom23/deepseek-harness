@@ -3,21 +3,21 @@
  * follows the Host section and records its acknowledgement through it.
  */
 
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { ConfigForm } from '@deepseek-ai/dsh-client-ui-settings/client'
+import type { ConfigForm } from '@turbo-agent/turbo-client-ui-settings/client'
 import {
   WELCOME_NOTICE_ACK_FIELD, WELCOME_NOTICE_VERSION,
 } from '../onboarding-copy.ts'
+import {
+  AcknowledgementSettingsStore, type AcknowledgementSection, type AcknowledgementSettingsState,
+} from './acknowledgement-store.ts'
 
 /** State rendered by the welcome step. */
-export interface WelcomeNoticeState {
-  status: 'idle' | 'loading' | 'ready' | 'saving' | 'error'
+export interface WelcomeNoticeState extends AcknowledgementSettingsState {
   acknowledged: boolean
-  error: string | null
 }
 
 /** The welcome section as the notice reads it. */
-export type WelcomeSection = Record<string, unknown>
+export type WelcomeSection = AcknowledgementSection
 
 /**
  * Accept any object section verbatim; a malformed durable value reads as an
@@ -32,89 +32,25 @@ export function decodeWelcomeSection(section: unknown): WelcomeSection {
     : {}
 }
 
-/* v8 ignore next 3 -- closed-union default only defends future source widening */
-function assertNever(_value: never): never {
-  throw new Error('unexpected welcome settings status')
-}
-
 /** Coordinates the durable Host acknowledgement. */
-export class WelcomeNoticeStore {
-  /** uSES-safe state source shared by the registered welcome step. */
-  readonly store: SnapshotStore<WelcomeNoticeState> = createSnapshotStore<WelcomeNoticeState>({
-    status: 'idle', acknowledged: false, error: null,
-  })
-
-  private saving = false
-  private following: (() => void) | undefined
-
-  constructor(private readonly scope: ConfigForm<WelcomeSection>) {}
-
-  /**
-   * Begin following the bound scope (idempotent) and publish its current answer.
-   * @returns settlement after the current answer is published.
-   */
-  load(): Promise<void> {
-    this.following ??= this.scope.subscribe(() => { this.derive() })
-    this.derive()
-    return Promise.resolve()
+export class WelcomeNoticeStore extends AcknowledgementSettingsStore<WelcomeNoticeState> {
+  constructor(scope: ConfigForm<WelcomeSection>) {
+    super(scope, {
+      initial: { status: 'idle', acknowledged: false, error: null },
+      field: WELCOME_NOTICE_ACK_FIELD,
+      version: WELCOME_NOTICE_VERSION,
+      unavailableError: 'welcome acknowledgement settings are unavailable',
+      persistenceError: 'the acknowledgement did not persist',
+      setAccepted: (state, acknowledged) => { state.acknowledged = acknowledged },
+      isAccepted: state => state.acknowledged,
+    })
   }
 
   /**
-   * Persist this copy version through the scope. Success is judged against the
-   * state the write left behind, so a refused or failed write reports false
-   * after its recovery read settles.
+   * Persist this copy version through the scope.
    * @returns true when the Host holds the acknowledgement.
    */
-  async acknowledge(): Promise<boolean> {
-    this.saving = true
-    this.store.update((state) => { state.status = 'saving'; state.error = null })
-    try {
-      await this.scope.set(WELCOME_NOTICE_ACK_FIELD, WELCOME_NOTICE_VERSION)
-    } finally {
-      this.saving = false
-    }
-    this.derive()
-    const { acknowledged } = this.store.getSnapshot()
-    if (!acknowledged) {
-      this.store.update((state) => {
-        state.status = 'error'
-        state.error = 'the acknowledgement did not persist'
-      })
-    }
-    return acknowledged
-  }
-
-  /** Stop following the scope. */
-  dispose(): void {
-    this.following?.()
-    this.following = undefined
-  }
-
-  private derive(): void {
-    if (this.saving) return
-    const scope = this.scope.getSnapshot()
-    switch (scope.status) {
-      case 'loading':
-        this.store.update((state) => { state.status = 'loading'; state.error = null })
-        return
-      case 'unavailable':
-        this.store.update((state) => {
-          state.status = 'error'
-          state.acknowledged = false
-          state.error = 'welcome acknowledgement settings are unavailable'
-        })
-        return
-      case 'ready': {
-        const acknowledged = scope.value?.[WELCOME_NOTICE_ACK_FIELD] === WELCOME_NOTICE_VERSION
-        this.store.update((state) => {
-          state.status = 'ready'
-          state.acknowledged = acknowledged
-          state.error = null
-        })
-        return
-      }
-      /* v8 ignore next -- every current settings scope status is handled above */
-      default: return assertNever(scope.status)
-    }
+  acknowledge(): Promise<boolean> {
+    return this.persist()
   }
 }

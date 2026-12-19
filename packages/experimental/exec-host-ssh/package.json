@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-exec-host-ssh",
+  "name": "@turbo-agent/turbo-exec-host-ssh",
   "description": "OpenSSH transport for the execution host, with strict host-key checking",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ItzRandom23/deepseek-harness.git",
     "directory": "packages/experimental/exec-host-ssh"
   },
   "type": "module",
@@ -33,12 +33,12 @@
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-exec-host": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*"
+    "@turbo-agent/turbo-exec-host": "workspace:*",
+    "@turbo-agent/turbo-subprocess": "workspace:*",
+    "@turbo-agent/turbo-llm": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-home-paths": "workspace:*",
+    "@turbo-agent/turbo-home-paths": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "semver": "^7.8.5",
     "zod": "4.6.6"
@@ -47,14 +47,14 @@
     "@deepseek-ai/cordis": "workspace:~",
     "@deepseek-ai/cordis-plugin-include": "workspace:~",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-exec-host": "workspace:*",
-    "@deepseek-ai/dsh-exec-host-local": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-sandbox": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-local": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/dsh-subprocess-local": "workspace:*",
+    "@turbo-agent/turbo-exec-host": "workspace:*",
+    "@turbo-agent/turbo-exec-host-local": "workspace:*",
+    "@turbo-agent/turbo-llm": "workspace:*",
+    "@turbo-agent/turbo-sandbox": "workspace:*",
+    "@turbo-agent/turbo-sandbox-local": "workspace:*",
+    "@turbo-agent/turbo-sandbox-policy": "workspace:*",
+    "@turbo-agent/turbo-subprocess": "workspace:*",
+    "@turbo-agent/turbo-subprocess-local": "workspace:*",
     "@types/semver": "^7.8.0"
   }
 }

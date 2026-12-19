@@ -12,13 +12,13 @@ import { join, sep } from 'node:path'
 import { PassThrough } from 'node:stream'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import * as AgentInstructions from '@deepseek-ai/dsh-agent-instructions'
-import { inspectProjectInstructions, snapshotFileSystem } from '@deepseek-ai/dsh-agent-instructions/src/snapshot.ts'
+import * as AgentInstructions from '@turbo-agent/turbo-agent-instructions'
+import { inspectProjectInstructions, snapshotFileSystem } from '@turbo-agent/turbo-agent-instructions/src/snapshot.ts'
 import {
   executionHostHomeFiles,
   scopeInstructionFile,
   type InstructionFileSystem,
-} from '@deepseek-ai/dsh-agent-instructions/src/files.ts'
+} from '@turbo-agent/turbo-agent-instructions/src/files.ts'
 import {
   decodeScopeKey,
   escapeProjectDisplayPath,
@@ -28,20 +28,20 @@ import {
   renderAgentInstructionSet,
   renderInstructionChanges,
   scopeForDisplayPath,
-} from '@deepseek-ai/dsh-agent-instructions/src/render.ts'
-import { resolveConfig } from '@deepseek-ai/dsh-agent-instructions/src/config.ts'
-import { instructionContentSha1 } from '@deepseek-ai/dsh-agent-instructions/src/digest.ts'
-import { agentEvents, type Agent } from '@deepseek-ai/dsh-agent'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import ExecHostRegistry, { type ExecHostTransport } from '@deepseek-ai/dsh-exec-host'
-import { serveConnection } from '@deepseek-ai/dsh-exec-host/src/daemon.ts'
-import { FsError, FsVersion } from '@deepseek-ai/dsh-fs'
-import { LocalFileSystem } from '@deepseek-ai/dsh-fs-local'
-import { createAssistantMessage, createUserMessage, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { SessionId, UserMessage } from '@deepseek-ai/dsh-session'
-import type { ToolExecHostService } from '@deepseek-ai/dsh-tool-exec-host'
-import type { ToolHostId, ToolExecution, ToolExecutionToken } from '@deepseek-ai/dsh-tools'
+} from '@turbo-agent/turbo-agent-instructions/src/render.ts'
+import { resolveConfig } from '@turbo-agent/turbo-agent-instructions/src/config.ts'
+import { instructionContentSha1 } from '@turbo-agent/turbo-agent-instructions/src/digest.ts'
+import { agentEvents, type Agent } from '@turbo-agent/turbo-agent'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@turbo-agent/turbo-agent-loop-testkit'
+import { brandString } from '@turbo-agent/turbo-brand'
+import ExecHostRegistry, { type ExecHostTransport } from '@turbo-agent/turbo-exec-host'
+import { serveConnection } from '@turbo-agent/turbo-exec-host/src/daemon.ts'
+import { FsError, FsVersion } from '@turbo-agent/turbo-fs'
+import { LocalFileSystem } from '@turbo-agent/turbo-fs-local'
+import { createAssistantMessage, createUserMessage, type ToolCallId } from '@turbo-agent/turbo-llm'
+import type { SessionId, UserMessage } from '@turbo-agent/turbo-session'
+import type { ToolExecHostService } from '@turbo-agent/turbo-tool-exec-host'
+import type { ToolHostId, ToolExecution, ToolExecutionToken } from '@turbo-agent/turbo-tools'
 
 /** Every temp dir created by this file, removed after each test. */
 const tempDirs: string[] = []
@@ -316,13 +316,13 @@ describe('workspace instructions of the selected checkout', () => {
     const { ctx, agent, rpcCalls } = await setup(local, inProcess, { hostSwitch: named(), countRpcs: true })
     try {
       const first = text(await step(ctx, agent))
-      expect(first).toContain('Instructions from: $DSH_HOME/AGENTS.md on host "local"\n\nuser-global rule')
+      expect(first).toContain('Instructions from: $TURBO_HOME/AGENTS.md on host "local"\n\nuser-global rule')
       expect(first).toContain('Instructions from: AGENTS.md on host "local"\n\nlocal checkout rule')
 
       agent.session.append('workspace-root/change', { cwd: local, host: { id: 'build', cwd: join(remote, 'sub') } })
       const switched = text(await step(ctx, agent))
       expect(switched).toContain('This complete workspace instruction baseline replaces all earlier workspace instruction baselines.')
-      expect(switched).toContain('Instructions from: $DSH_HOME/AGENTS.md on host "local"\n\nuser-global rule')
+      expect(switched).toContain('Instructions from: $TURBO_HOME/AGENTS.md on host "local"\n\nuser-global rule')
       expect(switched).toContain('Instructions from: AGENTS.md on host "build"\n\nremote checkout rule')
       expect(switched).toContain(`Instructions from: ${join('sub', 'AGENTS.md')} on host "build"\n\nremote sub rule`)
       // An unchanged file is not read again.
@@ -335,7 +335,7 @@ describe('workspace instructions of the selected checkout', () => {
       await write(join(remote, 'CLAUDE.md'), 'remote claude rule')
       await rm(join(remote, 'sub/AGENTS.md'))
       const changed = text(await step(ctx, agent))
-      expect(changed).toContain('Additional instructions from: $DSH_AGENTS_HOME/AGENTS.md on host "local"')
+      expect(changed).toContain('Additional instructions from: $TURBO_AGENTS_HOME/AGENTS.md on host "local"')
       expect(changed).toContain('Additional instructions from: CLAUDE.md on host "build"')
       expect(changed).toContain(`Instructions removed: ${join('sub', 'AGENTS.md')}\n`)
 
@@ -407,7 +407,7 @@ describe('workspace instructions of the selected checkout', () => {
     const { ctx, agent } = await setup(local, inProcess, { hostSwitch: single() })
     try {
       const first = text(await step(ctx, agent))
-      expect(first).toContain('Instructions from: $DSH_HOME/AGENTS.md\n\nuser-global rule')
+      expect(first).toContain('Instructions from: $TURBO_HOME/AGENTS.md\n\nuser-global rule')
       expect(first).not.toContain('host home rule')
 
       // The baseline stays: the home file joins the user-global chain, and the checkout's file replaces this machine's.
@@ -449,7 +449,7 @@ describe('workspace instructions of the selected checkout', () => {
       agent.session.append('workspace-root/change', { cwd: local, host: { id: 'build', cwd: remote } })
       expect(text(await step(ctx, agent))).toContain(`Instructions from: ${home.dsh}\n\nhost home rule`)
       expect(rpcCalls).toHaveLength(1)
-      expect(rpcCalls[0]).toMatchObject({ homeFiles: [home.dsh, home.agents] })
+      expect(rpcCalls[0]).toMatchObject({ homeFiles: [join(hostHome, '.turbo', 'AGENTS.md'), home.dsh, home.agents] })
 
       // An unchanged home file is neither streamed nor sent to the model again.
       expect(await step(ctx, agent)).toEqual([])
@@ -827,7 +827,7 @@ describe('workspace instructions of the selected checkout', () => {
 
       await write(join(process.env.DSH_HOME!, 'AGENTS.md'), 'updated host user-global rule')
       const updated = text(await step(ctx, agent))
-      expect(updated).toContain('Updated instructions from: $DSH_HOME/AGENTS.md')
+      expect(updated).toContain('Updated instructions from: $TURBO_HOME/AGENTS.md')
       expect(updated).toContain('updated host user-global rule')
       expect(rpcCalls).toHaveLength(2)
 
@@ -1582,8 +1582,8 @@ describe('snapshotFileSystem', () => {
 
 describe('execution-host home scopes', () => {
   it('lists the home files of an execution host in the path form of its platform', () => {
-    expect(executionHostHomeFiles('/home/u', 'linux')).toEqual(['/home/u/.dsh/AGENTS.md', '/home/u/.agents/AGENTS.md'])
-    expect(executionHostHomeFiles('C:\\Users\\u', 'win32')).toEqual(['C:\\Users\\u\\.dsh\\AGENTS.md', 'C:\\Users\\u\\.agents\\AGENTS.md'])
+    expect(executionHostHomeFiles('/home/u', 'linux')).toEqual(['/home/u/.turbo/AGENTS.md', '/home/u/.dsh/AGENTS.md', '/home/u/.agents/AGENTS.md'])
+    expect(executionHostHomeFiles('C:\\Users\\u', 'win32')).toEqual(['C:\\Users\\u\\.turbo\\AGENTS.md', 'C:\\Users\\u\\.dsh\\AGENTS.md', 'C:\\Users\\u\\.agents\\AGENTS.md'])
   })
 
   it.each([
@@ -1600,7 +1600,7 @@ describe('execution-host home scopes', () => {
       expect(instructionCandidateGroup(directory)).toBe(instructionCandidateGroup('agents-global'))
       expect(scopeInstructionFile(scope, '/repo', resolved)).toEqual({ absolutePath: path, displayPath: path })
     }
-    expect(new Set(files.map(instructionScopeKey)).size).toBe(2)
+    expect(new Set(files.map(instructionScopeKey)).size).toBe(3)
   })
 
   it('renders files that share an absolute path on two machines as separate sections when the chains are budgeted apart', () => {

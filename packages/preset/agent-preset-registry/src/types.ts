@@ -1,13 +1,14 @@
 /** Client-safe payloads and event declarations owned by the agent-preset domain. */
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
 
 /** Dictionary keys carrying one shipped preset's display copy. */
 export type BuiltInPresetCopyKey =
   | 'presetStandardName' | 'presetStandardDescription'
   | 'presetChatName' | 'presetChatDescription'
   | 'presetPtcName' | 'presetPtcDescription'
-  | 'presetMinimalName' | 'presetMinimalDescription'
-  | 'presetCordisName' | 'presetCordisDescription'
+  | 'presetCodeReviewName' | 'presetCodeReviewDescription'
+  | 'presetDocsWriterName' | 'presetDocsWriterDescription'
+  | 'presetLogAnalystName' | 'presetLogAnalystDescription'
 
 /** Preset roster fields needed to resolve display copy. */
 export interface PresetDisplaySource {
@@ -45,7 +46,7 @@ export interface AgentPresetRow {
 
 /** The roster one deployment currently supplies. */
 export interface AgentPresetRoster {
-  /** Every current declaration, including activation failures. */
+  /** Every visible declaration, including activation failures. Hidden presets are omitted. */
   readonly presets: readonly AgentPresetRow[]
 }
 
@@ -61,7 +62,7 @@ export interface AgentPresetDocument {
   readonly description?: string
 }
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@turbo-agent/turbo-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** The request omitted a preset and the deployment has no default. */
     'agent-preset/no-default': { readonly available: readonly string[] }
@@ -74,7 +75,7 @@ declare module '@deepseek-ai/dsh-typert-protocol' {
   }
 }
 
-declare module '@deepseek-ai/dsh-session-projection/types' {
+declare module '@turbo-agent/turbo-session-projection/types' {
   interface SessionProjectionMap {
     /** Preset the Session's log records, or null when it records none. */
     agentPreset: string | null

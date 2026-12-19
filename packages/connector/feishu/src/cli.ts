@@ -5,7 +5,7 @@ import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Context } from '@deepseek-ai/cordis'
-import type { SubprocessOutputReader, SubprocessRuntime } from '@deepseek-ai/dsh-subprocess'
+import type { SubprocessOutputReader, SubprocessRuntime } from '@turbo-agent/turbo-subprocess'
 
 /** The name lark-cli's guides run it by. */
 export const PROGRAM = 'lark-cli'

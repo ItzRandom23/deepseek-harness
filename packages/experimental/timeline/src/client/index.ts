@@ -1,19 +1,19 @@
 import type { Context } from '@deepseek-ai/cordis'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type {} from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
-import type {} from '@deepseek-ai/dsh-client-ui-session/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
-import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type {} from '@deepseek-ai/dsh-client-connection/client'
-import type {} from '@deepseek-ai/dsh-client-ui-commands/client'
-import type {} from '@deepseek-ai/dsh-client-ui-tool/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { ConnectionHandle } from '@deepseek-ai/dsh-client-connection/client'
-import type { ISessions } from '@deepseek-ai/dsh-api-session-controller/client'
+import { createSnapshotStore } from '@turbo-agent/turbo-client-store'
+import type {} from '@turbo-agent/turbo-client-ui-sidebar-right/client'
+import type {} from '@turbo-agent/turbo-client-ui-session/client'
+import type {} from '@turbo-agent/turbo-client-ui-renderer/client'
+import type {} from '@turbo-agent/turbo-client-ui-slots/client'
+import type {} from '@turbo-agent/turbo-client-locale/client'
+import type {} from '@turbo-agent/turbo-client-ui-settings/client'
+import type {} from '@turbo-agent/turbo-client-ui-plugin-manager/client'
+import type {} from '@turbo-agent/turbo-client-ui-conversation/client'
+import type {} from '@turbo-agent/turbo-client-connection/client'
+import type {} from '@turbo-agent/turbo-client-ui-commands/client'
+import type {} from '@turbo-agent/turbo-client-ui-tool/client'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
+import type { ConnectionHandle } from '@turbo-agent/turbo-client-connection/client'
+import type { ISessions } from '@turbo-agent/turbo-api-session-controller/client'
 import { Panel } from './Panel.tsx'
 import type { PanelInjected } from './Panel.tsx'
 import { TaskDock } from './TaskDock.tsx'
@@ -51,7 +51,7 @@ export const inject = [
  * @param ctx Client context.
  */
 export function apply(ctx: Context): void {
-  const id = '@deepseek-ai/dsh-timeline'
+  const id = '@turbo-agent/turbo-timeline'
   const clock = createSnapshotStore(minuteAt(Date.now()))
   const selection = createSnapshotStore<SessionId | null>(null)
   ctx.effect(() => ctx.locale.register('timeline', dictionaries), 'timeline: labels')

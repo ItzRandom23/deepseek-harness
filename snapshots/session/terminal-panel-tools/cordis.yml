@@ -10,8 +10,8 @@
         terminals: true
       config:
         - id: pty
-          name: '@deepseek-ai/dsh-terminal'
+          name: '@turbo-agent/turbo-terminal'
         - id: terminal-panel
-          name: '@deepseek-ai/dsh-terminal-panel'
+          name: '@turbo-agent/turbo-terminal-panel'
         - id: tool-terminal
-          name: '@deepseek-ai/dsh-tool-terminal'
+          name: '@turbo-agent/turbo-tool-terminal'

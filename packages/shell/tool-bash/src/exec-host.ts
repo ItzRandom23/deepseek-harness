@@ -7,21 +7,21 @@
  * The sandbox policy resolved for the call travels with the run: the target
  * machine enforces it and reports the command's sandbox facts, or refuses the
  * command before it spawns when it has no runner to confine it.
- * @module @deepseek-ai/dsh-tool-bash/exec-host
+ * @module @turbo-agent/turbo-tool-bash/exec-host
  */
 
 import type { Context } from '@deepseek-ai/cordis'
 import type {
   ExecHostContext, ExecHostHandle, ExecHostRegistry, ExecHostRunner, ExecHostSandboxEnforcement,
-} from '@deepseek-ai/dsh-exec-host'
-import type { JobHandle, JobHooks, JobOutcome } from '@deepseek-ai/dsh-jobs'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
+} from '@turbo-agent/turbo-exec-host'
+import type { JobHandle, JobHooks, JobOutcome } from '@turbo-agent/turbo-jobs'
+import { HarnessError } from '@turbo-agent/turbo-llm'
 import { posix } from 'node:path'
-import { HostUnavailableError, ToolArgsError } from '@deepseek-ai/dsh-tools'
-import type { ToolHostTarget } from '@deepseek-ai/dsh-tools'
-import { remoteSandboxPolicy } from '@deepseek-ai/dsh-sandbox'
-import type { EscalationHost, SandboxExecutionPolicy, SandboxMode } from '@deepseek-ai/dsh-sandbox'
-import type { ShellSandboxInfo } from '@deepseek-ai/dsh-shell'
+import { HostUnavailableError, ToolArgsError } from '@turbo-agent/turbo-tools'
+import type { ToolHostTarget } from '@turbo-agent/turbo-tools'
+import { remoteSandboxPolicy } from '@turbo-agent/turbo-sandbox'
+import type { EscalationHost, SandboxExecutionPolicy, SandboxMode } from '@turbo-agent/turbo-sandbox'
+import type { ShellSandboxInfo } from '@turbo-agent/turbo-shell'
 import { z } from 'zod'
 import { processOutcome } from './background.ts'
 

@@ -8,11 +8,11 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
-import { StaticUiResponsive, stubConfigForm } from '@deepseek-ai/dsh-client-test-runtime'
-import { apply as applyLocale, inject as localeInject } from '@deepseek-ai/dsh-client-locale/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import { createSnapshotStore } from '@turbo-agent/turbo-client-store'
+import { SlotRegistry } from '@turbo-agent/turbo-client-ui-renderer/client'
+import { StaticUiResponsive, stubConfigForm } from '@turbo-agent/turbo-client-test-runtime'
+import { apply as applyLocale, inject as localeInject } from '@turbo-agent/turbo-client-locale/client'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
 import { apply, inject } from '../src/client/index.ts'
 import {
   SessionPanelActivityHub,

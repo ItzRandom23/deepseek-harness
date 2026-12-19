@@ -1,11 +1,11 @@
 {
-  "name": "@deepseek-ai/dsh-host-authentication-desktop",
+  "name": "@turbo-agent/turbo-host-authentication-desktop",
   "description": "Desktop private-channel authentication provider",
   "version": "0.3.0-rc.1",
   "publishConfig": { "access": "public" },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ItzRandom23/deepseek-harness.git",
     "directory": "packages/host/authentication-desktop"
   },
   "type": "module",
@@ -28,11 +28,11 @@
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-client-connection": "workspace:*"
+    "@turbo-agent/turbo-client-connection": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*"
+    "@turbo-agent/turbo-client-connection": "workspace:*",
+    "@turbo-agent/turbo-typert-protocol": "workspace:*"
   }
 }

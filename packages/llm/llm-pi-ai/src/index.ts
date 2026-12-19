@@ -11,7 +11,7 @@
  *
  * ```yaml
  * - id: llm
- *   name: '@deepseek-ai/dsh-llm-pi-ai'
+ *   name: '@turbo-agent/turbo-llm-pi-ai'
  *   config:
  *     providers:
  *       # Catalog route: everything but the credential comes from pi-ai.
@@ -53,7 +53,7 @@
  * ```
  *
  * A composition layer that adds a route without restating this dict writes a
- * row of `@deepseek-ai/dsh-llm-pi-ai/provider` instead: its config is the route
+ * row of `@turbo-agent/turbo-llm-pi-ai/provider` instead: its config is the route
  * key in `provider` and the profile fields beside it. This plugin serves the
  * routes of those rows together with the dict's. Of the declarations that name
  * one route, the one that comes last in the composed entry list is in effect,
@@ -62,7 +62,7 @@
  *
  * ```yaml
  * - id: llm-pi-ai-team-gateway
- *   name: '@deepseek-ai/dsh-llm-pi-ai/provider'
+ *   name: '@turbo-agent/turbo-llm-pi-ai/provider'
  *   config:
  *     provider: team-gateway
  *     displayName: Team Gateway
@@ -73,20 +73,20 @@
  *       - id: team-large
  * ```
  *
- * @module @deepseek-ai/dsh-llm-pi-ai
+ * @module @turbo-agent/turbo-llm-pi-ai
  */
-import type {} from '@deepseek-ai/dsh-settings'
+import type {} from '@turbo-agent/turbo-settings'
 
 import type {} from '@deepseek-ai/cordis-plugin-loader'
 
 import type { Context } from '@deepseek-ai/cordis'
-import { launchEnvironmentOf } from '@deepseek-ai/dsh-launch-environment'
-import { normalizeApiKey } from '@deepseek-ai/dsh-credentials'
-import type { ApiKeyRejection } from '@deepseek-ai/dsh-credentials'
-import { INVALID_CREDENTIAL_CODE, LlmError, resolveImageAttachmentAccess } from '@deepseek-ai/dsh-llm'
-import type { AdapterRegistrationHandle, DirectoryRegistrationHandle, LlmConfigurableProvider } from '@deepseek-ai/dsh-llm'
-import type {} from '@deepseek-ai/dsh-fs'
-import { deepEqualJson } from '@deepseek-ai/dsh-util-values'
+import { launchEnvironmentOf } from '@turbo-agent/turbo-launch-environment'
+import { normalizeApiKey } from '@turbo-agent/turbo-credentials'
+import type { ApiKeyRejection } from '@turbo-agent/turbo-credentials'
+import { INVALID_CREDENTIAL_CODE, LlmError, resolveImageAttachmentAccess } from '@turbo-agent/turbo-llm'
+import type { AdapterRegistrationHandle, DirectoryRegistrationHandle, LlmConfigurableProvider } from '@turbo-agent/turbo-llm'
+import type {} from '@turbo-agent/turbo-fs'
+import { deepEqualJson } from '@turbo-agent/turbo-util-values'
 import { PiAiAdapter } from './adapter.ts'
 import { authContextFrom, credentialStoreFrom } from './auth.ts'
 import { catalogProvider, catalogProviderIds } from './catalog.ts'

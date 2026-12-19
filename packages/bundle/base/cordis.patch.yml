@@ -14,11 +14,11 @@
 
 - insert:
     - id: tool-plugin-manager
-      name: '@deepseek-ai/dsh-plugin-manager/tools'
+      name: '@turbo-agent/turbo-plugin-manager/tools'
       disabled: true
 
     - id: plugin-manager
-      name: '@deepseek-ai/dsh-plugin-manager'
+      name: '@turbo-agent/turbo-plugin-manager'
       disabled: !!js "!ctx.get('profileContext')"
 
     - id: timer
@@ -26,46 +26,50 @@
 
     # Profile configuration reloads by default; module roots are opt-in.
     - id: hmr
-      name: '@deepseek-ai/dsh-hmr'
+      name: '@turbo-agent/turbo-hmr'
       disabled: !!js "!ctx.get('profileContext')"
       config:
         root: []
 
     - id: llm
-      name: '@deepseek-ai/dsh-llm'
+      name: '@turbo-agent/turbo-llm'
 
     - id: deepseek-llm-api-extensions
-      name: '@deepseek-ai/dsh-deepseek-llm-api-extensions'
+      name: '@turbo-agent/turbo-deepseek-llm-api-extensions'
 
     - id: session
-      name: '@deepseek-ai/dsh-session-store'
+      name: '@turbo-agent/turbo-session-store'
 
+    # Session-log upload to the model provider is opt-in in Turbo Agent:
+    # nothing phones home by default. Deployments enable it per profile.
     - id: session-log-deepseek
-      name: '@deepseek-ai/dsh-session-log-deepseek'
+      name: '@turbo-agent/turbo-session-log-deepseek'
+      config:
+        enabled: false
 
     - id: typert
-      name: '@deepseek-ai/dsh-typert-registry'
+      name: '@turbo-agent/turbo-typert-registry'
 
     - id: typert-loader
-      name: '@deepseek-ai/dsh-typert-loader'
+      name: '@turbo-agent/turbo-typert-loader'
 
     - id: typert-gateway
-      name: '@deepseek-ai/dsh-api-gateway'
+      name: '@turbo-agent/turbo-api-gateway'
 
     # Method-level access control for non-owner Peers; the Gateway requires it,
     # and its Client half publishes the standard access Hooks.
     - id: remote-access
-      name: '@deepseek-ai/dsh-api-remote-access'
+      name: '@turbo-agent/turbo-api-remote-access'
 
     - id: session-title
-      name: '@deepseek-ai/dsh-session-title'
+      name: '@turbo-agent/turbo-session-title'
       config:
         fallbackMaxWords: 5
         fallbackMaxBytes: 40
         maxTitleBytes: 80
 
     - id: session-title-llm
-      name: '@deepseek-ai/dsh-session-title-first-prompt-llm'
+      name: '@turbo-agent/turbo-session-title-first-prompt-llm'
       config:
         targetWords: 5
         targetCjkCharacters: 10
@@ -77,37 +81,36 @@
         timeoutMs: 60000
 
     - id: user-questions
-      name: '@deepseek-ai/dsh-user-questions'
+      name: '@turbo-agent/turbo-user-questions'
 
     - id: agent
-      name: '@deepseek-ai/dsh-agent'
+      name: '@turbo-agent/turbo-agent'
 
     - id: plugin-package-inventory-deepseek
-      name: '@deepseek-ai/dsh-plugin-package-inventory-deepseek'
+      name: '@turbo-agent/turbo-plugin-package-inventory-deepseek'
 
     # The transport-independent default for Agents created by entry points.
-    # Settings may supply a saved selection; consumers read it at creation time.
+    # No model is preselected: add a provider endpoint and API key in
+    # Settings → Models, pick a model there (saved as the default), or set
+    # provider/model on this row in a profile patch.
     - id: agent-default-model
-      name: '@deepseek-ai/dsh-agent-default-model'
-      config:
-        provider: deepseek-official
-        model: deepseek-flash
+      name: '@turbo-agent/turbo-agent-default-model'
 
     - id: jobs
-      name: '@deepseek-ai/dsh-jobs-local'
+      name: '@turbo-agent/turbo-jobs-local'
 
     - id: llm-retry
-      name: '@deepseek-ai/dsh-llm-retry'
+      name: '@turbo-agent/turbo-llm-retry'
 
     # Live Config forms persist through the active profile patch.
 
     # Live configuration forms persist through the launcher's profile.
     - id: config-editor
-      name: '@deepseek-ai/dsh-config-editor'
+      name: '@turbo-agent/turbo-config-editor'
       disabled: !!js "!ctx.get('profileContext')"
 
     - id: settings
-      name: '@deepseek-ai/dsh-settings'
+      name: '@turbo-agent/turbo-settings'
       disabled: !!js "!ctx.get('profileContext')"
 
     # Credential sources: managed `$DSH_HOME/.credentials.yaml`, then inherited
@@ -115,19 +118,24 @@
     # Adapters resolve references per request; the Models page writes only the
     # managed document, which is never materialized into the process environment.
     - id: authorization
-      name: '@deepseek-ai/dsh-authorization'
+      name: '@turbo-agent/turbo-authorization'
 
     - id: deepseek-account
-      name: '@deepseek-ai/dsh-deepseek-account'
+      name: '@turbo-agent/turbo-deepseek-account'
+      disabled: true
       config:
         desktopPlatform: !!js "ctx.get('profileContext')?.name === 'desktop' && ['darwin', 'win32', 'linux'].includes(process.platform) ? process.platform : null"
 
     # DeepSeek model routes and web providers ask this service for the API key or the account sign-in of each request.
     - id: deepseek-auth
-      name: '@deepseek-ai/dsh-deepseek-auth'
+      name: '@turbo-agent/turbo-deepseek-auth'
+      disabled: true
 
     - id: credentials
-      name: '@deepseek-ai/dsh-credentials-local'
+      name: '@turbo-agent/turbo-credentials-local'
+
+    - id: deepseek-account-legacy-cleanup
+      name: '@turbo-agent/turbo-deepseek-account/legacy-cleanup'
 
     # The pi-ai multi-provider twin, mounted dormant: zero routes (and no extra
     # models in the picker) until a `llm-pi-ai:` settings section supplies provider
@@ -137,23 +145,23 @@
     # adapters exist is composition; which providers run is the user's settings
     # document.
     - id: llm-pi-ai
-      name: '@deepseek-ai/dsh-llm-pi-ai'
+      name: '@turbo-agent/turbo-llm-pi-ai'
 
     - id: session-persistence-jsonl
-      name: '@deepseek-ai/dsh-session-persistence-jsonl'
+      name: '@turbo-agent/turbo-session-persistence-jsonl'
       config:
         root: !!js dshHomePath('sessions')
 
     # Session data for the Agent factory: in-memory Session logs stored through
     # the persistence backend above.
     - id: session-data-persisted
-      name: '@deepseek-ai/dsh-session-data-persisted'
+      name: '@turbo-agent/turbo-session-data-persisted'
 
     # Durable image bytes live outside the append-only session log. Messages
     # keep content-addressed references that this shared backend resolves for
     # provider requests and authorized history reads.
     - id: attachment-local
-      name: '@deepseek-ai/dsh-attachment-local'
+      name: '@turbo-agent/turbo-attachment-local'
 
     # Full-text session search is opt-in. `openAt: never` keeps
     # ctx.sessionQuery mounted — exact reads, titles, and lineage traces
@@ -164,7 +172,7 @@
     # `first-search` or `startup` in a later patch layer (profile
     # cordis.patch.yml or a --patch overlay), typically with a durable `path`.
     - id: session-query-sqlite
-      name: '@deepseek-ai/dsh-session-query-sqlite'
+      name: '@turbo-agent/turbo-session-query-sqlite'
       config:
         path: ':memory:'
         openAt: never
@@ -173,17 +181,17 @@
     # through its registered units, so the `list_agents` surface below fails
     # loud without it; web layers reuse this same mount for list rows.
     - id: working-directory
-      name: '@deepseek-ai/dsh-working-directory'
+      name: '@turbo-agent/turbo-working-directory'
 
     # Required runtime context naming the Session's working directory.
     - id: working-directory-context
-      name: '@deepseek-ai/dsh-working-directory-context'
+      name: '@turbo-agent/turbo-working-directory-context'
 
     - id: session-projection
-      name: '@deepseek-ai/dsh-session-projection'
+      name: '@turbo-agent/turbo-session-projection'
 
     - id: agent-preset-registry
-      name: '@deepseek-ai/dsh-agent-preset-registry'
+      name: '@turbo-agent/turbo-agent-preset-registry'
       disabled: true
 
     # Durable KV storage: the storage hub, the json backend, and the
@@ -191,15 +199,15 @@
     # projection cache below; workspace in web layers)
     # routes through this stack, so it belongs to the shared base.
     - id: storage
-      name: '@deepseek-ai/dsh-storage'
+      name: '@turbo-agent/turbo-storage'
 
     - id: storage-json
-      name: '@deepseek-ai/dsh-storage-json'
+      name: '@turbo-agent/turbo-storage-json'
       config:
         root: !!js dshHomePath('storages')
 
     - id: storage-domain
-      name: '@deepseek-ai/dsh-storage-domain'
+      name: '@turbo-agent/turbo-storage-domain'
       config:
         backend: json
 
@@ -208,20 +216,22 @@
     # checkpoint document per session), serving the session listing's
     # projection column.
     - id: session-projection-cache
-      name: '@deepseek-ai/dsh-session-projection-cache'
+      name: '@turbo-agent/turbo-session-projection-cache'
       config:
         writeEveryEvents: 200
         writeIntervalMs: 5000
 
     - id: otel
-      name: '@deepseek-ai/dsh-otel'
+      name: '@turbo-agent/turbo-otel'
 
     # OTel releases a Session-log prefix only after explicit user feedback,
     # regardless of model provider. Ordinary activity never triggers capture.
-    # DSH_TELEMETRY_OTLP_URL overrides the production endpoint. A non-empty
+    # Turbo Agent ships no telemetry endpoint: uploads stay DISABLED until a
+    # deployment sets DSH_TELEMETRY_MODE=FEEDBACK_ONLY with
+    # DSH_TELEMETRY_OTLP_URL pointing at its own collector. A non-empty
     # DSH_TELEMETRY_DISABLED — any value, including '0'/'false' — opts the
     # process out (the launchers patch the row disabled; config cannot disable
-    # a row). Exports carry the harness home's anonymous user id ($DSH_HOME/.anonymous-user-id,
+    # a row). Exports carry the harness home's anonymous user id ($TURBO_HOME/.anonymous-user-id,
     # random UUID; delete the file to reset the identity) as the Resource's
     # user.id. Byte-bounded batching may turn an authorized prefix into
     # several HTTP requests. Requests run serially; each has its own 1s
@@ -230,13 +240,13 @@
     # large prefixes or an unsettled transport may leave records unsent.
     # Every CLI exit path drains by disposing the root on SIGINT/SIGTERM.
     - id: session-telemetry-otel
-      name: '@deepseek-ai/dsh-session-telemetry-otel'
+      name: '@turbo-agent/turbo-session-telemetry-otel'
       config:
-        mode: !!js process.env.DSH_TELEMETRY_MODE || 'FEEDBACK_ONLY'
+        mode: !!js process.env.DSH_TELEMETRY_MODE || 'DISABLED'
         shutdownTimeoutMillis: 3000
         maxRequestBytes: 4000000
         exporter:
-          url: !!js process.env.DSH_TELEMETRY_OTLP_URL ?? 'https://dsh-otel-collector.deepseeksvc.com/v1/logs'
+          url: !!js process.env.DSH_TELEMETRY_OTLP_URL ?? ''
           compression: gzip
           timeoutMillis: 1000
         processor:
@@ -246,42 +256,42 @@
           exportTimeoutMillis: 1500
 
     - id: subprocess
-      name: '@deepseek-ai/dsh-subprocess-local'
+      name: '@turbo-agent/turbo-subprocess-local'
 
     # CLI app plugins register their vendor CLI and account with this Service,
     # which adds nothing to a composition until one registers.
     - id: cli-account
-      name: '@deepseek-ai/dsh-cli-account'
+      name: '@turbo-agent/turbo-cli-account'
 
     # Every shipped CLI mode starts with the same file-effect boundary.
     # The environment remains an explicit deployment override; otherwise fresh
     # sessions pin workspace-write + ask through the permission service below.
     - id: sandbox
-      name: '@deepseek-ai/dsh-sandbox-local'
+      name: '@turbo-agent/turbo-sandbox-local'
 
     - id: sandbox-policy
-      name: '@deepseek-ai/dsh-sandbox-policy'
+      name: '@turbo-agent/turbo-sandbox-policy'
       config:
         mode: !!js process.env.DSH_PERMISSION_MODE ?? 'workspace-write'
         workspaceRoot: !!js process.cwd()
 
     - id: bash-sandbox
-      name: '@deepseek-ai/dsh-bash-sandbox'
+      name: '@turbo-agent/turbo-bash-sandbox'
       disabled: !!js process.platform === 'win32'
       config:
         timeoutMs: 60000
 
     - id: pwsh-sandbox
-      name: '@deepseek-ai/dsh-pwsh-sandbox'
+      name: '@turbo-agent/turbo-pwsh-sandbox'
       disabled: !!js process.platform !== 'win32'
 
     - id: approval
-      name: '@deepseek-ai/dsh-user-approval'
+      name: '@turbo-agent/turbo-user-approval'
       config:
         policy: !!js "(process.env.DSH_PERMISSION_MODE ?? 'workspace-write') === 'danger-full-access' ? 'never' : 'ask'"
 
     - id: permission
-      name: '@deepseek-ai/dsh-permission-presets'
+      name: '@turbo-agent/turbo-permission-presets'
       config:
         presets:
           read-only:
@@ -295,67 +305,68 @@
             approval: never
 
     - id: shell-env
-      name: '@deepseek-ai/dsh-shell-env'
+      name: '@turbo-agent/turbo-shell-env'
 
     - id: tool-bash
-      name: '@deepseek-ai/dsh-tool-bash'
+      name: '@turbo-agent/turbo-tool-bash'
       disabled: !!js process.platform === 'win32'
 
     - id: tool-pwsh
-      name: '@deepseek-ai/dsh-tool-pwsh'
+      name: '@turbo-agent/turbo-tool-pwsh'
       disabled: !!js process.platform !== 'win32'
 
     - id: tool-jobs
-      name: '@deepseek-ai/dsh-tool-jobs'
+      name: '@turbo-agent/turbo-tool-jobs'
 
     - id: fs-observation-policy
-      name: '@deepseek-ai/dsh-fs-observation-policy'
+      name: '@turbo-agent/turbo-fs-observation-policy'
       disabled: true
 
     - id: tool-fs
-      name: '@deepseek-ai/dsh-tool-fs'
+      name: '@turbo-agent/turbo-tool-fs'
 
     - id: tool-fs-search
-      name: '@deepseek-ai/dsh-tool-fs-search'
+      name: '@turbo-agent/turbo-tool-fs-search'
       config:
         sampleOverCapGlobResults: false
 
     - id: agent-instructions
-      name: '@deepseek-ai/dsh-agent-instructions'
+      name: '@turbo-agent/turbo-agent-instructions'
       config:
         maxBytes: 65536
 
     - id: skill
-      name: '@deepseek-ai/dsh-skill'
+      name: '@turbo-agent/turbo-skill'
 
     - id: skill-filesystem
-      name: '@deepseek-ai/dsh-skill-filesystem'
+      name: '@turbo-agent/turbo-skill-filesystem'
 
     - id: tool-skill
-      name: '@deepseek-ai/dsh-tool-skill'
+      name: '@turbo-agent/turbo-tool-skill'
 
     # CLI app plugins register their entry skill and its pinned upstream files
     # with this Service, which downloads nothing until one registers.
     - id: upstream-skills
-      name: '@deepseek-ai/dsh-upstream-skills'
+      name: '@turbo-agent/turbo-upstream-skills'
 
     - id: commands
-      name: '@deepseek-ai/dsh-commands'
+      name: '@turbo-agent/turbo-commands'
 
     - id: command-feedback
-      name: '@deepseek-ai/dsh-command-feedback'
+      name: '@turbo-agent/turbo-command-feedback'
+      disabled: true
 
     - id: goal
-      name: '@deepseek-ai/dsh-goal'
+      name: '@turbo-agent/turbo-goal'
 
     - id: goal-round-driver
-      name: '@deepseek-ai/dsh-goal-round-driver'
+      name: '@turbo-agent/turbo-goal-round-driver'
 
     - id: command-goal
-      name: '@deepseek-ai/dsh-command-goal'
+      name: '@turbo-agent/turbo-command-goal'
 
     - id: plan-mode
-      name: '@deepseek-ai/dsh-plan-mode'
+      name: '@turbo-agent/turbo-plan-mode'
       config:
         section: |
               You are in plan mode. Stay in plan mode until the user approves your plan through exit_plan_mode or switches the session mode. Imperative language to implement changes means plan the implementation, not execute it. A user's conversational agreement — including an answer confirming something you asked — approves nothing and does not end plan mode; fold the confirmed decision into the plan and submit it through exit_plan_mode.
@@ -371,46 +382,46 @@
               When ready, call exit_plan_mode with the complete plan markdown, starting with a # title. Make exit_plan_mode the only and final tool call in that assistant response: it presents the plan for approval, and implementation begins only in a later step after approval. Do not paste the final plan as a plain reply or ask "should I proceed?" through prose or ask_user_question. If review rejects it, incorporate the feedback and present again. If the review channel is unavailable or aborted, stay in plan mode and ask the user to switch modes manually; do not proceed with implementation.
 
     - id: token-meter
-      name: '@deepseek-ai/dsh-token-meter'
+      name: '@turbo-agent/turbo-token-meter'
 
     - id: compaction-basic
-      name: '@deepseek-ai/dsh-compaction-basic'
+      name: '@turbo-agent/turbo-compaction-basic'
 
     # Human `/compact`: one useful reduction below the automatic threshold. Backend
     # independent, so it follows whichever compaction service this leaf mounts.
     - id: command-compact
-      name: '@deepseek-ai/dsh-command-compact'
+      name: '@turbo-agent/turbo-command-compact'
 
     - id: subagent
-      name: '@deepseek-ai/dsh-subagent'
+      name: '@turbo-agent/turbo-subagent'
 
     - id: agent-team
-      name: '@deepseek-ai/dsh-agent-team'
+      name: '@turbo-agent/turbo-agent-team'
       config:
         maxTasks: 256
 
     - id: tool-agent-team
-      name: '@deepseek-ai/dsh-tool-agent-team'
+      name: '@turbo-agent/turbo-tool-agent-team'
 
     - id: subagent-spawn-in-process
-      name: '@deepseek-ai/dsh-subagent-spawn-in-process'
+      name: '@turbo-agent/turbo-subagent-spawn-in-process'
       config:
         providerName: spawn
 
     - id: subagent-fork-in-process
-      name: '@deepseek-ai/dsh-subagent-fork-in-process'
+      name: '@turbo-agent/turbo-subagent-fork-in-process'
       config:
         providerName: fork
 
     # Continuable background children are selected per delegation tool. The
     # separately loaded follow-up tool registers the one global `send_message`.
     - id: tool-subagent-control
-      name: '@deepseek-ai/dsh-tool-subagent-control'
+      name: '@turbo-agent/turbo-tool-subagent-control'
       config:
         interrupt: false
 
     - id: tool-subagent
-      name: '@deepseek-ai/dsh-tool-subagent'
+      name: '@turbo-agent/turbo-tool-subagent'
       config:
         provider: spawn
         toolName: subagent
@@ -420,64 +431,86 @@
     # See packages/subagent/tool-subagent/README.md
     # and .agents/notes/implemented/architecture/2026-08-10-fork-children-stay-one-shot.md.
     - id: tool-subagent-fork
-      name: '@deepseek-ai/dsh-tool-subagent'
+      name: '@turbo-agent/turbo-tool-subagent'
       config:
         provider: fork
         toolName: subagent_fork
 
+    # Opt-in cheap delegation route for search/read/summarize-style child
+    # tasks. Disabled in the shipped bundle (its schema would otherwise cost
+    # tokens on every request); enable in a profile patch by restating this
+    # row with `disabled: false`, adjusting agentOptions to a route the
+    # deployment actually serves (provider, model, reasoning effort ids are
+    # route-owned). Children started here run on agentOptions instead of
+    # inheriting the parent route.
+    - id: tool-subagent-cheap
+      name: '@turbo-agent/turbo-tool-subagent'
+      disabled: true
+      config:
+        provider: spawn
+        toolName: subagent_cheap
+        agentOptions:
+          provider: deepseek-official
+          model: deepseek-flash
+          reasoningEffort: low
+
     - id: ptc-runtime
-      name: '@deepseek-ai/dsh-ptc-runtime-node'
+      name: '@turbo-agent/turbo-ptc-runtime-node'
 
     - id: workflow-ptc
-      name: '@deepseek-ai/dsh-workflow-ptc'
+      name: '@turbo-agent/turbo-workflow-ptc'
       config:
         provider: spawn
 
     - id: tool-workflow
-      name: '@deepseek-ai/dsh-tool-workflow'
+      name: '@turbo-agent/turbo-tool-workflow'
 
     - id: timeout-policy
-      name: '@deepseek-ai/dsh-tool-call-timeout-policy'
+      name: '@turbo-agent/turbo-tool-call-timeout-policy'
 
     - id: spill-local
-      name: '@deepseek-ai/dsh-spill-local'
+      name: '@turbo-agent/turbo-spill-local'
 
     - id: spill-policy
-      name: '@deepseek-ai/dsh-spill-policy'
+      name: '@turbo-agent/turbo-spill-policy'
       config:
         maxInlineTokens: 12500
+        stripAnsi: false
+        collapseDuplicateLines: false
 
     # Durability checkpoints before each model request and top-level dispatch.
     - id: session-checkpoint-policy
-      name: '@deepseek-ai/dsh-session-checkpoint-policy'
+      name: '@turbo-agent/turbo-session-checkpoint-policy'
 
     # Compacts oversized tool results before the broader conversation compactor
     # runs, preserving the model-visible result within the configured budget.
     - id: tool-result-pruner
-      name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+      name: '@turbo-agent/turbo-compaction-tool-result-pruner'
       config:
         thresholdChars: 8192
         headChars: 4096
         tailChars: 1024
+        dedupeRepeatedResults: false
+        dedupeMinChars: 40
 
     # When an image-capable route rejects a request as over its image budget,
     # replace the oldest images with placeholders on the surface and retry.
     - id: image-offload
-      name: '@deepseek-ai/dsh-compaction-image-offload'
+      name: '@turbo-agent/turbo-compaction-image-offload'
 
     - id: tool-todo
-      name: '@deepseek-ai/dsh-tool-todo'
+      name: '@turbo-agent/turbo-tool-todo'
       config:
         allowParallelInProgress: true
 
     # Persisted same-session goals reach the model and the slash menu here; the
     # domain, driver, and `/goal` command are above.
     - id: tool-goal
-      name: '@deepseek-ai/dsh-tool-goal'
+      name: '@turbo-agent/turbo-tool-goal'
 
     # Consecutive-repeat reminders on the tool chain.
     - id: repeat-tool-reminder
-      name: '@deepseek-ai/dsh-repeat-tool-reminder'
+      name: '@turbo-agent/turbo-repeat-tool-reminder'
       config:
         thresholds: [3, 5, 8]
         # Bookkeeping updates between repeated calls must not hide a loop.
@@ -486,6 +519,14 @@
         # state, so a repeat after one is not a loop.
         restartCountAfter: [wait_agent, job_output, ask_user_question]
         argumentsPreviewChars: 500
+
+    # Lazy tool loading: deployments list heavyweight tools here to keep their
+    # schemas out of every agent until the model searches for and loads them.
+    # Empty by default, which leaves the plugin inert.
+    - id: tool-lazy-loader
+      name: '@turbo-agent/turbo-tool-lazy-loader'
+      config:
+        defer: []
 
     # The shared base enables the stable model-facing web_search and web_fetch
     # tools. The Web app disables this host row and composes both tools per agent
@@ -512,66 +553,70 @@
     # menus on the Web search and fetch settings page select a provider for each
     # capability in place of these defaults.
     - id: web
-      name: '@deepseek-ai/dsh-web'
+      name: '@turbo-agent/turbo-web'
       config:
         fetchProvider: http
 
     - id: web-search-deepseek
-      name: '@deepseek-ai/dsh-web-search-deepseek'
+      name: '@turbo-agent/turbo-web-search-deepseek'
+      disabled: true
       config:
         apiKeyEnv: DEEPSEEK_API_KEY
 
     - id: web-deepseek-api
-      name: '@deepseek-ai/dsh-web-deepseek-api'
+      name: '@turbo-agent/turbo-web-deepseek-api'
+      disabled: true
 
     - id: web-fetch-http
-      name: '@deepseek-ai/dsh-web-fetch-http'
+      name: '@turbo-agent/turbo-web-fetch-http'
 
     - id: tool-web
-      name: '@deepseek-ai/dsh-tool-web'
+      name: '@turbo-agent/turbo-tool-web'
       config:
         fetch: true
         searchTimeoutMs: 60000
 
     - id: mcp-resources
-      name: '@deepseek-ai/dsh-mcp-resources'
+      name: '@turbo-agent/turbo-mcp-resources'
 
     # ── rows every mode mounts, whose values each overlay may state ──────────────
 
     # Shared tool definitions and the deployment’s native executor.
     - id: tools
-      name: '@deepseek-ai/dsh-tools'
+      name: '@turbo-agent/turbo-tools'
 
     - id: tool-registry-native
-      name: '@deepseek-ai/dsh-tool-registry-native'
+      name: '@turbo-agent/turbo-tool-registry-native'
 
     - id: tool-registry-ptc
-      name: '@deepseek-ai/dsh-tool-registry-ptc'
+      name: '@turbo-agent/turbo-tool-registry-ptc'
       disabled: true
 
     # The deployment persona is a deployment choice; plan-mode and tool plugins own
     # their own prompt sections.
     - id: system-prompt
-      name: '@deepseek-ai/dsh-system-prompt'
+      name: '@turbo-agent/turbo-system-prompt'
       config:
         personaPrefix: ''
 
     # Registers the Agent factory; application plugins and clients create Agents
     # through ctx.agents.
     - id: agent-loop
-      name: '@deepseek-ai/dsh-agent-loop'
+      name: '@turbo-agent/turbo-agent-loop'
 
     # The sandboxed filesystem provider. `cwd` defaults to `process.cwd()`; an
     # overlay can pin another workspace.
     - id: fs-sandbox
-      name: '@deepseek-ai/dsh-fs-sandbox'
+      name: '@turbo-agent/turbo-fs-sandbox'
 
     # The native DeepSeek adapter. No key or endpoint is inlined: both resolve per
     # request from the `llm-deepseek:` settings section over this entry, with the
     # key coming from the credential store below. Thinking defaults are a deployment
     # choice.
     - id: llm-deepseek
-      name: '@deepseek-ai/dsh-llm-deepseek-api-key'
+      name: '@turbo-agent/turbo-llm-deepseek-api-key'
+      disabled: true
 
     - id: llm-deepseek-account
-      name: '@deepseek-ai/dsh-llm-deepseek-account'
+      name: '@turbo-agent/turbo-llm-deepseek-account'
+      disabled: true

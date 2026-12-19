@@ -10,19 +10,19 @@
  */
 import { Context } from '@deepseek-ai/cordis'
 import { describe, expect, it, vi } from 'vitest'
-import { createScope } from '@deepseek-ai/dsh-api-session-controller/client'
-import { ProjectionValueStore } from '@deepseek-ai/dsh-api-session-controller/src/client/sessions/projection-store.ts'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { SessionSeq } from '@deepseek-ai/dsh-session/types'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { RemoteError, TestRemote } from '@deepseek-ai/dsh-client-test-runtime'
-import type { ModelSelection } from '@deepseek-ai/dsh-agent/types'
-import type { SessionSelectModelRequest } from '@deepseek-ai/dsh-api-session-controller/types'
-import type { ModelSelectionProjection } from '@deepseek-ai/dsh-agent/types'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ReasoningEffortId } from '@deepseek-ai/dsh-llm/types'
-import type { CommandContribution, PopupSelectSpec, SelectOption } from '@deepseek-ai/dsh-client-ui-commands/client'
-import type { SubagentAddress, SubagentSelectModelRequest } from '@deepseek-ai/dsh-subagent/client'
+import { createScope } from '@turbo-agent/turbo-api-session-controller/client'
+import { ProjectionValueStore } from '@turbo-agent/turbo-api-session-controller/src/client/sessions/projection-store.ts'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
+import { SessionSeq } from '@turbo-agent/turbo-session/types'
+import { LocaleRuntime } from '@turbo-agent/turbo-client-locale/client'
+import { RemoteError, TestRemote } from '@turbo-agent/turbo-client-test-runtime'
+import type { ModelSelection } from '@turbo-agent/turbo-agent/types'
+import type { SessionSelectModelRequest } from '@turbo-agent/turbo-api-session-controller/types'
+import type { ModelSelectionProjection } from '@turbo-agent/turbo-agent/types'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { ReasoningEffortId } from '@turbo-agent/turbo-llm/types'
+import type { CommandContribution, PopupSelectSpec, SelectOption } from '@turbo-agent/turbo-client-ui-commands/client'
+import type { SubagentAddress, SubagentSelectModelRequest } from '@turbo-agent/turbo-subagent/client'
 import type { ModelSelectInjected } from '../src/client/slots.ts'
 import { apply, inject } from '../src/client/index.ts'
 import { zh } from '../src/client/locales.ts'
@@ -279,8 +279,8 @@ describe('ui-model-selection dual entry', () => {
     expect(options[0]?.active).toBe(true)
     expect(options[1]?.active).toBeUndefined()
     expect(b.popup().searchLabels?.()).toEqual(locale === 'zh'
-      ? { placeholder: '搜索模型…', empty: '暂无可用模型', noResults: '没有匹配的模型。' }
-      : { placeholder: 'Search models…', empty: 'No models available.', noResults: 'No matching models.' })
+      ? { placeholder: '搜索模型…', empty: '暂无可用模型，请在「设置 → 模型」中添加。', noResults: '没有匹配的模型。' }
+      : { placeholder: 'Search models…', empty: 'No models available. Add one in Settings → Models.', noResults: 'No matching models.' })
   })
 
   it('orders popup provider groups account-first while retaining third-party catalog order', async () => {

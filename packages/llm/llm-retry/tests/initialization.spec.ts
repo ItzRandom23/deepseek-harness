@@ -1,14 +1,14 @@
 /** Provider recovery overlapping retry projection registration. */
 import { Context } from '@deepseek-ai/cordis'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { createUserMessage, resolveRetryPolicy } from '@deepseek-ai/dsh-llm'
-import type { ResolvedRetryPolicy } from '@deepseek-ai/dsh-llm'
-import * as retry from '@deepseek-ai/dsh-llm-retry'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+import AgentLoop from '@turbo-agent/turbo-agent-loop'
+import { mountAgentLoopTestDependencies } from '@turbo-agent/turbo-agent-loop-testkit'
+import { createUserMessage, resolveRetryPolicy } from '@turbo-agent/turbo-llm'
+import type { ResolvedRetryPolicy } from '@turbo-agent/turbo-llm'
+import * as retry from '@turbo-agent/turbo-llm-retry'
+import type { SessionId } from '@turbo-agent/turbo-session'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { MockAdapter, textResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@turbo-agent/turbo-brand'
 
 class RetryAdapter extends MockAdapter {
   override providerRetryPolicy(): ResolvedRetryPolicy {

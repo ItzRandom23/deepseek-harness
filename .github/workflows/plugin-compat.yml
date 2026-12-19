@@ -18,7 +18,7 @@ permissions:
   contents: read
 
 env:
-  PRIMARY_NODE_VERSION: '^24.22.3'
+  PRIMARY_NODE_VERSION: '24.22.3'
   DSH_TELEMETRY_DISABLED: '1'
   # Experimental TypeScript compiler switch (docs/development.md#typescript-project-layout).
   DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER: ${{ vars.DSH_EXPERIMENTAL_TYPESCRIPT_COMPILER }}
@@ -34,7 +34,8 @@ jobs:
     # The repository typecheck is too slow for the 2-vCPU hosted runner.
     runs-on: >-
       ${{ vars.DSH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-8vcpu-ubuntu-2404'
-          || 'dsh-ubuntu-24-04-16core' }}
+          || vars.DSH_CI_LINUX_RUNNER
+          || 'ubuntu-24.04' }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -55,7 +56,8 @@ jobs:
     # An analysis worker needs more heap than V8's default on the 8 GB hosted runner.
     runs-on: >-
       ${{ vars.DSH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-4vcpu-ubuntu-2404'
-          || 'dsh-ubuntu-24-04-16core' }}
+          || vars.DSH_CI_LINUX_RUNNER
+          || 'ubuntu-24.04' }}
     timeout-minutes: 45
     steps:
       - uses: deepseek-harness/deepseek-harness-check/plugin-compat@master

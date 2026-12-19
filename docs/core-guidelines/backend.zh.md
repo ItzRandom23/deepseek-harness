@@ -17,7 +17,7 @@
 ### 反例
 
 ```ts
-import type { Agent } from '@deepseek-ai/dsh-agent'
+import type { Agent } from '@turbo-agent/turbo-agent'
 
 declare function publishSummary(agent: Agent): Promise<void>
 
@@ -42,8 +42,8 @@ export function watchSummaries(agent: Agent): void {
 ### 示例
 
 ```ts
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { Session } from '@deepseek-ai/dsh-session'
+import type { Agent } from '@turbo-agent/turbo-agent'
+import type { Session } from '@turbo-agent/turbo-session'
 
 declare function publishSummary(session: Session, turn: number): void
 
@@ -95,7 +95,7 @@ export function watchSummaries(agent: Agent): void {
 
 ```yaml
 - id: llm-router
-  name: '@deepseek-ai/dsh-llm-pi-ai'
+  name: '@turbo-agent/turbo-llm-pi-ai'
   config:
     providers:
       openai:
@@ -113,16 +113,16 @@ export function watchSummaries(agent: Agent): void {
 
 ```yaml
 - id: agent-preset-registry
-  name: '@deepseek-ai/dsh-agent-preset-registry'
+  name: '@turbo-agent/turbo-agent-preset-registry'
   config:
     default: standard
 - id: preset-standard
-  name: '@deepseek-ai/dsh-agent-preset'
+  name: '@turbo-agent/turbo-agent-preset'
   config:
     id: standard
     plugins: []
 - id: preset-review
-  name: '@deepseek-ai/dsh-agent-preset'
+  name: '@turbo-agent/turbo-agent-preset'
   config:
     id: review
     plugins: []

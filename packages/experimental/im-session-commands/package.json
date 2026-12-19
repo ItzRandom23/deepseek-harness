@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-im-session-commands",
+  "name": "@turbo-agent/turbo-im-session-commands",
   "description": "Slash-command handling at the head of the dsh-im message waterfall",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ItzRandom23/deepseek-harness.git",
     "directory": "packages/experimental/im-session-commands"
   },
   "type": "module",
@@ -33,21 +33,21 @@
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-commands": "workspace:*",
-    "@deepseek-ai/dsh-im": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-storage-domain": "workspace:*"
+    "@turbo-agent/turbo-agent": "workspace:*",
+    "@turbo-agent/turbo-commands": "workspace:*",
+    "@turbo-agent/turbo-im": "workspace:*",
+    "@turbo-agent/turbo-session": "workspace:*",
+    "@turbo-agent/turbo-storage-domain": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
     "@deepseek-ai/cordis-plugin-im-core": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-commands": "workspace:*",
-    "@deepseek-ai/dsh-im": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-storage": "workspace:*",
-    "@deepseek-ai/dsh-storage-domain": "workspace:*"
+    "@turbo-agent/turbo-agent": "workspace:*",
+    "@turbo-agent/turbo-commands": "workspace:*",
+    "@turbo-agent/turbo-im": "workspace:*",
+    "@turbo-agent/turbo-session": "workspace:*",
+    "@turbo-agent/turbo-storage": "workspace:*",
+    "@turbo-agent/turbo-storage-domain": "workspace:*"
   },
   "dependencies": {
     "@deepseek-ai/schemastery": "workspace:~",

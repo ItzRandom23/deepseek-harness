@@ -1,16 +1,16 @@
 /** Array-backed Session data and its integration with Session construction. */
-import { prepareStoredSession, createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { prepareStoredSession, createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@turbo-agent/turbo-agent-loop-testkit'
 import { Context, symbols } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@turbo-agent/turbo-brand'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { buildSessionHeader, checkSessionLog, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { CheckSessionLogResult, Session as SessionInterface, SessionEvent, SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
+import { buildSessionHeader, checkSessionLog, SessionLogOffset, SessionSeq } from '@turbo-agent/turbo-session'
+import type { CheckSessionLogResult, Session as SessionInterface, SessionEvent, SessionHeader, SessionId } from '@turbo-agent/turbo-session'
 import {
   appendInheritedSeedMarker, ArraySessionData, buildForkCreation, ReadonlyArraySessionData, SESSION_DATA_READONLY,
   SESSION_DATA_SERVICE_UNAVAILABLE, SessionDataService,
-} from '@deepseek-ai/dsh-session-data'
-import type { ReadonlySessionData, SessionData, SessionStateDefinition } from '@deepseek-ai/dsh-session-data'
-import SessionStore, { Session } from '@deepseek-ai/dsh-session-store'
+} from '@turbo-agent/turbo-session-data'
+import type { ReadonlySessionData, SessionData, SessionStateDefinition } from '@turbo-agent/turbo-session-data'
+import SessionStore, { Session } from '@turbo-agent/turbo-session-store'
 
 const id = (raw: string): SessionId => brandString<SessionId>(raw)
 

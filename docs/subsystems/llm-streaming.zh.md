@@ -366,6 +366,11 @@ interface TokenUsage {
   cacheReadTokens?: number
   cacheWriteTokens?: number
   reasoningTokens?: number
+  /**
+   * Provider-reported billed cost of this response in USD, when the route
+   * reports actuals (catalog estimates never fill this field).
+   */
+  costUsd?: number
 }
 ```
 
@@ -566,6 +571,11 @@ interface LlmModelInfo {
   name: string
   /** Optional user-facing distinction from otherwise similar models. */
   description?: string
+  /**
+   * Catalog token pricing in USD per million tokens, when the adapter's
+   * catalog declares rates. Display estimates only; absent means unknown.
+   */
+  pricing?: LlmModelPricing
   /** Accepted request modalities; absent means unknown, while an explicit omission is negative capability. */
   inputModalities?: readonly ModelModality[]
   /**
@@ -880,7 +890,7 @@ interface LlmCallConfigAdapterDefaults {
 
 ## Pi-ai 提供方条目
 
-`llm-pi-ai` 适配器条目在自己的 `providers` 字典中配置路由。需要添加路由而又不重写该字典的配置层，改为写一个 `@deepseek-ai/dsh-llm-pi-ai/provider` 的 Loader 条目。该条目通过 `ctx.piAiProviders.register` 向适配器条目注册自己的路由键和 `PiAiProviderProfile`，并得到一个 `PiAiProviderRegistration`：调用它会撤回路由，`replace` 则就地应用变更后的 profile。多处声明同一条路由时，组合后条目列表中位置最靠后的那处生效，字典按适配器条目所在的位置计。[适配器 README](../../packages/llm/llm-pi-ai/README.zh.md#add-a-route-from-another-composition-layer) 说明条目的配置及其对部署方 home patch 的意义。
+`llm-pi-ai` 适配器条目在自己的 `providers` 字典中配置路由。需要添加路由而又不重写该字典的配置层，改为写一个 `@turbo-agent/turbo-llm-pi-ai/provider` 的 Loader 条目。该条目通过 `ctx.piAiProviders.register` 向适配器条目注册自己的路由键和 `PiAiProviderProfile`，并得到一个 `PiAiProviderRegistration`：调用它会撤回路由，`replace` 则就地应用变更后的 profile。多处声明同一条路由时，组合后条目列表中位置最靠后的那处生效，字典按适配器条目所在的位置计。[适配器 README](../../packages/llm/llm-pi-ai/README.zh.md#add-a-route-from-another-composition-layer) 说明条目的配置及其对部署方 home patch 的意义。
 
 ## 服务与提供方约定
 

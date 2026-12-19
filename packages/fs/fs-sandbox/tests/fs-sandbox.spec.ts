@@ -14,17 +14,17 @@ import { existsSync, realpathSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, parse } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
-import { FsError, type FsTargetKey } from '@deepseek-ai/dsh-fs'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { FsTarget } from '@deepseek-ai/dsh-fs'
-import SandboxPolicyService, { setSandboxMode } from '@deepseek-ai/dsh-sandbox-policy'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import { createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { Session } from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import type { SandboxMode } from '@deepseek-ai/dsh-sandbox'
-import { SandboxedFileSystem } from '@deepseek-ai/dsh-fs-sandbox'
+import { FsError, type FsTargetKey } from '@turbo-agent/turbo-fs'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { FsTarget } from '@turbo-agent/turbo-fs'
+import SandboxPolicyService, { setSandboxMode } from '@turbo-agent/turbo-sandbox-policy'
+import { type SessionId } from '@turbo-agent/turbo-session'
+import { createUnpublishedSession, MemorySessionDataService } from '@turbo-agent/turbo-agent-loop-testkit'
+import type { Session } from '@turbo-agent/turbo-session-store'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import type { SandboxMode } from '@turbo-agent/turbo-sandbox'
+import { SandboxedFileSystem } from '@turbo-agent/turbo-fs-sandbox'
 import { assertWorkspaceOutsideTemp, outsideTempWorkspaceParent } from '../../../../scripts/snapshot-workspace-parent.ts'
 
 let base: string
@@ -97,6 +97,14 @@ describe('read-only', () => {
     const path = join(workspace, 'readable.txt')
     await writeFile(path, 'hello')
     expect(await fs.readText(await target(path))).toBe('hello')
+  })
+
+  it('denies a write through a real workspace symlink that points outside in read-only mode', async () => {
+    await symlink(outside, join(workspace, 'readonly-link'))
+    const path = join(workspace, 'readonly-link', 'escaped.txt')
+    await expect(fs.writeText(await target(path), 'must not land'))
+      .rejects.toMatchObject({ code: 'FS_SANDBOX_DENIED' })
+    expect(existsSync(join(outside, 'escaped.txt'))).toBe(false)
   })
 })
 

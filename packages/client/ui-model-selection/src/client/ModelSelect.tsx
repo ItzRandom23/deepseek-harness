@@ -27,24 +27,27 @@
  * chevron, and each row whose value that selection carries shows one in place
  * of its check mark.
  */
-import { MenuGroup, MenuSurface, observeStickyMenuGroups } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { MenuGroup, MenuSurface, observeStickyMenuGroups } from '@turbo-agent/turbo-client-ui-primitives/client'
 import {
   useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore,
   type ChangeEvent, type CSSProperties, type KeyboardEvent, type FocusEvent,
 } from 'react'
 import clsx from 'clsx'
-import type { ModelSelection } from '@deepseek-ai/dsh-api-remotes/client'
-import type { ModelReasoningEffort } from '@deepseek-ai/dsh-api-settings-controller/types'
+import type { ModelSelection } from '@turbo-agent/turbo-api-remotes/client'
+import type { ModelReasoningEffort } from '@turbo-agent/turbo-api-settings-controller/types'
 import {
   IconCheckOutlineRegular, IconChevronDownOutlineRegular, IconChevronRightOutlineRegular, IconCloseFillRegular,
   IconDataOutlineRegular, IconWarningOutlineRegular, Input, StateDot, Tag, Toast,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { PropsLocale, PropsRenderSlots, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+} from '@turbo-agent/turbo-client-ui-primitives/client'
+import type { PropsLocale, PropsRenderSlots, PropsRuntime } from '@turbo-agent/turbo-client-ui-slots/client'
 // Type-only: the `useMobile` standard prop merge.
-import type {} from '@deepseek-ai/dsh-client-ui-responsive/client'
+import type {} from '@turbo-agent/turbo-client-ui-responsive/client'
+// Type-only: the `tokenUsage` projection key merge.
+import type {} from '@turbo-agent/turbo-token-meter/client'
+import { estimateSessionCost, formatEstimatedCost } from './cost-estimate.ts'
 import type { ModelLabelOwner, ModelMenuControls, ModelMenuPaneRef, ModelSelectInjected } from './slots.ts'
 import css from './ModelSelect.module.css'
-import { TextSearchIndex } from '@deepseek-ai/dsh-util-text-search'
+import { TextSearchIndex } from '@turbo-agent/turbo-util-text-search'
 import { orderModelProviders } from './provider-order.ts'
 
 /** Which pane the dropdown shows: the root menu, one drilled-in list, or a plugin-owned detail pane. */
@@ -79,8 +82,9 @@ interface EffortChoice {
  * @returns the trigger and, while open, the two-level menu.
  */
 export function ModelSelect(
-  { locked, available, directory, load, select, resolveText, t, renderSlot, useMobile, useDocumentPortal }:
-  ModelSelectInjected & Pick<PropsRuntime<'conversation.input.model'>, 'locked' | 'useMobile' | 'useDocumentPortal'> & PropsLocale<'model'>
+  { locked, available, directory, load, select, resolveText, t, renderSlot, useMobile, useDocumentPortal, useProjection }:
+  ModelSelectInjected & Pick<PropsRuntime<'conversation.input.model'>, 'locked' | 'useMobile' | 'useDocumentPortal'>
+  & { useProjection?: PropsRuntime<'conversation.input.model'>['useProjection'] } & PropsLocale<'model'>
     & Omit<PropsRenderSlots<'conversation.input.model.label' | 'conversation.input.model.options' | 'conversation.input.model.pane'>, 'SessionProvider'>,
 ) {
   const state = useSyncExternalStore(
@@ -149,6 +153,8 @@ export function ModelSelect(
     ? -1
     : choices.findIndex(c => c.selection.provider === state.current?.provider && c.selection.model === state.current.model)
   const currentChoice = choices[selectedIndex]
+  const tokenUsage = (useProjection ?? (() => undefined))('tokenUsage')
+  const estimatedCost = estimateSessionCost(tokenUsage, currentChoice?.model.pricing)
   const reasoning = currentChoice?.model.reasoning
   const effectiveEffort = state.current?.reasoningEffort ?? reasoning?.defaultEffort
   const effortLabel = currentChoice === undefined
@@ -578,6 +584,11 @@ export function ModelSelect(
                 </button>
               )}
               {renderSlot('conversation.input.model.options', { ...controls, openPane: (pane) => { drill({ kind: 'detail', pane }) } })}
+              {tokenUsage?.billedCostUsd !== undefined ? (
+                <div className={css.costLine}>{t('cost.billed', { cost: formatEstimatedCost(tokenUsage.billedCostUsd) })}</div>
+              ) : estimatedCost !== undefined && (
+                <div className={css.costLine}>{t('cost.estimate', { cost: formatEstimatedCost(estimatedCost) })}</div>
+              )}
             </>
           )}
 

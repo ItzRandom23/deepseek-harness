@@ -2,11 +2,11 @@
 
 import { chromium, type Browser, type Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionHandle } from '@deepseek-ai/dsh-session-persistence'
+import type { SessionId } from '@turbo-agent/turbo-session'
+import type { SessionHandle } from '@turbo-agent/turbo-session-persistence'
 import { launchWebScaffold, watchConsole, type WebScaffold } from './scaffold.ts'
 import { newEnglishPage } from './support.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@turbo-agent/turbo-brand'
 
 const HELD = brandString<SessionId>('blank-held')
 const FREE = brandString<SessionId>('blank-free')
@@ -24,7 +24,7 @@ describe.each([false, true])('web e2e: selected blank writer held: %s', (held) =
       const handle = await scaffold.ctx.agents.create({
         sessionId,
         meta: { cwd: scaffold.workspaceCwd },
-        agentOptions: scaffold.ctx.agentDefaultModel.currentSelection(),
+        agentOptions: scaffold.ctx.agentDefaultModel.currentSelection() ?? {},
       })
       try {
         handle.agent.session.append('plan/mode', { active: true })

@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-ssh",
+  "name": "@turbo-agent/turbo-ssh",
   "description": "Shared OpenSSH connection and versioned POSIX remote helper",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ItzRandom23/deepseek-harness.git",
     "directory": "packages/ssh/ssh"
   },
   "type": "module",
@@ -51,18 +51,18 @@
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-fs-local": "workspace:*",
-    "@deepseek-ai/dsh-fs-sandbox": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/dsh-subprocess-local": "workspace:*",
-    "@deepseek-ai/dsh-sandbox": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-local": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*",
-    "@deepseek-ai/dsh-session-data-persisted": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*"
+    "@turbo-agent/turbo-fs": "workspace:*",
+    "@turbo-agent/turbo-fs-local": "workspace:*",
+    "@turbo-agent/turbo-fs-sandbox": "workspace:*",
+    "@turbo-agent/turbo-subprocess": "workspace:*",
+    "@turbo-agent/turbo-subprocess-local": "workspace:*",
+    "@turbo-agent/turbo-sandbox": "workspace:*",
+    "@turbo-agent/turbo-sandbox-local": "workspace:*",
+    "@turbo-agent/turbo-sandbox-policy": "workspace:*",
+    "@turbo-agent/turbo-session-data-persisted": "workspace:*",
+    "@turbo-agent/turbo-session-projection": "workspace:*",
+    "@turbo-agent/turbo-brand": "workspace:*",
+    "@turbo-agent/turbo-util-values": "workspace:*"
   },
   "dependencies": {
     "@deepseek-ai/schemastery": "workspace:~",
@@ -70,23 +70,23 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-fs-local": "workspace:*",
-    "@deepseek-ai/dsh-fs-sandbox": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/dsh-subprocess-local": "workspace:*",
-    "@deepseek-ai/dsh-sandbox": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-local": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*",
-    "@deepseek-ai/dsh-session-data-persisted": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-ptc-runtime-node": "workspace:*",
-    "@deepseek-ai/dsh-fs-ssh": "workspace:*",
-    "@deepseek-ai/dsh-subprocess-ssh": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-ssh": "workspace:*",
-    "@deepseek-ai/dsh-lsp": "workspace:*",
-    "@deepseek-ai/dsh-lsp-stdio": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*"
+    "@turbo-agent/turbo-fs": "workspace:*",
+    "@turbo-agent/turbo-fs-local": "workspace:*",
+    "@turbo-agent/turbo-fs-sandbox": "workspace:*",
+    "@turbo-agent/turbo-subprocess": "workspace:*",
+    "@turbo-agent/turbo-subprocess-local": "workspace:*",
+    "@turbo-agent/turbo-sandbox": "workspace:*",
+    "@turbo-agent/turbo-sandbox-local": "workspace:*",
+    "@turbo-agent/turbo-sandbox-policy": "workspace:*",
+    "@turbo-agent/turbo-session-data-persisted": "workspace:*",
+    "@turbo-agent/turbo-session-projection": "workspace:*",
+    "@turbo-agent/turbo-ptc-runtime-node": "workspace:*",
+    "@turbo-agent/turbo-fs-ssh": "workspace:*",
+    "@turbo-agent/turbo-subprocess-ssh": "workspace:*",
+    "@turbo-agent/turbo-sandbox-ssh": "workspace:*",
+    "@turbo-agent/turbo-lsp": "workspace:*",
+    "@turbo-agent/turbo-lsp-stdio": "workspace:*",
+    "@turbo-agent/turbo-brand": "workspace:*",
+    "@turbo-agent/turbo-util-values": "workspace:*"
   }
 }

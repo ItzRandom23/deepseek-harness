@@ -2,26 +2,26 @@
  * Surface retention selection and the shared log-recorded compaction
  * transaction for automatic open-turn and manual idle-session compaction.
  *
- * @module @deepseek-ai/dsh-compaction-basic/region
+ * @module @turbo-agent/turbo-compaction-basic/region
  */
 
 import { randomUUID } from 'node:crypto'
 import { isDeepStrictEqual } from 'node:util'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { CompactionId } from '@deepseek-ai/dsh-compaction/types'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { CompactionId } from '@turbo-agent/turbo-compaction/types'
 import {
   ManualCompactionError,
   compactCheckpointSource,
   toolPairingBalancedAfter,
   toolPairingBalancedBefore,
-} from '@deepseek-ai/dsh-compaction'
-import type { CompactionResult } from '@deepseek-ai/dsh-compaction'
-import type { CommandId } from '@deepseek-ai/dsh-commands/types'
-import { createUserMessage, errorChain } from '@deepseek-ai/dsh-llm'
-import type { Message, UserMessage } from '@deepseek-ai/dsh-llm'
-import type { TokenMeasurement, TokenMeter } from '@deepseek-ai/dsh-token-meter'
-import { SessionSeq, type Session, type SessionEvent } from '@deepseek-ai/dsh-session'
-import type { Agent } from '@deepseek-ai/dsh-agent'
+} from '@turbo-agent/turbo-compaction'
+import type { CompactionResult } from '@turbo-agent/turbo-compaction'
+import type { CommandId } from '@turbo-agent/turbo-commands/types'
+import { createUserMessage, errorChain } from '@turbo-agent/turbo-llm'
+import type { Message, UserMessage } from '@turbo-agent/turbo-llm'
+import type { TokenMeasurement, TokenMeter } from '@turbo-agent/turbo-token-meter'
+import { SessionSeq, type Session, type SessionEvent } from '@turbo-agent/turbo-session'
+import type { Agent } from '@turbo-agent/turbo-agent'
 import { frameSummary } from './summarizer.ts'
 import type { SummarizationInput, SummaryResult } from './summarizer.ts'
 interface RegionDependencies {

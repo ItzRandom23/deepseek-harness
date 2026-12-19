@@ -3,7 +3,7 @@ description: "把飞书插件加入 profile：带内嵌技能的官方 lark-cli�
 kind: "package-bundle"
 ---
 
-# @deepseek-ai/dsh-feishu
+# @turbo-agent/turbo-feishu
 
 [English](README.md) | 中文
 
@@ -30,8 +30,8 @@ kind: "package-bundle"
 在 Web 侧栏的**插件**页面安装，或使用 CLI：
 
 ```sh
-dsh plugin --profile web add @deepseek-ai/dsh-feishu
-dsh plugin --profile web remove @deepseek-ai/dsh-feishu
+dsh plugin --profile web add @turbo-agent/turbo-feishu
+dsh plugin --profile web remove @turbo-agent/turbo-feishu
 ```
 
 pnpm 会拦截 `@larksuite/cli` 的安装脚本，该脚本负责下载并校验官方原生程序；请通过插件页的**允许这些脚本并重试**，或 [Plugin Manager](../../boot/plugin-manager/README.zh.md) 记录的其他方式批准。没有运行该脚本的安装（例如源码检出或 `link:` 安装）没有可执行文件；这时 `feishu` 行照常加载，并[自行下载](#cli-download)。
@@ -70,7 +70,7 @@ pnpm 会拦截 `@larksuite/cli` 的安装脚本，该脚本负责下载并校验
 
 账号检查和退出登录使用 [`cli-account` 行](../cli-account/README.zh.md#use-this-package)的 `commandTimeoutMs`，默认 30 秒。应用配置和登录最多等待用户在浏览器中操作 10 分钟，每条命令最多保留 1 MiB 的 stdout；这两个上限由 CLI 账号 Service 固定。
 
-生成的[配置目录](../../../docs/config-catalog.zh.md#deepseek-aidsh-feishu)是受支持字段的完整来源。
+生成的[配置目录](../../../docs/config-catalog.zh.md#turbo-agentturbo-feishu)是受支持字段的完整来源。
 
 -----
 

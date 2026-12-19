@@ -1,9 +1,9 @@
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
-import Storage from '@deepseek-ai/dsh-storage'
-import * as StorageJson from '@deepseek-ai/dsh-storage-json'
-import * as StorageDomain from '@deepseek-ai/dsh-storage-domain'
+import Storage from '@turbo-agent/turbo-storage'
+import * as StorageJson from '@turbo-agent/turbo-storage-json'
+import * as StorageDomain from '@turbo-agent/turbo-storage-domain'
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -36,13 +36,21 @@ async function boot(root: string, endpoint = 'https://example.test/config', with
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, [
     '- name: cordis:storage', '- name: cordis:json', '  config:', `    root: ${JSON.stringify(join(root, 'storages'))}`,
-    '- name: cordis:domain', '  config:', '    backend: json', '- name: cordis:config', `  disabled: ${row.disabled}`,
+    '- name: cordis:domain', '  config:', '    backend: json', '- name: cordis:config', '  disabled: false',
     '  config:', `    endpoint: ${endpoint}`, '',
   ].join('\n'))
   await ctx.loader.create({ name: 'cordis:include', config: { path: pathToFileURL(configPath).href } })
   await ctx.loader.await()
   return ctx
 }
+
+it('disables the DeepSeek remote-config endpoint in the shipped Desktop profile', async () => {
+  const shipped = load(await readFile(new URL('../../../../apps/desktop-host/cordis.patch.yml', import.meta.url), 'utf8')) as {
+    insert: { id: string; disabled: boolean }[]
+  }[]
+  const row = shipped.flatMap(patch => patch.insert).find(entry => entry.id === 'remote-config')
+  expect(row?.disabled).toBe(true)
+})
 
 it('loads through YAML, persists to the storage root and restores while offline after restart', async () => {
   const root = await mkdtemp(join(tmpdir(), 'dsh-remote-config-'))

@@ -8,11 +8,11 @@
 import type { Context } from '@deepseek-ai/cordis'
 import TurndownService from 'turndown'
 import { gfm } from '@joplin/turndown-plugin-gfm'
-import { defineTool, ToolArgsError, ToolContextUnavailableError } from '@deepseek-ai/dsh-tools'
-import type { GenericCallView, ToolResult, WebFetchResultView } from '@deepseek-ai/dsh-tools'
-import type { AgentToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
-import type { WebFetchBody, WebFetchResult } from '@deepseek-ai/dsh-web'
-import { assertNever, type JsonValue } from '@deepseek-ai/dsh-util-values'
+import { defineTool, ToolArgsError, ToolContextUnavailableError } from '@turbo-agent/turbo-tools'
+import type { GenericCallView, ToolResult, WebFetchResultView } from '@turbo-agent/turbo-tools'
+import type { AgentToolRegistry } from '@turbo-agent/turbo-tools/pipeline'
+import type { WebFetchBody, WebFetchResult } from '@turbo-agent/turbo-web'
+import { assertNever, type JsonValue } from '@turbo-agent/turbo-util-values'
 import { EXTERNAL_WEB_CONTENT_NOTICE } from './trust.ts'
 import { addWhenRouteReady } from './readiness.ts'
 
@@ -100,7 +100,7 @@ turndown.addRule('tableRowWithoutSpanExpansion', {
  * Validate value constraints the schema DSL can't express: a non-blank `url`.
  * Throws `ToolArgsError` otherwise. No timeout parameter — the tool-call budget
  * is deployment policy declared via `fetchTimeoutMs` config and enforced by
- * `@deepseek-ai/dsh-tool-call-timeout-policy`, not a model argument.
+ * `@turbo-agent/turbo-tool-call-timeout-policy`, not a model argument.
  *
  * @param args - the schema-validated `web_fetch` arguments.
  * @returns the arguments as the seam's request fields.
@@ -444,7 +444,7 @@ export function presentFetchResult(args: { url: string }, result: ToolResult): W
  * @param ctx - context whose `tools` and `systemPrompt` registries receive the
  *   registrations; both are effect-scoped and unregister on plugin dispose.
  * @param timeoutMs - the cooperative tool-call budget (ms) attached as the tool's
- *   `ToolDefinition.timeoutMs` for `@deepseek-ai/dsh-tool-call-timeout-policy` to enforce.
+ *   `ToolDefinition.timeoutMs` for `@turbo-agent/turbo-tool-call-timeout-policy` to enforce.
  * @param maxOutputChars - cap on the complete rendered tool output (see
  *   {@link formatFetchOutput}) and on source characters converted synchronously.
  * @returns the registry holding `web_fetch`; `get('web_fetch', agent)` reports whether that Agent currently has it.
@@ -452,6 +452,7 @@ export function presentFetchResult(args: { url: string }, result: ToolResult): W
 export function applyWebFetchTool(ctx: Context, timeoutMs: number, maxOutputChars: number): AgentToolRegistry {
   const tools = addWhenRouteReady(ctx, defineTool({
     name: 'web_fetch',
+    readOnly: true,
     host: 'independent',
     description: 'Fetch the content of a specific HTTP(S) URL and return it decoded to text.',
     parameters: {

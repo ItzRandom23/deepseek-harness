@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-renderer",
+  "name": "@turbo-agent/turbo-client-ui-renderer",
   "description": "Browser UI renderer: React slot bindings, ctx.uiRenderer, and the assembled application root",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ItzRandom23/deepseek-harness.git",
     "directory": "packages/client/ui-renderer"
   },
   "type": "module",
@@ -28,7 +28,7 @@
   },
   "dsh": {
     "client": {
-      "inject": ["@deepseek-ai/dsh-client-modules"],
+      "inject": ["@turbo-agent/turbo-client-modules"],
       "platform": "web",
       "immediately": true
     }
@@ -43,14 +43,14 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-client-modules": "workspace:*",
+    "@turbo-agent/turbo-client-test-runtime": "workspace:*",
+    "@turbo-agent/turbo-client-ui-slots": "workspace:*",
+    "@turbo-agent/turbo-client-modules": "workspace:*",
     "@types/use-sync-external-store": "^1.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "use-sync-external-store": "1.6.0",
-    "@deepseek-ai/dsh-package-manifest": "workspace:*"
+    "@turbo-agent/turbo-package-manifest": "workspace:*"
   },
   "files": [
     "locale/*.json",

@@ -1,12 +1,12 @@
 /** Session export command and Host-owned ZIP download and Markdown copy routes. */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type { CommandDefinitionId } from '@deepseek-ai/dsh-commands/types'
+import type { CommandDefinitionId } from '@turbo-agent/turbo-commands/types'
 import Schema from '@deepseek-ai/schemastery'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type {} from '@deepseek-ai/dsh-attachment'
-import type { CommandResult } from '@deepseek-ai/dsh-commands'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type {} from '@turbo-agent/turbo-attachment'
+import type { CommandResult } from '@turbo-agent/turbo-commands'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
 import {
   DEFAULT_SESSION_LOG_COMPRESSION_LEVEL,
   flushLiveSessionLog,
@@ -18,6 +18,7 @@ import {
   type SessionLogExportReady,
 } from './archive.ts'
 import { formatSessionMarkdown } from './markdown.ts'
+import { redactSecrets } from './redact.ts'
 import { SESSION_LOG_EXPORT_PATH, SESSION_MARKDOWN_EXPORT_PATH } from './routes.ts'
 
 export {
@@ -79,7 +80,7 @@ const REQUESTED: CommandResult = {
  */
 export function apply(ctx: Context, config: Config = {}): void {
   ctx.effect(() => ctx.commands.register({
-    definitionId: brandString<CommandDefinitionId>('@deepseek-ai/dsh-session-log-export'),
+    definitionId: brandString<CommandDefinitionId>('@turbo-agent/turbo-session-log-export'),
     name: 'export',
     description: 'Download this Session log as a ZIP archive',
     handler: invocation => Promise.resolve(invocation.rawInput.trim() === ''
@@ -130,9 +131,14 @@ function connectionOf(ctx: Context): SessionLogConnection {
  * @returns the Markdown response, or a sanitized status for invalid, missing, or unavailable reads.
  */
 async function sessionMarkdownResponse(ctx: Context, request: Request): Promise<Response> {
-  const sessionIdValue = new URL(request.url).searchParams.get('sessionId')
+  const query = new URL(request.url).searchParams
+  const sessionIdValue = query.get('sessionId')
+  const redactValue = query.get('redact')
   if (sessionIdValue === null || sessionIdValue.length === 0) {
     return new Response('missing or invalid sessionId query parameter', { status: 400 })
+  }
+  if (redactValue !== null && redactValue !== 'true' && redactValue !== 'false') {
+    return new Response('missing or invalid redact query parameter', { status: 400 })
   }
   const sessionQuery = ctx.get('sessionQuery')
   if (sessionQuery === undefined) {
@@ -145,7 +151,8 @@ async function sessionMarkdownResponse(ctx: Context, request: Request): Promise<
     request.signal.throwIfAborted()
     const metadata = await ctx.get('sessionPersistence')?.stat(sessionId, { signal: request.signal })
     request.signal.throwIfAborted()
-    return new Response(formatSessionMarkdown(snapshot.events, metadata?.location?.path), {
+    const markdown = formatSessionMarkdown(snapshot.events, metadata?.location?.path)
+    return new Response(redactValue === 'true' ? redactSecrets(markdown) : markdown, {
       headers: { 'content-type': 'text/markdown; charset=utf-8' },
     })
   } catch (error: unknown) {
@@ -179,8 +186,10 @@ async function sessionLogExportResponse(
   const query = Object.fromEntries(url.searchParams)
   const sessionIdValue = query['sessionId']
   const descendantsValue = query['includeDescendants']
+  const redactValue = query['redact']
   if (sessionIdValue === undefined || sessionIdValue.length === 0
-    || (descendantsValue !== undefined && descendantsValue !== 'true' && descendantsValue !== 'false')) {
+    || (descendantsValue !== undefined && descendantsValue !== 'true' && descendantsValue !== 'false')
+    || (redactValue !== undefined && redactValue !== 'true' && redactValue !== 'false')) {
     return new Response('missing or invalid sessionId query parameter', { status: 400 })
   }
   const sessionId = brandString<SessionId>(sessionIdValue)
@@ -222,6 +231,7 @@ async function sessionLogExportResponse(
       descendantsValue === 'true',
       compressionLevel,
       request.signal,
+      redactValue === 'true',
     ),
     {
       headers: {

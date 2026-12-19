@@ -1,16 +1,16 @@
 /** Tool guidance: the system prompt section `ctx.tools.register()` registers with a tool. */
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import * as NativeRoot from '@deepseek-ai/dsh-tool-registry-native'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import * as NativeRoot from '@turbo-agent/turbo-tool-registry-native'
 import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createScope, type Scope } from '@deepseek-ai/dsh-scope'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import { createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import type { ToolDefinition, ToolGuidance } from '@deepseek-ai/dsh-tools'
+import type { Agent } from '@turbo-agent/turbo-agent'
+import { brandString } from '@turbo-agent/turbo-brand'
+import { createScope, type Scope } from '@turbo-agent/turbo-scope'
+import { type SessionId } from '@turbo-agent/turbo-session'
+import { createUnpublishedSession, MemorySessionDataService } from '@turbo-agent/turbo-agent-loop-testkit'
+import SystemPrompt from '@turbo-agent/turbo-system-prompt'
+import ToolRuntime from '@turbo-agent/turbo-tools'
+import type { ToolDefinition, ToolGuidance } from '@turbo-agent/turbo-tools'
 
 const contexts: Context[] = []
 afterEach(async () => {

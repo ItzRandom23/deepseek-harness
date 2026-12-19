@@ -3,7 +3,7 @@ description: "Experimental Chrome DevTools inspection for Host and browser Clien
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-experimental-inspector
+# @turbo-agent/turbo-experimental-inspector
 
 English | [中文](README.zh.md)
 
@@ -45,10 +45,10 @@ The Inspector is the single root-scoped `shell.bottom` occupant. Its Client entr
 
 ```ts ignore-check
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-experimental-inspector/client'
-import type { DevtoolsTabProps } from '@deepseek-ai/dsh-experimental-inspector/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { DEVTOOLS_TAB_SLOT } from '@deepseek-ai/dsh-experimental-inspector/client'
+import type {} from '@turbo-agent/turbo-experimental-inspector/client'
+import type { DevtoolsTabProps } from '@turbo-agent/turbo-experimental-inspector/client'
+import type { PropsLocale } from '@turbo-agent/turbo-client-ui-slots/client'
+import { DEVTOOLS_TAB_SLOT } from '@turbo-agent/turbo-experimental-inspector/client'
 import { NS, dictionaries } from './locales.ts'
 import { SlotsView } from './SlotsView.tsx'
 
@@ -136,7 +136,7 @@ The Host plugin injects `webServer` and `connection` and accepts these fields:
 | `maxStallProfiles` | `20` | yes | Captures retained by the Worker, at most 20 |
 | `traceSkill` | `true` | yes | Register the `inspector-trace` skill while a skill registry exists |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-experimental-inspector) is the exhaustive source for accepted fields and their declarations.
+The generated [configuration catalog](../../../docs/config-catalog.md#turbo-agentturbo-experimental-inspector) is the exhaustive source for accepted fields and their declarations.
 
 Fields marked **Live** are declared `.volatile()`: a change, from the [Plugins page](#plugins-page-configuration) or a configuration file, applies to the running Inspector without restarting the Worker or remounting the plugin. Every other field is fixed in the Worker and in the Client bootstrap when the Worker starts, so changing one restarts the Inspector. `stallSamplingIntervalUs` is not live because V8 rejects a sampling interval change while a profile is recording, and the rolling profile is always recording.
 
@@ -147,7 +147,7 @@ The Host logs a `devtools://` URL after the Worker listens. The same Worker serv
 <a id="plugins-page-configuration"></a>
 ## Configuration on the Plugins page
 
-The Client half registers the configuration of the bundle row `experimental-inspector` in the Plugins page's `plugins.row.config` slot, under the key `@deepseek-ai/dsh-experimental-inspector-profile#experimental-inspector`, while the Host serves the form of the profile entry `experimental-inspector`. The row on the Developer tools bundle's page then has a **Configure** control that opens the page; Settings does not list it. The page needs the `slots`, `locale`, and `configForms` services and loads as its own chunk; it does not need a connected Worker. The Host plugin registers `configure({ auto: false })` with an available Settings service, because this page replaces a generated one.
+The Client half registers the configuration of the bundle row `experimental-inspector` in the Plugins page's `plugins.row.config` slot, under the key `@turbo-agent/turbo-experimental-inspector-profile#experimental-inspector`, while the Host serves the form of the profile entry `experimental-inspector`. The row on the Developer tools bundle's page then has a **Configure** control that opens the page; Settings does not list it. The page needs the `slots`, `locale`, and `configForms` services and loads as its own chunk; it does not need a connected Worker. The Host plugin registers `configure({ auto: false })` with an available Settings service, because this page replaces a generated one.
 
 The page groups the eight live fields under **Network** (`captureFetch`) and **Stall capture** (`profileStalls`, the five whole-number limits, and `traceSkill`). Edits are staged: **Save** writes them in one revision-fenced mutation, and leaving the page drops unsaved edits. A number field shows whether a stored override exists and offers **Reset to default**; an empty field saves as that reset. The page marks a number below 1 and a `maxStallProfiles` above 20 as invalid, marks both the heartbeat interval and the stall threshold when the interval is not smaller than the threshold, and disables **Save** while any of them is staged.
 
@@ -158,7 +158,7 @@ Both plugin faces provide the same service:
 
 ```ts
 import type { Context } from '@deepseek-ai/cordis'
-import type { InspectorJsonValue } from '@deepseek-ai/dsh-experimental-inspector'
+import type { InspectorJsonValue } from '@turbo-agent/turbo-experimental-inspector'
 
 declare const ctx: Context
 declare const topic: string

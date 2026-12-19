@@ -4,9 +4,9 @@
  * mapped interfaces make the content, source, and finish unions extensible.
  */
 
-import type { Branded } from '@deepseek-ai/dsh-brand'
-import type { FileAttachmentRef, ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
-import type { LocalizedText } from '@deepseek-ai/dsh-package-manifest'
+import type { Branded } from '@turbo-agent/turbo-brand'
+import type { FileAttachmentRef, ImageAttachmentRef } from '@turbo-agent/turbo-attachment'
+import type { LocalizedText } from '@turbo-agent/turbo-package-manifest'
 import type { MessageId, ToolCallId, ProviderRequestId, ReasoningEffortId } from './brand.ts'
 import type { Message, UserMessage } from './message.ts'
 
@@ -193,6 +193,11 @@ export interface TokenUsage {
   cacheReadTokens?: number
   cacheWriteTokens?: number
   reasoningTokens?: number
+  /**
+   * Provider-reported billed cost of this response in USD, when the route
+   * reports actuals (catalog estimates never fill this field).
+   */
+  costUsd?: number
 }
 
 /**
@@ -323,7 +328,7 @@ export interface LlmModelDiscoveryOperation extends LlmModelDiscoveryRequest {
   signal?: AbortSignal
 }
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@turbo-agent/turbo-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** A draft provider interrogation refused or failed. */
     'llm/model-discovery-rejected': {
@@ -375,6 +380,11 @@ export interface LlmModelInfo {
   name: string
   /** Optional user-facing distinction from otherwise similar models. */
   description?: string
+  /**
+   * Catalog token pricing in USD per million tokens, when the adapter's
+   * catalog declares rates. Display estimates only; absent means unknown.
+   */
+  pricing?: LlmModelPricing
   /** Accepted request modalities; absent means unknown, while an explicit omission is negative capability. */
   inputModalities?: readonly ModelModality[]
   /**
@@ -382,6 +392,18 @@ export interface LlmModelInfo {
    * omits it, and no model request or Session event carries it.
    */
   badge?: LlmModelBadge
+}
+
+/** Catalog token pricing for one model, in USD per million tokens. */
+export interface LlmModelPricing {
+  /** Uncached input rate. */
+  readonly inputPer1M: number
+  /** Output rate. */
+  readonly outputPer1M: number
+  /** Prompt-cache read rate. */
+  readonly cacheReadPer1M: number
+  /** Prompt-cache write rate. */
+  readonly cacheWritePer1M: number
 }
 
 /** Provider-owned context capacity for one exact provider/model route. */

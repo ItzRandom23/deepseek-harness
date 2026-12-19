@@ -1,15 +1,15 @@
 /**
  * Durable admission state for the dynamic runtime-context snapshot.
- * @module @deepseek-ai/dsh-agent-loop/runtime-context
+ * @module @turbo-agent/turbo-agent-loop/runtime-context
  */
 
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed, ContextSnapshotSection } from '@deepseek-ai/dsh-llm'
-import type { Session, SessionEvent, SessionSeq, UserMessage } from '@deepseek-ai/dsh-session'
-import { isReplacementSurfaceEvent } from '@deepseek-ai/dsh-session'
-import { deepEqualJson } from '@deepseek-ai/dsh-util-values'
+import { createUserMessage } from '@turbo-agent/turbo-llm'
+import type { ContextFormed, ContextSnapshotSection } from '@turbo-agent/turbo-llm'
+import type { Session, SessionEvent, SessionSeq, UserMessage } from '@turbo-agent/turbo-session'
+import { isReplacementSurfaceEvent } from '@turbo-agent/turbo-session'
+import { deepEqualJson } from '@turbo-agent/turbo-util-values'
 import type { Context } from '@deepseek-ai/cordis'
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@turbo-agent/turbo-llm' {
   interface MessageSourceMap {
     'runtime-context': { kind: 'runtime-context' } & ContextFormed
   }

@@ -8,16 +8,16 @@
  * plugin unloads.
  */
 import { Context, type Fiber } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent, SessionStartSource } from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
-import SessionStore, { pluginRecordOf } from '@deepseek-ai/dsh-session-store'
-import { buildForkSeed, SessionLogOffset, type Session, type SessionId } from '@deepseek-ai/dsh-session'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import { checkpointRowsOf, createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
+import AgentRegistry from '@turbo-agent/turbo-agent'
+import type { Agent, SessionStartSource } from '@turbo-agent/turbo-agent'
+import { brandString } from '@turbo-agent/turbo-brand'
+import { remoteErrorOf } from '@turbo-agent/turbo-typert-protocol'
+import SessionStore, { pluginRecordOf } from '@turbo-agent/turbo-session-store'
+import { buildForkSeed, SessionLogOffset, type Session, type SessionId } from '@turbo-agent/turbo-session'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import SystemPrompt from '@turbo-agent/turbo-system-prompt'
+import { checkpointRowsOf, createLiveSession } from '@turbo-agent/turbo-agent-loop-testkit'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import SidechatController from '../src/index.ts'
 import { FORKED_RECORD, sideConversationsProjection } from '../src/projection.ts'
@@ -163,7 +163,7 @@ describe('side conversation Host half', () => {
     const prelisted = sid('cold-prelisted')
     resumable.set(prelisted, async () => {
       const existing = ctx.sessions.get(prelisted) ?? await createLiveSession(ctx, { id: prelisted, meta: { cwd: '/proj' } })
-      const { appendPluginRecord } = await import('@deepseek-ai/dsh-session-store')
+      const { appendPluginRecord } = await import('@turbo-agent/turbo-session-store')
       appendPluginRecord(existing, FORKED_RECORD, { sourceId: prelisted, childId: sid('prelisted-side'), childCreatedAt: 1 })
       return existing
     })
@@ -186,7 +186,7 @@ describe('side conversation Host half', () => {
   it('skips a record naming another source, one an earlier build wrote differently, and a repeated child', async () => {
     const { ctx } = await harness()
     const main = await createLiveSession(ctx, { id: sid('odd-main'), meta: { cwd: '/proj' } })
-    const { appendPluginRecord } = await import('@deepseek-ai/dsh-session-store')
+    const { appendPluginRecord } = await import('@turbo-agent/turbo-session-store')
     appendPluginRecord(main, FORKED_RECORD, { sourceId: main.id, childId: sid('twice'), childCreatedAt: 1 })
     appendPluginRecord(main, FORKED_RECORD, { sourceId: main.id, childId: sid('twice'), childCreatedAt: 1 })
     appendPluginRecord(main, FORKED_RECORD, { sourceId: sid('elsewhere'), childId: sid('foreign'), childCreatedAt: 1 })

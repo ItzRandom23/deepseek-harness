@@ -4,12 +4,12 @@
  * the Loader, is what covers the production path.
  */
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-deepseek-auth'
-import { launchEnvironmentOf } from '@deepseek-ai/dsh-launch-environment'
-import { Config as AccountConfig } from '@deepseek-ai/dsh-llm-deepseek-account'
-import { plainAccountOptions, resolveAccountOptions } from '@deepseek-ai/dsh-llm-deepseek-account/src/config.ts'
-import { Config as OfficialConfig } from '@deepseek-ai/dsh-llm-deepseek-api-key'
-import { plainOptions, resolveAdapterOptions } from '@deepseek-ai/dsh-llm-deepseek-api-key/src/config.ts'
+import type {} from '@turbo-agent/turbo-deepseek-auth'
+import { launchEnvironmentOf } from '@turbo-agent/turbo-launch-environment'
+import { Config as AccountConfig } from '@turbo-agent/turbo-llm-deepseek-account'
+import { plainAccountOptions, resolveAccountOptions } from '@turbo-agent/turbo-llm-deepseek-account/src/config.ts'
+import { Config as OfficialConfig } from '@turbo-agent/turbo-llm-deepseek-api-key'
+import { plainOptions, resolveAdapterOptions } from '@turbo-agent/turbo-llm-deepseek-api-key/src/config.ts'
 
 /** One model route row. */
 export interface RouteRow {

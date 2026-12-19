@@ -13,10 +13,10 @@ import { tmpdir } from 'node:os'
 import { join, parse, relative } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { Context } from '@deepseek-ai/cordis'
-import { LocalFileSystem } from '@deepseek-ai/dsh-fs-local'
-import type { FsVersion } from '@deepseek-ai/dsh-fs'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { FsTarget } from '@deepseek-ai/dsh-fs'
+import { LocalFileSystem } from '@turbo-agent/turbo-fs-local'
+import type { FsVersion } from '@turbo-agent/turbo-fs'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { FsTarget } from '@turbo-agent/turbo-fs'
 
 let dir: string
 let ctx: Context

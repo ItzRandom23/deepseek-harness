@@ -3,15 +3,15 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { randomUUID } from 'node:crypto'
 import { isAbsolute } from 'node:path'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { AgentOptions } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-agent-default-model'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry'
-import { boundContextSummary, createUserMessage, errorChain } from '@deepseek-ai/dsh-llm'
-import type {} from '@deepseek-ai/dsh-permission-presets'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-session-title'
-import type {} from '@deepseek-ai/dsh-workspace'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { AgentOptions } from '@turbo-agent/turbo-agent'
+import type {} from '@turbo-agent/turbo-agent-default-model'
+import type {} from '@turbo-agent/turbo-agent-preset-registry'
+import { boundContextSummary, createUserMessage, errorChain } from '@turbo-agent/turbo-llm'
+import type {} from '@turbo-agent/turbo-permission-presets'
+import type { SessionId } from '@turbo-agent/turbo-session'
+import type {} from '@turbo-agent/turbo-session-title'
+import type {} from '@turbo-agent/turbo-workspace'
 import type { WebhookRuleId } from './brand.ts'
 import type { VerifiedWebhookDelivery, WebhookSessionRequest } from './types.ts'
 
@@ -55,7 +55,11 @@ function resolveRequest(ctx: Context, input: WebhookSessionRequest): ResolvedWeb
   }
   let agentOptions: AgentOptions
   if (model === undefined) {
-    agentOptions = { ...ctx.agentDefaultModel.currentSelection() }
+    const selection = ctx.agentDefaultModel.currentSelection()
+    if (selection === undefined) {
+      throw /* plain-error: A verified webhook request is missing a required model choice; the sender receives the failure. */ new TypeError('webhook Session request requires a model: set model in the request or configure a default model selection')
+    }
+    agentOptions = { ...selection }
   } else {
     const modelRecord = model as Record<string, unknown>
     const provider = requiredString(modelRecord, 'provider')

@@ -3,7 +3,7 @@ description: "面向组合压缩（compaction）部署场景的工具输出修�
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-compaction-tool-result-pruner
+# @turbo-agent/turbo-compaction-tool-result-pruner
 
 [English](README.md) | 中文
 
@@ -32,26 +32,28 @@ kind: "package-reference"
 按此顺序挂载 token 测量、本包与后端：
 
 ```yaml
-- name: '@deepseek-ai/dsh-token-meter'
-- name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
-- name: '@deepseek-ai/dsh-compaction-basic'
+- name: '@turbo-agent/turbo-token-meter'
+- name: '@turbo-agent/turbo-compaction-tool-result-pruner'
+- name: '@turbo-agent/turbo-compaction-basic'
 ```
 
 有了这些配置行，超大工具结果会在压缩过程中自动被修剪。你可以通过检查后续请求是否显示修剪后的结果来确认成功；完整原始内容仍保留在会话日志中。
 
 ### 什么会被修剪
 
-每个文本超过阈值的工具结果都会被替换为修剪版本：配置的头部、简短的「middle pruned」标记与配置的尾部。图片与结构化块等富内容保持原有顺序，并保留日志中的所有图片省略选择。替换保留工具调用、步骤、错误与元数据——只有文本内容发生变化。如果替换无法被记录，运行会失败，已应用的修剪仍会保留。
+每个文本超过阈值的工具结果都会被替换为修剪版本：配置的头部、简短的「middle pruned」标记与配置的尾部。图片与结构化块等富内容保持原有顺序，并保留日志中的所有图片省略选择。替换保留工具调用、步骤、错误与元数据——只有文本内容发生变化。如果替换无法被记录，运行会失败，已应用的修剪仍会保留。启用 `dedupeRepeatedResults` 后，与较晚结果完全相同的纯文本结果的较早副本改为一行重复标记，仅最新副本保持原文。
 
 ### 设置大小限制
 
-所有设置都可选；默认会把文本超过 8,192 个字符的结果修剪为其前 4,096 加后 1,024 个字符，并用标记连接。生成的[配置目录](../../../docs/config-catalog.zh.md#deepseek-aidsh-compaction-tool-result-pruner)是涵盖所有配置字段的真源。
+所有设置都可选；默认会把文本超过 8,192 个字符的结果修剪为其前 4,096 加后 1,024 个字符，并用标记连接。生成的[配置目录](../../../docs/config-catalog.zh.md#turbo-agentturbo-compaction-tool-result-pruner)是涵盖所有配置字段的真源。
 
 | 字段 | 默认值 | 含义 |
 |---|---|---|
 | `thresholdChars` | `8192` | 合并文本超过此 Unicode 码点数时修剪。 |
 | `headChars` | `4096` | 保留的开头 Unicode 码点数。 |
 | `tailChars` | `1024` | 保留的末尾 Unicode 码点数。 |
+| `dedupeRepeatedResults` | `false` | 将相同纯文本结果的较早副本替换为标记，仅保留最新副本。随附基础 bundle 启用此项。 |
+| `dedupeMinChars` | `40` | 去重候选的最小合并文本 Unicode 码点数。 |
 
 字符数以 Unicode 码点计，因此切片绝不会拆分 emoji 对，但多字符字素仍可能被切断。头部加标记加尾部之和必须不超过阈值，因此有效配置可以修剪每个超出预算的结果，不会增长或重复改写。未知设置会导致插件在构造时被拒绝。
 
@@ -102,7 +104,7 @@ kind: "package-reference"
 - [压缩 seam](../compaction/README.zh.md)——本包接入的压缩约定。
 - [压缩子系统参考](../../../docs/subsystems/compaction.zh.md)——压缩词汇、结果与服务行为。
 - [Token meter](../../llm/token-meter/README.zh.md)——判定修剪是否缓解压力的测量服务。
-- [生成配置目录](../../../docs/config-catalog.zh.md#deepseek-aidsh-compaction-tool-result-pruner)——每个受支持配置字段及其源声明。
+- [生成配置目录](../../../docs/config-catalog.zh.md#turbo-agentturbo-compaction-tool-result-pruner)——每个受支持配置字段及其源声明。
 
 -----
 

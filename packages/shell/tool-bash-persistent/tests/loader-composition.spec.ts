@@ -1,7 +1,7 @@
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import { executeToolFixture } from '@turbo-agent/turbo-tool-testkit'
+import * as NativeToolRegistry from '@turbo-agent/turbo-tool-registry-native'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
-import { createUnpublishedSession, MemorySessionDataService, unsupportedModel, provideWorkingDirectoryFixture, unsupportedInbox } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { createUnpublishedSession, MemorySessionDataService, unsupportedModel, provideWorkingDirectoryFixture, unsupportedInbox } from '@turbo-agent/turbo-agent-loop-testkit'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -9,22 +9,22 @@ import { afterEach, describe, expect, it, onTestFinished } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { SESSION_FORMAT_VERSION, type SessionId } from '@deepseek-ai/dsh-session'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import TerminalSessionService from '@deepseek-ai/dsh-terminal'
-import * as TerminalLocal from '@deepseek-ai/dsh-terminal-bash'
-import SandboxProvider from '@deepseek-ai/dsh-sandbox'
-import type { ConfinedArgv, SandboxPolicy } from '@deepseek-ai/dsh-sandbox'
-import SandboxPolicyService from '@deepseek-ai/dsh-sandbox-policy'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import * as ToolBashPersistent from '@deepseek-ai/dsh-tool-bash-persistent'
+import type { ToolCallId } from '@turbo-agent/turbo-llm'
+import { brandString } from '@turbo-agent/turbo-brand'
+import { SESSION_FORMAT_VERSION, type SessionId } from '@turbo-agent/turbo-session'
+import AgentRegistry from '@turbo-agent/turbo-agent'
+import type { Agent } from '@turbo-agent/turbo-agent'
+import TerminalSessionService from '@turbo-agent/turbo-terminal'
+import * as TerminalLocal from '@turbo-agent/turbo-terminal-bash'
+import SandboxProvider from '@turbo-agent/turbo-sandbox'
+import type { ConfinedArgv, SandboxPolicy } from '@turbo-agent/turbo-sandbox'
+import SandboxPolicyService from '@turbo-agent/turbo-sandbox-policy'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import LocalSubprocessRuntime from '@turbo-agent/turbo-subprocess-local'
+import SystemPrompt from '@turbo-agent/turbo-system-prompt'
+import ToolRuntime from '@turbo-agent/turbo-tools'
+import * as ToolBashPersistent from '@turbo-agent/turbo-tool-bash-persistent'
 
 let root: string | undefined
 let context: Context | undefined
@@ -87,20 +87,20 @@ suite('persistent Bash through a real cordis.yml Loader composition', () => {
     root = await mkdtemp(join(tmpdir(), 'dsh-persistent-bash-loader-'))
     const configPath = join(root, 'cordis.yml')
     await writeFile(configPath, [
-      "- name: '@deepseek-ai/dsh-agent'",
-      "- name: '@deepseek-ai/dsh-system-prompt'",
-      "- name: '@deepseek-ai/dsh-tools'",
-      "- name: '@deepseek-ai/dsh-tool-registry-native'",
-      "- name: '@deepseek-ai/dsh-terminal'",
-      "- name: '@deepseek-ai/dsh-test-sandbox'",
-      "- name: '@deepseek-ai/dsh-session-data-persisted'",
-      "- name: '@deepseek-ai/dsh-session-projection'",
-      "- name: '@deepseek-ai/dsh-sandbox-policy'",
+      "- name: '@turbo-agent/turbo-agent'",
+      "- name: '@turbo-agent/turbo-system-prompt'",
+      "- name: '@turbo-agent/turbo-tools'",
+      "- name: '@turbo-agent/turbo-tool-registry-native'",
+      "- name: '@turbo-agent/turbo-terminal'",
+      "- name: '@turbo-agent/turbo-test-sandbox'",
+      "- name: '@turbo-agent/turbo-session-data-persisted'",
+      "- name: '@turbo-agent/turbo-session-projection'",
+      "- name: '@turbo-agent/turbo-sandbox-policy'",
       '  config:',
       '    mode: danger-full-access',
       `    workspaceRoot: ${JSON.stringify(root)}`,
-      "- name: '@deepseek-ai/dsh-subprocess-local'",
-      "- name: '@deepseek-ai/dsh-terminal-bash'",
+      "- name: '@turbo-agent/turbo-subprocess-local'",
+      "- name: '@turbo-agent/turbo-terminal-bash'",
       '  config:',
       '    pollIntervalMs: 10',
       '    exactProbeAfterMs: 20',
@@ -112,7 +112,7 @@ suite('persistent Bash through a real cordis.yml Loader composition', () => {
       '    scrollbackLines: 20000',
       '    timeoutMs: 2000',
       '    disposeGraceMs: 500',
-      "- name: '@deepseek-ai/dsh-tool-bash-persistent'",
+      "- name: '@turbo-agent/turbo-tool-bash-persistent'",
       '  config:',
       '    timeoutMs: 5000',
       '',
@@ -125,18 +125,18 @@ suite('persistent Bash through a real cordis.yml Loader composition', () => {
     await context.plugin(Loader)
     context.loader.builtins.include = Include
     const modules = new Map<string, unknown>([
-      ['@deepseek-ai/dsh-agent', AgentRegistry],
-      ['@deepseek-ai/dsh-system-prompt', SystemPrompt],
-      ['@deepseek-ai/dsh-tools', ToolRuntime],
-      ['@deepseek-ai/dsh-tool-registry-native', NativeToolRegistry],
-      ['@deepseek-ai/dsh-terminal', TerminalSessionService],
-      ['@deepseek-ai/dsh-test-sandbox', PassthroughSandbox],
-      ['@deepseek-ai/dsh-session-data-persisted', PersistedSessionDataService],
-      ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
-      ['@deepseek-ai/dsh-sandbox-policy', SandboxPolicyService],
-      ['@deepseek-ai/dsh-subprocess-local', LocalSubprocessRuntime],
-      ['@deepseek-ai/dsh-terminal-bash', TerminalLocal],
-      ['@deepseek-ai/dsh-tool-bash-persistent', ToolBashPersistent],
+      ['@turbo-agent/turbo-agent', AgentRegistry],
+      ['@turbo-agent/turbo-system-prompt', SystemPrompt],
+      ['@turbo-agent/turbo-tools', ToolRuntime],
+      ['@turbo-agent/turbo-tool-registry-native', NativeToolRegistry],
+      ['@turbo-agent/turbo-terminal', TerminalSessionService],
+      ['@turbo-agent/turbo-test-sandbox', PassthroughSandbox],
+      ['@turbo-agent/turbo-session-data-persisted', PersistedSessionDataService],
+      ['@turbo-agent/turbo-session-projection', SessionProjectionRegistry],
+      ['@turbo-agent/turbo-sandbox-policy', SandboxPolicyService],
+      ['@turbo-agent/turbo-subprocess-local', LocalSubprocessRuntime],
+      ['@turbo-agent/turbo-terminal-bash', TerminalLocal],
+      ['@turbo-agent/turbo-tool-bash-persistent', ToolBashPersistent],
     ])
     context.loader.internal = {
       version: 'v2',

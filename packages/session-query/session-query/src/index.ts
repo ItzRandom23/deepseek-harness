@@ -1,10 +1,10 @@
 /**
  * Service Definition for combined session-history reads, traces, filters, and full-text search.
  *
- * @module @deepseek-ai/dsh-session-query
+ * @module @turbo-agent/turbo-session-query
  */
 
-import { currentSessionMessageProjections } from '@deepseek-ai/dsh-session-format-catalog/message-projections'
+import { currentSessionMessageProjections } from '@turbo-agent/turbo-session-format-catalog/message-projections'
 import { Context, Service } from '@deepseek-ai/cordis'
 import {
   type Session,
@@ -12,11 +12,11 @@ import {
   snapshotSessionEvent,
   type SessionId,
   type SessionSeq as SessionSeqType,
-} from '@deepseek-ai/dsh-session'
-import { validateSessionLog } from '@deepseek-ai/dsh-session-store'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import { foldSessionTitle } from '@deepseek-ai/dsh-session-title'
-import type { SessionTitleSnapshot } from '@deepseek-ai/dsh-session-title'
+} from '@turbo-agent/turbo-session'
+import { validateSessionLog } from '@turbo-agent/turbo-session-store'
+import type { ProjectionHandle } from '@turbo-agent/turbo-session-projection'
+import { foldSessionTitle } from '@turbo-agent/turbo-session-title'
+import type { SessionTitleSnapshot } from '@turbo-agent/turbo-session-title'
 import type {
   SessionEventResultFilter,
   SessionEventSearchPage,

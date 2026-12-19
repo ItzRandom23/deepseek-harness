@@ -1,21 +1,21 @@
 import { describe, expect, it, onTestFinished } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { createMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { TokenUsage } from '@deepseek-ai/dsh-llm'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import type { Session, SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import TokenMeter from '@deepseek-ai/dsh-token-meter'
-import type { ContextPressureProjection, TokenUsageProjection } from '@deepseek-ai/dsh-token-meter/client'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { RetryId } from '@deepseek-ai/dsh-llm-retry/types'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import type { CompactionId } from '@deepseek-ai/dsh-compaction/types'
-import { checkpointRowsOf, createLiveSession, MemorySessionDataService, restoreCheckpoint } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { CheckpointRows, DecodedSessionLog } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { createMessage, createUserMessage } from '@turbo-agent/turbo-llm'
+import type { TokenUsage } from '@turbo-agent/turbo-llm'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import SessionStore from '@turbo-agent/turbo-session-store'
+import type { Session, SessionId, SessionSeq } from '@turbo-agent/turbo-session'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import TokenMeter from '@turbo-agent/turbo-token-meter'
+import type { ContextPressureProjection, TokenUsageProjection } from '@turbo-agent/turbo-token-meter/client'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { RetryId } from '@turbo-agent/turbo-llm-retry/types'
+import type { ContextFormed } from '@turbo-agent/turbo-llm'
+import type { CompactionId } from '@turbo-agent/turbo-compaction/types'
+import { checkpointRowsOf, createLiveSession, MemorySessionDataService, restoreCheckpoint } from '@turbo-agent/turbo-agent-loop-testkit'
+import type { CheckpointRows, DecodedSessionLog } from '@turbo-agent/turbo-agent-loop-testkit'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@turbo-agent/turbo-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }
@@ -136,6 +136,22 @@ describe('tokenUsage session projection', () => {
       retry: 1,
     })
     expect(projected(ctx, session)).toEqual(ZERO)
+  })
+
+  it('accumulates provider-billed cost alongside token buckets without double-counting the final sample', async () => {
+    const { ctx, session } = await harness()
+    startStep(session, 1, 1)
+    usageChunk(session, { inputTokens: 100, outputTokens: 10, costUsd: 0.25 }, 1, 1)
+    finalUsage(session, { inputTokens: 100, outputTokens: 10, costUsd: 0.25 }, 1, 1)
+    startStep(session, 2, 1)
+    usageChunk(session, { inputTokens: 50, outputTokens: 5 }, 2, 1)
+    expect(projected(ctx, session)).toEqual({
+      uncachedInputTokens: 150,
+      outputTokens: 15,
+      cacheReadTokens: 0,
+      cacheWriteTokens: 0,
+      billedCostUsd: 0.25,
+    })
   })
 
   it('does not count a usage chunk and identical final usage twice', async () => {

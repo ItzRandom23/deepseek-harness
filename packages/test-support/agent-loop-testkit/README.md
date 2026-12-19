@@ -3,7 +3,7 @@ description: "Prerequisite mounting, production AgentLoop drivers, explicit Agen
 kind: "package-library"
 ---
 
-# @deepseek-ai/dsh-agent-loop-testkit
+# @turbo-agent/turbo-agent-loop-testkit
 
 English | [中文](README.zh.md)
 
@@ -35,12 +35,12 @@ Use `mountAgentLoopTestHarness()` when the test covers durable Inbox events, pro
 
 ```ts
 import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { SessionId, UserMessage } from '@deepseek-ai/dsh-session'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { SessionId, UserMessage } from '@turbo-agent/turbo-session'
 import {
   mountAgentLoopTestDependencies,
   mountAgentLoopTestHarness,
-} from '@deepseek-ai/dsh-agent-loop-testkit'
+} from '@turbo-agent/turbo-agent-loop-testkit'
 
 const ctx = new Context()
 
@@ -60,7 +60,7 @@ The dependency helper mounts the persisted SessionData service, so Agents store 
 
 ```ts
 import { Context } from '@deepseek-ai/cordis'
-import { MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { MemorySessionDataService } from '@turbo-agent/turbo-agent-loop-testkit'
 
 const ctx = new Context()
 await ctx.plugin(MemorySessionDataService)
@@ -80,9 +80,9 @@ Use these helpers when a test needs a Session object but not a running AgentLoop
 
 ```ts
 import { Context } from '@deepseek-ai/cordis'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import { createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { SessionId } from '@turbo-agent/turbo-session'
+import SessionStore from '@turbo-agent/turbo-session-store'
+import { createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@turbo-agent/turbo-agent-loop-testkit'
 
 const ctx = new Context()
 await ctx.plugin(MemorySessionDataService)
@@ -100,7 +100,7 @@ live.append('turn/start', { turn: 1 })
 Use `createInboxStub()` when the test subject needs mutable pending lists but does not exercise durability, projection validation, live Inbox notifications, or the driver's claim policy. The stub implements the public queue operations with two process-local arrays and never writes to a Session. Use `unsupportedInbox()` when the test subject must not touch pending input; every mutation throws at the first unexpected dependency. Use `unsupportedModel()` when the test does not read or change model selection; all its operations throw.
 
 ```ts
-import { createInboxStub, unsupportedModel } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { createInboxStub, unsupportedModel } from '@turbo-agent/turbo-agent-loop-testkit'
 
 const agent = {
   // ...

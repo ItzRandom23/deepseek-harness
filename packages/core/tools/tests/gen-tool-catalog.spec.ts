@@ -3,7 +3,7 @@
  */
 
 import { describe, expect, it, vi } from 'vitest'
-import ScheduleService from '@deepseek-ai/dsh-schedule'
+import ScheduleService from '@turbo-agent/turbo-schedule'
 import {
   assertManifestComplete,
   assertToolsHarvested,
@@ -32,9 +32,9 @@ describe('gen-tool-catalog collectToolCatalog', () => {
       'im_history', 'im_members', 'im_read', 'im_read_file', 'im_read_image', 'im_reply', 'im_send', 'im_send_file',
       'interrupt_agent', 'job_kill', 'job_list', 'job_output',
       'list_agents', 'list_host', 'list_mcp_resource_templates', 'list_mcp_resources', 'list_session',
-      'list_subagent_models', 'list_workspace', 'load_workspace_dependencies', 'lsp', 'plugin_manager', 'plugin_market', 'present', 'pwsh', 'pwsh', 'ralph',
+      'list_subagent_models', 'list_workspace', 'load_tools', 'load_workspace_dependencies', 'lsp', 'plugin_manager', 'plugin_market', 'present', 'pwsh', 'pwsh', 'ralph',
       'read', 'read_image', 'read_mcp_resource', 'run_code', 'schedule_create', 'schedule_edit',
-      'schedule_list', 'schedule_view', 'send_message', 'session_event_read', 'session_event_search',
+      'schedule_list', 'schedule_view', 'search_tools', 'send_message', 'session_event_read', 'session_event_search',
       'session_event_trace', 'session_search', 'session_send_message', 'session_trace', 'skill',
       'stagehand_act', 'stagehand_extract', 'stagehand_navigate', 'stagehand_observe', 'stagehand_screenshot', 'stagehand_tabs',
       'str_replace_editor', 'subagent', 'subagent_oar', 'team_task_create',
@@ -49,7 +49,7 @@ describe('gen-tool-catalog collectToolCatalog', () => {
         expect((schema.parameters as unknown as JsonSchema).type).toBe('object')
       }
     }
-    const worktree = catalog.find(entry => entry.pkg === '@deepseek-ai/dsh-experimental-tool-worktree')
+    const worktree = catalog.find(entry => entry.pkg === '@turbo-agent/turbo-experimental-tool-worktree')
     expect(worktree?.sources.enter_worktree).toBe('packages/experimental/tool-worktree/src/index.ts')
     const parameters = worktree?.schemas.find(schema => schema.name === 'enter_worktree')?.parameters
     expect(parameters).toHaveProperty('properties.name.type', 'string')
@@ -69,11 +69,11 @@ describe('gen-tool-catalog collectToolCatalog', () => {
 
   it('attributes each harvested tool with its registering plugin source', async () => {
     const catalog = await collectToolCatalog()
-    const ptc = catalog.find(entry => entry.pkg === '@deepseek-ai/dsh-tool-registry-ptc')
+    const ptc = catalog.find(entry => entry.pkg === '@turbo-agent/turbo-tool-registry-ptc')
     expect(ptc?.sources.run_code).toBe('packages/core/tool-registry-ptc/src/ptc.ts')
-    const bash = catalog.find(entry => entry.pkg === '@deepseek-ai/dsh-tool-bash')
+    const bash = catalog.find(entry => entry.pkg === '@turbo-agent/turbo-tool-bash')
     expect(bash?.sources.bash).toBe('packages/shell/tool-bash/src/index.ts')
-    const control = catalog.find(entry => entry.pkg === '@deepseek-ai/dsh-tool-subagent-control')
+    const control = catalog.find(entry => entry.pkg === '@turbo-agent/turbo-tool-subagent-control')
     expect(control?.sources).toEqual({
       interrupt_agent: 'packages/subagent/tool-subagent-control/src/index.ts',
       list_agents: 'packages/subagent/tool-subagent-control/src/list-agents.ts',
@@ -86,7 +86,7 @@ describe('gen-tool-catalog collectToolCatalog', () => {
     const config = vi.spyOn(ScheduleService, 'Config').mockReturnValue({ newSessionIntervalSeconds: 900 })
     try {
       const catalog = await collectToolCatalog()
-      const schedule = catalog.find(entry => entry.pkg === '@deepseek-ai/dsh-tool-schedule')
+      const schedule = catalog.find(entry => entry.pkg === '@turbo-agent/turbo-tool-schedule')
       expect(schedule?.requires).toEqual(['ctx.tools', 'ctx.schedule', 'ctx.systemPrompt'])
       expect(config).toHaveBeenCalledWith({})
       expect(schedule?.schemas.find(schema => schema.name === 'schedule_create')?.parameters).toMatchObject({
@@ -102,7 +102,7 @@ describe('gen-tool-catalog collectToolCatalog', () => {
     try {
       process.env.PATH = ''
       const catalog = await collectToolCatalog()
-      const search = catalog.find(entry => entry.pkg === '@deepseek-ai/dsh-tool-fs-search')
+      const search = catalog.find(entry => entry.pkg === '@turbo-agent/turbo-tool-fs-search')
       expect(search?.schemas.map(s => s.name).sort()).toEqual(['glob', 'grep'])
     } finally {
       if (oldPath === undefined) delete process.env.PATH
@@ -114,7 +114,7 @@ describe('gen-tool-catalog collectToolCatalog', () => {
     // `tool-subagent`'s registered name is the load-time `toolName` config, so the shipped
     // agents surface this one package as both `subagent` and `subagent_fork`.
     const catalog = await collectToolCatalog()
-    const subagent = catalog.find(entry => entry.pkg === '@deepseek-ai/dsh-tool-subagent')
+    const subagent = catalog.find(entry => entry.pkg === '@turbo-agent/turbo-tool-subagent')
     expect(subagent?.schemas.map(s => s.name)).toEqual(['list_subagent_models', 'subagent'])
     expect(subagent?.note).toMatch(/subagent_fork/)
   })
@@ -135,7 +135,7 @@ describe('gen-tool-catalog assertManifestComplete', () => {
 
 describe('gen-tool-catalog assertToolsHarvested', () => {
   const entry: ToolPackage = {
-    pkg: '@deepseek-ai/dsh-tool-demo',
+    pkg: '@turbo-agent/turbo-tool-demo',
     dir: 'tool-demo',
     source: 'packages/demo/tool-demo/src/index.ts',
     requires: ['ctx.tools', 'ctx.somethingUnmounted'],
@@ -151,7 +151,7 @@ describe('gen-tool-catalog assertToolsHarvested', () => {
     // The failure this guards is silent by construction: the package is in the
     // manifest, its plugin merely stays PENDING on an unmounted service, and the
     // catalog would ship without its tools while every gate stays green.
-    expect(() => { assertToolsHarvested(entry, 0) }).toThrow(/@deepseek-ai\/dsh-tool-demo booted without registering a single tool/)
+    expect(() => { assertToolsHarvested(entry, 0) }).toThrow(/@turbo-agent\/turbo-tool-demo booted without registering a single tool/)
     expect(() => { assertToolsHarvested(entry, 0) }).toThrow(/ctx.somethingUnmounted/)
   })
 })
@@ -160,7 +160,7 @@ describe('gen-tool-catalog render', () => {
   it('emits a package heading, a tool heading, and a json schema fence', () => {
     const catalog: ToolCatalog = [
       {
-        pkg: '@deepseek-ai/dsh-tool-demo',
+        pkg: '@turbo-agent/turbo-tool-demo',
         sources: { demo: 'packages/demo/tool-demo/src/index.ts' },
         requires: ['ctx.tools'],
         writes: ['tool/result'],
@@ -168,8 +168,8 @@ describe('gen-tool-catalog render', () => {
       },
     ]
     const md = render(catalog)
-    expect(md).toContain('| `@deepseek-ai/dsh-tool-demo` | `demo` | `ctx.tools` | `tool/result` |')
-    expect(md).toContain('## `@deepseek-ai/dsh-tool-demo`')
+    expect(md).toContain('| `@turbo-agent/turbo-tool-demo` | `demo` | `ctx.tools` | `tool/result` |')
+    expect(md).toContain('## `@turbo-agent/turbo-tool-demo`')
     expect(md).toContain('### `demo`')
     expect(md).toContain('A demo tool.')
     expect(md).toContain('```json')

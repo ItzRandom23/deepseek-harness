@@ -2,9 +2,9 @@
 
 import { posix, win32 } from 'node:path'
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-system-prompt'
-import type {} from '@deepseek-ai/dsh-tool-exec-host'
-import type {} from '@deepseek-ai/dsh-working-directory'
+import type {} from '@turbo-agent/turbo-system-prompt'
+import type {} from '@turbo-agent/turbo-tool-exec-host'
+import type {} from '@turbo-agent/turbo-working-directory'
 
 /** What one app plugin states about its CLI. */
 export interface CliPathContext {

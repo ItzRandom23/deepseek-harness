@@ -19,6 +19,8 @@ export const zh = {
   'trigger.selectAria': '请选择模型',
   'trigger.aria': '选择模型，当前 {model}',
   'trigger.ariaEffort': '选择模型，当前 {model}，推理等级 {effort}',
+  'cost.estimate': '会话预计费用：{cost}',
+  'cost.billed': '会话实际费用：{cost}',
   'menu.aria': '模型与推理等级',
   'menu.model': '模型',
   'menu.effort': '推理等级',
@@ -31,7 +33,7 @@ export const zh = {
   'search.placeholder': '搜索模型…',
   'search.clear': '清除搜索',
   'search.empty': '没有匹配的模型。',
-  'empty.models': '暂无可用模型',
+  'empty.models': '暂无可用模型，请在「设置 → 模型」中添加。',
   'empty.efforts': '当前模型未提供推理等级。',
 } satisfies Record<string, string>
 
@@ -49,6 +51,8 @@ export const en = {
   'trigger.selectAria': 'Select model',
   'trigger.aria': 'Select model, current {model}',
   'trigger.ariaEffort': 'Select model, current {model}, reasoning effort {effort}',
+  'cost.estimate': 'Est. session cost: {cost}',
+  'cost.billed': 'Billed session cost: {cost}',
   'menu.aria': 'Model and reasoning effort',
   'menu.model': 'Model',
   'menu.effort': 'Effort',
@@ -61,7 +65,7 @@ export const en = {
   'search.placeholder': 'Search models…',
   'search.clear': 'Clear search',
   'search.empty': 'No matching models.',
-  'empty.models': 'No models available.',
+  'empty.models': 'No models available. Add one in Settings → Models.',
   'empty.efforts': 'This model provides no reasoning effort levels.',
 } satisfies Record<ModelKey, string>
 
@@ -76,6 +80,8 @@ export const ja = {
   'trigger.selectAria': 'モデルを選択',
   'trigger.aria': 'モデルを選択、現在 {model}',
   'trigger.ariaEffort': 'モデルを選択、現在 {model}、推論強度 {effort}',
+  'cost.estimate': 'セッションの推定コスト：{cost}',
+  'cost.billed': 'セッションの実コスト：{cost}',
   'menu.aria': 'モデルと推論強度',
   'menu.model': 'モデル',
   'menu.effort': '強度',
@@ -88,7 +94,7 @@ export const ja = {
   'search.placeholder': 'モデルを検索…',
   'search.clear': '検索をクリア',
   'search.empty': '一致するモデルがありません。',
-  'empty.models': '利用可能なモデルがありません。',
+  'empty.models': '利用可能なモデルがありません。設定 → モデルで追加してください。',
   'empty.efforts': 'このモデルには推論強度の設定がありません。',
 } satisfies Record<keyof typeof en, string>
 
@@ -103,6 +109,8 @@ export const es = {
   'trigger.selectAria': 'Seleccionar modelo',
   'trigger.aria': 'Seleccionar modelo, actual {model}',
   'trigger.ariaEffort': 'Seleccionar modelo, {model} actual, esfuerzo de razonamiento {effort}',
+  'cost.estimate': 'Costo estimado de la sesión: {cost}',
+  'cost.billed': 'Costo facturado de la sesión: {cost}',
   'menu.aria': 'Esfuerzo de modelo y razonamiento.',
   'menu.model': 'modelo',
   'menu.effort': 'Esfuerzo',
@@ -115,7 +123,7 @@ export const es = {
   'search.placeholder': 'Buscar modelos…',
   'search.clear': 'Borrar búsqueda',
   'search.empty': 'No hay modelos coincidentes.',
-  'empty.models': 'No hay modelos disponibles.',
+  'empty.models': 'No hay modelos disponibles. Añade uno en Ajustes → Modelos.',
   'empty.efforts': 'Este modelo no proporciona niveles de esfuerzo de razonamiento.',
 } satisfies Record<keyof typeof en, string>
 
@@ -130,6 +138,8 @@ export const fr = {
   'trigger.selectAria': 'Sélectionnez le modèle',
   'trigger.aria': 'Sélectionnez le modèle, {model} actuel',
   'trigger.ariaEffort': 'Sélectionnez le modèle, {model} actuel, effort de raisonnement {effort}',
+  'cost.estimate': 'Coût estimé de la session : {cost}',
+  'cost.billed': 'Coût facturé de la session : {cost}',
   'menu.aria': 'Effort de modélisation et de raisonnement',
   'menu.model': 'Modèle',
   'menu.effort': 'Effort',
@@ -142,7 +152,7 @@ export const fr = {
   'search.placeholder': 'Rechercher des modèles…',
   'search.clear': 'Effacer la recherche',
   'search.empty': 'Aucun modèle correspondant.',
-  'empty.models': 'Aucun modèle disponible.',
+  'empty.models': 'Aucun modèle disponible. Ajoutez-en un dans Réglages → Modèles.',
   'empty.efforts': 'Ce modèle ne fournit aucun niveau d’effort de raisonnement.',
 } satisfies Record<keyof typeof en, string>
 
@@ -157,6 +167,8 @@ export const de = {
   'trigger.selectAria': 'Modell auswählen',
   'trigger.aria': 'Modell auswählen, aktuell {model}',
   'trigger.ariaEffort': 'Modell auswählen, aktuell {model}, Argumentationsaufwand {effort}',
+  'cost.estimate': 'Geschätzte Sitzungskosten: {cost}',
+  'cost.billed': 'Abgerechnete Sitzungskosten: {cost}',
   'menu.aria': 'Modell- und Argumentationsaufwand',
   'menu.model': 'Modell',
   'menu.effort': 'Aufwand',
@@ -169,7 +181,7 @@ export const de = {
   'search.placeholder': 'Modelle suchen…',
   'search.clear': 'Suche löschen',
   'search.empty': 'Keine passenden Modelle.',
-  'empty.models': 'Keine Modelle verfügbar.',
+  'empty.models': 'Keine Modelle verfügbar. Fügen Sie eines unter Einstellungen → Modelle hinzu.',
   'empty.efforts': 'Dieses Modell liefert keine Argumentationsaufwandsstufen.',
 } satisfies Record<keyof typeof en, string>
 
@@ -184,6 +196,8 @@ export const ru = {
   'trigger.selectAria': 'Выберите модель',
   'trigger.aria': 'Выберите модель, текущую {model}',
   'trigger.ariaEffort': 'Выберите модель, текущую версию {model}, аргументацию {effort}',
+  'cost.estimate': 'Оценочная стоимость сессии: {cost}',
+  'cost.billed': 'Фактическая стоимость сессии: {cost}',
   'menu.aria': 'Модель и рассуждения',
   'menu.model': 'Модель',
   'menu.effort': 'Усилие',
@@ -196,7 +210,7 @@ export const ru = {
   'search.placeholder': 'Поиск моделей…',
   'search.clear': 'Очистить поиск',
   'search.empty': 'Нет подходящих моделей.',
-  'empty.models': 'Нет доступных моделей.',
+  'empty.models': 'Нет доступных моделей. Добавьте модель в Настройки → Модели.',
   'empty.efforts': 'Эта модель не обеспечивает обоснования уровней усилий.',
 } satisfies Record<keyof typeof en, string>
 
@@ -211,6 +225,8 @@ export const pt = {
   'trigger.selectAria': 'Selecione o modelo',
   'trigger.aria': 'Selecione o modelo, atual {model}',
   'trigger.ariaEffort': 'Selecione modelo, atual {model}, esforço de raciocínio {effort}',
+  'cost.estimate': 'Custo estimado da sessão: {cost}',
+  'cost.billed': 'Custo faturado da sessão: {cost}',
   'menu.aria': 'Modelo e esforço de raciocínio',
   'menu.model': 'Modelo',
   'menu.effort': 'Esforço',
@@ -223,6 +239,6 @@ export const pt = {
   'search.placeholder': 'Pesquisar modelos…',
   'search.clear': 'Limpar pesquisa',
   'search.empty': 'Não há modelos correspondentes.',
-  'empty.models': 'Nenhum modelo disponível.',
+  'empty.models': 'Nenhum modelo disponível. Adicione um em Configurações → Modelos.',
   'empty.efforts': 'Este modelo não fornece níveis de esforço de raciocínio.',
 } satisfies Record<keyof typeof en, string>

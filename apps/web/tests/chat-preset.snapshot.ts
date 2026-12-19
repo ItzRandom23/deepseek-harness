@@ -3,12 +3,12 @@ import { fileURLToPath } from 'node:url'
 import type { Browser, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
-import type { AgentHandle } from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry'
-import type {} from '@deepseek-ai/dsh-system-prompt'
+import type { AgentHandle } from '@turbo-agent/turbo-agent'
+import { brandString } from '@turbo-agent/turbo-brand'
+import { createUserMessage } from '@turbo-agent/turbo-llm'
+import type { SessionId } from '@turbo-agent/turbo-session'
+import type {} from '@turbo-agent/turbo-agent-preset-registry'
+import type {} from '@turbo-agent/turbo-system-prompt'
 import {
   assertFixtureInventory,
   captureStableAria,

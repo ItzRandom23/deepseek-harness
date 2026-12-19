@@ -1,10 +1,10 @@
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { CompactionId } from '@deepseek-ai/dsh-compaction/types'
-import { compactCheckpointSource } from '@deepseek-ai/dsh-compaction'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type {} from '@deepseek-ai/dsh-tools'
+import type {} from '@turbo-agent/turbo-agent'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { CompactionId } from '@turbo-agent/turbo-compaction/types'
+import { compactCheckpointSource } from '@turbo-agent/turbo-compaction'
+import { createUserMessage } from '@turbo-agent/turbo-llm'
+import type {} from '@turbo-agent/turbo-tools'
 
 export const name = 'workspace-context-compaction'
 

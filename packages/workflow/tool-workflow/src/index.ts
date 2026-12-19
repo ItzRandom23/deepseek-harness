@@ -2,30 +2,31 @@
  * The model-facing `workflow` tool: run a JavaScript orchestration script that fans out
  * subagents, and return the script's final value. It owns the model-facing schema and run lifecycle; script
  * parsing, execution, caps, and cancellation live behind `ctx.workflowEngine`
- * (`@deepseek-ai/dsh-workflow`), so a hardened engine swaps in without touching what the model
+ * (`@turbo-agent/turbo-workflow`), so a hardened engine swaps in without touching what the model
  * sees. Foreground execution awaits `run.result` and always disposes the run; non-completed reasons
  * become tool errors. `run_in_background: true` instead registers the run as an owned `ctx.jobs` job
  * and returns its id immediately — the job's output ring streams live progress, and the run's value
  * arrives with the job's completion notice. Presentation is an args-only generic card
  * titled from `meta.name`. Explicit-ask usage guidance is registered as the tool's own prompt
  * section rather than deployment persona prose.
- * @module @deepseek-ai/dsh-tool-workflow
+ * @module @turbo-agent/turbo-tool-workflow
  */
 
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import { defineTool, ToolArgsError, ToolContextUnavailableError } from '@deepseek-ai/dsh-tools'
-import type { ToolCallView, ToolResultView } from '@deepseek-ai/dsh-tools'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import type { JobId, JobOutcome, JobToolCall } from '@deepseek-ai/dsh-jobs'
-import type { Session, SessionEventMap } from '@deepseek-ai/dsh-session'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
-import { WorkflowError } from '@deepseek-ai/dsh-workflow'
+import { defineTool, ToolArgsError, ToolContextUnavailableError } from '@turbo-agent/turbo-tools'
+import type { ToolCallView, ToolResultView } from '@turbo-agent/turbo-tools'
+import type { Agent } from '@turbo-agent/turbo-agent'
+import { applyTeamworkToolGate } from '@turbo-agent/turbo-agent-team/teamwork-gate'
+import type { ContentBlock } from '@turbo-agent/turbo-llm'
+import type { JobId, JobOutcome, JobToolCall } from '@turbo-agent/turbo-jobs'
+import type { Session, SessionEventMap } from '@turbo-agent/turbo-session'
+import type { JsonValue } from '@turbo-agent/turbo-util-values'
+import { WorkflowError } from '@turbo-agent/turbo-workflow'
 import type {
   WorkflowResult, WorkflowRun, WorkflowStopReason,
-} from '@deepseek-ai/dsh-workflow'
-import type { WorkflowRunId } from '@deepseek-ai/dsh-workflow/types'
+} from '@turbo-agent/turbo-workflow'
+import type { WorkflowRunId } from '@turbo-agent/turbo-workflow/types'
 import { createWorkflowRecordMirror } from './record.ts'
 import type { WorkflowRecordMirror } from './record.ts'
 import type {
@@ -33,7 +34,7 @@ import type {
   ToolWorkflowRunEndData, ToolWorkflowRunStartData,
 } from './types.ts'
 
-declare module '@deepseek-ai/dsh-jobs' {
+declare module '@turbo-agent/turbo-jobs' {
   interface JobKindMap {
     workflow: 'workflow'
   }
@@ -272,7 +273,7 @@ function startBackgroundRun(
 ): { kind: 'background'; jobId: JobId; runId: WorkflowRunId } {
   const jobs = ctx.get('jobs')
   if (jobs === undefined) {
-    throw new ToolContextUnavailableError('background jobs unavailable: load @deepseek-ai/dsh-jobs and @deepseek-ai/dsh-tool-jobs')
+    throw new ToolContextUnavailableError('background jobs unavailable: load @turbo-agent/turbo-jobs and @turbo-agent/turbo-tool-jobs')
   }
   let run!: WorkflowRun
   const jobId = jobs.start({
@@ -323,12 +324,16 @@ export function apply(ctx: Context, config: Config): void {
   const { toolName, maxResultChars, enableRunInBackground } = config as ResolvedConfig
   const recorder = createWorkflowRecorder(ctx)
   const mirror = createWorkflowRecordMirror(ctx)
+  // Agent teamwork off withholds the orchestration tool from the model and refuses a direct call.
+  const teamwork = applyTeamworkToolGate(ctx, toolName)
   // Usage policy ships with the tool (the master convention: tool guidance
   // lives in tool plugins as prompt sections, not in the deployment persona).
   ctx.systemPrompt.section({
     name: `tool:${toolName}`,
     order: ctx.systemPrompt.getSectionOrder('TOOL_WORKFLOW'),
-    text: `Use the ${toolName} tool ONLY when the user explicitly asks for a workflow or for large multi-agent orchestration: you write a JavaScript script (the tool description documents the exact format) that fans work out across many subagents with phases and structured results. For one or two delegations, prefer plain subagent calls.`,
+    text: ({ agent }) => agent !== undefined && !teamwork.isEnabled(agent)
+      ? ''
+      : `Use the ${toolName} tool ONLY when the user explicitly asks for a workflow or for large multi-agent orchestration: you write a JavaScript script (the tool description documents the exact format) that fans work out across many subagents with phases and structured results. For one or two delegations, prefer plain subagent calls.`,
     retirement: `The ${toolName} tool is no longer available. Its instructions no longer apply.`,
   })
   ctx.tools.register(defineTool({
@@ -418,6 +423,7 @@ export function apply(ctx: Context, config: Config): void {
         // parent to attribute the children to. Fail loud rather than guess.
         throw new ToolContextUnavailableError('workflow tool requires a calling agent (exec.agent was undefined)')
       }
+      teamwork.assertEnabled(parent)
       if (args.run_in_background === true) {
         if (!enableRunInBackground) {
           // The schema omits the field when disabled, so the model corrects by omitting it.

@@ -1,16 +1,16 @@
 // @vitest-environment jsdom
 /** Account operations in the shipped client composition, in Desktop and in a plain browser. */
 import { afterEach, beforeEach, expect, onTestFinished, vi } from 'vitest'
-import { ok } from '@deepseek-ai/dsh-remote-mock'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
-import { createClientTest, type TestClient, webApp } from '@deepseek-ai/dsh-client-test-runtime/src/assembly/index.ts'
+import { ok } from '@turbo-agent/turbo-remote-mock'
+import { RemoteError } from '@turbo-agent/turbo-typert-protocol'
+import { createClientTest, type TestClient, webAppWithAccount } from '@turbo-agent/turbo-client-test-runtime/src/assembly/index.ts'
 import type {
   AccountDetails, AccountUserId, AccountView, SignInAttemptId,
-} from '@deepseek-ai/dsh-deepseek-account/types'
-import type { QuotaNoticeOwnerProps } from '@deepseek-ai/dsh-client-ui-chat/client'
-import type { ThemeRuntime } from '@deepseek-ai/dsh-client-ui-theme/client'
-import { resolveSlotLabel } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+} from '@turbo-agent/turbo-deepseek-account/types'
+import type { QuotaNoticeOwnerProps } from '@turbo-agent/turbo-client-ui-chat/client'
+import type { ThemeRuntime } from '@turbo-agent/turbo-client-ui-theme/client'
+import { resolveSlotLabel } from '@turbo-agent/turbo-client-ui-slots/client'
+import type { JsonValue } from '@turbo-agent/turbo-util-values'
 import { Config as OnboardingConfig } from '../src/index.ts'
 import { ChatSettingsSchema as ChatConfig } from '../../ui-chat/src/chat-settings.ts'
 import { DeveloperToolsSettingsSchema as SettingsConfig } from '../../ui-settings/src/developer-tools-settings.ts'
@@ -22,9 +22,9 @@ import type { AccountPlatformHostInjected } from '../src/client/AccountPlatformH
 import { AccountQuotaNotice } from '../src/client/AccountQuotaNotice.tsx'
 import type { AccountQuotaNoticeInjected } from '../src/client/AccountQuotaNotice.tsx'
 
-const it = createClientTest({ roster: webApp })
-const withoutAccountAccess = createClientTest({ roster: webApp }, { access: action => action !== 'account/watch' })
-const SELF = '@deepseek-ai/dsh-client-ui-settings-account'
+const it = createClientTest({ roster: webAppWithAccount })
+const withoutAccountAccess = createClientTest({ roster: webAppWithAccount }, { access: action => action !== 'account/watch' })
+const SELF = '@turbo-agent/turbo-client-ui-settings-account'
 const view: AccountView = {
   status: 'signed-out', attempt: null,
   links: { usageUrl: 'https://platform.deepseek.com/usage', topUpUrl: 'https://platform.deepseek.com/top_up' },

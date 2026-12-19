@@ -1,21 +1,21 @@
-import AgentRegistry from '@deepseek-ai/dsh-agent'
+import AgentRegistry from '@turbo-agent/turbo-agent'
 import { Context } from '@deepseek-ai/cordis'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import LlmRuntime, { createUserMessage, markAgentLoopRequest } from '@deepseek-ai/dsh-llm'
-import { deepFreeze } from '@deepseek-ai/dsh-util-values'
-import { buildForkSeed, type Session, type SessionId, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { SessionTitleProviderId } from '@deepseek-ai/dsh-session-title/types'
+import LlmRuntime, { createUserMessage, markAgentLoopRequest } from '@turbo-agent/turbo-llm'
+import { deepFreeze } from '@turbo-agent/turbo-util-values'
+import { buildForkSeed, type Session, type SessionId, SessionLogOffset, SessionSeq } from '@turbo-agent/turbo-session'
+import SessionStore from '@turbo-agent/turbo-session-store'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import { brandString } from '@turbo-agent/turbo-brand'
+import { createLiveSession } from '@turbo-agent/turbo-agent-loop-testkit'
+import type { SessionTitleProviderId } from '@turbo-agent/turbo-session-title/types'
 import SessionTitleService, {
   type SessionTitleProvider,
   type SessionTitleProviderRequest,
   type SessionTitleProviderResult,
   type SessionTitleSnapshot,
-} from '@deepseek-ai/dsh-session-title'
+} from '@turbo-agent/turbo-session-title'
 
 const CONFIG = {
   fallbackMaxWords: 5,

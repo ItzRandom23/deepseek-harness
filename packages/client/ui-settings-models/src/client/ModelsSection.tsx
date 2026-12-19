@@ -25,9 +25,9 @@
 
 import { useCallback, useId, useState } from 'react'
 import type { ReactNode } from 'react'
-import { Button, IconPlusOutlineRegular, Modal, SegmentedControl } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InjectFace, PropsRenderSlots } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { LlmNativeAuth, SettingsNamespaceView } from '@deepseek-ai/dsh-api-remotes/client'
+import { Button, IconPlusOutlineRegular, Modal, SegmentedControl } from '@turbo-agent/turbo-client-ui-primitives/client'
+import type { InjectFace, PropsRenderSlots } from '@turbo-agent/turbo-client-ui-slots/client'
+import type { LlmNativeAuth, SettingsNamespaceView } from '@turbo-agent/turbo-api-remotes/client'
 // Type-only: pulls this package's SlotMap merge (the two Models child slots).
 import type {} from './slot-contract.ts'
 import { CustomProviderCard } from './CustomProviderCard.tsx'
@@ -474,6 +474,7 @@ function Loaded({ injected, renderSlot }: { injected: ModelsSectionFace; renderS
         <h2 className={styles['title']}>{t('title')}</h2>
         <p className={styles['intro']}>{t('intro')}</p>
       </div>
+      {!anyUsable ? <p className={styles['intro']}>{t('setupIntro')}</p> : null}
       {!state.writable && state.status === 'ready' ? <p className={styles['notice']}>{t('readOnly')}</p> : null}
       {savedIdentity === undefined
         ? null

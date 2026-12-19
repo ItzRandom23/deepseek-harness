@@ -1,19 +1,19 @@
 /**
  * Canonical Session-log feedback for finalized assistant messages.
- * @module @deepseek-ai/dsh-message-feedback
+ * @module @turbo-agent/turbo-message-feedback
  */
 
 import { Buffer } from 'node:buffer'
 import { randomUUID } from 'node:crypto'
 import { Context, Service } from '@deepseek-ai/cordis'
 import s from '@deepseek-ai/schemastery'
-import type { SessionEvent, SessionId } from '@deepseek-ai/dsh-session/types'
-import type { Session } from '@deepseek-ai/dsh-session'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
+import type { SessionEvent, SessionId } from '@turbo-agent/turbo-session/types'
+import type { Session } from '@turbo-agent/turbo-session'
+import type { ProjectionHandle } from '@turbo-agent/turbo-session-projection'
 import { messageFeedbackProjection, type MessageFeedbackState, type ProjectedItem } from './message-feedback-projection.ts'
-import { RemoteError, TypertRemoteService, Remote } from '@deepseek-ai/dsh-typert-protocol'
+import { RemoteError, TypertRemoteService, Remote } from '@turbo-agent/turbo-typert-protocol'
 // Type-only: pulls the Session controller's Context merge (`resolveAgent`).
-import type {} from '@deepseek-ai/dsh-api-session-controller'
+import type {} from '@turbo-agent/turbo-api-session-controller'
 import type {
   MessageFeedbackDeleteRequest,
   MessageFeedbackDeleteResult,
@@ -30,7 +30,7 @@ import type {
   MessageFeedbackVersion,
   MessageFeedbackVersionConflict,
 } from './types.ts'
-import type { MessageId } from '@deepseek-ai/dsh-llm/types'
+import type { MessageId } from '@turbo-agent/turbo-llm/types'
 
 export type * from './types.ts'
 

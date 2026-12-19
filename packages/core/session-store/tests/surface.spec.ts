@@ -2,7 +2,7 @@ import { memoryContext } from './context.ts'
 import type { Context } from '@deepseek-ai/cordis'
 import { fixtureRestored, fixtureSession } from './fixtures.ts'
 import { describe, expect, it } from 'vitest'
-import type { SessionEvent, SurfaceEvent, SurfaceEventType } from '@deepseek-ai/dsh-session'
+import type { SessionEvent, SurfaceEvent, SurfaceEventType } from '@turbo-agent/turbo-session'
 import {
   type SessionId,
   SessionLogOffset,
@@ -12,10 +12,10 @@ import {
   isReplacementSurfaceEvent,
   isSurfaceEligibleType,
   isSurfaceEvent,
-} from '@deepseek-ai/dsh-session'
-import { Session, foldSurface } from '@deepseek-ai/dsh-session-store'
+} from '@turbo-agent/turbo-session'
+import { Session, foldSurface } from '@turbo-agent/turbo-session-store'
 import { SurfaceManager } from '../src/surface.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@turbo-agent/turbo-brand'
 import {
   type MessageId,
   type ToolCallId,
@@ -25,10 +25,10 @@ import {
   createToolResultMessage,
   createUserMessage,
   freezeMessage,
-} from '@deepseek-ai/dsh-llm'
-import type { ContextFormed, MessageSource } from '@deepseek-ai/dsh-llm'
+} from '@turbo-agent/turbo-llm'
+import type { ContextFormed, MessageSource } from '@turbo-agent/turbo-llm'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@turbo-agent/turbo-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
     'watcher': { kind: 'watcher' } & ContextFormed

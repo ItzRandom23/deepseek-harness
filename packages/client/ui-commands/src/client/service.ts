@@ -18,18 +18,18 @@ import { Service } from '@deepseek-ai/cordis'
 import type { Context } from '@deepseek-ai/cordis'
 // Type-only: pulls the ctx.remote merge and the forwarded-event key face
 // (`commands/change` rides the allowlist) into this program.
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
-import type { CommandResult } from '@deepseek-ai/dsh-commands/types'
+import type {} from '@turbo-agent/turbo-api-remotes/client'
+import type { CommandResult } from '@turbo-agent/turbo-commands/types'
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import type { ISessions, SessionBinding } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { WeakMapWithValues } from '@deepseek-ai/dsh-util-values'
-import type { TranslateNS } from '@deepseek-ai/dsh-client-locale/client'
-import { TextSearchIndex } from '@deepseek-ai/dsh-util-text-search'
+import type { ISessions, SessionBinding } from '@turbo-agent/turbo-api-session-controller/client'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
+import { WeakMapWithValues } from '@turbo-agent/turbo-util-values'
+import type { TranslateNS } from '@turbo-agent/turbo-client-locale/client'
+import { TextSearchIndex } from '@turbo-agent/turbo-util-text-search'
 import type {
   CandidateRequest, ClientSessionContext, CommandClaim, PickOutcome, InputTriggerCandidate, InputTriggerPick,
   SubmitAttachment, SubmitEnvelope, SubmitOutcome,
-} from '@deepseek-ai/dsh-client-ui-input-trigger/client'
+} from '@turbo-agent/turbo-client-ui-input-trigger/client'
 import type { CommandContribution, CommandDecoration, CommandUiContract } from './contract.ts'
 import type { CommandDescriptor } from './directory.ts'
 import { CommandDirectory } from './directory.ts'
@@ -38,7 +38,7 @@ import { builtinRowFace, sectionRows } from './presentation.ts'
 import { claimToken } from './resolution.ts'
 import type { TokenSegment } from './popup.ts'
 
-declare module '@deepseek-ai/dsh-api-session-controller/client' {
+declare module '@turbo-agent/turbo-api-session-controller/client' {
   interface SessionReferenceSourceMap {
     /** A command-catalog fetch waiting for initial history and its RPC result. */
     commandCatalog: unknown

@@ -3,20 +3,20 @@
 
 import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { createMessage, createSystemMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { ContentBlock, ToolSchema } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import { SessionSeq } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import type { Session, SessionEvent, SessionId, SessionSeq as SessionSeqType } from '@deepseek-ai/dsh-session'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import TokenMeter from '@deepseek-ai/dsh-token-meter'
-import type { ContextBreakdownProjection } from '@deepseek-ai/dsh-token-meter/client'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { CompactionId } from '@deepseek-ai/dsh-compaction/types'
-import { checkpointRowsOf, createLiveSession, MemorySessionDataService, restoreCheckpoint } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { CheckpointRows, DecodedSessionLog } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { createMessage, createSystemMessage, createToolResultMessage, createUserMessage } from '@turbo-agent/turbo-llm'
+import type { ContentBlock, ToolCallId, ToolSchema } from '@turbo-agent/turbo-llm'
+import type { ContextFormed } from '@turbo-agent/turbo-llm'
+import { SessionSeq } from '@turbo-agent/turbo-session'
+import SessionStore from '@turbo-agent/turbo-session-store'
+import type { Session, SessionEvent, SessionId, SessionSeq as SessionSeqType } from '@turbo-agent/turbo-session'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import TokenMeter from '@turbo-agent/turbo-token-meter'
+import type { ContextBreakdownProjection } from '@turbo-agent/turbo-token-meter/client'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { CompactionId } from '@turbo-agent/turbo-compaction/types'
+import { checkpointRowsOf, createLiveSession, MemorySessionDataService, restoreCheckpoint } from '@turbo-agent/turbo-agent-loop-testkit'
+import type { CheckpointRows, DecodedSessionLog } from '@turbo-agent/turbo-agent-loop-testkit'
 import { contextBreakdownProjectionDefinition } from '../src/breakdown-projection.ts'
 import {
   estimateContent,
@@ -25,7 +25,7 @@ import {
   estimateToolsTokens,
 } from '../src/estimate.ts'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@turbo-agent/turbo-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }
@@ -88,6 +88,16 @@ function appendSystem(session: Session, text: string): SessionSeqType {
   }, { surfaceOp: 'append' }).seq
 }
 
+/** Append a tool result the way the loop logs a settled call. */
+function appendToolResult(session: Session, text: string): SessionSeqType {
+  const message = createToolResultMessage({
+    callId: brandString<ToolCallId>('call-1'),
+    content: [{ type: 'text', text }],
+    isError: false,
+  })
+  return session.append('tool/result', { turn: 1, step: 1, message }, { surfaceOp: 'append' }).seq
+}
+
 /** Replace the system node in place, the way the loop does when the rendered prompt changes. */
 function replaceSystem(session: Session, node: SessionSeqType, text: string): SessionSeqType {
   return session.append('system/message', {
@@ -121,7 +131,7 @@ function appendSummaryMeter(ctx: Context, session: Session, start: SessionSeqTyp
 describe('contextBreakdown session projection', () => {
   it('serves zeros for an empty log', async () => {
     const { ctx, session } = await harness()
-    expect(projected(ctx, session)).toEqual({ systemTokens: 0, toolsTokens: 0, messageTokens: 0 })
+    expect(projected(ctx, session)).toEqual({ systemTokens: 0, toolsTokens: 0, messageTokens: 0, toolResultTokens: 0 })
   })
 
   it('prices the system node and the newest envelope last-wins and pushes no change for a restated envelope', async () => {
@@ -137,6 +147,7 @@ describe('contextBreakdown session projection', () => {
       systemTokens: 8,
       toolsTokens: estimateToolsTokens({ config: CONFIG, tools: TOOLS }),
       messageTokens: 0,
+      toolResultTokens: 0,
     })
 
     const changed: string[] = []
@@ -151,13 +162,13 @@ describe('contextBreakdown session projection', () => {
     // A tool-less envelope prices the tools figure back to zero and leaves
     // the system node's figure alone.
     session.append('request/header', { header: { config: CONFIG }, reason: 'change' })
-    expect(projected(ctx, session)).toEqual({ systemTokens: 8, toolsTokens: 0, messageTokens: 0 })
+    expect(projected(ctx, session)).toEqual({ systemTokens: 8, toolsTokens: 0, messageTokens: 0, toolResultTokens: 0 })
 
     // Replacing node 0 follows the new prompt; an empty prompt records none.
     const longer = replaceSystem(session, systemNode, 'You are terse and answer in one line.')
     expect(projected(ctx, session).systemTokens).toBe(Math.ceil('You are terse and answer in one line.'.length / 4) + 4)
     replaceSystem(session, longer, '')
-    expect(projected(ctx, session)).toEqual({ systemTokens: 0, toolsTokens: 0, messageTokens: 0 })
+    expect(projected(ctx, session)).toEqual({ systemTokens: 0, toolsTokens: 0, messageTokens: 0, toolResultTokens: 0 })
   })
 
   it('keeps the system node out of the message figure across appends and a system replacement', async () => {
@@ -172,15 +183,43 @@ describe('contextBreakdown session projection', () => {
     })
     // The service prices the same system node identically, so the two
     // figures partition its surface total.
-    const { systemTokens, messageTokens } = projected(ctx, session)
-    expect(systemTokens + messageTokens).toBe(ctx.tokenMeter.measure(session).surfaceTokens)
+    const { systemTokens, messageTokens, toolResultTokens } = projected(ctx, session)
+    expect(systemTokens + messageTokens + toolResultTokens).toBe(ctx.tokenMeter.measure(session).surfaceTokens)
+  })
+
+  it('prices tool results separately from conversation messages, including across compaction', async () => {
+    const { ctx, session } = await harness()
+    appendSystem(session, 'You are terse.')
+    const question = appendUser(session, 'abcd')
+    const result = appendToolResult(session, 'tool output here')
+    const priced = projected(ctx, session)
+    expect(priced.systemTokens).toBe(8)
+    expect(priced.messageTokens).toBe(9)
+    expect(priced.toolResultTokens).toBeGreaterThan(0)
+    expect(priced.systemTokens + priced.messageTokens + priced.toolResultTokens)
+      .toBe(ctx.tokenMeter.measure(session).surfaceTokens)
+    appendSummaryMeter(ctx, session, question, result)
+    const summary = createUserMessage({
+      content: [{ type: 'text', text: 'summary' }],
+      source: { kind: 'test' },
+    })
+    session.append('user/message', summary, {
+      surfaceOp: { op: 'replace', startSeq: question, endSeq: result },
+      sourceEventSeqs: [question, result],
+    })
+    const compacted = projected(ctx, session)
+    expect(compacted.toolResultTokens).toBe(0)
+    expect(compacted.messageTokens).toBe(estimateMessage(summary))
+    expect(compacted.systemTokens + compacted.messageTokens + compacted.toolResultTokens)
+      .toBe(ctx.tokenMeter.measure(session).surfaceTokens)
   })
 
   it('counts all system additions separately from user messages across compaction', async () => {
     const { ctx, session } = await harness()
     const agree = (): ContextBreakdownProjection => {
       const projection = projected(ctx, session)
-      expect(projection.systemTokens + projection.messageTokens).toBe(ctx.tokenMeter.measure(session).surfaceTokens)
+      expect(projection.systemTokens + projection.messageTokens + projection.toolResultTokens)
+        .toBe(ctx.tokenMeter.measure(session).surfaceTokens)
       return projection
     }
     appendSystem(session, 'You are terse.')
@@ -222,8 +261,10 @@ describe('contextBreakdown session projection', () => {
       surfaceOp: { op: 'replace', startSeq: question, endSeq: newest },
       sourceEventSeqs: [question, newest],
     })
-    expect(projected(ctx, session)).toEqual({ systemTokens: 5, toolsTokens: 0, messageTokens: estimateMessage(summary) })
-    expect(projected(ctx, session).systemTokens + projected(ctx, session).messageTokens)
+    expect(projected(ctx, session)).toEqual({
+      systemTokens: 5, toolsTokens: 0, messageTokens: estimateMessage(summary), toolResultTokens: 0,
+    })
+    expect(projected(ctx, session).systemTokens + projected(ctx, session).messageTokens + projected(ctx, session).toolResultTokens)
       .toBe(ctx.tokenMeter.measure(session).nodes.reduce((sum, node) => sum + node.heuristicTokens, 0))
   })
 
@@ -269,8 +310,8 @@ describe('contextBreakdown session projection', () => {
     // The panel's composition rows and `measure()` answer the same question in
     // the same vocabulary; one shared fold is what makes that true.
     const agree = (): number => {
-      const { systemTokens, messageTokens } = projected(ctx, session)
-      expect(systemTokens + messageTokens).toBe(ctx.tokenMeter.measure(session).surfaceTokens)
+      const { systemTokens, messageTokens, toolResultTokens } = projected(ctx, session)
+      expect(systemTokens + messageTokens + toolResultTokens).toBe(ctx.tokenMeter.measure(session).surfaceTokens)
       return messageTokens
     }
     appendSystem(session, 'You are terse.')
@@ -352,7 +393,7 @@ describe('contextBreakdown session projection', () => {
       const view = projected(ctx, session)
       expect(view.systemTokens).toBe(texts.reduce((sum, text) => sum + estimateSystemMessage(createSystemMessage(text)), 0))
       expect(view.messageTokens).toBeGreaterThanOrEqual(0)
-      expect(view.systemTokens + view.messageTokens)
+      expect(view.systemTokens + view.messageTokens + view.toolResultTokens)
         .toBe(ctx.tokenMeter.measure(session).nodes.reduce((total, node) => total + node.heuristicTokens, 0))
     }
     agree('head rewritten at a newer event seq', 'middle prompt', 'last prompt in surface order')
@@ -411,7 +452,7 @@ describe('contextBreakdown session projection', () => {
       if (current === undefined) throw new Error('registered context breakdown has no state')
       return current
     }
-    expect(Object.keys(state()).sort()).toEqual(['breakdown', 'surfaceTokens', 'systems'])
+    expect(Object.keys(state()).sort()).toEqual(['breakdown', 'surfaceTokens', 'systems', 'toolResults'])
     expect(state().systems).toHaveLength(1)
     appendSummaryMeter(ctx, session, first, last)
     expect(state().claim).toMatchObject({ start: first, end: last, systemSeqs: [] })
@@ -450,7 +491,7 @@ describe('contextBreakdown session projection', () => {
     expect(projected(ctx, session)).toMatchObject({ systemTokens: 1009, messageTokens: 10 })
     const checkpoint = JSON.parse(JSON.stringify(checkpointRowsOf(ctx, session))) as CheckpointRows
     const row = checkpoint['contextBreakdown']!
-    expect(row.ver).toBe(7)
+    expect(row.ver).toBe(8)
     // Rows at the log end are viewed as they are: nothing folds past them.
     expect(restoreCheckpoint(ctx, checkpoint, logOf(session)).snapshot.values.contextBreakdown).toEqual(projected(ctx, session))
     appendSummaryMeter(ctx, session, first, last)
@@ -459,18 +500,22 @@ describe('contextBreakdown session projection', () => {
     }), { surfaceOp: { op: 'replace', startSeq: first, endSeq: last }, sourceEventSeqs: [first, last] })
     // The compact row resumes the fold: only the meter and the replacement fold on top of it.
     const restored = restoreCheckpoint(ctx, checkpoint, logOf(session))
-    expect(restored.snapshot.values.contextBreakdown).toEqual({ systemTokens: 5, toolsTokens: 0, messageTokens: 10 })
+    expect(restored.snapshot.values.contextBreakdown).toEqual({ systemTokens: 5, toolsTokens: 0, messageTokens: 10, toolResultTokens: 0 })
     // A scalar version-2 row is unusable: the key refolds from init over the whole log.
     const stale = { ...checkpoint, contextBreakdown: { ...row, ver: 2, val: { systemTokens: 1004, toolsTokens: 0, messageTokens: -989 } } }
     const replayed = restoreCheckpoint(ctx, stale, logOf(session))
     expect(replayed.snapshot.values.contextBreakdown).toEqual(projected(ctx, session))
-    expect(replayed.checkpoint['contextBreakdown']?.ver).toBe(7)
+    expect(replayed.checkpoint['contextBreakdown']?.ver).toBe(8)
     // A current-version row whose state fails the schema is discarded: the key refolds from init, not from the row.
     const invalid = {
       ...checkpoint,
       contextBreakdown: {
         ...row,
-        val: { systems: [{ seq: 0, tokens: -1 }], surfaceTokens: 0, breakdown: { systemTokens: 0, toolsTokens: 0, messageTokens: 0 } },
+        val: {
+          systems: [{ seq: 0, tokens: -1 }],
+          surfaceTokens: 0,
+          breakdown: { systemTokens: 0, toolsTokens: 0, messageTokens: 0, toolResultTokens: 0 },
+        },
       },
     }
     const refolded = restoreCheckpoint(ctx, invalid, logOf(session))
@@ -493,10 +538,10 @@ describe('contextBreakdown session projection', () => {
       // The version-3 row is discarded: the key refolds from init over the whole log.
       const restored = restoreCheckpoint(ctx, checkpoint, logOf(session))
       expect(restored.snapshot.values.contextBreakdown).toEqual({
-        systemTokens: 8, toolsTokens: staleValue.toolsTokens, messageTokens: 9,
+        systemTokens: 8, toolsTokens: staleValue.toolsTokens, messageTokens: 9, toolResultTokens: 0,
       })
       expect(restored.checkpoint).toEqual(current)
-      expect(restored.checkpoint['contextBreakdown']?.ver).toBe(7)
+      expect(restored.checkpoint['contextBreakdown']?.ver).toBe(8)
     } finally {
       await ctx.fiber.dispose()
     }
@@ -530,6 +575,7 @@ describe('contextBreakdown session projection', () => {
       systemTokens: 8,
       toolsTokens: 0,
       messageTokens: 9,
+      toolResultTokens: 0,
     })
   })
 

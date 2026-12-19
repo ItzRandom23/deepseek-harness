@@ -1,13 +1,13 @@
 /** Host-wide removal of every ended task shares per-row deletion's durability rules. */
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { MessageId } from '@deepseek-ai/dsh-llm/types'
+import type { SessionId } from '@turbo-agent/turbo-session'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { MessageId } from '@turbo-agent/turbo-llm/types'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { createAfterScheduleRecord, createEveryScheduleRecord } from '../src/domain.ts'
 import type { ScheduleId } from '../src/types.ts'
-import type { DomainFacility } from '@deepseek-ai/dsh-storage-domain'
+import type { DomainFacility } from '@turbo-agent/turbo-storage-domain'
 import { scheduleDomain, scheduleTaskSchema, type ScheduleTask } from '../src/storage.ts'
-import { StorageError } from '@deepseek-ai/dsh-storage'
+import { StorageError } from '@turbo-agent/turbo-storage'
 import { MemoryMediaPool } from '../../../storage/storage-domain/tests/helpers/memory-backend.ts'
 import { agentFor, gatedScheduleBackend, harness } from './harness.ts'
 

@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-deepseek-account",
+  "name": "@turbo-agent/turbo-deepseek-account",
   "description": "Sign in to DeepSeek and manage account credentials and notifications",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ItzRandom23/deepseek-harness.git",
     "directory": "packages/account/deepseek-account"
   },
   "type": "module",
@@ -25,6 +25,10 @@
     "./client-metadata": {
       "types": "./lib/types/client-metadata.d.ts",
       "default": "./lib/types/client-metadata.js"
+    },
+    "./legacy-cleanup": {
+      "types": "./lib/types/legacy-cleanup.d.ts",
+      "default": "./lib/types/legacy-cleanup.js"
     },
     "./src/*": "./src/*",
     "./package.json": "./package.json",
@@ -55,22 +59,22 @@
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/dsh-authorization": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-host-webserver": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*"
+    "@turbo-agent/turbo-brand": "workspace:*",
+    "@turbo-agent/turbo-util-values": "workspace:*",
+    "@turbo-agent/turbo-authorization": "workspace:*",
+    "@turbo-agent/turbo-credentials": "workspace:*",
+    "@turbo-agent/turbo-host-webserver": "workspace:*",
+    "@turbo-agent/turbo-typert-protocol": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/dsh-authorization": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-host-webserver": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*"
+    "@turbo-agent/turbo-client-connection": "workspace:*",
+    "@turbo-agent/turbo-brand": "workspace:*",
+    "@turbo-agent/turbo-util-values": "workspace:*",
+    "@turbo-agent/turbo-authorization": "workspace:*",
+    "@turbo-agent/turbo-credentials": "workspace:*",
+    "@turbo-agent/turbo-host-webserver": "workspace:*",
+    "@turbo-agent/turbo-typert-protocol": "workspace:*"
   },
   "dependencies": {
     "@deepseek-ai/schemastery": "workspace:~",

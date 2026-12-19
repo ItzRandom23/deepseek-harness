@@ -3,18 +3,18 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, it } from 'vitest'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { prepareSessionSnapshotFixtureForComparison } from '@deepseek-ai/dsh-llm-replay'
-import type { Session } from '@deepseek-ai/dsh-session'
+import { createUserMessage } from '@turbo-agent/turbo-llm'
+import { prepareSessionSnapshotFixtureForComparison } from '@turbo-agent/turbo-llm-replay'
+import type { Session } from '@turbo-agent/turbo-session'
 import {
   fixtureContext, formatSystemPromptSnapshot, normalizeSessionSnapshots,
   normalizedSystemPrompts, normalizedToolSchemas, parseToolSchemasSnapshot,
   redactSessionSnapshotIds, reconcileCatalogCreationTimes, refreshFixtureReplacements, scrubSessionSnapshot,
   stabilizeFixtureMessageIds, stabilizeRefreshLog, tokenizeSessionFixtureCwd,
-} from '@deepseek-ai/dsh-session-snapshot'
-import type {} from '@deepseek-ai/dsh-api-session-controller'
-import type {} from '@deepseek-ai/dsh-client-ui-sidechat'
-import type {} from '@deepseek-ai/dsh-goal'
+} from '@turbo-agent/turbo-session-snapshot'
+import type {} from '@turbo-agent/turbo-api-session-controller'
+import type {} from '@turbo-agent/turbo-client-ui-sidechat'
+import type {} from '@turbo-agent/turbo-goal'
 import {
   launchWebScaffold, normalizeWebSessionVolatiles, rawSessionLog, readPersistedEvents,
   recordedSessionFixturePath, selectedSessionFixture, webSnapshotMode,

@@ -11,7 +11,7 @@
  */
 
 import { useEffect, useId, useRef, type KeyboardEvent, type MouseEvent } from 'react'
-import { IconAgentPresetOutlineRegular, IconCloseOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { IconAgentPresetOutlineRegular, IconCloseOutlineRegular } from '@turbo-agent/turbo-client-ui-primitives/client'
 import css from './ComposerPresetNotice.module.css'
 
 /** Props of the composer preset notice. */
@@ -26,6 +26,13 @@ export interface ComposerPresetNoticeProps {
   readonly onClose: () => void
   /** Hide the notice without dismissing it: the user clicked it or began typing in the editor it covers. */
   readonly onYield: () => void
+  /**
+   * Optional primary action rendered under the body. When present, a notice
+   * click no longer yields to the editor; the action owns the click.
+   */
+  readonly action?: { readonly label: string; readonly onAction: () => void }
+  /** Step aside on editor input. Defaults to true; suggestion notices that react to typing pass false. */
+  readonly yieldOnInput?: boolean
 }
 
 /** The composer card and its editor, as `ui-conversation` marks them. */
@@ -46,12 +53,15 @@ const ARROW_AREA = `${ARROW_OUTLINE}V0H0Z`
  * @param props - localized copy and the dismissal and step-aside callbacks.
  * @returns the notice, centered above the wrapper with an arrow pointing at it.
  */
-export function ComposerPresetNotice({ title, body, closeLabel, onClose, onYield }: ComposerPresetNoticeProps) {
+export function ComposerPresetNotice(
+  { title, body, closeLabel, onClose, onYield, action, yieldOnInput = true }: ComposerPresetNoticeProps,
+) {
   const titleId = useId()
   const root = useRef<HTMLSpanElement>(null)
 
   // Text typed under the notice would be unreadable, so the first input in the editor hides it.
   useEffect(() => {
+    if (!yieldOnInput) return
     const card = root.current?.closest(COMPOSER_CARD)
     if (card === null || card === undefined) return
     const onInput = (event: Event): void => {
@@ -61,7 +71,7 @@ export function ComposerPresetNotice({ title, body, closeLabel, onClose, onYield
     return () => {
       for (const type of EDITOR_INPUT_EVENTS) card.removeEventListener(type, onInput)
     }
-  }, [onYield])
+  }, [onYield, yieldOnInput])
 
   const closeOnEscape = (event: KeyboardEvent): void => {
     if (event.key !== 'Escape') return
@@ -69,10 +79,16 @@ export function ComposerPresetNotice({ title, body, closeLabel, onClose, onYield
     event.stopPropagation()
     onClose()
   }
-  // A click on the notice lands where the editor is, so it goes to the editor.
+  // A click on the notice lands where the editor is, so it goes to the editor;
+  // an actionable notice owns its click instead (the action button stops propagation).
   const yieldToEditor = (event: MouseEvent<HTMLElement>): void => {
+    if (action !== undefined) return
     event.currentTarget.closest(COMPOSER_CARD)?.querySelector<HTMLElement>(COMPOSER_EDITOR)?.focus()
     onYield()
+  }
+  const runAction = (event: MouseEvent): void => {
+    event.stopPropagation()
+    action?.onAction()
   }
   const close = (event: MouseEvent): void => {
     // The close button dismisses; it does not also step aside for the editor.
@@ -92,6 +108,9 @@ export function ComposerPresetNotice({ title, body, closeLabel, onClose, onYield
       <IconAgentPresetOutlineRegular className={css.icon} />
       <span id={titleId} className={css.title}>{title}</span>
       <span className={css.body}>{body}</span>
+      {action !== undefined && (
+        <button type="button" className={css.action} onClick={runAction}>{action.label}</button>
+      )}
       <button type="button" className={css.close} aria-label={closeLabel} onClick={close}>
         <IconCloseOutlineRegular size={10} />
       </button>

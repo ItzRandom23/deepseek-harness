@@ -6,24 +6,24 @@
  */
 import { randomUUID } from 'node:crypto'
 import type { Context } from '@deepseek-ai/cordis'
-import { installModelSelection } from '@deepseek-ai/dsh-agent'
-import type { Agent, AgentSetup } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-agent-default-model'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry'
-import type {} from '@deepseek-ai/dsh-api-session-controller'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type {} from '@deepseek-ai/dsh-goal'
+import { installModelSelection } from '@turbo-agent/turbo-agent'
+import type { Agent, AgentSetup } from '@turbo-agent/turbo-agent'
+import type {} from '@turbo-agent/turbo-agent-default-model'
+import type {} from '@turbo-agent/turbo-agent-preset-registry'
+import type {} from '@turbo-agent/turbo-api-session-controller'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type {} from '@turbo-agent/turbo-goal'
 // Type-only: the `plan/mode` member of SessionEventMap.
-import type {} from '@deepseek-ai/dsh-plan-mode'
-import { buildForkSeed, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionHeader, SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
-import { SessionQueryError, type SessionObservation } from '@deepseek-ai/dsh-session-query'
-import type {} from '@deepseek-ai/dsh-session-title'
+import type {} from '@turbo-agent/turbo-plan-mode'
+import { buildForkSeed, SessionLogOffset } from '@turbo-agent/turbo-session'
+import type { SessionEvent, SessionHeader, SessionId, SessionSeq } from '@turbo-agent/turbo-session'
+import { SessionQueryError, type SessionObservation } from '@turbo-agent/turbo-session-query'
+import type {} from '@turbo-agent/turbo-session-title'
 // Type-only: the `todo/write` member of SessionEventMap.
-import type {} from '@deepseek-ai/dsh-tool-todo'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
-import type {} from '@deepseek-ai/dsh-workspace'
-import type { Workspace } from '@deepseek-ai/dsh-workspace'
+import type {} from '@turbo-agent/turbo-tool-todo'
+import { RemoteError } from '@turbo-agent/turbo-typert-protocol'
+import type {} from '@turbo-agent/turbo-workspace'
+import type { Workspace } from '@turbo-agent/turbo-workspace'
 
 /**
  * Resolve the initial title for this source's next side conversation: the bare `titlePrefix` for the first
@@ -214,9 +214,9 @@ export async function forkSideConversation(
         ...(composition.agentPreset === undefined ? {} : { agentPreset: composition.agentPreset }),
       },
       agentOptions: {
-        get provider() { return defaults.currentSelection().provider },
-        get model() { return defaults.currentSelection().model },
-        get reasoningEffort() { return defaults.currentSelection().reasoningEffort },
+        get provider() { return defaults.currentSelection()?.provider as string },
+        get model() { return defaults.currentSelection()?.model as string },
+        get reasoningEffort() { return defaults.currentSelection()?.reasoningEffort },
       },
       setup: composition.setup,
     })

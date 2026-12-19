@@ -3,19 +3,19 @@
  * services. Settings owns redacted reads and writes. Its sibling controllers
  * expose credentials and the model catalog.
  *
- * @module @deepseek-ai/dsh-api-settings-controller
+ * @module @turbo-agent/turbo-api-settings-controller
  */
 
 import { Context } from '@deepseek-ai/cordis'
 import {
   openNativeTextFile,
-} from '@deepseek-ai/dsh-native-command'
-import type { SettingsDescriptor, SettingsPathOp, SettingsForms } from '@deepseek-ai/dsh-settings'
+} from '@turbo-agent/turbo-native-command'
+import type { SettingsDescriptor, SettingsPathOp, SettingsForms } from '@turbo-agent/turbo-settings'
 import type {
   SettingsDescribeValue, SettingsNamespaceView, SettingsPathOpView,
-} from '@deepseek-ai/dsh-settings/types'
-import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+} from '@turbo-agent/turbo-settings/types'
+import { Remote, RemoteError, TypertRemoteService } from '@turbo-agent/turbo-typert-protocol'
+import type { JsonValue } from '@turbo-agent/turbo-util-values'
 import { z } from 'zod'
 import { CredentialsController } from './credentials.ts'
 import { ModelController } from './models.ts'
@@ -222,7 +222,7 @@ export class SettingsController extends TypertRemoteService {
     if (settings === undefined) {
       throw new RemoteError(
         'gateway/internal',
-        'settings service is absent: mount @deepseek-ai/dsh-settings with @deepseek-ai/dsh-config-editor in the profile composition',
+        'settings service is absent: mount @turbo-agent/turbo-settings with @turbo-agent/turbo-config-editor in the profile composition',
         {},
       )
     }

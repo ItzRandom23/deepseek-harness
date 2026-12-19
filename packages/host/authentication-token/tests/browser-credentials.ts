@@ -1,5 +1,5 @@
 /** Mutable credential records used by the token implementation tests. */
-import { CredentialProvider, credentialKey, type CredentialKey, type CredentialRecord, type CredentialRecordEntry } from '@deepseek-ai/dsh-credentials'
+import { CredentialProvider, credentialKey, type CredentialKey, type CredentialRecord, type CredentialRecordEntry } from '@turbo-agent/turbo-credentials'
 import { Context } from '@deepseek-ai/cordis'
 import { onTestFinished } from 'vitest'
 

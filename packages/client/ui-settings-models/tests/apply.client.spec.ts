@@ -1,24 +1,25 @@
 /** Models section registration: slot declaration injection, the locale-following label thunk, and HMR recovery. */
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { JsonValue } from '@turbo-agent/turbo-util-values'
 import Schema from '@deepseek-ai/schemastery'
 import { Context } from '@deepseek-ai/cordis'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
-import { resolveSlotLabel } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { syncedConfig, TestRemote } from '@deepseek-ai/dsh-client-test-runtime'
-import { remoteDefaultResponses } from '@deepseek-ai/dsh-client-test-runtime/src/assembly/remote-default-responses.ts'
-import { ok, RemoteMock } from '@deepseek-ai/dsh-remote-mock'
-import { apply as settingsApply, inject as settingsInject } from '@deepseek-ai/dsh-client-ui-settings/client'
-import { apply, inject, refreshIfLoaded } from '@deepseek-ai/dsh-client-ui-settings-models/client'
+import { resolveSlotLabel } from '@turbo-agent/turbo-client-ui-slots/client'
+import { SlotRegistry } from '@turbo-agent/turbo-client-ui-renderer/client'
+import { LocaleRuntime } from '@turbo-agent/turbo-client-locale/client'
+import { syncedConfig, TestRemote } from '@turbo-agent/turbo-client-test-runtime'
+import { remoteDefaultResponses } from '@turbo-agent/turbo-client-test-runtime/src/assembly/remote-default-responses.ts'
+import { ok, RemoteMock } from '@turbo-agent/turbo-remote-mock'
+import { apply as settingsApply, inject as settingsInject } from '@turbo-agent/turbo-client-ui-settings/client'
+import { apply, inject, refreshIfLoaded } from '@turbo-agent/turbo-client-ui-settings-models/client'
 import {
   WELCOME_NOTICE_ACK_FIELD, WELCOME_NOTICE_SETTINGS_NAMESPACE, WELCOME_NOTICE_VERSION,
 } from '../src/onboarding-copy.ts'
 import { ModelsSection } from '../src/client/ModelsSection.tsx'
 import { DeepSeekOnboardingDialog } from '../src/client/DeepSeekOnboardingDialog.tsx'
 import { WelcomeNotice } from '../src/client/WelcomeNotice.tsx'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
+import { ProviderConnectPrompt } from '../src/client/ProviderConnectPrompt.tsx'
+import { createSnapshotStore } from '@turbo-agent/turbo-client-store'
+import type { ObservableSnapshot } from '@turbo-agent/turbo-client-store'
 import * as hostPlugin from '../src/index.ts'
 
 afterEach(() => { vi.unstubAllGlobals() })
@@ -74,8 +75,8 @@ function automaticSource(slots: SlotRegistry): ObservableSnapshot<boolean> {
 
 describe('ui-settings-models apply', () => {
   it('declares a live credential-onboarding switch without Host behavior', () => {
-    expect(hostPlugin.Config({}).credentialOnboarding.get()).toBe(true)
-    expect(hostPlugin.Config({ credentialOnboarding: false }).credentialOnboarding.get()).toBe(false)
+    expect(hostPlugin.Config({}).credentialOnboarding.get()).toBe(false)
+    expect(hostPlugin.Config({ credentialOnboarding: true }).credentialOnboarding.get()).toBe(true)
     expect(hostPlugin.Config['~standard'].validate({ credentialOnboarding: 'false' })).toHaveProperty('issues')
     hostPlugin.apply(new Context(), hostPlugin.Config({}))
   })
@@ -86,7 +87,7 @@ describe('ui-settings-models apply', () => {
     try {
       const plugin = ctx.plugin({ inject: [...inject], apply }, syncedConfig({ credentialOnboarding: false }))
       await plugin.await()
-      expect(slots.entries('settings.onboarding').map(entry => entry.options.id)).toEqual(['welcome-notice', 'deepseek-official'])
+      expect(slots.entries('settings.onboarding').map(entry => entry.options.id)).toEqual(['welcome-notice', 'provider-connect', 'deepseek-official'])
       expect(automaticSource(slots).getSnapshot()).toBe(false)
       expect(slots.entries('settings.section').map(entry => entry.options.id)).toEqual(['models'])
       await plugin.dispose()
@@ -105,12 +106,12 @@ describe('ui-settings-models apply', () => {
       const ref = { get: read, getSnapshot: read, subscribe: (fn: () => void) => value.subscribe(fn) }
       await ctx.plugin({ inject: [...inject], apply }, { credentialOnboarding: ref }).await()
       const source = automaticSource(slots)
-      expect(source.getSnapshot()).toBe(true)
+      expect(source.getSnapshot()).toBe(false)
       const listener = vi.fn()
       const unsubscribe = source.subscribe(listener)
-      value.set(false)
+      value.set(true)
       expect(listener).toHaveBeenCalledTimes(1)
-      expect(source.getSnapshot()).toBe(false)
+      expect(source.getSnapshot()).toBe(true)
       unsubscribe()
     } finally {
       await ctx.fiber.dispose()
@@ -156,7 +157,11 @@ describe('ui-settings-models apply', () => {
     expect(injected.hooks.snapshot).toBe(injected.controller.store)
     expect(typeof injected.operations.writeSettings).toBe('function')
     const onboarding = before.slots.entries('settings.onboarding')
-    expect(onboarding).toHaveLength(2)
+    expect(onboarding).toHaveLength(3)
+    expect(onboarding.find(entry => entry.options.id === 'provider-connect')).toMatchObject({
+      component: ProviderConnectPrompt,
+      options: { id: 'provider-connect', order: -50 },
+    })
     expect(onboarding.find(entry => entry.options.id === 'welcome-notice')).toMatchObject({
       component: WelcomeNotice,
       options: { id: 'welcome-notice', order: -100 },
@@ -183,7 +188,7 @@ describe('ui-settings-models apply', () => {
     declare(after.slots)
     await Promise.resolve()
     expect(after.slots.entries('settings.section')[0]!.component).toBe(ModelsSection)
-    expect(after.slots.entries('settings.onboarding')).toHaveLength(2)
+    expect(after.slots.entries('settings.onboarding')).toHaveLength(3)
     // The self-inflicted ledger notifications hit the duplicate guard.
     expect(after.slots.entries('settings.section')).toHaveLength(1)
   })
@@ -222,7 +227,7 @@ describe('ui-settings-models apply', () => {
     declare(b.slots)
     await Promise.resolve()
     expect(b.slots.entries('settings.section')[0]!.component).toBe(ModelsSection)
-    expect(b.slots.entries('settings.onboarding')).toHaveLength(2)
+    expect(b.slots.entries('settings.onboarding')).toHaveLength(3)
     // The locale path also recovers through the same ledger re-check.
     b.locale.setLocale('en')
     expect(resolveSlotLabel(b.slots.entries('settings.section')[0]!.options.label)).toBe('Models')

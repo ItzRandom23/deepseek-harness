@@ -6,13 +6,13 @@
 import { useCallback, useRef, useState, type ReactNode } from 'react'
 import {
   IconChevronDownOutlineRegular, IconHubOutlineRegular, Menu, Tooltip, type MenuEntry,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InjectFace, PropsLocale, PropsRenderFactories } from '@deepseek-ai/dsh-client-ui-slots/client'
+} from '@turbo-agent/turbo-client-ui-primitives/client'
+import type { InjectFace, PropsLocale, PropsRenderFactories } from '@turbo-agent/turbo-client-ui-slots/client'
 // Type-only: the generic dialog Factory's input props and listing contract.
-import type { DirectoryBrowserListing } from '@deepseek-ai/dsh-client-ui-directory-picker-browse/client'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import type { RemoteFailure, RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import type { DirectoryBrowserListing } from '@turbo-agent/turbo-client-ui-directory-picker-browse/client'
+import type {} from '@turbo-agent/turbo-client-ui-conversation/client'
+import { HarnessError } from '@turbo-agent/turbo-error'
+import type { RemoteFailure, RemoteResult } from '@turbo-agent/turbo-typert-protocol'
 import type { ExecHostOptionHost, ExecHostOptionListing, ExecHostOptionRefusedReason, ExecHostOptionState } from '../types.ts'
 import type { ExecHostFace } from './controller.ts'
 import type { ExecHostLocaleKey, NS } from './locales.ts'

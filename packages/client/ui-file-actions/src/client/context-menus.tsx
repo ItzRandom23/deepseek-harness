@@ -1,10 +1,10 @@
 /** Original-file menu contributions owned by the file-action capability. */
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-client-ui-context-menu/client'
-import type {} from '@deepseek-ai/dsh-api-workspace-files/remote'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type {} from '@turbo-agent/turbo-client-ui-context-menu/client'
+import type {} from '@turbo-agent/turbo-api-workspace-files/remote'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
 import type { FileActions, FileActionSource } from '../types.ts'
-import { fileMediaUrl } from '@deepseek-ai/dsh-util-workspace-path'
+import { fileMediaUrl } from '@turbo-agent/turbo-util-workspace-path'
 import mime from 'mime'
 import type { FileActionKey } from './locales.ts'
 

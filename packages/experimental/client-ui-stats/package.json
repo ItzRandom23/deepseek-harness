@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-experimental-client-ui-stats",
+  "name": "@turbo-agent/turbo-experimental-client-ui-stats",
   "description": "Per-turn and per-step context, timing, cache, and tool-cost table contributed as an experimental conversation View",
   "version": "0.3.0-rc.1",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ItzRandom23/deepseek-harness.git",
     "directory": "packages/experimental/client-ui-stats"
   },
   "type": "module",
@@ -29,10 +29,10 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-session-controller",
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-conversation",
-        "@deepseek-ai/dsh-client-ui-renderer"
+        "@turbo-agent/turbo-api-session-controller",
+        "@turbo-agent/turbo-client-locale",
+        "@turbo-agent/turbo-client-ui-conversation",
+        "@turbo-agent/turbo-client-ui-renderer"
       ],
       "platform": "web"
     }
@@ -47,30 +47,30 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent-team": "workspace:*",
-    "@deepseek-ai/dsh-api-session-controller": "workspace:*",
-    "@deepseek-ai/dsh-attachment": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-conversation": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-renderer": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-session": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-llm-retry": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-tool-registry-ptc": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
+    "@turbo-agent/turbo-agent-team": "workspace:*",
+    "@turbo-agent/turbo-api-session-controller": "workspace:*",
+    "@turbo-agent/turbo-attachment": "workspace:*",
+    "@turbo-agent/turbo-brand": "workspace:*",
+    "@turbo-agent/turbo-client-locale": "workspace:*",
+    "@turbo-agent/turbo-client-store": "workspace:*",
+    "@turbo-agent/turbo-client-test-runtime": "workspace:*",
+    "@turbo-agent/turbo-client-ui-conversation": "workspace:*",
+    "@turbo-agent/turbo-client-ui-primitives": "workspace:*",
+    "@turbo-agent/turbo-client-ui-renderer": "workspace:*",
+    "@turbo-agent/turbo-client-ui-session": "workspace:*",
+    "@turbo-agent/turbo-client-ui-slots": "workspace:*",
+    "@turbo-agent/turbo-llm": "workspace:*",
+    "@turbo-agent/turbo-llm-retry": "workspace:*",
+    "@turbo-agent/turbo-session": "workspace:*",
+    "@turbo-agent/turbo-tool-registry-ptc": "workspace:*",
+    "@turbo-agent/turbo-tools": "workspace:*",
     "@testing-library/react": "^16.1.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "@deepseek-ai/dsh-compaction": "workspace:*",
-    "@deepseek-ai/dsh-session-stats": "workspace:*",
-    "@deepseek-ai/dsh-token-meter": "workspace:*",
-    "@deepseek-ai/dsh-user-approval": "workspace:*"
+    "@turbo-agent/turbo-compaction": "workspace:*",
+    "@turbo-agent/turbo-session-stats": "workspace:*",
+    "@turbo-agent/turbo-token-meter": "workspace:*",
+    "@turbo-agent/turbo-user-approval": "workspace:*"
   },
   "files": [
     "locale/*.json",

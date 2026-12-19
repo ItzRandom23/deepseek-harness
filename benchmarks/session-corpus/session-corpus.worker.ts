@@ -5,27 +5,27 @@ import { join } from 'node:path'
 import { performance } from 'node:perf_hooks'
 import { scheduler } from 'node:timers/promises'
 import { Context } from '@deepseek-ai/cordis'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { agentPresetProjectionDefinition } from '@deepseek-ai/dsh-agent-preset-registry'
-import RemoteAccessService from '@deepseek-ai/dsh-api-remote-access'
-import type SessionController from '@deepseek-ai/dsh-api-session-controller'
-import { currentSessionMessageProjections } from '@deepseek-ai/dsh-session-format-catalog/message-projections'
-import { SessionLogOffset } from '@deepseek-ai/dsh-session'
-import { Session, validateSessionLog } from '@deepseek-ai/dsh-session-store'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import SessionProjectionCache, { checkpointRecord, projectionCacheDomainSpec } from '@deepseek-ai/dsh-session-projection-cache'
-import type { CheckpointRecord } from '@deepseek-ai/dsh-session-projection-cache'
-import SqliteSessionQueryEngine from '@deepseek-ai/dsh-session-query-sqlite'
-import * as SessionStatsPlugin from '@deepseek-ai/dsh-session-stats'
-import SessionTitleService from '@deepseek-ai/dsh-session-title'
-import * as SessionTurnOutlinePlugin from '@deepseek-ai/dsh-session-turn-outline'
-import Storage from '@deepseek-ai/dsh-storage'
-import * as StorageDomain from '@deepseek-ai/dsh-storage-domain'
-import type { KvTable } from '@deepseek-ai/dsh-storage-domain'
-import * as StorageJson from '@deepseek-ai/dsh-storage-json'
-import TokenMeter from '@deepseek-ai/dsh-token-meter'
+import AgentLoop from '@turbo-agent/turbo-agent-loop'
+import { mountAgentLoopTestDependencies } from '@turbo-agent/turbo-agent-loop-testkit'
+import { agentPresetProjectionDefinition } from '@turbo-agent/turbo-agent-preset-registry'
+import RemoteAccessService from '@turbo-agent/turbo-api-remote-access'
+import type SessionController from '@turbo-agent/turbo-api-session-controller'
+import { currentSessionMessageProjections } from '@turbo-agent/turbo-session-format-catalog/message-projections'
+import { SessionLogOffset } from '@turbo-agent/turbo-session'
+import { Session, validateSessionLog } from '@turbo-agent/turbo-session-store'
+import type { SessionId } from '@turbo-agent/turbo-session'
+import * as JsonlSessionPersistence from '@turbo-agent/turbo-session-persistence-jsonl'
+import SessionProjectionCache, { checkpointRecord, projectionCacheDomainSpec } from '@turbo-agent/turbo-session-projection-cache'
+import type { CheckpointRecord } from '@turbo-agent/turbo-session-projection-cache'
+import SqliteSessionQueryEngine from '@turbo-agent/turbo-session-query-sqlite'
+import * as SessionStatsPlugin from '@turbo-agent/turbo-session-stats'
+import SessionTitleService from '@turbo-agent/turbo-session-title'
+import * as SessionTurnOutlinePlugin from '@turbo-agent/turbo-session-turn-outline'
+import Storage from '@turbo-agent/turbo-storage'
+import * as StorageDomain from '@turbo-agent/turbo-storage-domain'
+import type { KvTable } from '@turbo-agent/turbo-storage-domain'
+import * as StorageJson from '@turbo-agent/turbo-storage-json'
+import TokenMeter from '@turbo-agent/turbo-token-meter'
 import { assertBuiltBenchmarkRuntime } from '../support/built-worker.ts'
 import { serializeRecord } from '../../packages/storage/storage-json/src/format.ts'
 import { ANCHOR_COUNT } from './corpus-shape.ts'
@@ -365,10 +365,10 @@ async function measureFork(root: string, ranks: readonly number[]): Promise<Fork
 }
 
 assertBuiltBenchmarkRuntime(import.meta.url, Object.fromEntries([
-  '@deepseek-ai/dsh-api-session-controller',
-  '@deepseek-ai/dsh-session-persistence-jsonl',
-  '@deepseek-ai/dsh-session-query-sqlite',
-  '@deepseek-ai/dsh-session-projection-cache',
+  '@turbo-agent/turbo-api-session-controller',
+  '@turbo-agent/turbo-session-persistence-jsonl',
+  '@turbo-agent/turbo-session-query-sqlite',
+  '@turbo-agent/turbo-session-projection-cache',
 ].map(name => [name, import.meta.resolve(name)])))
 
 const USAGE = 'usage: session-corpus.worker.js <root> <anchors anchors...|seed name count|list count|search|fork ranks...>'

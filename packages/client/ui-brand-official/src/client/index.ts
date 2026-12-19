@@ -1,27 +1,43 @@
-/** Official DeepSeek Harness occupants: the profile-gated sidebar brand slots and the home whale frame layer. */
+/** Official Turbo Agent occupants: sidebar artwork, the home bolt layer, and its animation preference. */
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import { PixelWhale } from './home-whale/PixelWhale.tsx'
+import type {} from '@turbo-agent/turbo-client-ui-renderer/client'
+import type {} from '@turbo-agent/turbo-client-ui-sidebar/client'
+import type {} from '@turbo-agent/turbo-client-ui-conversation/client'
+import type {} from '@turbo-agent/turbo-client-locale/client'
 import { OfficialBrandMark, OfficialBrandName } from './Brand.tsx'
+import { HomeAnimationRow } from './home-bolt/HomeAnimationRow.tsx'
+import { HomeBolt } from './home-bolt/HomeBolt.tsx'
+import { de, en, es, fr, ja, pt, ru, zh, type BrandOfficialKey } from './locales.ts'
 
-/** Required services: the UI slot registry, and `theme`, whose owner publishes the `useTheme` prop the whale reads. */
-export const inject = ['slots', 'theme']
+declare module '@turbo-agent/turbo-client-ui-slots/client' {
+  interface LocaleNamespaceMap {
+    /** The official brand copy. */
+    'brand.official': BrandOfficialKey
+  }
+}
+
+/** Required services: the UI slot registry and locale dictionaries. */
+export const inject = ['slots', 'locale', 'theme']
 
 /**
- * Fill official sidebar artwork and frame the blank home with the whale decoration.
+ * Fill the official sidebar artwork slots.
  * @param ctx - Client root context.
  */
 export function apply(ctx: ClientContext): void {
-  ctx.slots.inject('conversation.hero.frame', () => ctx.slots.register({
-    name: 'conversation.hero.frame',
-    id: 'pixel-whale',
-  }, PixelWhale))
-  if (process.env.DSH_CLIENT_BUILD_PROFILE !== 'official') return
+  ctx.effect(() => ctx.locale.register('brand.official', { en, zh, ja, es, fr, de, ru, pt }), 'ui-brand-official: dictionaries')
+  ctx.slots.inject('conversation.hero.frame', () =>
+    ctx.slots.register({ name: 'conversation.hero.frame', id: 'home-bolt' }, HomeBolt))
+  ctx.slots.inject('conversation.hero.brand.mark', () =>
+    ctx.slots.register({ name: 'conversation.hero.brand.mark' }, OfficialBrandMark))
+  ctx.slots.inject('settings.general.group.display.item', () => ctx.slots.register({
+    name: 'settings.general.group.display.item',
+    id: 'home-animation',
+    order: 14,
+    locale: 'brand.official',
+  }, HomeAnimationRow))
   ctx.slots.inject('sidebar.brand.mark', () =>
     ctx.slots.inject('sidebar.brand.name', function* () {
       yield ctx.slots.register({ name: 'sidebar.brand.mark' }, OfficialBrandMark)
-      yield ctx.slots.register({ name: 'sidebar.brand.name' }, OfficialBrandName)
+      yield ctx.slots.register({ name: 'sidebar.brand.name', locale: 'brand.official' }, OfficialBrandName)
     }))
 }

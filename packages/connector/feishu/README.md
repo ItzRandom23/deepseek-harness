@@ -3,7 +3,7 @@ description: "Add the Feishu plugin to a profile: the official lark-cli with its
 kind: "package-bundle"
 ---
 
-# @deepseek-ai/dsh-feishu
+# @turbo-agent/turbo-feishu
 
 English | [中文](README.zh.md)
 
@@ -30,8 +30,8 @@ The Feishu plugin lets conversations use Feishu through the official `lark-cli`.
 Install the plugin from the Web sidebar's **Plugins** page or with the CLI:
 
 ```sh
-dsh plugin --profile web add @deepseek-ai/dsh-feishu
-dsh plugin --profile web remove @deepseek-ai/dsh-feishu
+dsh plugin --profile web add @turbo-agent/turbo-feishu
+dsh plugin --profile web remove @turbo-agent/turbo-feishu
 ```
 
 pnpm blocks the `@larksuite/cli` install script, which downloads and verifies the official native binary; approve it through the Plugins page's **Allow these scripts and retry** or the other paths that [Plugin Manager](../../boot/plugin-manager/README.md) documents. An installation that did not run the script, such as a source checkout or a `link:` install, has no executable; the `feishu` row then loads without it and [downloads it](#cli-download).
@@ -70,7 +70,7 @@ A check runs `auth status --verify --json`. The account reads `connected` only w
 
 An account check or sign-out gets the `commandTimeoutMs` of the [`cli-account` row](../cli-account/README.md#use-this-package), 30 seconds by default. App setup and sign-in wait up to 10 minutes for the user in the browser, and each command keeps at most 1 MiB of stdout; the CLI account Service fixes both limits.
 
-The generated [config catalog](../../../docs/config-catalog.md#deepseek-aidsh-feishu) is the exhaustive source of supported fields.
+The generated [config catalog](../../../docs/config-catalog.md#turbo-agentturbo-feishu) is the exhaustive source of supported fields.
 
 -----
 

@@ -1,16 +1,16 @@
 /** Session Remote owner: cold reads, explicit Agent commands, and live control state. */
 
-import type { Agent } from '@deepseek-ai/dsh-agent'
+import type { Agent } from '@turbo-agent/turbo-agent'
 import { Context, Service } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import { errorChain, type MessageSource } from '@deepseek-ai/dsh-llm'
-import type {} from '@deepseek-ai/dsh-client-file-upload'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionObservation } from '@deepseek-ai/dsh-session-query'
-import { Remote, RemoteError, TypertRemoteService, principalOf } from '@deepseek-ai/dsh-typert-protocol'
-import { canonicalClientTimeZone } from '@deepseek-ai/dsh-util-time'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
-import type {} from '@deepseek-ai/dsh-api-remote-access'
+import { errorChain, type MessageSource } from '@turbo-agent/turbo-llm'
+import type {} from '@turbo-agent/turbo-client-file-upload'
+import type { SessionId } from '@turbo-agent/turbo-session'
+import type { SessionObservation } from '@turbo-agent/turbo-session-query'
+import { Remote, RemoteError, TypertRemoteService, principalOf } from '@turbo-agent/turbo-typert-protocol'
+import { canonicalClientTimeZone } from '@turbo-agent/turbo-util-time'
+import { assertNever } from '@turbo-agent/turbo-util-values'
+import type {} from '@turbo-agent/turbo-api-remote-access'
 import {
   ApiSessionAgentController,
   type ApiSessionAgentResult,

@@ -11,7 +11,7 @@
  * bundle change is visible at the next import. Node only — the
  * whole-client tier runs under vitest, and this is the one place it reads the
  * repository.
- * @module @deepseek-ai/dsh-client-test-runtime/src/assembly/bundle-roster
+ * @module @turbo-agent/turbo-client-test-runtime/src/assembly/bundle-roster
  */
 import { existsSync, readFileSync, realpathSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -19,14 +19,14 @@ import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { evaluate, isJsExpr, type EntryOptions } from '@deepseek-ai/cordis-plugin-loader'
 import { applyEntryPatches, parseEntryYaml, type PatchOptions } from '@deepseek-ai/cordis-plugin-include'
-import { exactPackageSpecifier, parseDshClient } from '@deepseek-ai/dsh-client-modules/client'
+import { exactPackageSpecifier, parseDshClient } from '@turbo-agent/turbo-client-modules/client'
 import { ClientRoster, type ClientRosterRow } from './roster.ts'
 
 /**
  * The `web` profile's bundle layers, in the order `dsh --profile web` applies them
- * (`PROFILE_TEMPLATES.web` in `@deepseek-ai/dsh-official-bundles`).
+ * (`PROFILE_TEMPLATES.web` in `@turbo-agent/turbo-official-bundles`).
  */
-export const WEB_PROFILE_BUNDLES: readonly string[] = ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app']
+export const WEB_PROFILE_BUNDLES: readonly string[] = ['@turbo-agent/turbo-base', '@turbo-agent/turbo-web-app']
 
 interface PackageManifest {
   name?: unknown
@@ -44,6 +44,7 @@ interface BundleLayer {
  * @param bundles - bundle package names in application order.
  * @param anchor - file whose package resolution locates the bundles; default this package.
  * @param disabledContext - optional Loader evaluation scope for trusted `disabled` expressions.
+ * @param includeDisabled - optional package names whose `disabled` flags are ignored for an opt-in feature test roster.
  * @returns the roster in composition order, one row per package.
  * @throws {Error} when a bundle, its patch file, or an enabled row's package does not resolve, when the patch list
  * is not a list or does not apply as written, or when a browser row has an unevaluated `disabled` expression.
@@ -52,6 +53,7 @@ export function bundleRoster(
   bundles: readonly string[],
   anchor: string = fileURLToPath(import.meta.url),
   disabledContext?: object,
+  includeDisabled: readonly string[] = [],
 ): ClientRoster {
   const layers = bundles.map(name => readLayer(name, anchor))
   const entries = applyEntryPatches([], layers.flatMap(layer => layer.patches), (message: string, ...args: unknown[]) => {
@@ -60,10 +62,12 @@ export function bundleRoster(
   const anchors = layers.map(layer => layer.manifestPath)
   const rows: ClientRosterRow[] = []
   const seen = new Set<string>()
+  const included = new Set(includeDisabled)
   for (const { entry, disabled } of flattenGroups(entries)) {
     const name = exactPackageSpecifier(entry.name)
-    if (name === undefined || disabled.includes(true) || seen.has(name)) continue
+    if (name === undefined || (disabled.includes(true) && !included.has(name)) || seen.has(name)) continue
     if (disabledContext !== undefined
+      && !included.has(name)
       && disabled.some(value => isJsExpr(value) && Boolean(evaluate(disabledContext, value.__jsExpr)))) continue
     seen.add(name)
     const manifestPath = locateManifest(anchors, name)
@@ -164,3 +168,11 @@ const webProfileServices: Readonly<Record<string, object | undefined>> = { profi
 export const webApp: ClientRoster = bundleRoster(WEB_PROFILE_BUNDLES, undefined, {
   get: (name: string) => webProfileServices[name],
 })
+
+/** Test roster that explicitly re-enables the optional account UI for its package-level tests. */
+export const webAppWithAccount: ClientRoster = bundleRoster(WEB_PROFILE_BUNDLES, undefined, {
+  get: (name: string) => webProfileServices[name],
+}, [
+  '@turbo-agent/turbo-client-ui-settings-account',
+  '@turbo-agent/turbo-client-ui-account-notifications',
+])

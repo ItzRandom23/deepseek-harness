@@ -6,17 +6,17 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent, AgentStatus } from '@deepseek-ai/dsh-agent'
-import CommandRuntime from '@deepseek-ai/dsh-commands'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import * as CommandFeedback from '@deepseek-ai/dsh-command-feedback'
-import { getOrCreateAnonymousUserId } from '@deepseek-ai/dsh-anonymous-user-id'
-import { createLiveSession, unsupportedModel, unsupportedInbox } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import AgentRegistry from '@turbo-agent/turbo-agent'
+import type { Agent, AgentStatus } from '@turbo-agent/turbo-agent'
+import CommandRuntime from '@turbo-agent/turbo-commands'
+import { type SessionId } from '@turbo-agent/turbo-session'
+import SessionStore from '@turbo-agent/turbo-session-store'
+import * as CommandFeedback from '@turbo-agent/turbo-command-feedback'
+import { getOrCreateAnonymousUserId } from '@turbo-agent/turbo-anonymous-user-id'
+import { createLiveSession, unsupportedModel, unsupportedInbox } from '@turbo-agent/turbo-agent-loop-testkit'
+import { brandString } from '@turbo-agent/turbo-brand'
 
 let root: string | undefined
 let context: Context | undefined
@@ -61,13 +61,13 @@ describe('/feedback real Loader composition through cordis.yml', () => {
     vi.stubEnv('DSH_HOME', root)
     const configPath = join(root, 'cordis.yml')
     await writeFile(configPath, [
-      "- name: '@deepseek-ai/dsh-session-data-persisted'",
-      "- name: '@deepseek-ai/dsh-session-projection'",
-      "- name: '@deepseek-ai/dsh-agent'",
-      "- name: '@deepseek-ai/dsh-session-projection'",
-      "- name: '@deepseek-ai/dsh-session-store'",
-      "- name: '@deepseek-ai/dsh-commands'",
-      "- name: '@deepseek-ai/dsh-command-feedback'",
+      "- name: '@turbo-agent/turbo-session-data-persisted'",
+      "- name: '@turbo-agent/turbo-session-projection'",
+      "- name: '@turbo-agent/turbo-agent'",
+      "- name: '@turbo-agent/turbo-session-projection'",
+      "- name: '@turbo-agent/turbo-session-store'",
+      "- name: '@turbo-agent/turbo-commands'",
+      "- name: '@turbo-agent/turbo-command-feedback'",
       '',
     ].join('\n'))
 
@@ -76,13 +76,13 @@ describe('/feedback real Loader composition through cordis.yml', () => {
     await context.plugin(Loader)
     context.loader.builtins.include = Include
     const modules = new Map<string, unknown>([
-      ['@deepseek-ai/dsh-session-data-persisted', PersistedSessionDataService],
-      ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
-      ['@deepseek-ai/dsh-agent', AgentRegistry],
-      ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
-      ['@deepseek-ai/dsh-session-store', SessionStore],
-      ['@deepseek-ai/dsh-commands', CommandRuntime],
-      ['@deepseek-ai/dsh-command-feedback', CommandFeedback],
+      ['@turbo-agent/turbo-session-data-persisted', PersistedSessionDataService],
+      ['@turbo-agent/turbo-session-projection', SessionProjectionRegistry],
+      ['@turbo-agent/turbo-agent', AgentRegistry],
+      ['@turbo-agent/turbo-session-projection', SessionProjectionRegistry],
+      ['@turbo-agent/turbo-session-store', SessionStore],
+      ['@turbo-agent/turbo-commands', CommandRuntime],
+      ['@turbo-agent/turbo-command-feedback', CommandFeedback],
     ])
     context.loader.internal = {
       version: 'v2',

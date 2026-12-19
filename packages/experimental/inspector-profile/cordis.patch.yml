@@ -1,12 +1,12 @@
 - insert:
     - id: experimental-inspector
-      name: '@deepseek-ai/dsh-experimental-inspector'
+      name: '@turbo-agent/turbo-experimental-inspector'
       disabled: false
       config:
         captureFetch: true
     - id: session-inspector
-      name: '@deepseek-ai/dsh-experimental-session-inspector'
+      name: '@turbo-agent/turbo-experimental-session-inspector'
     - id: client-ui-stats
-      name: '@deepseek-ai/dsh-experimental-client-ui-stats'
+      name: '@turbo-agent/turbo-experimental-client-ui-stats'
     - id: slot-inspector
-      name: '@deepseek-ai/dsh-client-ui-slot-inspector'
+      name: '@turbo-agent/turbo-client-ui-slot-inspector'

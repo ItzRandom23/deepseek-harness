@@ -1,7 +1,7 @@
 /** Pacing, stop, failure, and continuation of one reading, and the audition of a voice, driven by a fake audio clock. */
-import type { MessageId } from '@deepseek-ai/dsh-api-remotes/client'
-import type { AudioFrame, ReadingPlan, ReadingTarget, SampleRequest, SegmentRequest } from '@deepseek-ai/dsh-read-aloud/types'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { MessageId } from '@turbo-agent/turbo-api-remotes/client'
+import type { AudioFrame, ReadingPlan, ReadingTarget, SampleRequest, SegmentRequest } from '@turbo-agent/turbo-read-aloud/types'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { Reader, type PcmPlayer, type ReaderState, type SampleTarget } from '../src/client/reader.ts'
 

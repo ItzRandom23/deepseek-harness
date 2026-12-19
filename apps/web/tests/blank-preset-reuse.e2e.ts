@@ -4,11 +4,11 @@ import { mkdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import { chromium, type Browser, type Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
+import type { SessionId } from '@turbo-agent/turbo-session'
+import type { SessionEvent } from '@turbo-agent/turbo-session'
 import { launchWebScaffold, watchConsole, type WebScaffold } from './scaffold.ts'
 import { newEnglishPage } from './support.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@turbo-agent/turbo-brand'
 
 /** A preset these blank Sessions recorded that the deployment no longer declares. */
 const UNDECLARED = 'liangshen'
@@ -36,7 +36,7 @@ describe('web e2e: blank Session reuse under the requested preset', () => {
     const handle = await scaffold.ctx.agents.create({
       sessionId,
       meta: { cwd: path, agentPreset },
-      agentOptions: scaffold.ctx.agentDefaultModel.currentSelection(),
+      agentOptions: scaffold.ctx.agentDefaultModel.currentSelection() ?? {},
     })
     try {
       handle.agent.session.append('plan/mode', { active: true })

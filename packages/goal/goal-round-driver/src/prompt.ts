@@ -1,7 +1,7 @@
 /** Model-visible continuation prompt for one same-session goal round. */
 
-import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import type { GoalView } from '@deepseek-ai/dsh-goal'
+import type { ContentBlock } from '@turbo-agent/turbo-llm'
+import type { GoalView } from '@turbo-agent/turbo-goal'
 
 /**
  * Render the complete goal-round instruction retained in session history.

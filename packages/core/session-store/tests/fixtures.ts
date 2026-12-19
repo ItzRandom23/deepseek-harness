@@ -5,10 +5,10 @@ import {
   createLiveSession,
   createUnpublishedSession,
   replaySessionFixture,
-} from '@deepseek-ai/dsh-agent-loop-testkit'
+} from '@turbo-agent/turbo-agent-loop-testkit'
 import { FiberState } from '@deepseek-ai/cordis'
 import type { Context } from '@deepseek-ai/cordis'
-import { buildSessionHeader } from '@deepseek-ai/dsh-session'
+import { buildSessionHeader } from '@turbo-agent/turbo-session'
 import type {
   SessionEvent,
   SessionHeader,
@@ -17,10 +17,10 @@ import type {
   SessionLogOffset,
   SessionMessageProjection,
   SessionSeedEventState,
-} from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import type { SessionData } from '@deepseek-ai/dsh-session-data'
-import type { Session } from '@deepseek-ai/dsh-session-store'
+} from '@turbo-agent/turbo-session'
+import type { Session as SessionInterface } from '@turbo-agent/turbo-session'
+import type { SessionData } from '@turbo-agent/turbo-session-data'
+import type { Session } from '@turbo-agent/turbo-session-store'
 
 /** Borrowed or adopted Session construction inputs. */
 export type FixtureLiveOptions =

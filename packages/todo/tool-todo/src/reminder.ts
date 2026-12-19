@@ -5,9 +5,9 @@
 
 import type { Context } from '@deepseek-ai/cordis'
 import { z as zod } from 'zod'
-import type { PreStepDecision } from '@deepseek-ai/dsh-agent'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type {} from '@deepseek-ai/dsh-session-projection'
+import type { PreStepDecision } from '@turbo-agent/turbo-agent'
+import { createUserMessage } from '@turbo-agent/turbo-llm'
+import type {} from '@turbo-agent/turbo-session-projection'
 import type { TodoItem } from './types.ts'
 
 /** Model-facing name of the Todo replacement tool. */

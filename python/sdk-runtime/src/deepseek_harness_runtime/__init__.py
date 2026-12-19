@@ -113,7 +113,7 @@ def resolve_bundled_launch_args(mode: str | None = None) -> tuple[str, ...]:
     if selected == "node":
         return _node_launch_args()
     raise ValueError(
-        f"unsupported DeepSeek Harness runtime mode {selected!r}: expected 'exe' or 'node' "
+        f"unsupported Turbo Agent runtime mode {selected!r}: expected 'exe' or 'node' "
         f"(explicit argument or ${RUNTIME_MODE_ENV_VAR})"
     )
 
@@ -127,7 +127,7 @@ def _current_platform_tag() -> str:
         or (plat == "win" and arch != "x64")
     ):
         raise FileNotFoundError(
-            "no bundled DeepSeek Harness SDK runtime exists for this platform "
+            "no bundled Turbo Agent SDK runtime exists for this platform "
             f"(sys.platform={sys.platform!r}, machine={platform.machine()!r}); supported: "
             "Linux x64/arm64, macOS x64/arm64, and Windows x64. " + _EXE_ACQUISITION_HINT
         )
@@ -196,8 +196,10 @@ def resolve_office_launch_args() -> tuple[str, str]:
 def main() -> None:
     """Launch the CLI with explicit DSH_HOME; wait on Windows, replace the process on POSIX."""
     if not os.environ.get("DSH_HOME", "").strip():
+        invoked = Path(sys.argv[0]).stem if sys.argv else ""
+        command = invoked if invoked in {"dsh", "turbo-agent", "tbagent"} else "turbo-agent"
         print(
-            "dsh: the Python runtime command requires an explicit DSH_HOME; "
+            f"{command}: the Python runtime command requires an explicit DSH_HOME; "
             "it never uses ~/.dsh implicitly",
             file=sys.stderr,
         )

@@ -2,21 +2,21 @@
 /** Mounting app casting registers the preview layer and follows the on-screen Session. */
 import { Context, Service } from '@deepseek-ai/cordis'
 import { afterEach, expect, it, vi } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ConnectionGeneration, ConnectionHandle } from '@deepseek-ai/dsh-client-connection/client'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type { FrameRx } from '@deepseek-ai/dsh-frame-forwarding/client'
-import type { FrameRxId } from '@deepseek-ai/dsh-frame-forwarding/types'
-import { RemoteMock, ok, openStream } from '@deepseek-ai/dsh-remote-mock'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { TypertRemoteContribution } from '@deepseek-ai/dsh-typert-protocol'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { ConnectionGeneration, ConnectionHandle } from '@turbo-agent/turbo-client-connection/client'
+import { LocaleRuntime } from '@turbo-agent/turbo-client-locale/client'
+import { createSnapshotStore } from '@turbo-agent/turbo-client-store'
+import { SlotRegistry } from '@turbo-agent/turbo-client-ui-renderer/client'
+import type { FrameRx } from '@turbo-agent/turbo-frame-forwarding/client'
+import type { FrameRxId } from '@turbo-agent/turbo-frame-forwarding/types'
+import { RemoteMock, ok, openStream } from '@turbo-agent/turbo-remote-mock'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
+import type { TypertRemoteContribution } from '@turbo-agent/turbo-typert-protocol'
 import { FloatLayer } from '../src/client/FloatLayer.tsx'
 import { inject, mountAppCast, type CastLayerInjected } from '../src/client/mount.ts'
 import type { AppCastId, AppCastState } from '../src/types.ts'
 
-const contribution: TypertRemoteContribution = { package: '@deepseek-ai/dsh-app-cast', descriptors: [] }
+const contribution: TypertRemoteContribution = { package: '@turbo-agent/turbo-app-cast', descriptors: [] }
 const first = brandString<SessionId>('first')
 const second = brandString<SessionId>('second')
 const generationOf = (id: number): ConnectionGeneration => ({ id, host: { home: '/home/user' } })
@@ -99,7 +99,7 @@ it('opens the Computer Use plugin details and retries a failed capture from the 
     const [state] = layer.hooks.windows.getSnapshot()
     if (state === undefined) throw new Error('missing capture')
     layer.openPermissions()
-    expect(f.openBundle).toHaveBeenCalledWith('@deepseek-ai/dsh-cua-bundle')
+    expect(f.openBundle).toHaveBeenCalledWith('@turbo-agent/turbo-cua-bundle')
     layer.retry(state)
     expect(f.remote.remote.appCast.retry).toHaveBeenCalledWith('a')
   } finally { await f.ctx.fiber.dispose() }

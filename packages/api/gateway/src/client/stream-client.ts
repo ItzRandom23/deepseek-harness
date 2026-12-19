@@ -1,6 +1,6 @@
 /** Client owner for the Gateway multiplexed Remote stream socket. */
-import { RemoteError, remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
-import type { ConnectionGeneration, ConnectionWebSocket } from '@deepseek-ai/dsh-client-connection/client'
+import { RemoteError, remoteErrorOf } from '@turbo-agent/turbo-typert-protocol'
+import type { ConnectionGeneration, ConnectionWebSocket } from '@turbo-agent/turbo-client-connection/client'
 
 import {
   parseRemoteStreamServerMessage,
@@ -8,8 +8,8 @@ import {
   type RemoteStreamClientMessage,
   type RemoteStreamServerMessage,
 } from '../stream-protocol.ts'
-import { Deque } from '@deepseek-ai/dsh-deque'
-import { randomUUID } from '@deepseek-ai/dsh-util-crypto'
+import { Deque } from '@turbo-agent/turbo-deque'
+import { randomUUID } from '@turbo-agent/turbo-util-crypto'
 
 /**
  * Retryable physical Remote stream carrier failure. {@link RemoteStream} reconnects on any error whose `code` is

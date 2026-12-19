@@ -9,6 +9,7 @@
   - button "关闭"
   - heading "模型" [level=2]
   - paragraph: 填入各提供商的 API 密钥即可使用其模型。
+  - paragraph: 尚无可用的模型提供商。可添加内置提供商，或打开「添加 → 自定义 API」从接口预设开始（OpenRouter、Ollama、LM Studio）：模型将从接口自动发现，随后在输入框中选择。
   - list:
     - listitem:
       - text: DeepSeek API 未配置 API 密钥
@@ -67,6 +68,7 @@
     - textbox "API 密钥":
       - /placeholder: 留空使用环境认证（MINIMAX_CN_API_KEY）
     - paragraph: 未检测到环境变量。请填写 API 密钥，或设置环境变量 MINIMAX_CN_API_KEY。
+    - button "测试连接"
     - region "模型":
       - button "模型" [expanded]
       - button "获取可用模型"

@@ -3,7 +3,7 @@ description: "SDK profile whose Agents mount the agent presets the Web app ships
 kind: "package-bundle"
 ---
 
-# `@deepseek-ai/dsh-sdk-preset`
+# `@turbo-agent/turbo-sdk-preset`
 
 English | [中文](README.zh.md)
 

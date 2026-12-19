@@ -1,6 +1,6 @@
 /** Frame-forwarding Client entry: the generated Remote contribution and the renderer-side service. */
 import type { Context } from '@deepseek-ai/cordis'
-import remote from '@deepseek-ai/dsh-frame-forwarding/remote'
+import remote from '@turbo-agent/turbo-frame-forwarding/remote'
 import { mountFrameForwarding } from './mount.ts'
 
 export { inject } from './mount.ts'

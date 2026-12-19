@@ -7,11 +7,11 @@
   "main": "lib/index.js",
   "types": "lib/types/index.d.ts",
   "license": "MIT",
-  "name": "@deepseek-ai/dsh-client-ui-plugin-recommendations",
+  "name": "@turbo-agent/turbo-client-ui-plugin-recommendations",
   "description": "Official plugin card body with catalog text and enabling",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ItzRandom23/deepseek-harness.git",
     "directory": "packages/client/ui-plugin-recommendations"
   },
   "exports": {
@@ -31,10 +31,10 @@
     "client": {
       "platform": "web",
       "inject": [
-        "@deepseek-ai/dsh-api-remotes",
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-plugin-manager",
-        "@deepseek-ai/dsh-client-ui-action-cards"
+        "@turbo-agent/turbo-api-remotes",
+        "@turbo-agent/turbo-client-locale",
+        "@turbo-agent/turbo-client-ui-plugin-manager",
+        "@turbo-agent/turbo-client-ui-action-cards"
       ]
     }
   },
@@ -42,22 +42,22 @@
     "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
+    "@turbo-agent/turbo-brand": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-api-remotes": "workspace:*",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
+    "@turbo-agent/turbo-session": "workspace:*",
+    "@turbo-agent/turbo-api-remotes": "workspace:*",
+    "@turbo-agent/turbo-client-locale": "workspace:*",
+    "@turbo-agent/turbo-client-ui-slots": "workspace:*",
+    "@turbo-agent/turbo-client-ui-primitives": "workspace:*",
     "react": "^19.3.1",
-    "@deepseek-ai/dsh-plugin-recommendations": "workspace:*",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-plugin-manager": "workspace:*",
-    "@deepseek-ai/dsh-package-manifest": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-action-cards": "workspace:*",
-    "@deepseek-ai/dsh-action-cards": "workspace:*",
+    "@turbo-agent/turbo-plugin-recommendations": "workspace:*",
+    "@turbo-agent/turbo-client-store": "workspace:*",
+    "@turbo-agent/turbo-client-ui-plugin-manager": "workspace:*",
+    "@turbo-agent/turbo-package-manifest": "workspace:*",
+    "@turbo-agent/turbo-client-ui-action-cards": "workspace:*",
+    "@turbo-agent/turbo-action-cards": "workspace:*",
     "zod": "4.6.6",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*"
+    "@turbo-agent/turbo-client-test-runtime": "workspace:*"
   },
   "files": [
     "locale/*.json",

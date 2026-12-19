@@ -3,7 +3,7 @@ description: "让模型在已注册的执行主机之间切换其工具调用所
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-tool-exec-host
+# @turbo-agent/turbo-tool-exec-host
 
 [English](README.md) | 中文
 
@@ -30,15 +30,15 @@ kind: "package-reference"
 ```yaml
 - insert:
     - id: exec-host
-      name: '@deepseek-ai/dsh-exec-host'
+      name: '@turbo-agent/turbo-exec-host'
     - id: exec-host-ssh
-      name: '@deepseek-ai/dsh-exec-host-ssh'
+      name: '@turbo-agent/turbo-exec-host-ssh'
       config:
         handle: build
         displayName: Build machine
         host: build-box
     - id: tool-exec-host
-      name: '@deepseek-ai/dsh-tool-exec-host'
+      name: '@turbo-agent/turbo-tool-exec-host'
 ```
 
 在 PTC 根之上，插件在选中的主机上提供 `run_code`，每个程序的调用都继承其 `run_code` 调用的主机和目录。启用 `allowHostSwitch` 时，程序可以调用 `list_host` 和 `change_host`。选择从下一次 `run_code` 调用起生效。`prefix` 风格搭配 PTC 根会在加载时失败，因为带前缀的 `run_code` 会失去程序入口的作用。卸载插件会移除该执行主机注册表，根的条目重新在本地运行。
@@ -51,11 +51,11 @@ kind: "package-reference"
 | `localAlias` | `local` | dsh 所在机器的主机名 |
 | `allowHostSwitch` | `false` | 在 `switch` 风格下向模型提供 `list_host` 和 `change_host`，说明所选主机，并标明指令路径和 skill（技能）路径所在的主机 |
 
-其他插件从 `ctx.toolExecHosts` 读取 `allowHostSwitch` 和本地主机别名。未启用 `allowHostSwitch` 时，Host 插件选中的主机就是模型唯一的机器：模型上下文中的工作目录行和 `workspace-write` 根目录给出该主机上的目录；工作区指令保留本机的用户全局指令，并在该主机 checkout 的指令之前加入该主机的 `~/.dsh/AGENTS.md` 和 `~/.agents/AGENTS.md`，二者以绝对路径标明；skill 目录包含该主机的项目 skill 和家目录 skill，以及资源位于 URL 或没有资源基底的其他 skill，不包含安装在本机上的 skill；连接器的 CLI（命令行界面）路径以及本机的 DeepSeek Harness checkout 和 Web GUI URL 都被略去。启用 `allowHostSwitch` 时，选中其他主机期间，本机的用户全局指令和 skill 仍然可用，指令路径和 skill 路径会标明其所在的主机。
+其他插件从 `ctx.toolExecHosts` 读取 `allowHostSwitch` 和本地主机别名。未启用 `allowHostSwitch` 时，Host 插件选中的主机就是模型唯一的机器：模型上下文中的工作目录行和 `workspace-write` 根目录给出该主机上的目录；工作区指令保留本机的用户全局指令，并在该主机 checkout 的指令之前加入该主机的 `~/.dsh/AGENTS.md` 和 `~/.agents/AGENTS.md`，二者以绝对路径标明；skill 目录包含该主机的项目 skill 和家目录 skill，以及资源位于 URL 或没有资源基底的其他 skill，不包含安装在本机上的 skill；连接器的 CLI（命令行界面）路径以及本机的 Turbo Agent checkout 和 Web GUI URL 都被略去。启用 `allowHostSwitch` 时，选中其他主机期间，本机的用户全局指令和 skill 仍然可用，指令路径和 skill 路径会标明其所在的主机。
 
 如果你限制模型可以调用的工具，请包含 `list_host`，以便模型在切换前查找主机名。
 
-生成的[配置目录](../../../docs/config-catalog.zh.md#deepseek-aidsh-tool-exec-host)是完整的字段参考。`list_host` 列出本地主机别名和已注册的主机名，不连接或切换主机。仅在启用 `allowHostSwitch` 时提供的 `change_host` 接受已注册的执行主机标识或 `localAlias`。可选的 `cwd` 选择该主机上解析相对路径的目录；相对的 `cwd` 基于该主机上次的目录解析。省略 `cwd` 时，重新选择本 Session 在该主机上次使用的目录，否则使用守护进程的工作目录。每次调用都针对一台主机和一个目录：`switch` 风格下是所选的主机和目录；`parameter` 和 `prefix` 风格下是指定的主机及其上次选中的目录，否则是该主机的默认目录。本地主机始终使用 Session 的工作目录。执行主机标识与 `localAlias` 相同时，每次 `change_host` 调用都以 `EXEC_HOST_ALIAS_CONFLICT` 失败；`list_host` 和 `prefix` 风格都不包含该主机。一旦 Session 的日志记录了 worktree 插件创建或进入 checkout，每次 `change_host` 调用都会在联系任何主机或更改选择之前以 `HOST_SWITCH_AFTER_WORKTREE` 失败，Session 离开该 checkout 或恢复之后、以及从 `run_code` 程序中调用时同样如此；仅安装 worktree 插件不会阻止切换。
+生成的[配置目录](../../../docs/config-catalog.zh.md#turbo-agentturbo-tool-exec-host)是完整的字段参考。`list_host` 列出本地主机别名和已注册的主机名，不连接或切换主机。仅在启用 `allowHostSwitch` 时提供的 `change_host` 接受已注册的执行主机标识或 `localAlias`。可选的 `cwd` 选择该主机上解析相对路径的目录；相对的 `cwd` 基于该主机上次的目录解析。省略 `cwd` 时，重新选择本 Session 在该主机上次使用的目录，否则使用守护进程的工作目录。每次调用都针对一台主机和一个目录：`switch` 风格下是所选的主机和目录；`parameter` 和 `prefix` 风格下是指定的主机及其上次选中的目录，否则是该主机的默认目录。本地主机始终使用 Session 的工作目录。执行主机标识与 `localAlias` 相同时，每次 `change_host` 调用都以 `EXEC_HOST_ALIAS_CONFLICT` 失败；`list_host` 和 `prefix` 风格都不包含该主机。一旦 Session 的日志记录了 worktree 插件创建或进入 checkout，每次 `change_host` 调用都会在联系任何主机或更改选择之前以 `HOST_SWITCH_AFTER_WORKTREE` 失败，Session 离开该 checkout 或恢复之后、以及从 `run_code` 程序中调用时同样如此；仅安装 worktree 插件不会阻止切换。
 
 -----
 
@@ -102,7 +102,7 @@ kind: "package-reference"
 
 #### 模型可见内容
 
-在启用 `allowHostSwitch` 的 switch 风格下，插件注册 [`list_host` 和 `change_host` 的工具 schema](../../../docs/tool-catalog.zh.md#deepseek-aidsh-tool-exec-host)。`list_host` 不接收参数，返回主机名和显示名称，本地主机排在首位。`change_host` 接收 `host` 和可选的 `cwd`，并报告选中的主机和目录。未启用该配置时，插件不注册这两个工具。
+在启用 `allowHostSwitch` 的 switch 风格下，插件注册 [`list_host` 和 `change_host` 的工具 schema](../../../docs/tool-catalog.zh.md#turbo-agentturbo-tool-exec-host)。`list_host` 不接收参数，返回主机名和显示名称，本地主机排在首位。`change_host` 接收 `host` 和可选的 `cwd`，并报告选中的主机和目录。未启用该配置时，插件不注册这两个工具。
 
 ##### `change_host` 描述的原文
 

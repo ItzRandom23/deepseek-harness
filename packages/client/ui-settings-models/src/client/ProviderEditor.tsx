@@ -28,9 +28,9 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ChangeEvent, ReactNode } from 'react'
-import type { CredentialInfo, LlmNativeAuth, SettingsNamespaceView, SettingsPathOpView } from '@deepseek-ai/dsh-api-remotes/client'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
-import { Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { CredentialInfo, LlmNativeAuth, SettingsNamespaceView, SettingsPathOpView } from '@turbo-agent/turbo-api-remotes/client'
+import type { JsonValue } from '@turbo-agent/turbo-util-values'
+import { Tooltip } from '@turbo-agent/turbo-client-ui-primitives/client'
 import {
   DeepSeekModelsEditor, modelDrafts, validateDeepSeekModels,
 } from './DeepSeekModelsEditor.tsx'
@@ -226,6 +226,12 @@ export function ProviderEditor(props: ProviderEditorProps): ReactNode {
   const keyRemoval = typeof keyDraft === 'object' ? keyDraft : undefined
   const [busy, setBusy] = useState(false)
   const [listBusy, setListBusy] = useState(false)
+  const [testBusy, setTestBusy] = useState(false)
+  const [testResult, setTestResult] = useState<
+    | { readonly kind: 'ok'; readonly models: number; readonly ms: number }
+    | { readonly kind: 'refused'; readonly message: string }
+    | undefined
+  >(undefined)
   const { onBusyChange, onClose } = props
   useEffect(() => { onBusyChange?.(busy || listBusy) }, [busy, listBusy, onBusyChange])
   const [failure, setFailure] = useState<SaveFailure | undefined>(undefined)
@@ -331,6 +337,28 @@ export function ProviderEditor(props: ProviderEditorProps): ReactNode {
     ...probeApi === undefined ? {} : { api: probeApi },
     ...keyValue.length === 0 ? {} : { apiKey: keyValue },
   }
+  // A result measured against an earlier endpoint or key must not survive editing either.
+  useEffect(() => { setTestResult(undefined) }, [probeBaseURL, probeApi, keyValue])
+  /**
+   * Interrogate the endpoint exactly as the form currently shows it and report
+   * latency and model count without touching the drafted model list.
+   */
+  const testConnection = useCallback(async (): Promise<void> => {
+    setTestBusy(true)
+    setTestResult(undefined)
+    const started = performance.now()
+    const answer = await operations.discoverModels(probe.settingsNs, {
+      provider: probe.provider,
+      ...probe.baseURL === undefined ? {} : { baseURL: probe.baseURL },
+      ...probe.api === undefined ? {} : { api: probe.api },
+      ...probe.apiKey === undefined ? {} : { apiKey: probe.apiKey },
+    })
+    const ms = Math.max(1, Math.round(performance.now() - started))
+    setTestResult(answer.kind === 'found'
+      ? { kind: 'ok', models: answer.models.length, ms }
+      : { kind: 'refused', message: answer.message })
+    setTestBusy(false)
+  }, [operations, probe])
   /**
    * The write for this card, or a failure message. Every edit travels as
    * path ops against the STORED section: the draft comes from the redacted
@@ -565,6 +593,24 @@ export function ProviderEditor(props: ProviderEditorProps): ReactNode {
             {shownKeyFailure !== undefined
               && <p className={styles[keyRequirementQuiet ? 'advancedHint' : 'error']}>{t(shownKeyFailure)}</p>}
           </div>}
+        {layout === 'pi-ai' && (
+          <div className={styles['field']}>
+            <button
+              type="button"
+              className={styles['secondaryButton']}
+              disabled={props.readOnly || busy || listBusy || testBusy || keyRemoval !== undefined || shownKeyFailure !== undefined}
+              onClick={() => { void testConnection() }}
+            >
+              {testBusy ? t('testConnectionTesting') : t('testConnection')}
+            </button>
+            {testResult?.kind === 'ok' && (
+              <p className={styles['savedNotice']} role="status">
+                {`${t('testConnectionOk')}${t('testConnectionSeparator')}${String(testResult.models)} ${t('testConnectionModels')}${t('testConnectionSeparator')}${String(testResult.ms)} ${t('testConnectionMs')}`}
+              </p>
+            )}
+            {testResult?.kind === 'refused' && <p className={styles['error']} role="alert">{testResult.message}</p>}
+          </div>
+        )}
         {props.credentialOnly !== true
           && (
             <>

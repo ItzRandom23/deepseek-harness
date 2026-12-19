@@ -1,20 +1,20 @@
 - insert:
     - id: office-kit
-      name: '@deepseek-ai/dsh-office-kit'
+      name: '@turbo-agent/turbo-office-kit'
       config:
         outputDirectory: !!js dshHomePath('office-kit', 'outputs')
 
     - id: tool-document
-      name: '@deepseek-ai/dsh-tool-document'
+      name: '@turbo-agent/turbo-tool-document'
 
     - id: workspace-dependencies
-      name: '@deepseek-ai/dsh-tool-workspace-dependencies'
+      name: '@turbo-agent/turbo-tool-workspace-dependencies'
       config:
         source: !!js process.cwd() + '/runtime-source'
         root: !!js process.cwd() + '/runtime-installed'
 
     - id: skill-office
-      name: '@deepseek-ai/dsh-skill-office'
+      name: '@turbo-agent/turbo-skill-office'
       config:
         assetRoot: !!js process.cwd() + '/office-skills'
 

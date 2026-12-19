@@ -9,17 +9,17 @@
 import { describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import { z } from 'zod'
-import { buildSessionHeader, type SessionId, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Session, SessionEvent } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import { createLiveSession, MemorySessionDataService, restoreCheckpoint } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { CheckpointRows, DecodedSessionLog } from '@deepseek-ai/dsh-agent-loop-testkit'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import type { ProjectionDefinition } from '@deepseek-ai/dsh-session-projection'
-import type { SessionProjectionSummaryExcluded } from '@deepseek-ai/dsh-session-projection/types'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { buildSessionHeader, type SessionId, SessionLogOffset, SessionSeq } from '@turbo-agent/turbo-session'
+import type { Session, SessionEvent } from '@turbo-agent/turbo-session'
+import SessionStore from '@turbo-agent/turbo-session-store'
+import { createLiveSession, MemorySessionDataService, restoreCheckpoint } from '@turbo-agent/turbo-agent-loop-testkit'
+import type { CheckpointRows, DecodedSessionLog } from '@turbo-agent/turbo-agent-loop-testkit'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import type { ProjectionDefinition } from '@turbo-agent/turbo-session-projection'
+import type { SessionProjectionSummaryExcluded } from '@turbo-agent/turbo-session-projection/types'
+import { brandString } from '@turbo-agent/turbo-brand'
 
-declare module '@deepseek-ai/dsh-session-projection/types' {
+declare module '@turbo-agent/turbo-session-projection/types' {
   interface SessionProjectionMap {
     'test/summary-kept': { text: string } | null
     'test/summary-excluded': SessionProjectionSummaryExcluded<number>

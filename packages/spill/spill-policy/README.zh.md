@@ -3,13 +3,13 @@ description: "工具结果保留：文字和图片共享 token 预算，并通�
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-spill-policy
+# @turbo-agent/turbo-spill-policy
 
 [English](README.md) | 中文
 
 ## 概述
 
-将过大的文字和图片结果限制在共享的估算 token 预算内。模型收到按原顺序保留的首尾内容，以及完整结果文件的路径。图片保存在附件存储中，结果文件记录其可读取路径。省略 `maxInlineTokens` 会禁用策略，无法保存可恢复内容时保留原结果。
+将过大的文字和图片结果限制在共享的估算 token 预算内。模型收到按原顺序保留的首尾内容，以及完整结果文件的路径。图片保存在附件存储中，结果文件记录其可读取路径。省略 `maxInlineTokens` 会禁用保留与整形，无法保存可恢复内容时保留原结果。
 
 ## 目录
 
@@ -32,17 +32,20 @@ kind: "package-reference"
 挂载 spill 后端，并以估算 token 数设置 `maxInlineTokens`：
 
 ```yaml
-- name: '@deepseek-ai/dsh-spill-local'
-- name: '@deepseek-ai/dsh-spill-policy'
+- name: '@turbo-agent/turbo-spill-local'
+- name: '@turbo-agent/turbo-spill-policy'
   config:
     maxInlineTokens: 12500
 ```
 
 | 字段 | 默认值 | 含义 |
 |---|---|---|
-| `maxInlineTokens` | 省略 | 保留的文字、图片、图片说明和提示的估算 token 上限；省略时禁用策略 |
+| `maxInlineTokens` | 省略 | 保留的文字、图片、图片说明和提示的估算 token 上限；省略时禁用保留与整形 |
+| `stripAnsi` | `true` | 定价前将 CRLF 输出规范化，并从文字结果中清除 ANSI 转义序列和回车进度更新；`read` 结果除外 |
+| `collapseDuplicateLines` | `true` | 定价前将连续相同短非空行折叠为省略标记 |
+| `collapseDuplicateLineMaxLength` | `60` | 可折叠的最长行长度；更长的重复行保持原样，交由保留策略 spill |
 
-生成的[配置目录](../../../docs/config-catalog.zh.md#deepseek-aidsh-spill-policy)是每个受支持字段的穷尽式真源。负数或小数上限会让插件加载失败，而不是破坏每次调用的行为。
+生成的[配置目录](../../../docs/config-catalog.zh.md#turbo-agentturbo-spill-policy)是每个受支持字段的穷尽式真源。负数或小数上限会让插件加载失败，而不是破坏每次调用的行为。
 
 ### 模型看到什么
 

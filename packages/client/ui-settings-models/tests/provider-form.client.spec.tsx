@@ -4,14 +4,14 @@ import { act, within, cleanup, fireEvent, render, screen, waitFor } from '@testi
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import Schema from '@deepseek-ai/schemastery'
 import { Context } from '@deepseek-ai/cordis'
-import { bindSnapshotSelector, RemoteError } from '@deepseek-ai/dsh-client-test-runtime'
-import type { SettingsNamespaceView } from '@deepseek-ai/dsh-api-remotes/client'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import { bindSnapshotSelector, RemoteError } from '@turbo-agent/turbo-client-test-runtime'
+import type { SettingsNamespaceView } from '@turbo-agent/turbo-api-remotes/client'
+import type { JsonValue } from '@turbo-agent/turbo-util-values'
 import { ModelsSection, providerCopy } from '../src/client/ModelsSection.tsx'
 import type { ModelsSectionInjected, ModelsSectionProps } from '../src/client/ModelsSection.tsx'
 import { CustomProviderCard } from '../src/client/CustomProviderCard.tsx'
 import { formatCapacity, parseCapacity } from '../src/client/DeepSeekModelsEditor.tsx'
-import { SettingsDescribeMirror } from '@deepseek-ai/dsh-client-ui-settings/src/client/settings-mirror.ts'
+import { SettingsDescribeMirror } from '@turbo-agent/turbo-client-ui-settings/src/client/settings-mirror.ts'
 import { ModelsSettingsStore, PI_AI_PROFILE_PATH, deriveKeyRef, protocolChoices, reasoningLevelChoices } from '../src/client/store.ts'
 import { createModelsOperations } from '../src/client/operations.ts'
 import type { ModelsOperations } from '../src/client/operations.ts'
@@ -826,6 +826,37 @@ describe('endpoint interrogation', () => {
     })
   })
 
+  it('tests the connection from the form without changing the model list', async () => {
+    const discover = vi.fn(() => Promise.resolve(ok([{ id: 'acme-large' }, { id: 'acme-small' }])))
+    const { mutate } = await mountSection({ discover })
+    openEditor('openai')
+    discover.mockClear()
+    fireEvent.change(screen.getByLabelText(en.keyInput), { target: { value: 'typed-not-saved' } })
+    fireEvent.click(screen.getByRole('button', { name: en.testConnection }))
+    await waitFor(() => {
+      expect(screen.getByText(new RegExp(`${en.testConnectionOk} · 2 ${en.testConnectionModels} · \\d+ ms`))).toBeTruthy()
+    })
+    expect(lastProbe(discover)).toEqual({
+      settingsNs: 'llm-pi-ai',
+      provider: 'openai',
+      baseURL: 'https://proxy.example/v1',
+      apiKey: 'typed-not-saved',
+    })
+    expect(mutate).not.toHaveBeenCalled()
+  })
+
+  it('shows the refusal when the connection test fails and clears it on edit', async () => {
+    const discover = vi.fn(() => Promise.resolve(fail('401 Unauthorized', 'llm/model-discovery-rejected')))
+    await mountSection({ discover })
+    openEditor('openai')
+    discover.mockClear()
+    fireEvent.click(screen.getByRole('button', { name: en.testConnection }))
+    const refused = () => screen.queryAllByRole('alert').some(alert => alert.textContent?.includes('401 Unauthorized'))
+    await waitFor(() => { expect(refused()).toBe(true) })
+    fireEvent.change(screen.getByLabelText(en.keyInput), { target: { value: 'retry-key' } })
+    expect(refused()).toBe(false)
+  })
+
   it('carries the protocol the profile already names', async () => {
     const discover = vi.fn(() => Promise.resolve(ok([])))
     await mountSection({
@@ -1269,6 +1300,24 @@ describe('hand-declared providers', () => {
     expect(mutate).toHaveBeenCalledOnce()
     expect(set).toHaveBeenCalledOnce()
     expect(initialize).not.toHaveBeenCalled()
+  })
+
+  it('prefills the form from an endpoint preset', () => {
+    mountCard()
+    fireEvent.click(screen.getByRole('button', { name: en.presetOllama }))
+    expect(screen.getByLabelText<HTMLInputElement>(en.customRoute).value).toBe('ollama')
+    expect(screen.getByLabelText<HTMLInputElement>(en.customDisplayName).value).toBe('Ollama')
+    expect(screen.getByLabelText<HTMLInputElement>(en.baseUrl).value).toBe('http://localhost:11434/v1')
+    expect(screen.getByLabelText<HTMLSelectElement>(en.customApi).value).toBe('openai-completions')
+  })
+
+  it('disables a preset whose route is taken and hides presets without the preset protocol', () => {
+    mountCard({ taken: ['ollama'] })
+    expect(screen.getByRole<HTMLButtonElement>('button', { name: en.presetOllama }).disabled).toBe(true)
+    expect(screen.getByRole<HTMLButtonElement>('button', { name: en.presetOpenRouter }).disabled).toBe(false)
+    cleanup()
+    mountCard({ protocols: ['anthropic-messages'] })
+    expect(screen.queryByRole('button', { name: en.presetOpenRouter })).toBeNull()
   })
 
   it('writes the whole profile and the key under the derived reference', async () => {

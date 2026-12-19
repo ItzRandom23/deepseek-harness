@@ -1,18 +1,18 @@
 /**
  * Default model selection for an Agent without a session-specific selection.
  *
- * @module @deepseek-ai/dsh-agent-default-model
+ * @module @turbo-agent/turbo-agent-default-model
  */
-import type {} from '@deepseek-ai/dsh-settings'
+import type {} from '@turbo-agent/turbo-settings'
 
 import type { Volatile } from '@deepseek-ai/cordis'
 
 import { Context, Service } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import type { ModelSelection } from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ReasoningEffortId } from '@deepseek-ai/dsh-llm'
-import type {} from '@deepseek-ai/dsh-config-editor'
+import type { ModelSelection } from '@turbo-agent/turbo-agent'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { ReasoningEffortId } from '@turbo-agent/turbo-llm'
+import type {} from '@turbo-agent/turbo-config-editor'
 
 declare module '@deepseek-ai/cordis' {
   interface Context {
@@ -23,10 +23,13 @@ declare module '@deepseek-ai/cordis' {
 
 /** Default model selection supplied by plugin configuration. */
 export interface Config {
-  /** Registered provider route. */
-  provider: Volatile<string>
-  /** Provider-owned model id. */
-  model: Volatile<string>
+  /**
+   * Registered provider route. Omitted (with `model`) means no default model
+   * is preselected: entry points must get an explicit selection instead.
+   */
+  provider: Volatile<string | undefined>
+  /** Provider-owned model id. Omitted (with `provider`) means no preselected default. */
+  model: Volatile<string | undefined>
   /** Adapter-owned reasoning effort; omission follows the provider default. */
   reasoningEffort: Volatile<string | undefined>
 }
@@ -50,8 +53,8 @@ export class AgentDefaultModelConfig extends Service {
   private saves: Promise<void> = Promise.resolve()
 
   static Config = z.object({
-    provider: z.string().required().volatile(),
-    model: z.string().required().volatile(),
+    provider: z.string().volatile(),
+    model: z.string().volatile(),
     reasoningEffort: z.string().volatile(),
   })
 
@@ -63,12 +66,16 @@ export class AgentDefaultModelConfig extends Service {
 
   /**
    * Read the current default model selection.
-   * @returns a detached provider, model, and optional reasoning selection.
+   * @returns a detached provider, model, and optional reasoning selection, or
+   *   undefined when no default is configured (provider or model omitted).
    */
-  currentSelection(): ModelSelection {
+  currentSelection(): ModelSelection | undefined {
+    const provider = this.config.provider.get()
+    const model = this.config.model.get()
+    if (provider === undefined || provider === '' || model === undefined || model === '') return undefined
     const reasoningEffort = this.config.reasoningEffort.get()
     return selection({
-      provider: this.config.provider.get(), model: this.config.model.get(),
+      provider, model,
       ...reasoningEffort === undefined ? {} : { reasoningEffort },
     })
   }

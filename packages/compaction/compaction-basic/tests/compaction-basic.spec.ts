@@ -1,23 +1,23 @@
 import { afterEach, beforeEach, describe, expect, expectTypeOf, it, onTestFinished, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import type { AttachmentId } from '@deepseek-ai/dsh-attachment/types'
-import BasicCompactionEngine from '@deepseek-ai/dsh-compaction-basic'
-import type { BasicCompactionConfig } from '@deepseek-ai/dsh-compaction-basic'
-import { selectCompactableRange } from '@deepseek-ai/dsh-compaction-basic/src/region.ts'
-import { answeredRouteProjectionDefinition } from '@deepseek-ai/dsh-compaction-basic/src/answered-route.ts'
-import { frameSummary } from '@deepseek-ai/dsh-compaction-basic/src/summarizer.ts'
-import type { SummarizationInput, SummaryResult } from '@deepseek-ai/dsh-compaction-basic/src/summarizer.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { CompactionId } from '@deepseek-ai/dsh-compaction/types'
-import { toolPairingBalancedAfter, toolPairingBalancedBefore } from '@deepseek-ai/dsh-compaction'
+import type { AttachmentId } from '@turbo-agent/turbo-attachment/types'
+import BasicCompactionEngine from '@turbo-agent/turbo-compaction-basic'
+import type { BasicCompactionConfig } from '@turbo-agent/turbo-compaction-basic'
+import { selectCompactableRange } from '@turbo-agent/turbo-compaction-basic/src/region.ts'
+import { answeredRouteProjectionDefinition } from '@turbo-agent/turbo-compaction-basic/src/answered-route.ts'
+import { frameSummary } from '@turbo-agent/turbo-compaction-basic/src/summarizer.ts'
+import type { SummarizationInput, SummaryResult } from '@turbo-agent/turbo-compaction-basic/src/summarizer.ts'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { CompactionId } from '@turbo-agent/turbo-compaction/types'
+import { toolPairingBalancedAfter, toolPairingBalancedBefore } from '@turbo-agent/turbo-compaction'
 import {
   resolveCompactSpec,
   resolveConfig,
   resolveTargetPolicy,
-} from '@deepseek-ai/dsh-compaction-basic/src/config.ts'
-import type { CompactionResult } from '@deepseek-ai/dsh-compaction'
-import LlmRuntime, { createUserMessage, type ToolCallId, CONTEXT_WINDOW_EXCEEDED_CODE, createSystemMessage, createToolResultMessage, LlmAdapter , createMessage } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed, ReasoningEffortId } from '@deepseek-ai/dsh-llm'
+} from '@turbo-agent/turbo-compaction-basic/src/config.ts'
+import type { CompactionResult } from '@turbo-agent/turbo-compaction'
+import LlmRuntime, { createUserMessage, type ToolCallId, CONTEXT_WINDOW_EXCEEDED_CODE, createSystemMessage, createToolResultMessage, LlmAdapter , createMessage } from '@turbo-agent/turbo-llm'
+import type { ContextFormed, ReasoningEffortId } from '@turbo-agent/turbo-llm'
 import type {
   ContentBlock,
   GenerateOptions,
@@ -27,19 +27,19 @@ import type {
   Message,
   StreamChunk,
   TokenUsage,
-} from '@deepseek-ai/dsh-llm'
-import { type SessionId, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import SessionStore, { Session } from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import TokenMeter from '@deepseek-ai/dsh-token-meter'
-import { agentEvents, type Agent, type RequestErrorAction } from '@deepseek-ai/dsh-agent'
-import ToolResultPruner from '@deepseek-ai/dsh-compaction-tool-result-pruner'
-import { checkpointRowsOf, createDetachedSession, createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { CheckpointRows } from '@deepseek-ai/dsh-agent-loop-testkit'
+} from '@turbo-agent/turbo-llm'
+import { type SessionId, SessionLogOffset, SessionSeq } from '@turbo-agent/turbo-session'
+import type { Session as SessionInterface } from '@turbo-agent/turbo-session'
+import SessionStore, { Session } from '@turbo-agent/turbo-session-store'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import TokenMeter from '@turbo-agent/turbo-token-meter'
+import { agentEvents, type Agent, type RequestErrorAction } from '@turbo-agent/turbo-agent'
+import ToolResultPruner from '@turbo-agent/turbo-compaction-tool-result-pruner'
+import { checkpointRowsOf, createDetachedSession, createUnpublishedSession, MemorySessionDataService } from '@turbo-agent/turbo-agent-loop-testkit'
+import type { CheckpointRows } from '@turbo-agent/turbo-agent-loop-testkit'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@turbo-agent/turbo-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

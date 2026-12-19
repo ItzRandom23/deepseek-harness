@@ -1,18 +1,18 @@
 /** Composer `@` source and transcript rule for canonical plugin references. */
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import type { BundleInfo } from '@deepseek-ai/dsh-api-remotes/client'
-import type { InputTriggerSource } from '@deepseek-ai/dsh-client-ui-input-trigger/client'
-import type { UserTextRule } from '@deepseek-ai/dsh-client-ui-conversation/client'
-import { PluginArtworkDefault } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { LocalizedText } from '@deepseek-ai/dsh-package-manifest'
+import type { BundleInfo } from '@turbo-agent/turbo-api-remotes/client'
+import type { InputTriggerSource } from '@turbo-agent/turbo-client-ui-input-trigger/client'
+import type { UserTextRule } from '@turbo-agent/turbo-client-ui-conversation/client'
+import { PluginArtworkDefault } from '@turbo-agent/turbo-client-ui-primitives/client'
+import type { LocalizedText } from '@turbo-agent/turbo-package-manifest'
 import {
   formatPluginMention, isPluginPackageName, nextPluginMention, packageNameOfPluginMention,
-} from '@deepseek-ai/dsh-plugin-manager/grammar'
-import { localizedValues } from '@deepseek-ai/dsh-util-text-search'
+} from '@turbo-agent/turbo-plugin-manager/grammar'
+import { localizedValues } from '@turbo-agent/turbo-util-text-search'
 import type { Translate } from './presentation.ts'
 import { PluginReference } from './PluginReference.tsx'
 
-declare module '@deepseek-ai/dsh-client-ui-conversation/client' {
+declare module '@turbo-agent/turbo-client-ui-conversation/client' {
   interface UserTextDataMap {
     plugin: { readonly packageName: string; readonly label: string }
   }

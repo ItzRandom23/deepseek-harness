@@ -13,38 +13,38 @@
     # and screenshots) and the projections that approval, sandbox policy, and the
     # Agent registry derive from it.
     - id: session
-      name: '@deepseek-ai/dsh-session-store'
+      name: '@turbo-agent/turbo-session-store'
 
     - id: session-persistence-jsonl
-      name: '@deepseek-ai/dsh-session-persistence-jsonl'
+      name: '@turbo-agent/turbo-session-persistence-jsonl'
       config:
         root: !!js dshHomePath('sessions')
 
     # Session data for the Agent factory: in-memory Session logs stored through
     # the persistence backend above.
     - id: session-data-persisted
-      name: '@deepseek-ai/dsh-session-data-persisted'
+      name: '@turbo-agent/turbo-session-data-persisted'
 
     - id: session-projection
-      name: '@deepseek-ai/dsh-session-projection'
+      name: '@turbo-agent/turbo-session-projection'
 
     - id: attachment-local
-      name: '@deepseek-ai/dsh-attachment-local'
+      name: '@turbo-agent/turbo-attachment-local'
 
     - id: working-directory
-      name: '@deepseek-ai/dsh-working-directory'
+      name: '@turbo-agent/turbo-working-directory'
 
     # Durable KV storage for the provider's application grants.
     - id: storage
-      name: '@deepseek-ai/dsh-storage'
+      name: '@turbo-agent/turbo-storage'
 
     - id: storage-json
-      name: '@deepseek-ai/dsh-storage-json'
+      name: '@turbo-agent/turbo-storage-json'
       config:
         root: !!js dshHomePath('storages')
 
     - id: storage-domain
-      name: '@deepseek-ai/dsh-storage-domain'
+      name: '@turbo-agent/turbo-storage-domain'
       config:
         backend: json
 
@@ -53,73 +53,73 @@
     # root is its Agent's working directory, which the cua-mcp row sets to the
     # workspace below; this row's root covers calls without a Session.
     - id: subprocess
-      name: '@deepseek-ai/dsh-subprocess-local'
+      name: '@turbo-agent/turbo-subprocess-local'
 
     - id: sandbox
-      name: '@deepseek-ai/dsh-sandbox-local'
+      name: '@turbo-agent/turbo-sandbox-local'
 
     - id: sandbox-policy
-      name: '@deepseek-ai/dsh-sandbox-policy'
+      name: '@turbo-agent/turbo-sandbox-policy'
       config:
         mode: !!js process.env.DSH_PERMISSION_MODE ?? 'workspace-write'
         workspaceRoot: !!js process.env.DSH_CUA_WORKSPACE ?? dshHomePath('cua-mcp', 'workspace')
 
     - id: approval
-      name: '@deepseek-ai/dsh-user-approval'
+      name: '@turbo-agent/turbo-user-approval'
       config:
         policy: !!js "(process.env.DSH_PERMISSION_MODE ?? 'workspace-write') === 'danger-full-access' ? 'never' : 'ask'"
 
     - id: fs-sandbox
-      name: '@deepseek-ai/dsh-fs-sandbox'
+      name: '@turbo-agent/turbo-fs-sandbox'
 
     # Tool execution and the Agent that owns the connection.
     - id: tools
-      name: '@deepseek-ai/dsh-tools'
+      name: '@turbo-agent/turbo-tools'
 
     - id: tool-registry-native
-      name: '@deepseek-ai/dsh-tool-registry-native'
+      name: '@turbo-agent/turbo-tool-registry-native'
 
     - id: system-prompt
-      name: '@deepseek-ai/dsh-system-prompt'
+      name: '@turbo-agent/turbo-system-prompt'
       config:
         personaPrefix: ''
 
     - id: user-questions
-      name: '@deepseek-ai/dsh-user-questions'
+      name: '@turbo-agent/turbo-user-questions'
 
     # The Agent registry creates the connection Agent through the agent-loop
     # factory; no model adapter is mounted on the llm hub, so no turn can run.
     - id: llm
-      name: '@deepseek-ai/dsh-llm'
+      name: '@turbo-agent/turbo-llm'
 
     - id: agent
-      name: '@deepseek-ai/dsh-agent'
+      name: '@turbo-agent/turbo-agent'
 
     - id: agent-loop
-      name: '@deepseek-ai/dsh-agent-loop'
+      name: '@turbo-agent/turbo-agent-loop'
 
     # A composed preset selects cua_run_code for the connection's Agent; the
     # empty preset keeps every model-facing row out of this profile.
     - id: cua-mcp-presets
-      name: '@deepseek-ai/dsh-agent-preset-registry'
+      name: '@turbo-agent/turbo-agent-preset-registry'
       config:
         default: cua-mcp
 
     - id: cua-mcp-preset
-      name: '@deepseek-ai/dsh-agent-preset'
+      name: '@turbo-agent/turbo-agent-preset'
       config:
         id: cua-mcp
         plugins: []
 
     - id: cua-mcp-computer-use
-      name: '@deepseek-ai/dsh-computer-use'
+      name: '@turbo-agent/turbo-computer-use'
 
     # One native provider per Host: macOS, and native Windows (not WSL). Both
     # are optional dependencies that an installation on another platform can
     # lack, so each row is disabled off its own Host.
     # Screenshots target a fixed request image because no model route exists here.
     - id: cua-mcp-provider
-      name: '@deepseek-ai/dsh-cua-macos'
+      name: '@turbo-agent/turbo-cua-macos'
       disabled: !!js process.platform !== 'darwin'
       config:
         agentPreset: ptc
@@ -128,7 +128,7 @@
           maxBytes: 2097152
 
     - id: cua-mcp-provider-windows
-      name: '@deepseek-ai/dsh-cua-windows'
+      name: '@turbo-agent/turbo-cua-windows'
       disabled: !!js process.platform !== 'win32'
       config:
         agentPreset: ptc
@@ -142,7 +142,7 @@
     # workspace-write; the default stays inside the Harness home whatever
     # directory the client started the server in.
     - id: cua-mcp
-      name: '@deepseek-ai/dsh-cua-mcp'
+      name: '@turbo-agent/turbo-cua-mcp'
       config:
         consent: !!js process.env.DSH_CUA_CONSENT ?? 'elicit'
         workspace: !!js process.env.DSH_CUA_WORKSPACE ?? dshHomePath('cua-mcp', 'workspace')

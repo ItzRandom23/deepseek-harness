@@ -1,9 +1,9 @@
 /**
  * Ownership of one unpublished Session before registry publication.
- * @module @deepseek-ai/dsh-session-store/preparation
+ * @module @turbo-agent/turbo-session-store/preparation
  */
 
-import type { Session } from '@deepseek-ai/dsh-session'
+import type { Session } from '@turbo-agent/turbo-session'
 
 /** Options for a preparation whose provider retains unpublished state. */
 export interface SessionPreparationOptions {

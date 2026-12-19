@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Browser, Locator, Page, Request } from 'playwright'
 import { expect, vi, type MockInstance } from 'vitest'
-import type { RegionRect } from '@deepseek-ai/dsh-client-web/src/window-drag/regions.ts'
+import type { RegionRect } from '@turbo-agent/turbo-client-web/src/window-drag/regions.ts'
 
 /** The built page under test; `pnpm run test:web` rebuilds it before running. */
 export const DIST_INDEX = fileURLToPath(new URL('../dist/index.html', import.meta.url))
@@ -530,7 +530,25 @@ export function credentialOnboardingStarted(page: Page): Promise<Request> {
   return page.waitForRequest(request => new URL(request.url()).pathname === '/api/llm/listConfigurableProviders')
 }
 
-/** Open Settings through the sidebar account menu.
+/**
+ * Answer the first-run provider-connect gate with “connect” and wait for it to
+ * advance to the following onboarding step. Only for flows whose fixture has
+ * no usable provider, where the gate is guaranteed to appear.
+ * @param page - page showing the first-run onboarding steps.
+ * @param locale - interface language the gate copy is asserted in.
+ */
+export async function connectProviderGate(page: Page, locale: 'en' | 'zh', choice: 'connect' | 'dismiss' = 'connect'): Promise<void> {
+  const labels = {
+    en: { dialog: 'Connect a provider to get started', yes: 'Connect a provider', no: 'Not now' },
+    zh: { dialog: '连接一个提供商开始使用', yes: '连接提供商', no: '稍后' },
+  } as const
+  const gate = page.getByRole('dialog', { name: labels[locale].dialog, exact: true })
+  await gate.waitFor({ timeout: 15_000 })
+  await gate.getByRole('button', { name: choice === 'dismiss' ? labels[locale].no : labels[locale].yes, exact: true }).click()
+  await gate.waitFor({ state: 'detached', timeout: 15_000 })
+}
+
+/** Open Settings through the sidebar settings trigger, or the account menu when an opt-in fixture mounts it.
  * A panel opened before the first Session-list pull lands closes again when
  * the onboarding coordinator mounts its first-run steps on that pull (#9234),
  * so a caller that opens Settings right after loading first waits for a state
@@ -541,16 +559,25 @@ export function credentialOnboardingStarted(page: Page): Promise<Request> {
  */
 export async function openSettings(page: Page, locale: 'en' | 'zh' | 'ja'): Promise<void> {
   const labels = { en: ['Account menu', 'Settings'], zh: ['账号菜单', '设置'], ja: ['アカウントメニュー', '設定'] } as const
-  const trigger = page.getByRole('button', {
+  const accountTrigger = page.getByRole('button', {
     name: labels[locale][0], exact: true, includeHidden: true,
   })
+  const settingsTrigger = page.getByRole('button', {
+    name: labels[locale][1], exact: true, includeHidden: true,
+  })
+  await Promise.race([
+    accountTrigger.waitFor({ state: 'attached' }),
+    settingsTrigger.waitFor({ state: 'attached' }),
+  ])
+  const useAccountMenu = await accountTrigger.count() > 0
+  const trigger = useAccountMenu ? accountTrigger : settingsTrigger
   await trigger.waitFor({ state: 'attached' })
   await revealNavigationDrawer(page, locale)
   if (!await trigger.isVisible()) {
     await page.getByRole('button', { name: { en: 'Open sidebar', zh: '打开侧边栏', ja: 'サイドバーを開く' }[locale], exact: true }).click()
   }
   await trigger.click()
-  await page.getByRole('menuitem', { name: labels[locale][1], exact: true }).click()
+  if (useAccountMenu) await page.getByRole('menuitem', { name: labels[locale][1], exact: true }).click()
 }
 
 /** localStorage key of the Session panel's docking preference, which the header toggle flips. */

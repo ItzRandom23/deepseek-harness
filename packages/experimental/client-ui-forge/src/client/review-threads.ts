@@ -3,9 +3,9 @@
  * each filter of the thread list keeps, and the composer quote of a whole thread.
  */
 
-import type { QuoteSummary } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { ForgeAnchor, ForgeReviewThread } from '@deepseek-ai/dsh-experimental-forge/types'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import type { QuoteSummary } from '@turbo-agent/turbo-client-ui-primitives/client'
+import type { ForgeAnchor, ForgeReviewThread } from '@turbo-agent/turbo-experimental-forge/types'
+import { assertNever } from '@turbo-agent/turbo-util-values'
 import type { ForgeChangeCommits, ForgeDiffFile, ForgeDiffHunk } from '../types.ts'
 import { hunkRows } from './diff-rows.ts'
 

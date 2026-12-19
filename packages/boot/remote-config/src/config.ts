@@ -1,6 +1,6 @@
 /** Deployment settings for bounded periodic configuration retrieval. */
 import z from '@deepseek-ai/schemastery'
-import { MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
+import { MAX_TIMER_DELAY_MS } from '@turbo-agent/turbo-timeout'
 
 /** Public configuration endpoint; deployments may override it. */
 export const CONFIG_ENDPOINT = 'https://harness.deepseek.com/api/v0/config'

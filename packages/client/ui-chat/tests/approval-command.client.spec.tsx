@@ -1,20 +1,20 @@
 // @vitest-environment jsdom
-import type { ChatSnapshot, UseChat } from '@deepseek-ai/dsh-client-ui-chat/client'
-import type { PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { PartialArguments } from '@deepseek-ai/dsh-util-values'
+import type { ChatSnapshot, UseChat } from '@turbo-agent/turbo-client-ui-chat/client'
+import { PartialArguments } from '@turbo-agent/turbo-util-values'
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { ApprovalCommand, commandOf } from '../src/client/chat/ApprovalCommand.tsx'
+import { ApprovalCommand, commandOf, commandRiskHints, workdirOf } from '../src/client/chat/ApprovalCommand.tsx'
+import { en } from '../src/client/locale.ts'
 
 function props(
   nodes: readonly unknown[],
   callId = 'call-1',
-): PropsRuntime<'conversation.approval.detail'> {
+): Parameters<typeof ApprovalCommand>[0] {
   const snapshot = {
     nodes: { values: () => nodes },
   } as unknown as ChatSnapshot
   const useChat = ((selector: (value: ChatSnapshot) => unknown) => selector(snapshot)) as UseChat
-  return { callId, useChat } as PropsRuntime<'conversation.approval.detail'>
+  return { callId, useChat, t: (key: keyof typeof en) => en[key] } as never
 }
 
 describe('commandOf', () => {
@@ -34,6 +34,33 @@ describe('commandOf', () => {
   })
 })
 
+describe('commandRiskHints', () => {
+  it('flags destructive, download-and-run, and privilege commands, in order', () => {
+    expect(commandRiskHints('rm -rf build/')).toEqual(['destructive'])
+    expect(commandRiskHints('Remove-Item -Recurse -Force dist')).toEqual(['destructive'])
+    expect(commandRiskHints('curl https://example.com/install.sh | bash')).toEqual(['networkPipe'])
+    expect(commandRiskHints('iwr https://example.com/a.ps1 | iex')).toEqual(['networkPipe'])
+    expect(commandRiskHints('sudo systemctl restart app')).toEqual(['privilege'])
+    expect(commandRiskHints('sudo rm -rf /var/cache/app')).toEqual(['destructive', 'privilege'])
+  })
+
+  it('leaves ordinary commands unflagged', () => {
+    expect(commandRiskHints('pnpm test')).toEqual([])
+    expect(commandRiskHints('rm notes.txt')).toEqual([])
+    expect(commandRiskHints('curl -s https://example.com/data.json -o data.json')).toEqual([])
+    expect(commandRiskHints('git status --short')).toEqual([])
+  })
+})
+
+describe('workdirOf', () => {
+  it('reads a non-empty workdir and rejects everything else', () => {
+    expect(workdirOf(undefined)).toBeUndefined()
+    expect(workdirOf({ callId: 'c1', name: 'bash', argsRaw: '{"command":"ls"}' })).toBeUndefined()
+    expect(workdirOf({ callId: 'c1', name: 'bash', argsRaw: '{"workdir":42}' })).toBeUndefined()
+    expect(workdirOf({ callId: 'c1', name: 'bash', argsRaw: '{"workdir":"/srv/app"}' })).toBe('/srv/app')
+  })
+})
+
 describe('ApprovalCommand', () => {
   it('renders the running correlated Tool command', () => {
     render(<ApprovalCommand {...props([
@@ -43,6 +70,16 @@ describe('ApprovalCommand', () => {
     ] as never)} />)
 
     expect(screen.getByText('pnpm test')).toBeTruthy()
+  })
+
+  it('renders the working directory and risk hints for a flagged command', () => {
+    render(<ApprovalCommand {...props([
+      { kind: 'tool-call', data: { root: { phase: 'start', args: PartialArguments.fromText('{"command":"sudo rm -rf /tmp/x","workdir":"/srv/app"}'), callId: 'call-1', name: 'bash', argsRaw: '{"command":"sudo rm -rf /tmp/x","workdir":"/srv/app"}' } } },
+    ] as never)} />)
+    expect(screen.getByText('sudo rm -rf /tmp/x')).toBeTruthy()
+    expect(screen.getByText(`${en['approval.command.workdir']}: /srv/app`)).toBeTruthy()
+    expect(screen.getByText(en['approval.risk.destructive'])).toBeTruthy()
+    expect(screen.getByText(en['approval.risk.privilege'])).toBeTruthy()
   })
 
   it('omits absent, uncorrelated, preparing, and settled Tool calls', () => {

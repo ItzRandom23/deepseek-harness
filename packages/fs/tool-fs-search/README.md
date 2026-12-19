@@ -3,7 +3,7 @@ description: "The model-facing glob and grep discovery tools for users and maint
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-tool-fs-search
+# @turbo-agent/turbo-tool-fs-search
 
 English | [中文](README.zh.md)
 
@@ -34,11 +34,11 @@ Mount the tools after a `ctx.subprocess` backend; no host `rg` install is needed
 A subprocess backend, then the tools; the spill backend is optional and makes capped results fully recoverable.
 
 ```yaml
-- name: '@deepseek-ai/dsh-subprocess-local'
-- name: '@deepseek-ai/dsh-tool-fs-search'
+- name: '@turbo-agent/turbo-subprocess-local'
+- name: '@turbo-agent/turbo-tool-fs-search'
   config:
     sampleOverCapGlobResults: false
-- name: '@deepseek-ai/dsh-spill-local'
+- name: '@turbo-agent/turbo-spill-local'
 ```
 
 `sampleOverCapGlobResults` is required and has no fallback: deployments choose the over-cap ordering contract explicitly. When formatted spill succeeds, both modes preserve the complete sorted list in the spill artifact.
@@ -70,11 +70,11 @@ Both tools opt into concurrent scheduling with sibling parallel-safe calls. A se
 | `stderrMaxBytes` | `65536` | Diagnostic-tail budget for `rg` stderr, shown in `SEARCH_*` errors and in a partial result |
 | `searchMetaMaxBytes` | `65536` | Max bytes of one search's serialized `presentationMeta`; trailing groups/paths drop past it |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-tool-fs-search) is the exhaustive source for every accepted field and its JSDoc.
+The generated [configuration catalog](../../../docs/config-catalog.md#turbo-agentturbo-tool-fs-search) is the exhaustive source for every accepted field and its JSDoc.
 
 ### Execution hosts
 
-Both tools declare `host: 'bound'`. A call whose `exec.host` names a non-local exec host runs the same ripgrep arguments on that machine: one self-contained function, run through the optional `ctx.execHosts` service (`@deepseek-ai/dsh-exec-host`, a development dependency imported only for types), starts the ripgrep executable the exec host's provider installed (`host.ripgrep`) through `host.exec`, with `--no-config` and no sandbox policy, since ripgrep only reads. The originating dsh then interprets the exit status and parses the output with the same rules as a local search, and runs rendering, sampling, presentation metadata and formatted-result spill. Relative paths and displayed results resolve against the target's `cwd`, or the exec host's working directory when the target names none. Without `ctx.execHosts` the call fails with the tool runtime's `HOST_UNAVAILABLE`, and on a machine where no ripgrep is installed it fails with `SEARCH_FAILED`, naming that machine's platform. The exec host keeps at most `floor((maxMessageBytes - 4096) / 4)` bytes of ripgrep's output, about 16 MiB with the registry's defaults; output it discarded fails with `SEARCH_RAW_OUTPUT_OVERFLOW` before anything parses it, like raw output over `rawOutputMaxBytes`.
+Both tools declare `host: 'bound'`. A call whose `exec.host` names a non-local exec host runs the same ripgrep arguments on that machine: one self-contained function, run through the optional `ctx.execHosts` service (`@turbo-agent/turbo-exec-host`, a development dependency imported only for types), starts the ripgrep executable the exec host's provider installed (`host.ripgrep`) through `host.exec`, with `--no-config` and no sandbox policy, since ripgrep only reads. The originating dsh then interprets the exit status and parses the output with the same rules as a local search, and runs rendering, sampling, presentation metadata and formatted-result spill. Relative paths and displayed results resolve against the target's `cwd`, or the exec host's working directory when the target names none. Without `ctx.execHosts` the call fails with the tool runtime's `HOST_UNAVAILABLE`, and on a machine where no ripgrep is installed it fails with `SEARCH_FAILED`, naming that machine's platform. The exec host keeps at most `floor((maxMessageBytes - 4096) / 4)` bytes of ripgrep's output, about 16 MiB with the registry's defaults; output it discarded fails with `SEARCH_RAW_OUTPUT_OVERFLOW` before anything parses it, like raw output over `rawOutputMaxBytes`.
 
 ### Deployment requirement
 
@@ -149,7 +149,7 @@ Read these pages when the package-level contract is not enough. They move from t
 - [Subprocess capability](../../../docs/subsystems/subprocess.md) — the spawn seam these tools execute through.
 - [Spill store](../../spill/spill/README.md) — the optional backend that makes capped results fully recoverable.
 - [Timeout utility](../../util/timeout/README.md) — the `MAX_TIMER_DELAY_MS` bound on the terminate grace.
-- [Generated tool catalog](../../../docs/tool-catalog.md#deepseek-aidsh-tool-fs-search) — the exhaustive schemas this package registers.
+- [Generated tool catalog](../../../docs/tool-catalog.md#turbo-agentturbo-tool-fs-search) — the exhaustive schemas this package registers.
 
 -----
 
@@ -186,7 +186,7 @@ Prefix-stable while the registered tools, plugin scope, sampling choice, and gui
 
 #### What the model sees
 
-The glob description states the configured over-cap ordering. The generated [`glob` and `grep` schemas](../../../docs/tool-catalog.md#deepseek-aidsh-tool-fs-search) use `sampleOverCapGlobResults: true`; the tools are registered unconditionally.
+The glob description states the configured over-cap ordering. The generated [`glob` and `grep` schemas](../../../docs/tool-catalog.md#turbo-agentturbo-tool-fs-search) use `sampleOverCapGlobResults: true`; the tools are registered unconditionally.
 
 #### Token effect
 

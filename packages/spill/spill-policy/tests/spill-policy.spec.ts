@@ -7,38 +7,38 @@
  * `saveText` failure / missing backend / missing owner all preserve the original
  * result without an `isError`.
  */
-import { executeToolFixture, executeModelToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import { executeToolFixture, executeModelToolFixture } from '@turbo-agent/turbo-tool-testkit'
 
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import * as PtcToolRegistry from '@deepseek-ai/dsh-tool-registry-ptc'
+import * as NativeToolRegistry from '@turbo-agent/turbo-tool-registry-native'
+import * as PtcToolRegistry from '@turbo-agent/turbo-tool-registry-ptc'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { createLiveSession, provideWorkingDirectoryFixture } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createUserMessage, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import { estimateContent } from '@deepseek-ai/dsh-token-meter/estimate'
-import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import type { ToolDefinition } from '@deepseek-ai/dsh-tools'
-import type { PostToolDecision, ToolExecution, ToolExecutionToken } from '@deepseek-ai/dsh-tools'
-import { type SpillLocator, SpillStore } from '@deepseek-ai/dsh-spill'
-import type { SaveTextSpill, SpillRef } from '@deepseek-ai/dsh-spill'
-import * as SpillPolicy from '@deepseek-ai/dsh-spill-policy'
-import NodeRuntime, { type Config as NodeRuntimeConfig } from '@deepseek-ai/dsh-ptc-runtime-node'
-import FileSystem from '@deepseek-ai/dsh-fs-local'
-import Subprocess from '@deepseek-ai/dsh-subprocess-local'
-import Sandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicy from '@deepseek-ai/dsh-sandbox-policy'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjections from '@deepseek-ai/dsh-session-projection'
+import { createLiveSession, provideWorkingDirectoryFixture } from '@turbo-agent/turbo-agent-loop-testkit'
+import { brandString } from '@turbo-agent/turbo-brand'
+import { createUserMessage, type ToolCallId } from '@turbo-agent/turbo-llm'
+import { estimateContent } from '@turbo-agent/turbo-token-meter/estimate'
+import type { ContentBlock } from '@turbo-agent/turbo-llm'
+import type { ContextFormed } from '@turbo-agent/turbo-llm'
+import { type SessionId } from '@turbo-agent/turbo-session'
+import SessionStore from '@turbo-agent/turbo-session-store'
+import SystemPrompt from '@turbo-agent/turbo-system-prompt'
+import ToolRuntime from '@turbo-agent/turbo-tools'
+import { defineContentToolFixture } from '@turbo-agent/turbo-tool-testkit'
+import type { ToolDefinition } from '@turbo-agent/turbo-tools'
+import type { PostToolDecision, ToolExecution, ToolExecutionToken } from '@turbo-agent/turbo-tools'
+import { type SpillLocator, SpillStore } from '@turbo-agent/turbo-spill'
+import type { SaveTextSpill, SpillRef } from '@turbo-agent/turbo-spill'
+import * as SpillPolicy from '@turbo-agent/turbo-spill-policy'
+import NodeRuntime, { type Config as NodeRuntimeConfig } from '@turbo-agent/turbo-ptc-runtime-node'
+import FileSystem from '@turbo-agent/turbo-fs-local'
+import Subprocess from '@turbo-agent/turbo-subprocess-local'
+import Sandbox from '@turbo-agent/turbo-sandbox-local'
+import SandboxPolicy from '@turbo-agent/turbo-sandbox-policy'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import SessionProjections from '@turbo-agent/turbo-session-projection'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@turbo-agent/turbo-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }
@@ -145,6 +145,61 @@ describe('disabled mode', () => {
     expect(textOf(result.content)).toBe('x'.repeat(1000))
     expect(result.isError).toBe(false)
     expect(spill?.saves).toHaveLength(0)
+  })
+})
+
+describe('output shaping', () => {
+  const noisy = '\u001B[31mred\u001B[0m\nprogress 10%\rprogress 20%\nsame\nsame\nsame\n\ndone\n'
+  const shaped = 'red\nprogress 20%\nsame\n[... 2 identical lines omitted]\n\ndone\n'
+
+  it('strips ANSI and progress updates and collapses duplicate lines under the cap, without spilling', async () => {
+    const { ctx, spill } = await setup({ maxInlineTokens: 100_000 })
+    ctx.tools.register(textTool('noisy', noisy))
+    const result = await executeToolFixture(ctx, exec('noisy'))
+    expect(textOf(result.content)).toBe(shaped)
+    expect(spill?.saves).toHaveLength(0)
+  })
+
+  it('preserves the original text when both shaping passes are disabled', async () => {
+    const { ctx } = await setup({ maxInlineTokens: 100_000, stripAnsi: false, collapseDuplicateLines: false })
+    ctx.tools.register(textTool('noisy', noisy))
+    const result = await executeToolFixture(ctx, exec('noisy'))
+    expect(textOf(result.content)).toBe(noisy)
+  })
+
+  it('preserves CRLF-terminated output while removing progress overwrites', async () => {
+    const { ctx } = await setup({ maxInlineTokens: 100_000 })
+    const windows = 'old progress\rnew progress\r\nv26.15.0\r\nPKG_EXECPATH=ABSENT\r\n'
+    ctx.tools.register(textTool('windows', windows))
+    const result = await executeToolFixture(ctx, exec('windows'))
+    expect(textOf(result.content)).toBe('new progress\nv26.15.0\nPKG_EXECPATH=ABSENT\n')
+  })
+
+  it('applies each pass independently', async () => {
+    const { ctx } = await setup({ maxInlineTokens: 100_000, stripAnsi: false })
+    ctx.tools.register(textTool('noisy', noisy))
+    const result = await executeToolFixture(ctx, exec('noisy'))
+    expect(textOf(result.content)).toContain('\u001B[31mred\u001B[0m')
+    expect(textOf(result.content)).toContain('[... 2 identical lines omitted]')
+  })
+
+  it('leaves long repeated lines intact for retention instead of collapsing them', async () => {
+    const { ctx } = await setup({ maxInlineTokens: 100_000 })
+    const long = `${'L'.repeat(100)}\n`.repeat(3)
+    ctx.tools.register(textTool('noisy', long))
+    const result = await executeToolFixture(ctx, exec('noisy'))
+    expect(textOf(result.content)).toBe(long)
+  })
+
+  it('rejects an invalid collapseDuplicateLineMaxLength', async () => {
+    await expect(setup({ maxInlineTokens: 100, collapseDuplicateLineMaxLength: 0 })).rejects.toThrow(/positive integer/)
+  })
+
+  it('never shapes read results', async () => {
+    const { ctx } = await setup({ maxInlineTokens: 100_000 })
+    ctx.tools.register(textTool('read', noisy))
+    const result = await executeToolFixture(ctx, exec('read'))
+    expect(textOf(result.content)).toBe(noisy)
   })
 })
 

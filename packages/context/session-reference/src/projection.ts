@@ -1,13 +1,13 @@
 /** Current-surface projection and byte-bounded rendering. */
 
-import { extractTextContent } from '@deepseek-ai/dsh-llm/message'
+import { extractTextContent } from '@turbo-agent/turbo-llm/message'
 
-import { isCompactCheckpointSource } from '@deepseek-ai/dsh-compaction'
-import type { SessionSurfaceSnapshot } from '@deepseek-ai/dsh-session-query'
-import { TextRetainer } from '@deepseek-ai/dsh-output-retention'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
-import { SessionSeq } from '@deepseek-ai/dsh-session'
-import type { OptionalSessionSeq, SessionId } from '@deepseek-ai/dsh-session'
+import { isCompactCheckpointSource } from '@turbo-agent/turbo-compaction'
+import type { SessionSurfaceSnapshot } from '@turbo-agent/turbo-session-query'
+import { TextRetainer } from '@turbo-agent/turbo-output-retention'
+import { assertNever } from '@turbo-agent/turbo-util-values'
+import { SessionSeq } from '@turbo-agent/turbo-session'
+import type { OptionalSessionSeq, SessionId } from '@turbo-agent/turbo-session'
 import { stringifyTagSafeJson } from './serialization.ts'
 import type { ReferencedConversationItem } from './types.ts'
 

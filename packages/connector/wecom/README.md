@@ -3,7 +3,7 @@ description: "Add the WeCom plugin to a profile: the official wecom-cli with its
 kind: "package-bundle"
 ---
 
-# @deepseek-ai/dsh-wecom
+# @turbo-agent/turbo-wecom
 
 English | [中文](README.zh.md)
 
@@ -30,8 +30,8 @@ The WeCom plugin lets conversations use WeCom through the official `wecom-cli`. 
 Install the plugin from the Web sidebar's **Plugins** page or with the CLI:
 
 ```sh
-dsh plugin --profile web add @deepseek-ai/dsh-wecom
-dsh plugin --profile web remove @deepseek-ai/dsh-wecom
+dsh plugin --profile web add @turbo-agent/turbo-wecom
+dsh plugin --profile web remove @turbo-agent/turbo-wecom
 ```
 
 `@wecom/cli` ships its native binary in a platform package such as `@wecom/cli-darwin-arm64`, which installs without a build script. When no platform package matches the computer, or the executable is missing, the `wecom` row fails to load with an error that names the missing package or path.
@@ -66,7 +66,7 @@ A check runs `auth show`. The authorization reads `authorized` or `unauthorized`
 
 An authorization check gets the `commandTimeoutMs` of the [`cli-account` row](../cli-account/README.md#use-this-package), 30 seconds by default. QR-code authorization waits up to 10 minutes for the user, and each command keeps at most 1 MiB of stdout; the CLI account Service fixes both limits. The guides are downloaded from the `skillsUrls` of the [`upstream-skills` row](../upstream-skills/README.md#use-this-package), each within its `skillsTimeoutMs`.
 
-The generated [config catalog](../../../docs/config-catalog.md#deepseek-aidsh-wecom) is the exhaustive source of supported fields.
+The generated [config catalog](../../../docs/config-catalog.md#turbo-agentturbo-wecom) is the exhaustive source of supported fields.
 
 -----
 

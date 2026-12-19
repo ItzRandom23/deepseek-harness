@@ -2,8 +2,9 @@
 
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import { defineTool, ToolContextUnavailableError } from '@deepseek-ai/dsh-tools'
-import { SubagentError } from '@deepseek-ai/dsh-subagent'
+import { defineTool, ToolContextUnavailableError } from '@turbo-agent/turbo-tools'
+import { applyTeamworkToolGate } from '@turbo-agent/turbo-agent-team/teamwork-gate'
+import { SubagentError } from '@turbo-agent/turbo-subagent'
 
 export const name = 'experimental-tool-subagent-oar'
 export const inject = ['tools', 'subagents']
@@ -32,6 +33,8 @@ export function apply(ctx: Context, config: Config): void {
     throw new Error('subagent_oar: providers must contain at least one non-empty runtime alias')
   }
   const toolName = config.toolName ?? 'subagent_oar'
+  // Agent teamwork off withholds the delegation tool from the model and refuses a direct call.
+  const teamwork = applyTeamworkToolGate(ctx, toolName)
   ctx.tools.register(defineTool({
     name: toolName,
     description: 'Delegate a self-contained task to a configured external agent. Choose its runtime for each call. '
@@ -81,6 +84,7 @@ export function apply(ctx: Context, config: Config): void {
     async execute(args, exec) {
       const parent = exec.agent
       if (parent === undefined) throw new ToolContextUnavailableError('subagent_oar requires a calling agent')
+      teamwork.assertEnabled(parent)
       // The parameter enum admits only keys from this immutable configuration.
       const providerName = providers.get(args.runtime) as string
       const provider = ctx.subagents.getProvider(providerName)

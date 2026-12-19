@@ -8,25 +8,25 @@
 
 import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import { agentPresetProjectionDefinition } from '@deepseek-ai/dsh-agent-preset-registry'
-import { createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import type { SessionFollowFrame } from '@deepseek-ai/dsh-api-session-controller/types'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import AgentRegistry from '@turbo-agent/turbo-agent'
+import { agentPresetProjectionDefinition } from '@turbo-agent/turbo-agent-preset-registry'
+import { createLiveSession } from '@turbo-agent/turbo-agent-loop-testkit'
+import { type SessionId } from '@turbo-agent/turbo-session'
+import { brandString } from '@turbo-agent/turbo-brand'
+import SessionStore from '@turbo-agent/turbo-session-store'
+import type { SessionFollowFrame } from '@turbo-agent/turbo-api-session-controller/types'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
 import {
   apply as sessionStatsApply, inject as sessionStatsInject, name as sessionStatsName,
-} from '@deepseek-ai/dsh-session-stats'
+} from '@turbo-agent/turbo-session-stats'
 import {
   apply as turnOutlineApply, inject as turnOutlineInject, name as turnOutlineName,
-} from '@deepseek-ai/dsh-session-turn-outline'
+} from '@turbo-agent/turbo-session-turn-outline'
 import {
   apply as toolTodoApply, Config as toolTodoConfig, inject as toolTodoInject, name as toolTodoName,
-} from '@deepseek-ai/dsh-tool-todo'
-import TokenMeter from '@deepseek-ai/dsh-token-meter'
+} from '@turbo-agent/turbo-tool-todo'
+import TokenMeter from '@turbo-agent/turbo-token-meter'
 import { createSessionTestRemote } from './test-remote.ts'
 
 const SUMMARY_EXCLUDED_KEYS = ['turnOutline', 'sessionStats', 'todos', 'imageLimits', 'contextPressure', 'contextBreakdown'] as const

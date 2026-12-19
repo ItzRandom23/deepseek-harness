@@ -1,5 +1,5 @@
 /**
- * `@deepseek-ai/dsh-im-connector` — IM bots created at run time. Platform plugins register how a bot of
+ * `@turbo-agent/turbo-im-connector` — IM bots created at run time. Platform plugins register how a bot of
  * their platform runs; the connector stores each bot's record and secret, runs every enabled bot as one adapter
  * instance in the context of its platform's plugin, and provides the bot's admission rule to `ctx.im.sources`.
  *
@@ -23,10 +23,10 @@
 import { randomBytes } from 'node:crypto'
 import { type Context, type Fiber, Service } from '@deepseek-ai/cordis'
 import type {} from '@deepseek-ai/cordis-plugin-im-core'
-import type {} from '@deepseek-ai/dsh-credentials'
-import type { ImSourceInput } from '@deepseek-ai/dsh-im'
-import type {} from '@deepseek-ai/dsh-storage-domain'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import type {} from '@turbo-agent/turbo-credentials'
+import type { ImSourceInput } from '@turbo-agent/turbo-im'
+import type {} from '@turbo-agent/turbo-storage-domain'
+import { brandString } from '@turbo-agent/turbo-brand'
 import { ImConnectorError } from './error.ts'
 import { botCredentialKey, botSourceId } from './keys.ts'
 import { connectorDomain, type ConnectorDomain } from './state.ts'

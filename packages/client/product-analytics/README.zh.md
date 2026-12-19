@@ -3,7 +3,7 @@ description: "配置桌面端产品埋点、身份字段和事件时机，不采
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-client-product-analytics
+# @turbo-agent/turbo-client-product-analytics
 
 [English](README.md) | 中文
 
@@ -25,7 +25,7 @@ kind: "package-reference"
 
 渲染端和 Electron 通过现有认证流订阅 Host 策略变化及重连后的值；Electron 在原生启动上报前还会读取初始策略。欢迎窗口通过 IPC 获取当前策略。Host 在接收事件及读取环境和身份后都检查当前 volatile 配置。`DSH_PRODUCT_ANALYTICS_OTLP_URL` 可覆盖导出目的地，用于隔离的接收端。[导出器](../../host/product-telemetry-otel/README.zh.md)负责批量发送、重试和退出时的交付。
 
-每条产品事件携带可用的 `device_id`、`user_id` 和 `app_version`，以及来自共享 [`@deepseek-ai/dsh-host-environment`](../../telemetry/host-environment/README.zh.md) 包的一份静态主机快照。该快照提供 `os_name`、`os_version`、`os_version_full`、`os_build`、`os_arch`、`app_arch`、`cpu_model`、`cpu_logical_count`、`cpu_physical_core_count`、`memory_total_bytes`，以及在来源失败时按字段名排序的 `missing_fields` 标量；字段来源、取值范围和失败原因由该包负责。身份复用现有登录记录，不创建设备标识；每条事件通过 `deepseekAccount.getDeviceIdentity()` 读取身份。静态环境采集独立于身份读取。不发送单独的环境事件；排除 API key、账户令牌、提示词、模型回复、主机名和机器 UUID。
+每条产品事件携带可用的 `device_id`、`user_id` 和 `app_version`，以及来自共享 [`@turbo-agent/turbo-host-environment`](../../telemetry/host-environment/README.zh.md) 包的一份静态主机快照。该快照提供 `os_name`、`os_version`、`os_version_full`、`os_build`、`os_arch`、`app_arch`、`cpu_model`、`cpu_logical_count`、`cpu_physical_core_count`、`memory_total_bytes`，以及在来源失败时按字段名排序的 `missing_fields` 标量；字段来源、取值范围和失败原因由该包负责。身份复用现有登录记录，不创建设备标识；每条事件通过 `deepseekAccount.getDeviceIdentity()` 读取身份。静态环境采集独立于身份读取。不发送单独的环境事件；排除 API key、账户令牌、提示词、模型回复、主机名和机器 UUID。
 
 
 首次启用状态下的事件接收采集这一份快照；并发和后续事件复用成功字段及失败状态，直到插件重新挂载或 Host 重启。事件接收等待采样，调用方异步提交；启动不等待采集。后续事件仍能反映身份变化。每条元数据命令具有可配置的 `environmentQueryTimeoutMillis` 期限（5,000 毫秒）和每路输出的 `environmentQueryMaxOutputBytes` 上限（16,384 bytes）。卸载取消命令并等待子进程关闭；禁用或卸载后的事件接收不会发送迟到结果。

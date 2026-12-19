@@ -2,5 +2,5 @@
   - menu "模型":
     - group "DeepSeek API":
       - text: DeepSeek API
-      - menuitemradio "Messages Flash" [checked]
+      - menuitemradio "Messages Flash"
       - menuitemradio "DeepSeek-V4-Pro"

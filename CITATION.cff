@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use Turbo Agent in research or a product, cite this repository."
+title: "Turbo Agent"
+type: software
+version: 0.3.0-rc.1
+license: MIT
+repository-code: "https://github.com/ItzRandom23/deepseek-harness"
+authors:
+  - name: "Turbo Agent contributors"
+abstract: >-
+  Turbo Agent is an independent, MIT-licensed fork of DeepSeek Harness that
+  reduces avoidable model input and output tokens while preserving task success.
+keywords:
+  - coding agent
+  - AI agent harness
+  - context engineering
+  - token optimization

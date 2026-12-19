@@ -7,9 +7,9 @@ import { execFile } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
 import { promisify } from 'node:util'
 import { Context } from '@deepseek-ai/cordis'
-import { FsError } from '@deepseek-ai/dsh-fs'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import { deadline } from '@deepseek-ai/dsh-timeout'
+import { FsError } from '@turbo-agent/turbo-fs'
+import LocalFileSystem from '@turbo-agent/turbo-fs-local'
+import { deadline } from '@turbo-agent/turbo-timeout'
 import { canonicalizeWorkspace, readHostSource } from '../src/host.ts'
 
 const execFileAsync = promisify(execFile)

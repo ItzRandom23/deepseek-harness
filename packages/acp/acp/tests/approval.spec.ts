@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import { PROTOCOL_VERSION } from '@agentclientprotocol/sdk'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { SessionSeq, type Session as SessionInterface, type SessionEvent, type SessionId } from '@deepseek-ai/dsh-session'
-import { createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import ApprovalService, { type ApprovalRequest } from '@deepseek-ai/dsh-user-approval'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { ToolCallId } from '@turbo-agent/turbo-llm'
+import type { Agent } from '@turbo-agent/turbo-agent'
+import { SessionSeq, type Session as SessionInterface, type SessionEvent, type SessionId } from '@turbo-agent/turbo-session'
+import { createUnpublishedSession, MemorySessionDataService } from '@turbo-agent/turbo-agent-loop-testkit'
+import ApprovalService, { type ApprovalRequest } from '@turbo-agent/turbo-user-approval'
 import { makeBridgeHarness, type BridgeHarness } from './harness.ts'
 
 /** A fresh Memory-backed provider owned by the calling test. */

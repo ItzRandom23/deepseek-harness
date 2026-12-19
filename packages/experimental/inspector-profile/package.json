@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-experimental-inspector-profile",
+  "name": "@turbo-agent/turbo-experimental-inspector-profile",
   "description": "Optional Web bundle for raw Session logs and Chat node inspection",
   "version": "0.3.0-rc.1",
   "icon": "./icon.svg",
@@ -8,7 +8,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ItzRandom23/deepseek-harness.git",
     "directory": "packages/experimental/inspector-profile"
   },
   "type": "module",
@@ -42,10 +42,10 @@
     }
   },
   "dependencies": {
-    "@deepseek-ai/dsh-client-ui-slot-inspector": "workspace:*",
-    "@deepseek-ai/dsh-experimental-inspector": "workspace:*",
-    "@deepseek-ai/dsh-experimental-session-inspector": "workspace:*",
-    "@deepseek-ai/dsh-experimental-client-ui-stats": "workspace:*"
+    "@turbo-agent/turbo-client-ui-slot-inspector": "workspace:*",
+    "@turbo-agent/turbo-experimental-inspector": "workspace:*",
+    "@turbo-agent/turbo-experimental-session-inspector": "workspace:*",
+    "@turbo-agent/turbo-experimental-client-ui-stats": "workspace:*"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"

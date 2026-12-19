@@ -2,16 +2,16 @@
  * Tests for the spill Service Definition: a minimal concrete subclass registers as
  * `ctx.spillStore`, a second load throws (duplicate service), and disposal
  * releases the service. The storage behavior is the implementation's concern
- * (`@deepseek-ai/dsh-spill-local`); here we only pin the seam contract.
+ * (`@turbo-agent/turbo-spill-local`); here we only pin the seam contract.
  */
 
 import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm/types'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { type SpillLocator, SpillStore } from '@deepseek-ai/dsh-spill'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { SaveTextSpill, SpillRef } from '@deepseek-ai/dsh-spill'
+import type { ToolCallId } from '@turbo-agent/turbo-llm/types'
+import type { SessionId } from '@turbo-agent/turbo-session'
+import { type SpillLocator, SpillStore } from '@turbo-agent/turbo-spill'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { SaveTextSpill, SpillRef } from '@turbo-agent/turbo-spill'
 
 /** Minimal concrete backend: records the last request, returns a fixed ref. */
 class StubStore extends SpillStore {

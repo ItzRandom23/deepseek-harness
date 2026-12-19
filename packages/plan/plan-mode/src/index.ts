@@ -21,27 +21,29 @@
  *
  * See packages/plan/plan-mode/README.md.
  *
- * @module @deepseek-ai/dsh-plan-mode
+ * @module @turbo-agent/turbo-plan-mode
  */
 
 import { Context, Service } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@turbo-agent/turbo-brand'
 import { z as zod } from 'zod'
 import type { ZodType } from 'zod'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import type { Session, UserMessage } from '@deepseek-ai/dsh-session'
-import { defineTool, ToolArgsError, ToolContextUnavailableError } from '@deepseek-ai/dsh-tools'
-import { AgentToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
-import { UserQuestionError, type AskUserQuestionAnswer } from '@deepseek-ai/dsh-user-questions'
-import type { CommandDefinitionId, CommandId } from '@deepseek-ai/dsh-commands'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry'
-import type {} from '@deepseek-ai/dsh-session-projection'
-import type { ProjectionDefinition, ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
+import type { Agent, PreStepDecision } from '@turbo-agent/turbo-agent'
+import { createUserMessage } from '@turbo-agent/turbo-llm'
+import type { ContextFormed } from '@turbo-agent/turbo-llm'
+import type { Session, UserMessage } from '@turbo-agent/turbo-session'
+import { defineTool, RUN_CODE_NAME, ToolArgsError, ToolContextUnavailableError } from '@turbo-agent/turbo-tools'
+import { AgentToolRegistry } from '@turbo-agent/turbo-tools/pipeline'
+import { UserQuestionError, type AskUserQuestionAnswer } from '@turbo-agent/turbo-user-questions'
+import type { CommandDefinitionId, CommandId } from '@turbo-agent/turbo-commands'
+import type {} from '@turbo-agent/turbo-agent-preset-registry'
+import type {} from '@turbo-agent/turbo-session-projection'
+import type { ProjectionDefinition, ProjectionHandle } from '@turbo-agent/turbo-session-projection'
 import type { PlanProjection, PlanUnitState } from './types.ts'
 import { PlanModeError } from './error.ts'
-declare module '@deepseek-ai/dsh-llm' {
+import { selectReasoningEffort } from './reasoning-effort.ts'
+import type { ReasoningEffortId } from '@turbo-agent/turbo-llm'
+declare module '@turbo-agent/turbo-llm' {
   interface MessageSourceMap {
     'plan-mode': { kind: 'plan-mode' } & ContextFormed
   }
@@ -49,7 +51,7 @@ declare module '@deepseek-ai/dsh-llm' {
 export type * from './types.ts'
 export { PlanModeError, type PlanModeErrorCode } from './error.ts'
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@turbo-agent/turbo-session/types' {
   interface SessionEventMap {
     /**
      * Whether plan mode is in force from this point on: log-only, non-surface,
@@ -73,6 +75,12 @@ export const EXIT_PLAN_MODE = 'exit_plan_mode'
 export interface PlanModeConfig {
   /** Guidance rendered as the `plan:policy` prompt section while plan mode is active. */
   section: string
+  /** When true, this preset always admits only tools marked read-only, whether or not plan mode is active. */
+  readOnly?: boolean
+  /** Canonical default reasoning effort for this preset while plan mode is inactive; omitted keeps the provider default. */
+  reasoningEffort?: string
+  /** Canonical reasoning effort while plan mode is active; defaults to `high`. */
+  planReasoningEffort?: string
 }
 
 /** The review question's id, echoed in the answer this tool reads. */
@@ -113,11 +121,30 @@ export function resolveConfig(config: PlanModeConfig): PlanModeConfig {
   if (section.trim() === '') {
     throw new Error('PlanModeConfig needs a non-empty `section`')
   }
-  const unknown = Object.keys(config).filter(key => key !== 'section')
-  if (unknown.length > 0) {
-    throw new Error(`PlanModeConfig has unknown key(s) ${unknown.join(', ')} — config is { section }`)
+  const readOnly = (config as Partial<PlanModeConfig>).readOnly ?? false
+  if (typeof readOnly !== 'boolean') {
+    throw new PlanModeError('PlanModeConfig.readOnly must be a boolean', 'PLAN_MODE_CONFIG_INVALID')
   }
-  return { section }
+  const reasoningEffort = (config as Partial<PlanModeConfig>).reasoningEffort
+  const planReasoningEffort = (config as Partial<PlanModeConfig>).planReasoningEffort
+  for (const [name, value] of [['reasoningEffort', reasoningEffort], ['planReasoningEffort', planReasoningEffort]] as const) {
+    if (value !== undefined && (typeof value !== 'string' || value.trim() === '')) {
+      throw new PlanModeError(`PlanModeConfig.${name} must be a non-empty string`, 'PLAN_MODE_CONFIG_INVALID')
+    }
+  }
+  const unknown = Object.keys(config).filter(key => !['section', 'readOnly', 'reasoningEffort', 'planReasoningEffort'].includes(key))
+  if (unknown.length > 0) {
+    throw new PlanModeError(
+      `PlanModeConfig has unknown key(s) ${unknown.join(', ')} — config is { section, readOnly?, reasoningEffort?, planReasoningEffort? }`,
+      'PLAN_MODE_CONFIG_INVALID',
+    )
+  }
+  return {
+    section,
+    ...readOnly ? { readOnly } : {},
+    ...reasoningEffort === undefined ? {} : { reasoningEffort },
+    ...planReasoningEffort === undefined ? {} : { planReasoningEffort },
+  }
 }
 
 const planUnitStateSchema: ZodType<PlanUnitState> = zod.object({
@@ -180,6 +207,18 @@ export class PlanModeController extends Service {
 
   /** Validated deployment-owned guidance. */
   private readonly section: string
+  /** Whether this preset always enforces the read-only tool guard. */
+  private readonly readOnly: boolean
+  /** Canonical default effort for this preset while plan mode is inactive. */
+  private readonly reasoningEffort: string | undefined
+  /** Canonical effort for this preset while plan mode is active. */
+  private readonly planReasoningEffort: string
+  /** Effort this controller selected; a different recorded value is a user choice and stays untouched. */
+  private readonly managedEffort = new WeakMap<Agent, ReasoningEffortId>()
+  /** Serialized effort lookups so a slower provider response cannot overwrite a newer mode change. */
+  private readonly effortSyncs = new WeakMap<Agent, Promise<void>>()
+  /** True only while this controller appends its own model selection. */
+  private readonly applyingEffort = new WeakSet<Agent>()
   private planProjectionHandle: ProjectionHandle<PlanUnitState> | undefined
   /** The exit tool, added for each Agent whose plan mode has been selected or entered. */
   private readonly exitTool: AgentToolRegistry
@@ -193,7 +232,11 @@ export class PlanModeController extends Service {
 
   constructor(ctx: Context, config: PlanModeConfig = { section: '' }) {
     super(ctx, 'planMode')
-    this.section = resolveConfig(config).section
+    const resolved = resolveConfig(config)
+    this.section = resolved.section
+    this.readOnly = resolved.readOnly === true
+    this.reasoningEffort = resolved.reasoningEffort
+    this.planReasoningEffort = resolved.planReasoningEffort ?? 'high'
     this.exitTool = new AgentToolRegistry()
   }
 
@@ -228,6 +271,18 @@ export class PlanModeController extends Service {
       },
     })
     this.planProjectionHandle = await ctx.sessionProjections.register(planProjectionDefinition)
+    ctx.tools.guard((exec) => {
+      const active = this.readOnly || (exec.agent !== undefined && this.selectedActive(exec.agent.session))
+      if (!active) return undefined
+      // Program dispatch stays available in read-only modes: every nested tool call returns through the
+      // same guard, so PTC cannot bypass the restriction by calling a denied tool from a program.
+      if (exec.name === EXIT_PLAN_MODE || exec.name === RUN_CODE_NAME) return undefined
+      if (exec.definition?.readOnly === true) return undefined
+      if (exec.agent === undefined) {
+        return 'This read-only mode requires a calling Agent; no mutating tool is accepted without one.'
+      }
+      return `This read-only mode denies the "${exec.name}" tool. Use read-only tools or ask the user to leave the mode first.`
+    })
     let disposed = false
     // Pre-step is outside Session.append publication, so it can append the
     // log-only mode event inside an open turn without re-entering the session.
@@ -242,6 +297,7 @@ export class PlanModeController extends Service {
       let narration: UserMessage | undefined
       try {
         narration = this.onBoundary(agent.session)
+        this.syncReasoningEffort(agent)
       } catch (error) {
         ctx.logger.warn('dsh-plan-mode: failed to append selected plan mode at step start: %o', error)
         return decision
@@ -253,17 +309,30 @@ export class PlanModeController extends Service {
     })
     ctx.effect(() => () => { disposed = true }, 'dsh-plan-mode: close service lifetime')
     ctx.on('agent/created', ({ agent }) => { this.offerExit(agent) })
+    ctx.on('agent/created', ({ agent }) => { this.syncReasoningEffort(agent) })
     // A blank Session's preset change moves its live Agent into this service's scope without a creation event.
     ctx.on('session/event', (session, event) => {
-      if (event.type !== 'agent-preset/selected') return
+      if (event.type === 'agent-preset/selected') {
+        const agent = ctx.agents.get(session.id)
+        if (agent !== undefined) {
+          this.offerExit(agent)
+          this.managedEffort.delete(agent)
+          this.syncReasoningEffort(agent)
+        }
+        return
+      }
+      if (event.type !== 'model/selection') return
       const agent = ctx.agents.get(session.id)
-      if (agent !== undefined) this.offerExit(agent)
+      if (agent === undefined) return
+      if (this.applyingEffort.has(agent)) return
+      this.managedEffort.delete(agent)
+      this.syncReasoningEffort(agent)
     })
 
     // The command child activates only when a command registry is composed.
     ctx.inject(['commands'], (commandCtx) => {
       commandCtx.commands.register({
-        definitionId: brandString<CommandDefinitionId>('@deepseek-ai/dsh-plan-mode'),
+        definitionId: brandString<CommandDefinitionId>('@turbo-agent/turbo-plan-mode'),
         name: 'plan',
         description: 'Enter or leave plan mode',
         input: { hint: '[off|message]', attachments: true },
@@ -448,6 +517,53 @@ export class PlanModeController extends Service {
   }
 
   /**
+   * Queue an idempotent update of the Agent's model effort from this mode's configuration.
+   * The provider's exact effort metadata is authoritative; unknown or missing metadata leaves
+   * the selection untouched rather than failing the turn.
+   */
+  private syncReasoningEffort(agent: Agent): void {
+    const previous = this.effortSyncs.get(agent) ?? Promise.resolve()
+    const next = previous.then(
+      () => this.applyReasoningEffort(agent),
+      () => this.applyReasoningEffort(agent),
+    ).catch((error: unknown) => {
+      this.ctx.logger.warn('dsh-plan-mode: could not apply the configured reasoning effort: %o', error)
+    })
+    this.effortSyncs.set(agent, next)
+  }
+
+  private async applyReasoningEffort(agent: Agent): Promise<void> {
+    const requested = this.selectedActive(agent.session) ? this.planReasoningEffort : this.reasoningEffort
+    if (requested === undefined) return
+    const current = agent.model.current()
+    if (current === undefined) return
+    const managed = this.managedEffort.get(agent)
+    if (current.reasoningEffort !== undefined && current.reasoningEffort !== managed) return
+    const llm = this.ctx.get('llm')
+    if (llm === undefined) return
+    let reasoning: Awaited<ReturnType<typeof llm.resolveModelInfo>>['reasoning']
+    try {
+      reasoning = (await llm.resolveModelInfo(current.provider, current.model)).reasoning
+    } catch (error: unknown) {
+      this.ctx.logger.warn('dsh-plan-mode: could not read reasoning effort metadata: %o', error)
+      return
+    }
+    const latest = agent.model.current()
+    if (latest === undefined || latest.provider !== current.provider || latest.model !== current.model) return
+    const currentManaged = this.managedEffort.get(agent)
+    if (latest.reasoningEffort !== undefined && latest.reasoningEffort !== currentManaged) return
+    const next = selectReasoningEffort(requested, reasoning)
+    if (next === undefined || next === latest.reasoningEffort) return
+    this.applyingEffort.add(agent)
+    try {
+      agent.model.select({ provider: latest.provider, model: latest.model, reasoningEffort: next })
+      this.managedEffort.set(agent, next)
+    } finally {
+      this.applyingEffort.delete(agent)
+    }
+  }
+
+  /**
    * Read the logged plan state and any selected state awaiting the next
    * accepted in-turn pre-step.
    *
@@ -485,6 +601,7 @@ export class PlanModeController extends Service {
     if (this.hasOpenTurn(session)) {
       this.pendingIntents.set(session, { active, narrate: true })
       this.offerExit(agent)
+      this.syncReasoningEffort(agent)
       return this.loggedActive(session) === active ? 'cancelled' : 'queued'
     }
     // No open turn: commit now. Delete only after append succeeds so a
@@ -492,11 +609,13 @@ export class PlanModeController extends Service {
     if (active === this.loggedActive(session)) {
       this.pendingIntents.delete(session)
       this.offerExit(agent)
+      this.syncReasoningEffort(agent)
       return 'cancelled'
     }
     session.append('plan/mode', { active })
     this.pendingIntents.delete(session)
     this.offerExit(agent)
+    this.syncReasoningEffort(agent)
     agent.inject(this.narration(active))
     return 'committed'
   }

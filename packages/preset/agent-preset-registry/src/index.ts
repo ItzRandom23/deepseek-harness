@@ -1,15 +1,15 @@
 /** Declarative Agent capability sets, activation and session binding. */
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
+import type { ProjectionHandle } from '@turbo-agent/turbo-session-projection'
 import { Context, Service } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import { bindScopeParent, createScope, scopeOf, scopeParentOf, type Scope, type ScopeKey, type ScopeParentBinding } from '@deepseek-ai/dsh-scope'
+import { Remote, RemoteError, TypertRemoteService } from '@turbo-agent/turbo-typert-protocol'
+import { bindScopeParent, createScope, scopeOf, scopeParentOf, type Scope, type ScopeKey, type ScopeParentBinding } from '@turbo-agent/turbo-scope'
 import { stringifyEntryYaml } from '@deepseek-ai/cordis-plugin-include'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { Session } from '@deepseek-ai/dsh-session'
+import type { Agent } from '@turbo-agent/turbo-agent'
+import type { Session } from '@turbo-agent/turbo-session'
 // Type-only: the optional `settings` service this registry keeps off the generated pages.
-import type {} from '@deepseek-ai/dsh-settings'
-import type {} from '@deepseek-ai/dsh-tools'
+import type {} from '@turbo-agent/turbo-settings'
+import type {} from '@turbo-agent/turbo-tools'
 import type { AgentPresetDocument, AgentPresetRoster } from './types.ts'
 import { entryListProblem, type PresetDefinition } from './definition.ts'
 import type { AgentPreset, Config } from './preset.ts'
@@ -231,12 +231,18 @@ export class AgentPresetRegistry extends TypertRemoteService {
   }
 
   /** Read the selection roster.
-   * @returns Current presets, each marked when it is the default.
+   * @returns Visible presets, each marked when it is the default. Hidden presets stay
+   * resolvable for Sessions recorded under them but never enter the roster.
    */
   @Remote('list')
   async remoteExportList(): Promise<AgentPresetRoster> {
     const defaultId = this.defaultId
-    return { presets: (await this.list()).map(row => ({ ...row, isDefault: row.id === defaultId })) }
+    const rows = await this.list()
+    return {
+      presets: rows
+        .filter(row => this.definitions.get(row.id)?.config.hidden !== true)
+        .map(row => ({ ...row, isDefault: row.id === defaultId })),
+    }
   }
 
   /** Resolve an identity without starting an Agent.

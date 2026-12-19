@@ -2,18 +2,18 @@
  * Real profile composition: the `servers` dictionary through Settings, and server rows through the Loader, the
  * profile patch watcher, and ConfigEditor.
  */
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
 import type { Transport } from '@modelcontextprotocol/client'
 import { readFile, writeFile } from 'node:fs/promises'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Timer from '@deepseek-ai/cordis-plugin-timer'
-import { auditStartupEntries } from '@deepseek-ai/dsh-app-boot'
-import Hmr from '@deepseek-ai/dsh-hmr'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import { NativeToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
+import { auditStartupEntries } from '@turbo-agent/turbo-app-boot'
+import Hmr from '@turbo-agent/turbo-hmr'
+import SystemPrompt from '@turbo-agent/turbo-system-prompt'
+import ToolRuntime from '@turbo-agent/turbo-tools'
+import { NativeToolRegistry } from '@turbo-agent/turbo-tools/pipeline'
 import { managerProfile, profileRow, serverRow } from './profile-fixture.ts'
 
 const { MockClient, MockTransport, clients, stdioConfigs } = vi.hoisted(() => {

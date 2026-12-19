@@ -1,8 +1,8 @@
 /** Constant-size continuation eligibility over the complete durable Session. */
 import type {} from './types.ts'
-import type { ProjectionDefinition } from '@deepseek-ai/dsh-session-projection'
-import type { SessionSeq } from '@deepseek-ai/dsh-session/types'
-import { brandNumber } from '@deepseek-ai/dsh-brand'
+import type { ProjectionDefinition } from '@turbo-agent/turbo-session-projection'
+import type { SessionSeq } from '@turbo-agent/turbo-session/types'
+import { brandNumber } from '@turbo-agent/turbo-brand'
 import { z } from 'zod'
 
 // Explicit manual requests use a fixed product policy, independent of automatic retry configuration.

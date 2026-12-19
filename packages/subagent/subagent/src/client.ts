@@ -1,7 +1,7 @@
 /**
  * Browser-safe subagent projection and control vocabulary.
  *
- * @module @deepseek-ai/dsh-subagent/client
+ * @module @turbo-agent/turbo-subagent/client
  */
 
 export type * from './control-types.ts'

@@ -1,3 +1,5 @@
 - insert:
     - id: subagent-spawn-settlement-order
       name: './settlement-order.mjs'
+    - id: enable-team-fixture
+      name: ../../../packages/team/agent-team/tests/enable-team-fixture.ts

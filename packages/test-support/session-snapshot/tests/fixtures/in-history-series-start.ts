@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-agent'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import type {} from '@deepseek-ai/dsh-system-prompt'
-import { AgentToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
+import type {} from '@turbo-agent/turbo-agent'
+import { createUserMessage } from '@turbo-agent/turbo-llm'
+import { defineContentToolFixture } from '@turbo-agent/turbo-tool-testkit'
+import type {} from '@turbo-agent/turbo-system-prompt'
+import { AgentToolRegistry } from '@turbo-agent/turbo-tools/pipeline'
 
 export const name = 'snapshot-in-history-series-start'
 export const inject = ['tools', 'systemPrompt']

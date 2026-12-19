@@ -3,13 +3,13 @@ description: "Tool-result retention with a shared text/image token budget and re
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-spill-policy
+# @turbo-agent/turbo-spill-policy
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-Keep oversized text and image results within a shared estimated token budget. The model receives ordered head/tail content and a path to the complete result. Images remain in attachment storage; the result file records their readable paths. Omitting `maxInlineTokens` disables retention, and recovery failures leave the original content visible.
+Keep oversized text and image results within a shared estimated token budget. The model receives ordered head/tail content and a path to the complete result. Images remain in attachment storage; the result file records their readable paths. Omitting `maxInlineTokens` disables retention and shaping, and recovery failures leave the original content visible.
 
 ## Table of Contents
 
@@ -32,17 +32,20 @@ Mount the policy alongside a spill backend. Text and images share the configured
 Load a spill backend and set `maxInlineTokens` in estimated tokens:
 
 ```yaml
-- name: '@deepseek-ai/dsh-spill-local'
-- name: '@deepseek-ai/dsh-spill-policy'
+- name: '@turbo-agent/turbo-spill-local'
+- name: '@turbo-agent/turbo-spill-policy'
   config:
     maxInlineTokens: 12500
 ```
 
 | Field | Default | Meaning |
 |---|---|---|
-| `maxInlineTokens` | omitted | Estimated token cap for retained text, images, image descriptions, and notices; omission disables retention |
+| `maxInlineTokens` | omitted | Estimated token cap for retained text, images, image descriptions, and notices; omission disables retention and shaping |
+| `stripAnsi` | `true` | Normalize CRLF output, strip ANSI escape sequences, and remove carriage-return progress updates from text results before pricing; `read` results are exempt |
+| `collapseDuplicateLines` | `true` | Collapse runs of identical consecutive short non-empty lines behind an omission marker before pricing |
+| `collapseDuplicateLineMaxLength` | `60` | Longest line length eligible for collapsing; longer repeated lines stay intact for retention to spill |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-spill-policy) is the exhaustive source for every accepted field. A negative or fractional cap fails plugin load rather than corrupting per-call behavior.
+The generated [configuration catalog](../../../docs/config-catalog.md#turbo-agentturbo-spill-policy) is the exhaustive source for every accepted field. A negative or fractional cap fails plugin load rather than corrupting per-call behavior.
 
 ### What the model sees
 

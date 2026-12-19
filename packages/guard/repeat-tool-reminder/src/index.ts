@@ -1,25 +1,26 @@
 /**
- * Advisory per-agent detector for model-direct repeat calls. It enriches post-execute decisions
- * with logged model context without vetoing or rewriting calls. Configuration
- * and chain semantics live in the package README; rationale lives in the
- * repeat-tool-reminder Agent Note.
- * @module @deepseek-ai/dsh-repeat-tool-reminder
+ * Per-agent detector for model-direct repeat calls. It enriches post-execute
+ * decisions with logged model context in the default remind mode; in block
+ * mode it turns repeats at the highest threshold into blocking errors.
+ * Configuration and chain semantics live in the package README; rationale
+ * lives in the repeat-tool-reminder Agent Note.
+ * @module @turbo-agent/turbo-repeat-tool-reminder
  */
 
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-declare module '@deepseek-ai/dsh-llm' {
+import type { Agent, PreStepDecision } from '@turbo-agent/turbo-agent'
+import { createUserMessage } from '@turbo-agent/turbo-llm'
+import type { ContextFormed } from '@turbo-agent/turbo-llm'
+declare module '@turbo-agent/turbo-llm' {
   interface MessageSourceMap {
     'repeat-tool-reminder': { kind: 'repeat-tool-reminder' } & ContextFormed
   }
 }
 
-import type { MessageSource } from '@deepseek-ai/dsh-llm'
-import type { UserMessage } from '@deepseek-ai/dsh-session'
-import type { PostToolDecision, ToolExecution, ToolExecutionResult } from '@deepseek-ai/dsh-tools'
+import type { MessageSource } from '@turbo-agent/turbo-llm'
+import type { UserMessage } from '@turbo-agent/turbo-session'
+import type { PostToolDecision, ToolExecution, ToolExecutionResult } from '@turbo-agent/turbo-tools'
 
 export const name = 'repeat-tool-reminder'
 
@@ -35,6 +36,13 @@ export const name = 'repeat-tool-reminder'
 export interface Config {
   /** Consecutive-repeat counts that trigger a reminder (default `[3, 5, 8]`). */
   thresholds?: number[]
+  /**
+   * Response once repeats reach the highest threshold: `remind` (default)
+   * only injects reminder context, while `block` turns that call into a
+   * blocking error result carrying the detailed reminder as feedback.
+   * Reminders at lower thresholds are unchanged in both modes.
+   */
+  mode?: 'remind' | 'block'
   /** Tool-name patterns to track; empty means every tool is tracked. */
   include?: string[]
   /** Tool-name patterns transparent to the chain (neither count nor reset). */
@@ -58,6 +66,7 @@ export interface Config {
 
 export const Config: z<Config> = z.object({
   thresholds: z.array(z.number()).default([3, 5, 8]),
+  mode: z.union(['remind', 'block']).default('remind'),
   include: z.array(z.string()).default([]),
   exclude: z.array(z.string()).default([]),
   restartCountAfter: z.array(z.string()).default([]),
@@ -177,6 +186,11 @@ interface Chain {
 export function apply(ctx: Context, config: Config): void {
   // schemastery's .default() guarantees the fields are set after validation.
   const thresholds = validateThresholds(config.thresholds as number[])
+  const mode = config.mode
+  if (!new Set(['remind', 'block']).has(mode as string)) {
+    throw /* plain-error: Invalid plugin configuration is rejected once at load. */ new Error(`repeat-tool-reminder: invalid mode ${String(mode)} — must be 'remind' or 'block'`)
+  }
+  const highestThreshold = thresholds[thresholds.length - 1] as number
   const thresholdSet = new Set(thresholds)
   const includePatterns = (config.include as string[]).map(wildcardToRegExp)
   const excludePatterns = (config.exclude as string[]).map(wildcardToRegExp)
@@ -202,7 +216,10 @@ export function apply(ctx: Context, config: Config): void {
    * same pipeline), and a model hammering a denied call is exactly the loop
    * worth breaking.
    */
-  function observe(exec: ToolExecution, result: Readonly<ToolExecutionResult>): UserMessage | undefined {
+  function observe(
+    exec: ToolExecution,
+    result: Readonly<ToolExecutionResult>,
+  ): { reminder: UserMessage; text: string; block: boolean } | undefined {
     if (!exec.agent || exec.parent !== undefined) return undefined
     if (!result.isError && restartPatterns.some(pattern => pattern.test(exec.name))) {
       chains.delete(exec.agent)
@@ -214,25 +231,40 @@ export function apply(ctx: Context, config: Config): void {
     const chain = chains.get(exec.agent)
     const count = chain !== undefined && chain.key === key ? chain.count + 1 : 1
     chains.set(exec.agent, { key, count })
-    if (!thresholdSet.has(count)) return undefined
-    const text = count === thresholds[0]
-      ? GENTLE_REMINDER
-      : detailedReminder(exec.name, count, previewArguments(canonical, argumentsPreviewChars))
-    return createUserMessage({
-      content: [{ type: 'text', text }],
-      source: { ...REMINDER_SOURCE, form: 'notice', summary: `${exec.name} × ${count}` },
-    })
+    const block = mode === 'block' && count >= highestThreshold
+    if (!block && !thresholdSet.has(count)) return undefined
+    const text = block || count !== thresholds[0]
+      ? detailedReminder(exec.name, count, previewArguments(canonical, argumentsPreviewChars))
+      : GENTLE_REMINDER
+    return {
+      reminder: createUserMessage({
+        content: [{ type: 'text', text }],
+        source: { ...REMINDER_SOURCE, form: 'notice', summary: `${exec.name} × ${count}` },
+      }),
+      text,
+      block,
+    }
   }
 
-  // Observe-and-enrich, never veto: count first (state advances regardless of
-  // the downstream outcome), DELEGATE so a later listener can still block or
-  // replace, then fold the reminder onto whatever came back — additionalContexts
-  // rides both decision variants, so a blocked call still gets the nudge.
+  // Count first (state advances regardless of the downstream outcome),
+  // DELEGATE so a later listener can still block or replace, then fold the
+  // reminder onto whatever came back — additionalContexts rides both
+  // decision variants, so a blocked call still gets the nudge. In `block`
+  // mode a repeat at or past the highest threshold instead turns the call
+  // itself into the blocking error result.
   ctx.on('tools/post-execute', async (exec, result, next): Promise<PostToolDecision> => {
-    const reminder = observe(exec, result)
+    const observed = observe(exec, result)
     const downstream = await next()
-    if (!reminder) return downstream
-    return { ...downstream, additionalContexts: prependContext(reminder, downstream.additionalContexts) }
+    if (!observed) return downstream
+    if (observed.block) {
+      return {
+        kind: 'block',
+        feedback: [{ type: 'text', text: observed.text }],
+        info: { name: 'RepeatToolCallError', code: 'REPEAT_TOOL_CALL' },
+        ...downstream.additionalContexts === undefined ? {} : { additionalContexts: downstream.additionalContexts },
+      }
+    }
+    return { ...downstream, additionalContexts: prependContext(observed.reminder, downstream.additionalContexts) }
   })
 
   // A user interjection changes the context; repetition across it is not a

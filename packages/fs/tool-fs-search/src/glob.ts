@@ -6,14 +6,14 @@
  * argument validation, argv construction, result parsing, inline sampling,
  * and formatting; process concerns (spawn execution, tree termination,
  * environment scrubbing, output capture) stay behind `ctx.subprocess`.
- * @module @deepseek-ai/dsh-tool-fs-search/glob
+ * @module @turbo-agent/turbo-tool-fs-search/glob
  */
 
 import type { Context } from '@deepseek-ai/cordis'
 import { sep } from 'node:path'
-import { ToolArgsError, defineTool } from '@deepseek-ai/dsh-tools'
-import type { GenericCallView, SearchResultView, ToolResult } from '@deepseek-ai/dsh-tools'
-import type { SpillRef } from '@deepseek-ai/dsh-spill'
+import { ToolArgsError, defineTool } from '@turbo-agent/turbo-tools'
+import type { GenericCallView, SearchResultView, ToolResult } from '@turbo-agent/turbo-tools'
+import type { SpillRef } from '@turbo-agent/turbo-spill'
 import { classifySearchRun, runRipgrep, toWorkdirRelative, trySaveFormattedResult, withPartialDiagnostics } from './search-core.ts'
 import { globSearchMeta, searchViewFromMeta } from './presentation.ts'
 import { acceptedDirectCallValue } from './direct-call.ts'
@@ -322,6 +322,7 @@ export function applyGlobTool(ctx: Context, caps: GlobToolCaps): void {
   const overCapDescription = caps.sampleOverCapGlobResults ? 'is sampled across top-level entries' : 'keeps the first paths'
   const tool = defineTool({
     name: 'glob',
+    readOnly: true,
     guidance: {
       order: 'TOOL_GLOB',
       text: 'Use the glob tool — not shell find — to discover files by path pattern.',

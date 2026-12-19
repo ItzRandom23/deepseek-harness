@@ -12,7 +12,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { execa } from 'execa'
 import { z } from 'zod'
-import { DeepSeekHarness } from '@deepseek-ai/dsh-sdk-client'
+import { DeepSeekHarness } from '@turbo-agent/turbo-sdk-client'
 import { expect, type TestContext } from 'vitest'
 import { profileEnvironment } from './profile-environment.ts'
 import { messagesResponse } from './messages-response.ts'
@@ -191,7 +191,7 @@ export async function contextFixture(test: TestContext) {
       const ready = Promise.withResolvers<true>()
       child.stdout.on('data', (chunk: Buffer) => {
         stdout += chunk.toString()
-        if (stdout.includes('dsh web: http://')) ready.resolve(true)
+        if (stdout.includes('turbo-agent web: http://')) ready.resolve(true)
       })
       child.stderr.on('data', (chunk: Buffer) => { stderr += chunk.toString() })
       void child.then((result) => { ready.reject(new Error(`Web exited: ${result.exitCode}\n${stderr}`)) })

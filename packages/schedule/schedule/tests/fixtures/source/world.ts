@@ -1,10 +1,10 @@
 /** Deterministic observations and model adapter surrounding real task and Session services. */
 import { Service, type Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-agent-loop'
-import { LlmAdapter, type GenerateOptions, type LlmResolvedModelInfo, type StreamChunk } from '@deepseek-ai/dsh-llm'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import type { AutomationCandidate, ScheduleCatalogEntry } from '@deepseek-ai/dsh-schedule'
+import type { Agent } from '@turbo-agent/turbo-agent'
+import type {} from '@turbo-agent/turbo-agent-loop'
+import { LlmAdapter, type GenerateOptions, type LlmResolvedModelInfo, type StreamChunk } from '@turbo-agent/turbo-llm'
+import { SessionId } from '@turbo-agent/turbo-session'
+import type { AutomationCandidate, ScheduleCatalogEntry } from '@turbo-agent/turbo-schedule'
 
 /** Explicit observation producer; its owner supplies admission and drains accepted submissions. */
 export class ObservationSource {

@@ -17,8 +17,8 @@
 
 ```ts
 import type { Context } from '@deepseek-ai/cordis'
-import type { ToolDefinition } from '@deepseek-ai/dsh-tools'
-import type {} from '@deepseek-ai/dsh-system-prompt'
+import type { ToolDefinition } from '@turbo-agent/turbo-tools'
+import type {} from '@turbo-agent/turbo-system-prompt'
 
 declare const lspTool: Omit<ToolDefinition, 'description'>
 
@@ -38,7 +38,7 @@ export function apply(ctx: Context): void {
 
 ```ts
 import type { Context } from '@deepseek-ai/cordis'
-import type { ToolDefinition } from '@deepseek-ai/dsh-tools'
+import type { ToolDefinition } from '@turbo-agent/turbo-tools'
 
 declare const lspTool: Omit<ToolDefinition, 'description'>
 

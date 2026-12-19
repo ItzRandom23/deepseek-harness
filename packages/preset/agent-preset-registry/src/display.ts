@@ -4,7 +4,7 @@
  * user-authored metadata is never translated. A pure fold with no runtime imports, so
  * browser bundles inline it and the Host uses the same single home for which
  * shipped id carries which copy key.
- * @module @deepseek-ai/dsh-agent-preset-registry/display
+ * @module @turbo-agent/turbo-agent-preset-registry/display
  */
 
 import type { BuiltInPresetCopyKey, PresetDisplaySource, PresetDisplayText } from './types.ts'
@@ -18,8 +18,9 @@ const BUILT_IN_PRESET_KEYS: Readonly<Partial<Record<string, PresetLocaleKeys>>> 
   standard: { name: 'presetStandardName', description: 'presetStandardDescription' },
   chat: { name: 'presetChatName', description: 'presetChatDescription' },
   ptc: { name: 'presetPtcName', description: 'presetPtcDescription' },
-  minimal: { name: 'presetMinimalName', description: 'presetMinimalDescription' },
-  cordis: { name: 'presetCordisName', description: 'presetCordisDescription' },
+  'code-review': { name: 'presetCodeReviewName', description: 'presetCodeReviewDescription' },
+  'docs-writer': { name: 'presetDocsWriterName', description: 'presetDocsWriterDescription' },
+  'log-analyst': { name: 'presetLogAnalystName', description: 'presetLogAnalystDescription' },
 }
 
 /**

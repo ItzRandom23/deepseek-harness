@@ -5,11 +5,11 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { composeEntries, loadProfile } from '@deepseek-ai/dsh-app-boot'
-import { PROFILE_TEMPLATES } from '@deepseek-ai/dsh-official-bundles'
+import { composeEntries, loadProfile } from '@turbo-agent/turbo-app-boot'
+import { PROFILE_TEMPLATES } from '@turbo-agent/turbo-official-bundles'
 
 const installAnchor = fileURLToPath(new URL('../package.json', import.meta.url))
-const resourcePackage = '@deepseek-ai/dsh-mcp-resources'
+const resourcePackage = '@turbo-agent/turbo-mcp-resources'
 
 describe('shipped MCP resource composition', () => {
   it.each(Object.keys(PROFILE_TEMPLATES))('%s carries one shared resource consumer without a server', (name) => {
@@ -25,7 +25,7 @@ describe('shipped MCP resource composition', () => {
       expect(rows.filter(row => row.name === resourcePackage)).toEqual([
         { id: 'mcp-resources', name: resourcePackage },
       ])
-      expect(rows.filter(row => row.name === '@deepseek-ai/dsh-mcp-client')).toEqual([])
+      expect(rows.filter(row => row.name === '@turbo-agent/turbo-mcp-client')).toEqual([])
       expect(warnings).toEqual([])
 
       const owners = profile.layers.filter((layer) => {
@@ -35,7 +35,7 @@ describe('shipped MCP resource composition', () => {
         return manifest.dependencies?.[resourcePackage] !== undefined
       })
       expect(owners.map(owner => owner.packageName)).toEqual([
-        name === 'sdk-minimal' ? '@deepseek-ai/dsh-sdk-minimal' : '@deepseek-ai/dsh-base',
+        name === 'sdk-minimal' ? '@turbo-agent/turbo-sdk-minimal' : '@turbo-agent/turbo-base',
       ])
     } finally {
       rmSync(home, { recursive: true, force: true })
@@ -48,11 +48,11 @@ describe('shipped MCP resource composition', () => {
       const profile = loadProfile('dsh', name, installAnchor, home)
       const rows = composeEntries([...profile.layers.map(layer => layer.patches), profile.patches])
       // `sdk-preset` layers its bundle over the SDK application, which mounts the manager.
-      const application = profile.layers.some(layer => layer.packageName === '@deepseek-ai/dsh-web-app'
-        || layer.packageName === '@deepseek-ai/dsh-sdk-app')
+      const application = profile.layers.some(layer => layer.packageName === '@turbo-agent/turbo-web-app'
+        || layer.packageName === '@turbo-agent/turbo-sdk-app')
       expect(application).toBe(name === 'web' || name === 'sdk' || name === 'sdk-preset')
-      expect(rows.filter(row => row.name === '@deepseek-ai/dsh-mcp-manager')).toEqual(application
-        ? [{ id: 'mcp-manager', name: '@deepseek-ai/dsh-mcp-manager', inject: ['credentials'] }]
+      expect(rows.filter(row => row.name === '@turbo-agent/turbo-mcp-manager')).toEqual(application
+        ? [{ id: 'mcp-manager', name: '@turbo-agent/turbo-mcp-manager', inject: ['credentials'] }]
         : [])
     } finally {
       rmSync(home, { recursive: true, force: true })

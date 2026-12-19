@@ -1,23 +1,24 @@
 /**
  * Models settings and product-onboarding plugin, browser half. It registers
- * the Models page plus the ordered preview-notice and official-DeepSeek
- * onboarding dialogs, whose UI shares this package's modal wrapper. The Host
+ * the Models page plus the ordered provider-connect prompt, preview-notice,
+ * and official-DeepSeek onboarding dialogs, whose UI shares this package's
+ * modal wrapper. The Host
  * settings and credential contracts stay behind their existing wire APIs.
  * Export discipline:
  * packages/client/AGENTS.md.
  */
-import type {} from '@deepseek-ai/dsh-client-product-analytics/client'
+import type {} from '@turbo-agent/turbo-client-product-analytics/client'
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import type { SyncedConfig } from '@deepseek-ai/dsh-client-config/types'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
+import type { SyncedConfig } from '@turbo-agent/turbo-client-config/types'
+import type { ObservableSnapshot } from '@turbo-agent/turbo-client-store'
 // Type-only: pulls the shell's SlotMap merge (the 'settings.section' entry).
-import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
+import type {} from '@turbo-agent/turbo-client-ui-settings/client'
 // Type-only: pulls the locale plugin's Context merge (ctx.locale).
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
+import type {} from '@turbo-agent/turbo-client-locale/client'
+import type {} from '@turbo-agent/turbo-client-ui-renderer/client'
 // Type-only: pulls the ctx.remote merge and the forwarded-event key face
 // (settings/credentials invalidations ride the allowlist) into this program.
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
+import type {} from '@turbo-agent/turbo-api-remotes/client'
 import { ModelsSection } from './ModelsSection.tsx'
 import type { ModelsSectionInjected } from './ModelsSection.tsx'
 import { DeepSeekOnboardingDialog } from './DeepSeekOnboardingDialog.tsx'
@@ -25,6 +26,9 @@ import type { DeepSeekOnboardingInjected } from './DeepSeekOnboardingDialog.tsx'
 import { WelcomeNotice } from './WelcomeNotice.tsx'
 import type { WelcomeNoticeInjected } from './WelcomeNotice.tsx'
 import { WelcomeNoticeStore } from './welcome-store.ts'
+import { ProviderConnectPrompt } from './ProviderConnectPrompt.tsx'
+import type { ProviderConnectPromptInjected } from './ProviderConnectPrompt.tsx'
+import { ProviderConnectPromptStore } from './provider-connect-store.ts'
 import { ModelsSettingsStore } from './store.ts'
 import { createModelsOperations } from './operations.ts'
 import { createSettingsSchemaOperations } from './schema-operations.ts'
@@ -36,7 +40,7 @@ export type { ModelsSectionInjected, ModelsSectionProps } from './ModelsSection.
 export type { ModelsFooterOwnerProps, ProviderCardExtrasOwnerProps } from './slot-contract.ts'
 export type { ModelsKey } from './locales.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@turbo-agent/turbo-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** The Models page + product-onboarding copy. */
     'settings.models': ModelsKey
@@ -47,7 +51,7 @@ declare module '@deepseek-ai/dsh-client-ui-slots/client' {
 const NS = 'settings.models'
 
 /** Credential-onboarding choice while the Host sends none; the Host schema default. */
-const ABSENT_CREDENTIAL_ONBOARDING = true
+const ABSENT_CREDENTIAL_ONBOARDING = false
 
 export type {
   ModelsSettingsState, ProviderDirectoryEntry, ProviderRow,
@@ -83,10 +87,18 @@ export const inject = [
  */
 export function apply(ctx: ClientContext, config: SyncedConfig<ModelsConfig>): void {
   const nativeShell = 'dshDesktop' in globalThis
+  const promptController = new ProviderConnectPromptStore(ctx.configForms.get<Record<string, unknown>>(WELCOME_NOTICE_SETTINGS_NAMESPACE))
   // Whether the official-DeepSeek step opens on its own; the native shell owns its own onboarding.
+  // A durable provider-connect dismissal settles it for good: asking again every
+  // launch is exactly what the dismissal exists to prevent.
   const automatic: ObservableSnapshot<boolean> = {
-    getSnapshot: () => !nativeShell && (config.credentialOnboarding.get() ?? ABSENT_CREDENTIAL_ONBOARDING),
-    subscribe: listener => config.credentialOnboarding.subscribe(listener),
+    getSnapshot: () => !nativeShell && (config.credentialOnboarding.get() ?? ABSENT_CREDENTIAL_ONBOARDING)
+      && !(promptController.store.getSnapshot().status === 'ready' && promptController.store.getSnapshot().dismissed),
+    subscribe: (listener) => {
+      const offConfig = config.credentialOnboarding.subscribe(listener)
+      const offPrompt = promptController.store.subscribe(listener)
+      return () => { offConfig(); offPrompt() }
+    },
   }
   ctx.effect(() => ctx.locale.register(NS, { zh, en, ja, es, fr, de, ru, pt }), 'ui-settings-models: copy dictionaries')
 
@@ -119,6 +131,13 @@ export function apply(ctx: ClientContext, config: SyncedConfig<ModelsConfig>): v
     hooks: { welcome: welcomeController.store },
     t,
   })
+  const providerConnectInjected = (): ProviderConnectPromptInjected => ({
+    controller,
+    hooks: { models: controller.store, prompt: promptController.store },
+    promptController,
+    welcomeController,
+    t,
+  })
 
   // Pushed invalidations converge every open surface without polling. The
   // configForms injection makes ui-settings activate first, and remote
@@ -136,6 +155,7 @@ export function apply(ctx: ClientContext, config: SyncedConfig<ModelsConfig>): v
     ]
     return () => {
       welcomeController.dispose()
+      promptController.dispose()
       for (const dispose of disposers) dispose()
     }
   }, 'ui-settings-models: pushed invalidations')
@@ -157,6 +177,12 @@ export function apply(ctx: ClientContext, config: SyncedConfig<ModelsConfig>): v
     order: -100,
     inject: welcomeInjected,
   }, WelcomeNotice))
+  if (!nativeShell) ctx.slots.inject('settings.onboarding', () => ctx.slots.register({
+    name: 'settings.onboarding',
+    id: 'provider-connect',
+    order: -50,
+    inject: providerConnectInjected,
+  }, ProviderConnectPrompt))
   ctx.slots.inject('settings.onboarding', () => ctx.slots.register({
     name: 'settings.onboarding',
     id: 'deepseek-official',

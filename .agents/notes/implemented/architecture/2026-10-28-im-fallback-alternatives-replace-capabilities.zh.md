@@ -8,7 +8,7 @@ Status: implemented
 
 内置的 IM 运行时在做事之前先回答「这个平台在这个聊天里能不能做 X」。`plugin-im-core` 拥有一整层能力评估——`ChatFacts`、按 bot 的 `FactCache`、`LearnedFact`、`Support`、`element.*` / `message.*` / `limit.*` 键词汇、`evaluateCapabilities` 与 `mergeCapabilities`——每个适配器都从三个方向喂它：模式声明的操作表、适配器钩子，以及按聊天探测的结果。飞书适配器额外加了 `getChat` 探测和五条学习到的事实，QQ 适配器则把被动回复窗口也从同一条通道发布出去。
 
-于是每个消费方都得对答案分支。`@deepseek-ai/dsh-experimental-im` 在消息事件、服务和每一轮输出的 IO 上都暴露 `caps`；summary 与 trace 渲染器发布前要问五六个键；只有 `element.button.action` 与 `interaction.button` 同时答 `native` 的地方才有停止按钮。这层评估在两个方向上都错：`unknown` 对操作必须表示「照做」，对元素却必须表示「不要渲染」，于是一个读不到聊天的探测会悄悄降级工作，而一个答 `unknown` 的探测又让管线从失败里再学一遍同样的事。平台回答之前，关于聊天的一切本来就无从得知。
+于是每个消费方都得对答案分支。`@turbo-agent/turbo-experimental-im` 在消息事件、服务和每一轮输出的 IO 上都暴露 `caps`；summary 与 trace 渲染器发布前要问五六个键；只有 `element.button.action` 与 `interaction.button` 同时答 `native` 的地方才有停止按钮。这层评估在两个方向上都错：`unknown` 对操作必须表示「照做」，对元素却必须表示「不要渲染」，于是一个读不到聊天的探测会悄悄降级工作，而一个答 `unknown` 的探测又让管线从失败里再学一遍同样的事。平台回答之前，关于聊天的一切本来就无从得知。
 
 ## Decision
 

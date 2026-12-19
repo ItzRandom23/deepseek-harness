@@ -8,322 +8,331 @@ The dsh-base bundle patch shared by the web, headless, sdk, sdk-preset, and acp 
 ```mermaid
 flowchart LR
   cfg["packages/bundle/base/cordis.patch.yml<br/>cordis.yml"]
-  plugin_dsh_base_tool_plugin_manager["tool-plugin-manager<br/>@deepseek-ai/dsh-plugin-manager/tools"]
+  plugin_dsh_base_tool_plugin_manager["tool-plugin-manager<br/>@turbo-agent/turbo-plugin-manager/tools"]
   cfg --> plugin_dsh_base_tool_plugin_manager
-  plugin_dsh_base_plugin_manager["plugin-manager<br/>@deepseek-ai/dsh-plugin-manager"]
+  plugin_dsh_base_plugin_manager["plugin-manager<br/>@turbo-agent/turbo-plugin-manager"]
   cfg --> plugin_dsh_base_plugin_manager
   plugin_dsh_base_timer["timer<br/>@deepseek-ai/cordis-plugin-timer"]
   cfg --> plugin_dsh_base_timer
-  plugin_dsh_base_hmr["hmr<br/>@deepseek-ai/dsh-hmr"]
+  plugin_dsh_base_hmr["hmr<br/>@turbo-agent/turbo-hmr"]
   cfg --> plugin_dsh_base_hmr
-  plugin_dsh_base_llm["llm<br/>@deepseek-ai/dsh-llm"]
+  plugin_dsh_base_llm["llm<br/>@turbo-agent/turbo-llm"]
   cfg --> plugin_dsh_base_llm
-  plugin_dsh_base_deepseek_llm_api_extensions["deepseek-llm-api-extensions<br/>@deepseek-ai/dsh-deepseek-llm-api-extensions"]
+  plugin_dsh_base_deepseek_llm_api_extensions["deepseek-llm-api-extensions<br/>@turbo-agent/turbo-deepseek-llm-api-extensions"]
   cfg --> plugin_dsh_base_deepseek_llm_api_extensions
-  plugin_dsh_base_session["session<br/>@deepseek-ai/dsh-session-store"]
+  plugin_dsh_base_session["session<br/>@turbo-agent/turbo-session-store"]
   cfg --> plugin_dsh_base_session
-  plugin_dsh_base_session_log_deepseek["session-log-deepseek<br/>@deepseek-ai/dsh-session-log-deepseek"]
+  plugin_dsh_base_session_log_deepseek["session-log-deepseek<br/>@turbo-agent/turbo-session-log-deepseek"]
   cfg --> plugin_dsh_base_session_log_deepseek
-  plugin_dsh_base_typert["typert<br/>@deepseek-ai/dsh-typert-registry"]
+  plugin_dsh_base_typert["typert<br/>@turbo-agent/turbo-typert-registry"]
   cfg --> plugin_dsh_base_typert
-  plugin_dsh_base_typert_loader["typert-loader<br/>@deepseek-ai/dsh-typert-loader"]
+  plugin_dsh_base_typert_loader["typert-loader<br/>@turbo-agent/turbo-typert-loader"]
   cfg --> plugin_dsh_base_typert_loader
-  plugin_dsh_base_typert_gateway["typert-gateway<br/>@deepseek-ai/dsh-api-gateway"]
+  plugin_dsh_base_typert_gateway["typert-gateway<br/>@turbo-agent/turbo-api-gateway"]
   cfg --> plugin_dsh_base_typert_gateway
-  plugin_dsh_base_remote_access["remote-access<br/>@deepseek-ai/dsh-api-remote-access"]
+  plugin_dsh_base_remote_access["remote-access<br/>@turbo-agent/turbo-api-remote-access"]
   cfg --> plugin_dsh_base_remote_access
-  plugin_dsh_base_session_title["session-title<br/>@deepseek-ai/dsh-session-title"]
+  plugin_dsh_base_session_title["session-title<br/>@turbo-agent/turbo-session-title"]
   cfg --> plugin_dsh_base_session_title
-  plugin_dsh_base_session_title_llm["session-title-llm<br/>@deepseek-ai/dsh-session-title-first-prompt-llm"]
+  plugin_dsh_base_session_title_llm["session-title-llm<br/>@turbo-agent/turbo-session-title-first-prompt-llm"]
   cfg --> plugin_dsh_base_session_title_llm
-  plugin_dsh_base_user_questions["user-questions<br/>@deepseek-ai/dsh-user-questions"]
+  plugin_dsh_base_user_questions["user-questions<br/>@turbo-agent/turbo-user-questions"]
   cfg --> plugin_dsh_base_user_questions
-  plugin_dsh_base_agent["agent<br/>@deepseek-ai/dsh-agent"]
+  plugin_dsh_base_agent["agent<br/>@turbo-agent/turbo-agent"]
   cfg --> plugin_dsh_base_agent
-  plugin_dsh_base_plugin_package_inventory_deepseek["plugin-package-inventory-deepseek<br/>@deepseek-ai/dsh-plugin-package-inventory-deepseek"]
+  plugin_dsh_base_plugin_package_inventory_deepseek["plugin-package-inventory-deepseek<br/>@turbo-agent/turbo-plugin-package-inventory-deepseek"]
   cfg --> plugin_dsh_base_plugin_package_inventory_deepseek
-  plugin_dsh_base_agent_default_model["agent-default-model<br/>@deepseek-ai/dsh-agent-default-model"]
+  plugin_dsh_base_agent_default_model["agent-default-model<br/>@turbo-agent/turbo-agent-default-model"]
   cfg --> plugin_dsh_base_agent_default_model
-  plugin_dsh_base_jobs["jobs<br/>@deepseek-ai/dsh-jobs-local"]
+  plugin_dsh_base_jobs["jobs<br/>@turbo-agent/turbo-jobs-local"]
   cfg --> plugin_dsh_base_jobs
-  plugin_dsh_base_llm_retry["llm-retry<br/>@deepseek-ai/dsh-llm-retry"]
+  plugin_dsh_base_llm_retry["llm-retry<br/>@turbo-agent/turbo-llm-retry"]
   cfg --> plugin_dsh_base_llm_retry
-  plugin_dsh_base_config_editor["config-editor<br/>@deepseek-ai/dsh-config-editor"]
+  plugin_dsh_base_config_editor["config-editor<br/>@turbo-agent/turbo-config-editor"]
   cfg --> plugin_dsh_base_config_editor
-  plugin_dsh_base_settings["settings<br/>@deepseek-ai/dsh-settings"]
+  plugin_dsh_base_settings["settings<br/>@turbo-agent/turbo-settings"]
   cfg --> plugin_dsh_base_settings
-  plugin_dsh_base_authorization["authorization<br/>@deepseek-ai/dsh-authorization"]
+  plugin_dsh_base_authorization["authorization<br/>@turbo-agent/turbo-authorization"]
   cfg --> plugin_dsh_base_authorization
-  plugin_dsh_base_deepseek_account["deepseek-account<br/>@deepseek-ai/dsh-deepseek-account"]
+  plugin_dsh_base_deepseek_account["deepseek-account<br/>@turbo-agent/turbo-deepseek-account"]
   cfg --> plugin_dsh_base_deepseek_account
-  plugin_dsh_base_deepseek_auth["deepseek-auth<br/>@deepseek-ai/dsh-deepseek-auth"]
+  plugin_dsh_base_deepseek_auth["deepseek-auth<br/>@turbo-agent/turbo-deepseek-auth"]
   cfg --> plugin_dsh_base_deepseek_auth
-  plugin_dsh_base_credentials["credentials<br/>@deepseek-ai/dsh-credentials-local"]
+  plugin_dsh_base_credentials["credentials<br/>@turbo-agent/turbo-credentials-local"]
   cfg --> plugin_dsh_base_credentials
-  plugin_dsh_base_llm_pi_ai["llm-pi-ai<br/>@deepseek-ai/dsh-llm-pi-ai"]
+  plugin_dsh_base_deepseek_account_legacy_cleanup["deepseek-account-legacy-cleanup<br/>@turbo-agent/turbo-deepseek-account/legacy-cleanup"]
+  cfg --> plugin_dsh_base_deepseek_account_legacy_cleanup
+  plugin_dsh_base_llm_pi_ai["llm-pi-ai<br/>@turbo-agent/turbo-llm-pi-ai"]
   cfg --> plugin_dsh_base_llm_pi_ai
-  plugin_dsh_base_session_persistence_jsonl["session-persistence-jsonl<br/>@deepseek-ai/dsh-session-persistence-jsonl"]
+  plugin_dsh_base_session_persistence_jsonl["session-persistence-jsonl<br/>@turbo-agent/turbo-session-persistence-jsonl"]
   cfg --> plugin_dsh_base_session_persistence_jsonl
-  plugin_dsh_base_session_data_persisted["session-data-persisted<br/>@deepseek-ai/dsh-session-data-persisted"]
+  plugin_dsh_base_session_data_persisted["session-data-persisted<br/>@turbo-agent/turbo-session-data-persisted"]
   cfg --> plugin_dsh_base_session_data_persisted
-  plugin_dsh_base_attachment_local["attachment-local<br/>@deepseek-ai/dsh-attachment-local"]
+  plugin_dsh_base_attachment_local["attachment-local<br/>@turbo-agent/turbo-attachment-local"]
   cfg --> plugin_dsh_base_attachment_local
-  plugin_dsh_base_session_query_sqlite["session-query-sqlite<br/>@deepseek-ai/dsh-session-query-sqlite"]
+  plugin_dsh_base_session_query_sqlite["session-query-sqlite<br/>@turbo-agent/turbo-session-query-sqlite"]
   cfg --> plugin_dsh_base_session_query_sqlite
-  plugin_dsh_base_working_directory["working-directory<br/>@deepseek-ai/dsh-working-directory"]
+  plugin_dsh_base_working_directory["working-directory<br/>@turbo-agent/turbo-working-directory"]
   cfg --> plugin_dsh_base_working_directory
-  plugin_dsh_base_working_directory_context["working-directory-context<br/>@deepseek-ai/dsh-working-directory-context"]
+  plugin_dsh_base_working_directory_context["working-directory-context<br/>@turbo-agent/turbo-working-directory-context"]
   cfg --> plugin_dsh_base_working_directory_context
-  plugin_dsh_base_session_projection["session-projection<br/>@deepseek-ai/dsh-session-projection"]
+  plugin_dsh_base_session_projection["session-projection<br/>@turbo-agent/turbo-session-projection"]
   cfg --> plugin_dsh_base_session_projection
-  plugin_dsh_base_agent_preset_registry["agent-preset-registry<br/>@deepseek-ai/dsh-agent-preset-registry"]
+  plugin_dsh_base_agent_preset_registry["agent-preset-registry<br/>@turbo-agent/turbo-agent-preset-registry"]
   cfg --> plugin_dsh_base_agent_preset_registry
-  plugin_dsh_base_storage["storage<br/>@deepseek-ai/dsh-storage"]
+  plugin_dsh_base_storage["storage<br/>@turbo-agent/turbo-storage"]
   cfg --> plugin_dsh_base_storage
-  plugin_dsh_base_storage_json["storage-json<br/>@deepseek-ai/dsh-storage-json"]
+  plugin_dsh_base_storage_json["storage-json<br/>@turbo-agent/turbo-storage-json"]
   cfg --> plugin_dsh_base_storage_json
-  plugin_dsh_base_storage_domain["storage-domain<br/>@deepseek-ai/dsh-storage-domain"]
+  plugin_dsh_base_storage_domain["storage-domain<br/>@turbo-agent/turbo-storage-domain"]
   cfg --> plugin_dsh_base_storage_domain
-  plugin_dsh_base_session_projection_cache["session-projection-cache<br/>@deepseek-ai/dsh-session-projection-cache"]
+  plugin_dsh_base_session_projection_cache["session-projection-cache<br/>@turbo-agent/turbo-session-projection-cache"]
   cfg --> plugin_dsh_base_session_projection_cache
-  plugin_dsh_base_otel["otel<br/>@deepseek-ai/dsh-otel"]
+  plugin_dsh_base_otel["otel<br/>@turbo-agent/turbo-otel"]
   cfg --> plugin_dsh_base_otel
-  plugin_dsh_base_session_telemetry_otel["session-telemetry-otel<br/>@deepseek-ai/dsh-session-telemetry-otel"]
+  plugin_dsh_base_session_telemetry_otel["session-telemetry-otel<br/>@turbo-agent/turbo-session-telemetry-otel"]
   cfg --> plugin_dsh_base_session_telemetry_otel
-  plugin_dsh_base_subprocess["subprocess<br/>@deepseek-ai/dsh-subprocess-local"]
+  plugin_dsh_base_subprocess["subprocess<br/>@turbo-agent/turbo-subprocess-local"]
   cfg --> plugin_dsh_base_subprocess
-  plugin_dsh_base_cli_account["cli-account<br/>@deepseek-ai/dsh-cli-account"]
+  plugin_dsh_base_cli_account["cli-account<br/>@turbo-agent/turbo-cli-account"]
   cfg --> plugin_dsh_base_cli_account
-  plugin_dsh_base_sandbox["sandbox<br/>@deepseek-ai/dsh-sandbox-local"]
+  plugin_dsh_base_sandbox["sandbox<br/>@turbo-agent/turbo-sandbox-local"]
   cfg --> plugin_dsh_base_sandbox
-  plugin_dsh_base_sandbox_policy["sandbox-policy<br/>@deepseek-ai/dsh-sandbox-policy"]
+  plugin_dsh_base_sandbox_policy["sandbox-policy<br/>@turbo-agent/turbo-sandbox-policy"]
   cfg --> plugin_dsh_base_sandbox_policy
-  plugin_dsh_base_bash_sandbox["bash-sandbox<br/>@deepseek-ai/dsh-bash-sandbox"]
+  plugin_dsh_base_bash_sandbox["bash-sandbox<br/>@turbo-agent/turbo-bash-sandbox"]
   cfg --> plugin_dsh_base_bash_sandbox
-  plugin_dsh_base_pwsh_sandbox["pwsh-sandbox<br/>@deepseek-ai/dsh-pwsh-sandbox"]
+  plugin_dsh_base_pwsh_sandbox["pwsh-sandbox<br/>@turbo-agent/turbo-pwsh-sandbox"]
   cfg --> plugin_dsh_base_pwsh_sandbox
-  plugin_dsh_base_approval["approval<br/>@deepseek-ai/dsh-user-approval"]
+  plugin_dsh_base_approval["approval<br/>@turbo-agent/turbo-user-approval"]
   cfg --> plugin_dsh_base_approval
-  plugin_dsh_base_permission["permission<br/>@deepseek-ai/dsh-permission-presets"]
+  plugin_dsh_base_permission["permission<br/>@turbo-agent/turbo-permission-presets"]
   cfg --> plugin_dsh_base_permission
-  plugin_dsh_base_shell_env["shell-env<br/>@deepseek-ai/dsh-shell-env"]
+  plugin_dsh_base_shell_env["shell-env<br/>@turbo-agent/turbo-shell-env"]
   cfg --> plugin_dsh_base_shell_env
-  plugin_dsh_base_tool_bash["tool-bash<br/>@deepseek-ai/dsh-tool-bash"]
+  plugin_dsh_base_tool_bash["tool-bash<br/>@turbo-agent/turbo-tool-bash"]
   cfg --> plugin_dsh_base_tool_bash
-  plugin_dsh_base_tool_pwsh["tool-pwsh<br/>@deepseek-ai/dsh-tool-pwsh"]
+  plugin_dsh_base_tool_pwsh["tool-pwsh<br/>@turbo-agent/turbo-tool-pwsh"]
   cfg --> plugin_dsh_base_tool_pwsh
-  plugin_dsh_base_tool_jobs["tool-jobs<br/>@deepseek-ai/dsh-tool-jobs"]
+  plugin_dsh_base_tool_jobs["tool-jobs<br/>@turbo-agent/turbo-tool-jobs"]
   cfg --> plugin_dsh_base_tool_jobs
-  plugin_dsh_base_fs_observation_policy["fs-observation-policy<br/>@deepseek-ai/dsh-fs-observation-policy"]
+  plugin_dsh_base_fs_observation_policy["fs-observation-policy<br/>@turbo-agent/turbo-fs-observation-policy"]
   cfg --> plugin_dsh_base_fs_observation_policy
-  plugin_dsh_base_tool_fs["tool-fs<br/>@deepseek-ai/dsh-tool-fs"]
+  plugin_dsh_base_tool_fs["tool-fs<br/>@turbo-agent/turbo-tool-fs"]
   cfg --> plugin_dsh_base_tool_fs
-  plugin_dsh_base_tool_fs_search["tool-fs-search<br/>@deepseek-ai/dsh-tool-fs-search"]
+  plugin_dsh_base_tool_fs_search["tool-fs-search<br/>@turbo-agent/turbo-tool-fs-search"]
   cfg --> plugin_dsh_base_tool_fs_search
-  plugin_dsh_base_agent_instructions["agent-instructions<br/>@deepseek-ai/dsh-agent-instructions"]
+  plugin_dsh_base_agent_instructions["agent-instructions<br/>@turbo-agent/turbo-agent-instructions"]
   cfg --> plugin_dsh_base_agent_instructions
-  plugin_dsh_base_skill["skill<br/>@deepseek-ai/dsh-skill"]
+  plugin_dsh_base_skill["skill<br/>@turbo-agent/turbo-skill"]
   cfg --> plugin_dsh_base_skill
-  plugin_dsh_base_skill_filesystem["skill-filesystem<br/>@deepseek-ai/dsh-skill-filesystem"]
+  plugin_dsh_base_skill_filesystem["skill-filesystem<br/>@turbo-agent/turbo-skill-filesystem"]
   cfg --> plugin_dsh_base_skill_filesystem
-  plugin_dsh_base_tool_skill["tool-skill<br/>@deepseek-ai/dsh-tool-skill"]
+  plugin_dsh_base_tool_skill["tool-skill<br/>@turbo-agent/turbo-tool-skill"]
   cfg --> plugin_dsh_base_tool_skill
-  plugin_dsh_base_upstream_skills["upstream-skills<br/>@deepseek-ai/dsh-upstream-skills"]
+  plugin_dsh_base_upstream_skills["upstream-skills<br/>@turbo-agent/turbo-upstream-skills"]
   cfg --> plugin_dsh_base_upstream_skills
-  plugin_dsh_base_commands["commands<br/>@deepseek-ai/dsh-commands"]
+  plugin_dsh_base_commands["commands<br/>@turbo-agent/turbo-commands"]
   cfg --> plugin_dsh_base_commands
-  plugin_dsh_base_command_feedback["command-feedback<br/>@deepseek-ai/dsh-command-feedback"]
+  plugin_dsh_base_command_feedback["command-feedback<br/>@turbo-agent/turbo-command-feedback"]
   cfg --> plugin_dsh_base_command_feedback
-  plugin_dsh_base_goal["goal<br/>@deepseek-ai/dsh-goal"]
+  plugin_dsh_base_goal["goal<br/>@turbo-agent/turbo-goal"]
   cfg --> plugin_dsh_base_goal
-  plugin_dsh_base_goal_round_driver["goal-round-driver<br/>@deepseek-ai/dsh-goal-round-driver"]
+  plugin_dsh_base_goal_round_driver["goal-round-driver<br/>@turbo-agent/turbo-goal-round-driver"]
   cfg --> plugin_dsh_base_goal_round_driver
-  plugin_dsh_base_command_goal["command-goal<br/>@deepseek-ai/dsh-command-goal"]
+  plugin_dsh_base_command_goal["command-goal<br/>@turbo-agent/turbo-command-goal"]
   cfg --> plugin_dsh_base_command_goal
-  plugin_dsh_base_plan_mode["plan-mode<br/>@deepseek-ai/dsh-plan-mode"]
+  plugin_dsh_base_plan_mode["plan-mode<br/>@turbo-agent/turbo-plan-mode"]
   cfg --> plugin_dsh_base_plan_mode
-  plugin_dsh_base_token_meter["token-meter<br/>@deepseek-ai/dsh-token-meter"]
+  plugin_dsh_base_token_meter["token-meter<br/>@turbo-agent/turbo-token-meter"]
   cfg --> plugin_dsh_base_token_meter
-  plugin_dsh_base_compaction_basic["compaction-basic<br/>@deepseek-ai/dsh-compaction-basic"]
+  plugin_dsh_base_compaction_basic["compaction-basic<br/>@turbo-agent/turbo-compaction-basic"]
   cfg --> plugin_dsh_base_compaction_basic
-  plugin_dsh_base_command_compact["command-compact<br/>@deepseek-ai/dsh-command-compact"]
+  plugin_dsh_base_command_compact["command-compact<br/>@turbo-agent/turbo-command-compact"]
   cfg --> plugin_dsh_base_command_compact
-  plugin_dsh_base_subagent["subagent<br/>@deepseek-ai/dsh-subagent"]
+  plugin_dsh_base_subagent["subagent<br/>@turbo-agent/turbo-subagent"]
   cfg --> plugin_dsh_base_subagent
-  plugin_dsh_base_agent_team["agent-team<br/>@deepseek-ai/dsh-agent-team"]
+  plugin_dsh_base_agent_team["agent-team<br/>@turbo-agent/turbo-agent-team"]
   cfg --> plugin_dsh_base_agent_team
-  plugin_dsh_base_tool_agent_team["tool-agent-team<br/>@deepseek-ai/dsh-tool-agent-team"]
+  plugin_dsh_base_tool_agent_team["tool-agent-team<br/>@turbo-agent/turbo-tool-agent-team"]
   cfg --> plugin_dsh_base_tool_agent_team
-  plugin_dsh_base_subagent_spawn_in_process["subagent-spawn-in-process<br/>@deepseek-ai/dsh-subagent-spawn-in-process"]
+  plugin_dsh_base_subagent_spawn_in_process["subagent-spawn-in-process<br/>@turbo-agent/turbo-subagent-spawn-in-process"]
   cfg --> plugin_dsh_base_subagent_spawn_in_process
-  plugin_dsh_base_subagent_fork_in_process["subagent-fork-in-process<br/>@deepseek-ai/dsh-subagent-fork-in-process"]
+  plugin_dsh_base_subagent_fork_in_process["subagent-fork-in-process<br/>@turbo-agent/turbo-subagent-fork-in-process"]
   cfg --> plugin_dsh_base_subagent_fork_in_process
-  plugin_dsh_base_tool_subagent_control["tool-subagent-control<br/>@deepseek-ai/dsh-tool-subagent-control"]
+  plugin_dsh_base_tool_subagent_control["tool-subagent-control<br/>@turbo-agent/turbo-tool-subagent-control"]
   cfg --> plugin_dsh_base_tool_subagent_control
-  plugin_dsh_base_tool_subagent["tool-subagent<br/>@deepseek-ai/dsh-tool-subagent"]
+  plugin_dsh_base_tool_subagent["tool-subagent<br/>@turbo-agent/turbo-tool-subagent"]
   cfg --> plugin_dsh_base_tool_subagent
-  plugin_dsh_base_tool_subagent_fork["tool-subagent-fork<br/>@deepseek-ai/dsh-tool-subagent"]
+  plugin_dsh_base_tool_subagent_fork["tool-subagent-fork<br/>@turbo-agent/turbo-tool-subagent"]
   cfg --> plugin_dsh_base_tool_subagent_fork
-  plugin_dsh_base_ptc_runtime["ptc-runtime<br/>@deepseek-ai/dsh-ptc-runtime-node"]
+  plugin_dsh_base_tool_subagent_cheap["tool-subagent-cheap<br/>@turbo-agent/turbo-tool-subagent"]
+  cfg --> plugin_dsh_base_tool_subagent_cheap
+  plugin_dsh_base_ptc_runtime["ptc-runtime<br/>@turbo-agent/turbo-ptc-runtime-node"]
   cfg --> plugin_dsh_base_ptc_runtime
-  plugin_dsh_base_workflow_ptc["workflow-ptc<br/>@deepseek-ai/dsh-workflow-ptc"]
+  plugin_dsh_base_workflow_ptc["workflow-ptc<br/>@turbo-agent/turbo-workflow-ptc"]
   cfg --> plugin_dsh_base_workflow_ptc
-  plugin_dsh_base_tool_workflow["tool-workflow<br/>@deepseek-ai/dsh-tool-workflow"]
+  plugin_dsh_base_tool_workflow["tool-workflow<br/>@turbo-agent/turbo-tool-workflow"]
   cfg --> plugin_dsh_base_tool_workflow
-  plugin_dsh_base_timeout_policy["timeout-policy<br/>@deepseek-ai/dsh-tool-call-timeout-policy"]
+  plugin_dsh_base_timeout_policy["timeout-policy<br/>@turbo-agent/turbo-tool-call-timeout-policy"]
   cfg --> plugin_dsh_base_timeout_policy
-  plugin_dsh_base_spill_local["spill-local<br/>@deepseek-ai/dsh-spill-local"]
+  plugin_dsh_base_spill_local["spill-local<br/>@turbo-agent/turbo-spill-local"]
   cfg --> plugin_dsh_base_spill_local
-  plugin_dsh_base_spill_policy["spill-policy<br/>@deepseek-ai/dsh-spill-policy"]
+  plugin_dsh_base_spill_policy["spill-policy<br/>@turbo-agent/turbo-spill-policy"]
   cfg --> plugin_dsh_base_spill_policy
-  plugin_dsh_base_session_checkpoint_policy["session-checkpoint-policy<br/>@deepseek-ai/dsh-session-checkpoint-policy"]
+  plugin_dsh_base_session_checkpoint_policy["session-checkpoint-policy<br/>@turbo-agent/turbo-session-checkpoint-policy"]
   cfg --> plugin_dsh_base_session_checkpoint_policy
-  plugin_dsh_base_tool_result_pruner["tool-result-pruner<br/>@deepseek-ai/dsh-compaction-tool-result-pruner"]
+  plugin_dsh_base_tool_result_pruner["tool-result-pruner<br/>@turbo-agent/turbo-compaction-tool-result-pruner"]
   cfg --> plugin_dsh_base_tool_result_pruner
-  plugin_dsh_base_image_offload["image-offload<br/>@deepseek-ai/dsh-compaction-image-offload"]
+  plugin_dsh_base_image_offload["image-offload<br/>@turbo-agent/turbo-compaction-image-offload"]
   cfg --> plugin_dsh_base_image_offload
-  plugin_dsh_base_tool_todo["tool-todo<br/>@deepseek-ai/dsh-tool-todo"]
+  plugin_dsh_base_tool_todo["tool-todo<br/>@turbo-agent/turbo-tool-todo"]
   cfg --> plugin_dsh_base_tool_todo
-  plugin_dsh_base_tool_goal["tool-goal<br/>@deepseek-ai/dsh-tool-goal"]
+  plugin_dsh_base_tool_goal["tool-goal<br/>@turbo-agent/turbo-tool-goal"]
   cfg --> plugin_dsh_base_tool_goal
-  plugin_dsh_base_repeat_tool_reminder["repeat-tool-reminder<br/>@deepseek-ai/dsh-repeat-tool-reminder"]
+  plugin_dsh_base_repeat_tool_reminder["repeat-tool-reminder<br/>@turbo-agent/turbo-repeat-tool-reminder"]
   cfg --> plugin_dsh_base_repeat_tool_reminder
-  plugin_dsh_base_web["web<br/>@deepseek-ai/dsh-web"]
+  plugin_dsh_base_tool_lazy_loader["tool-lazy-loader<br/>@turbo-agent/turbo-tool-lazy-loader"]
+  cfg --> plugin_dsh_base_tool_lazy_loader
+  plugin_dsh_base_web["web<br/>@turbo-agent/turbo-web"]
   cfg --> plugin_dsh_base_web
-  plugin_dsh_base_web_search_deepseek["web-search-deepseek<br/>@deepseek-ai/dsh-web-search-deepseek"]
+  plugin_dsh_base_web_search_deepseek["web-search-deepseek<br/>@turbo-agent/turbo-web-search-deepseek"]
   cfg --> plugin_dsh_base_web_search_deepseek
-  plugin_dsh_base_web_deepseek_api["web-deepseek-api<br/>@deepseek-ai/dsh-web-deepseek-api"]
+  plugin_dsh_base_web_deepseek_api["web-deepseek-api<br/>@turbo-agent/turbo-web-deepseek-api"]
   cfg --> plugin_dsh_base_web_deepseek_api
-  plugin_dsh_base_web_fetch_http["web-fetch-http<br/>@deepseek-ai/dsh-web-fetch-http"]
+  plugin_dsh_base_web_fetch_http["web-fetch-http<br/>@turbo-agent/turbo-web-fetch-http"]
   cfg --> plugin_dsh_base_web_fetch_http
-  plugin_dsh_base_tool_web["tool-web<br/>@deepseek-ai/dsh-tool-web"]
+  plugin_dsh_base_tool_web["tool-web<br/>@turbo-agent/turbo-tool-web"]
   cfg --> plugin_dsh_base_tool_web
-  plugin_dsh_base_mcp_resources["mcp-resources<br/>@deepseek-ai/dsh-mcp-resources"]
+  plugin_dsh_base_mcp_resources["mcp-resources<br/>@turbo-agent/turbo-mcp-resources"]
   cfg --> plugin_dsh_base_mcp_resources
-  plugin_dsh_base_tools["tools<br/>@deepseek-ai/dsh-tools"]
+  plugin_dsh_base_tools["tools<br/>@turbo-agent/turbo-tools"]
   cfg --> plugin_dsh_base_tools
-  plugin_dsh_base_tool_registry_native["tool-registry-native<br/>@deepseek-ai/dsh-tool-registry-native"]
+  plugin_dsh_base_tool_registry_native["tool-registry-native<br/>@turbo-agent/turbo-tool-registry-native"]
   cfg --> plugin_dsh_base_tool_registry_native
-  plugin_dsh_base_tool_registry_ptc["tool-registry-ptc<br/>@deepseek-ai/dsh-tool-registry-ptc"]
+  plugin_dsh_base_tool_registry_ptc["tool-registry-ptc<br/>@turbo-agent/turbo-tool-registry-ptc"]
   cfg --> plugin_dsh_base_tool_registry_ptc
-  plugin_dsh_base_system_prompt["system-prompt<br/>@deepseek-ai/dsh-system-prompt"]
+  plugin_dsh_base_system_prompt["system-prompt<br/>@turbo-agent/turbo-system-prompt"]
   cfg --> plugin_dsh_base_system_prompt
-  plugin_dsh_base_agent_loop["agent-loop<br/>@deepseek-ai/dsh-agent-loop"]
+  plugin_dsh_base_agent_loop["agent-loop<br/>@turbo-agent/turbo-agent-loop"]
   cfg --> plugin_dsh_base_agent_loop
-  plugin_dsh_base_fs_sandbox["fs-sandbox<br/>@deepseek-ai/dsh-fs-sandbox"]
+  plugin_dsh_base_fs_sandbox["fs-sandbox<br/>@turbo-agent/turbo-fs-sandbox"]
   cfg --> plugin_dsh_base_fs_sandbox
-  plugin_dsh_base_llm_deepseek["llm-deepseek<br/>@deepseek-ai/dsh-llm-deepseek-api-key"]
+  plugin_dsh_base_llm_deepseek["llm-deepseek<br/>@turbo-agent/turbo-llm-deepseek-api-key"]
   cfg --> plugin_dsh_base_llm_deepseek
-  plugin_dsh_base_llm_deepseek_account["llm-deepseek-account<br/>@deepseek-ai/dsh-llm-deepseek-account"]
+  plugin_dsh_base_llm_deepseek_account["llm-deepseek-account<br/>@turbo-agent/turbo-llm-deepseek-account"]
   cfg --> plugin_dsh_base_llm_deepseek_account
 ```
 
 | Plugin id | Package / module |
 | --- | --- |
-| `tool-plugin-manager` | `@deepseek-ai/dsh-plugin-manager/tools` |
-| `plugin-manager` | `@deepseek-ai/dsh-plugin-manager` |
+| `tool-plugin-manager` | `@turbo-agent/turbo-plugin-manager/tools` |
+| `plugin-manager` | `@turbo-agent/turbo-plugin-manager` |
 | `timer` | `@deepseek-ai/cordis-plugin-timer` |
-| `hmr` | `@deepseek-ai/dsh-hmr` |
-| `llm` | `@deepseek-ai/dsh-llm` |
-| `deepseek-llm-api-extensions` | `@deepseek-ai/dsh-deepseek-llm-api-extensions` |
-| `session` | `@deepseek-ai/dsh-session-store` |
-| `session-log-deepseek` | `@deepseek-ai/dsh-session-log-deepseek` |
-| `typert` | `@deepseek-ai/dsh-typert-registry` |
-| `typert-loader` | `@deepseek-ai/dsh-typert-loader` |
-| `typert-gateway` | `@deepseek-ai/dsh-api-gateway` |
-| `remote-access` | `@deepseek-ai/dsh-api-remote-access` |
-| `session-title` | `@deepseek-ai/dsh-session-title` |
-| `session-title-llm` | `@deepseek-ai/dsh-session-title-first-prompt-llm` |
-| `user-questions` | `@deepseek-ai/dsh-user-questions` |
-| `agent` | `@deepseek-ai/dsh-agent` |
-| `plugin-package-inventory-deepseek` | `@deepseek-ai/dsh-plugin-package-inventory-deepseek` |
-| `agent-default-model` | `@deepseek-ai/dsh-agent-default-model` |
-| `jobs` | `@deepseek-ai/dsh-jobs-local` |
-| `llm-retry` | `@deepseek-ai/dsh-llm-retry` |
-| `config-editor` | `@deepseek-ai/dsh-config-editor` |
-| `settings` | `@deepseek-ai/dsh-settings` |
-| `authorization` | `@deepseek-ai/dsh-authorization` |
-| `deepseek-account` | `@deepseek-ai/dsh-deepseek-account` |
-| `deepseek-auth` | `@deepseek-ai/dsh-deepseek-auth` |
-| `credentials` | `@deepseek-ai/dsh-credentials-local` |
-| `llm-pi-ai` | `@deepseek-ai/dsh-llm-pi-ai` |
-| `session-persistence-jsonl` | `@deepseek-ai/dsh-session-persistence-jsonl` |
-| `session-data-persisted` | `@deepseek-ai/dsh-session-data-persisted` |
-| `attachment-local` | `@deepseek-ai/dsh-attachment-local` |
-| `session-query-sqlite` | `@deepseek-ai/dsh-session-query-sqlite` |
-| `working-directory` | `@deepseek-ai/dsh-working-directory` |
-| `working-directory-context` | `@deepseek-ai/dsh-working-directory-context` |
-| `session-projection` | `@deepseek-ai/dsh-session-projection` |
-| `agent-preset-registry` | `@deepseek-ai/dsh-agent-preset-registry` |
-| `storage` | `@deepseek-ai/dsh-storage` |
-| `storage-json` | `@deepseek-ai/dsh-storage-json` |
-| `storage-domain` | `@deepseek-ai/dsh-storage-domain` |
-| `session-projection-cache` | `@deepseek-ai/dsh-session-projection-cache` |
-| `otel` | `@deepseek-ai/dsh-otel` |
-| `session-telemetry-otel` | `@deepseek-ai/dsh-session-telemetry-otel` |
-| `subprocess` | `@deepseek-ai/dsh-subprocess-local` |
-| `cli-account` | `@deepseek-ai/dsh-cli-account` |
-| `sandbox` | `@deepseek-ai/dsh-sandbox-local` |
-| `sandbox-policy` | `@deepseek-ai/dsh-sandbox-policy` |
-| `bash-sandbox` | `@deepseek-ai/dsh-bash-sandbox` |
-| `pwsh-sandbox` | `@deepseek-ai/dsh-pwsh-sandbox` |
-| `approval` | `@deepseek-ai/dsh-user-approval` |
-| `permission` | `@deepseek-ai/dsh-permission-presets` |
-| `shell-env` | `@deepseek-ai/dsh-shell-env` |
-| `tool-bash` | `@deepseek-ai/dsh-tool-bash` |
-| `tool-pwsh` | `@deepseek-ai/dsh-tool-pwsh` |
-| `tool-jobs` | `@deepseek-ai/dsh-tool-jobs` |
-| `fs-observation-policy` | `@deepseek-ai/dsh-fs-observation-policy` |
-| `tool-fs` | `@deepseek-ai/dsh-tool-fs` |
-| `tool-fs-search` | `@deepseek-ai/dsh-tool-fs-search` |
-| `agent-instructions` | `@deepseek-ai/dsh-agent-instructions` |
-| `skill` | `@deepseek-ai/dsh-skill` |
-| `skill-filesystem` | `@deepseek-ai/dsh-skill-filesystem` |
-| `tool-skill` | `@deepseek-ai/dsh-tool-skill` |
-| `upstream-skills` | `@deepseek-ai/dsh-upstream-skills` |
-| `commands` | `@deepseek-ai/dsh-commands` |
-| `command-feedback` | `@deepseek-ai/dsh-command-feedback` |
-| `goal` | `@deepseek-ai/dsh-goal` |
-| `goal-round-driver` | `@deepseek-ai/dsh-goal-round-driver` |
-| `command-goal` | `@deepseek-ai/dsh-command-goal` |
-| `plan-mode` | `@deepseek-ai/dsh-plan-mode` |
-| `token-meter` | `@deepseek-ai/dsh-token-meter` |
-| `compaction-basic` | `@deepseek-ai/dsh-compaction-basic` |
-| `command-compact` | `@deepseek-ai/dsh-command-compact` |
-| `subagent` | `@deepseek-ai/dsh-subagent` |
-| `agent-team` | `@deepseek-ai/dsh-agent-team` |
-| `tool-agent-team` | `@deepseek-ai/dsh-tool-agent-team` |
-| `subagent-spawn-in-process` | `@deepseek-ai/dsh-subagent-spawn-in-process` |
-| `subagent-fork-in-process` | `@deepseek-ai/dsh-subagent-fork-in-process` |
-| `tool-subagent-control` | `@deepseek-ai/dsh-tool-subagent-control` |
-| `tool-subagent` | `@deepseek-ai/dsh-tool-subagent` |
-| `tool-subagent-fork` | `@deepseek-ai/dsh-tool-subagent` |
-| `ptc-runtime` | `@deepseek-ai/dsh-ptc-runtime-node` |
-| `workflow-ptc` | `@deepseek-ai/dsh-workflow-ptc` |
-| `tool-workflow` | `@deepseek-ai/dsh-tool-workflow` |
-| `timeout-policy` | `@deepseek-ai/dsh-tool-call-timeout-policy` |
-| `spill-local` | `@deepseek-ai/dsh-spill-local` |
-| `spill-policy` | `@deepseek-ai/dsh-spill-policy` |
-| `session-checkpoint-policy` | `@deepseek-ai/dsh-session-checkpoint-policy` |
-| `tool-result-pruner` | `@deepseek-ai/dsh-compaction-tool-result-pruner` |
-| `image-offload` | `@deepseek-ai/dsh-compaction-image-offload` |
-| `tool-todo` | `@deepseek-ai/dsh-tool-todo` |
-| `tool-goal` | `@deepseek-ai/dsh-tool-goal` |
-| `repeat-tool-reminder` | `@deepseek-ai/dsh-repeat-tool-reminder` |
-| `web` | `@deepseek-ai/dsh-web` |
-| `web-search-deepseek` | `@deepseek-ai/dsh-web-search-deepseek` |
-| `web-deepseek-api` | `@deepseek-ai/dsh-web-deepseek-api` |
-| `web-fetch-http` | `@deepseek-ai/dsh-web-fetch-http` |
-| `tool-web` | `@deepseek-ai/dsh-tool-web` |
-| `mcp-resources` | `@deepseek-ai/dsh-mcp-resources` |
-| `tools` | `@deepseek-ai/dsh-tools` |
-| `tool-registry-native` | `@deepseek-ai/dsh-tool-registry-native` |
-| `tool-registry-ptc` | `@deepseek-ai/dsh-tool-registry-ptc` |
-| `system-prompt` | `@deepseek-ai/dsh-system-prompt` |
-| `agent-loop` | `@deepseek-ai/dsh-agent-loop` |
-| `fs-sandbox` | `@deepseek-ai/dsh-fs-sandbox` |
-| `llm-deepseek` | `@deepseek-ai/dsh-llm-deepseek-api-key` |
-| `llm-deepseek-account` | `@deepseek-ai/dsh-llm-deepseek-account` |
+| `hmr` | `@turbo-agent/turbo-hmr` |
+| `llm` | `@turbo-agent/turbo-llm` |
+| `deepseek-llm-api-extensions` | `@turbo-agent/turbo-deepseek-llm-api-extensions` |
+| `session` | `@turbo-agent/turbo-session-store` |
+| `session-log-deepseek` | `@turbo-agent/turbo-session-log-deepseek` |
+| `typert` | `@turbo-agent/turbo-typert-registry` |
+| `typert-loader` | `@turbo-agent/turbo-typert-loader` |
+| `typert-gateway` | `@turbo-agent/turbo-api-gateway` |
+| `remote-access` | `@turbo-agent/turbo-api-remote-access` |
+| `session-title` | `@turbo-agent/turbo-session-title` |
+| `session-title-llm` | `@turbo-agent/turbo-session-title-first-prompt-llm` |
+| `user-questions` | `@turbo-agent/turbo-user-questions` |
+| `agent` | `@turbo-agent/turbo-agent` |
+| `plugin-package-inventory-deepseek` | `@turbo-agent/turbo-plugin-package-inventory-deepseek` |
+| `agent-default-model` | `@turbo-agent/turbo-agent-default-model` |
+| `jobs` | `@turbo-agent/turbo-jobs-local` |
+| `llm-retry` | `@turbo-agent/turbo-llm-retry` |
+| `config-editor` | `@turbo-agent/turbo-config-editor` |
+| `settings` | `@turbo-agent/turbo-settings` |
+| `authorization` | `@turbo-agent/turbo-authorization` |
+| `deepseek-account` | `@turbo-agent/turbo-deepseek-account` |
+| `deepseek-auth` | `@turbo-agent/turbo-deepseek-auth` |
+| `credentials` | `@turbo-agent/turbo-credentials-local` |
+| `deepseek-account-legacy-cleanup` | `@turbo-agent/turbo-deepseek-account/legacy-cleanup` |
+| `llm-pi-ai` | `@turbo-agent/turbo-llm-pi-ai` |
+| `session-persistence-jsonl` | `@turbo-agent/turbo-session-persistence-jsonl` |
+| `session-data-persisted` | `@turbo-agent/turbo-session-data-persisted` |
+| `attachment-local` | `@turbo-agent/turbo-attachment-local` |
+| `session-query-sqlite` | `@turbo-agent/turbo-session-query-sqlite` |
+| `working-directory` | `@turbo-agent/turbo-working-directory` |
+| `working-directory-context` | `@turbo-agent/turbo-working-directory-context` |
+| `session-projection` | `@turbo-agent/turbo-session-projection` |
+| `agent-preset-registry` | `@turbo-agent/turbo-agent-preset-registry` |
+| `storage` | `@turbo-agent/turbo-storage` |
+| `storage-json` | `@turbo-agent/turbo-storage-json` |
+| `storage-domain` | `@turbo-agent/turbo-storage-domain` |
+| `session-projection-cache` | `@turbo-agent/turbo-session-projection-cache` |
+| `otel` | `@turbo-agent/turbo-otel` |
+| `session-telemetry-otel` | `@turbo-agent/turbo-session-telemetry-otel` |
+| `subprocess` | `@turbo-agent/turbo-subprocess-local` |
+| `cli-account` | `@turbo-agent/turbo-cli-account` |
+| `sandbox` | `@turbo-agent/turbo-sandbox-local` |
+| `sandbox-policy` | `@turbo-agent/turbo-sandbox-policy` |
+| `bash-sandbox` | `@turbo-agent/turbo-bash-sandbox` |
+| `pwsh-sandbox` | `@turbo-agent/turbo-pwsh-sandbox` |
+| `approval` | `@turbo-agent/turbo-user-approval` |
+| `permission` | `@turbo-agent/turbo-permission-presets` |
+| `shell-env` | `@turbo-agent/turbo-shell-env` |
+| `tool-bash` | `@turbo-agent/turbo-tool-bash` |
+| `tool-pwsh` | `@turbo-agent/turbo-tool-pwsh` |
+| `tool-jobs` | `@turbo-agent/turbo-tool-jobs` |
+| `fs-observation-policy` | `@turbo-agent/turbo-fs-observation-policy` |
+| `tool-fs` | `@turbo-agent/turbo-tool-fs` |
+| `tool-fs-search` | `@turbo-agent/turbo-tool-fs-search` |
+| `agent-instructions` | `@turbo-agent/turbo-agent-instructions` |
+| `skill` | `@turbo-agent/turbo-skill` |
+| `skill-filesystem` | `@turbo-agent/turbo-skill-filesystem` |
+| `tool-skill` | `@turbo-agent/turbo-tool-skill` |
+| `upstream-skills` | `@turbo-agent/turbo-upstream-skills` |
+| `commands` | `@turbo-agent/turbo-commands` |
+| `command-feedback` | `@turbo-agent/turbo-command-feedback` |
+| `goal` | `@turbo-agent/turbo-goal` |
+| `goal-round-driver` | `@turbo-agent/turbo-goal-round-driver` |
+| `command-goal` | `@turbo-agent/turbo-command-goal` |
+| `plan-mode` | `@turbo-agent/turbo-plan-mode` |
+| `token-meter` | `@turbo-agent/turbo-token-meter` |
+| `compaction-basic` | `@turbo-agent/turbo-compaction-basic` |
+| `command-compact` | `@turbo-agent/turbo-command-compact` |
+| `subagent` | `@turbo-agent/turbo-subagent` |
+| `agent-team` | `@turbo-agent/turbo-agent-team` |
+| `tool-agent-team` | `@turbo-agent/turbo-tool-agent-team` |
+| `subagent-spawn-in-process` | `@turbo-agent/turbo-subagent-spawn-in-process` |
+| `subagent-fork-in-process` | `@turbo-agent/turbo-subagent-fork-in-process` |
+| `tool-subagent-control` | `@turbo-agent/turbo-tool-subagent-control` |
+| `tool-subagent` | `@turbo-agent/turbo-tool-subagent` |
+| `tool-subagent-fork` | `@turbo-agent/turbo-tool-subagent` |
+| `tool-subagent-cheap` | `@turbo-agent/turbo-tool-subagent` |
+| `ptc-runtime` | `@turbo-agent/turbo-ptc-runtime-node` |
+| `workflow-ptc` | `@turbo-agent/turbo-workflow-ptc` |
+| `tool-workflow` | `@turbo-agent/turbo-tool-workflow` |
+| `timeout-policy` | `@turbo-agent/turbo-tool-call-timeout-policy` |
+| `spill-local` | `@turbo-agent/turbo-spill-local` |
+| `spill-policy` | `@turbo-agent/turbo-spill-policy` |
+| `session-checkpoint-policy` | `@turbo-agent/turbo-session-checkpoint-policy` |
+| `tool-result-pruner` | `@turbo-agent/turbo-compaction-tool-result-pruner` |
+| `image-offload` | `@turbo-agent/turbo-compaction-image-offload` |
+| `tool-todo` | `@turbo-agent/turbo-tool-todo` |
+| `tool-goal` | `@turbo-agent/turbo-tool-goal` |
+| `repeat-tool-reminder` | `@turbo-agent/turbo-repeat-tool-reminder` |
+| `tool-lazy-loader` | `@turbo-agent/turbo-tool-lazy-loader` |
+| `web` | `@turbo-agent/turbo-web` |
+| `web-search-deepseek` | `@turbo-agent/turbo-web-search-deepseek` |
+| `web-deepseek-api` | `@turbo-agent/turbo-web-deepseek-api` |
+| `web-fetch-http` | `@turbo-agent/turbo-web-fetch-http` |
+| `tool-web` | `@turbo-agent/turbo-tool-web` |
+| `mcp-resources` | `@turbo-agent/turbo-mcp-resources` |
+| `tools` | `@turbo-agent/turbo-tools` |
+| `tool-registry-native` | `@turbo-agent/turbo-tool-registry-native` |
+| `tool-registry-ptc` | `@turbo-agent/turbo-tool-registry-ptc` |
+| `system-prompt` | `@turbo-agent/turbo-system-prompt` |
+| `agent-loop` | `@turbo-agent/turbo-agent-loop` |
+| `fs-sandbox` | `@turbo-agent/turbo-fs-sandbox` |
+| `llm-deepseek` | `@turbo-agent/turbo-llm-deepseek-api-key` |
+| `llm-deepseek-account` | `@turbo-agent/turbo-llm-deepseek-account` |
 
 Source config: [`packages/bundle/base/cordis.patch.yml`](../../packages/bundle/base/cordis.patch.yml).
 

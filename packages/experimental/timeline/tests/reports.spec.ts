@@ -1,14 +1,14 @@
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { SessionId, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import { createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { agentEvents } from '@deepseek-ai/dsh-agent'
-import { bindScopeParent, createScope } from '@deepseek-ai/dsh-scope'
-import { createUserMessage, isAgentLoopRequest, ReasoningEffortId, ToolCallId } from '@deepseek-ai/dsh-llm'
+import { SessionId, SessionLogOffset } from '@turbo-agent/turbo-session'
+import { createUnpublishedSession, MemorySessionDataService } from '@turbo-agent/turbo-agent-loop-testkit'
+import { agentEvents } from '@turbo-agent/turbo-agent'
+import { bindScopeParent, createScope } from '@turbo-agent/turbo-scope'
+import { createUserMessage, isAgentLoopRequest, ReasoningEffortId, ToolCallId } from '@turbo-agent/turbo-llm'
 import { updateVolatile } from '@deepseek-ai/cosmokit'
 import { textOutput } from './fixture.ts'
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import { defineTool } from '@deepseek-ai/dsh-tools'
+import { executeToolFixture } from '@turbo-agent/turbo-tool-testkit'
+import { defineTool } from '@turbo-agent/turbo-tools'
 import { Config } from '../src/config.ts'
 import * as Timeline from '../src/index.ts'
 import type { PluginConfig } from '../src/config.ts'
@@ -16,12 +16,12 @@ import { Adapter, setup, summary, settle, untilReleased } from './fixture.ts'
 import { reportSchema, requestRecordSchema, treeSchema } from '../src/records.ts'
 import { languageText, outputLanguages } from '../src/policy.ts'
 import * as Cordis from '@deepseek-ai/cordis'
-import * as DshError from '@deepseek-ai/dsh-error'
-import * as Llm from '@deepseek-ai/dsh-llm'
-import * as Scope from '@deepseek-ai/dsh-scope'
-import * as SessionPackage from '@deepseek-ai/dsh-session-store'
-import * as Tools from '@deepseek-ai/dsh-tools'
-import * as UtilCrypto from '@deepseek-ai/dsh-util-crypto'
+import * as DshError from '@turbo-agent/turbo-error'
+import * as Llm from '@turbo-agent/turbo-llm'
+import * as Scope from '@turbo-agent/turbo-scope'
+import * as SessionPackage from '@turbo-agent/turbo-session-store'
+import * as Tools from '@turbo-agent/turbo-tools'
+import * as UtilCrypto from '@turbo-agent/turbo-util-crypto'
 import * as Schemastery from '@deepseek-ai/schemastery'
 import * as Zod from 'zod'
 
@@ -346,9 +346,9 @@ describe('background summaries through a real agent loop', () => {
     async (main) => {
       const f = await running()
       const namespace: unknown = await import(
-        /* @vite-ignore */ `${import.meta.resolve('@deepseek-ai/dsh-llm/src/call-config.ts')}?timeline-independent-runtime`,
+        /* @vite-ignore */ `${import.meta.resolve('@turbo-agent/turbo-llm/src/call-config.ts')}?timeline-independent-runtime`,
       )
-      const independent = namespace as typeof import('@deepseek-ai/dsh-llm/src/call-config.ts')
+      const independent = namespace as typeof import('@turbo-agent/turbo-llm/src/call-config.ts')
       const previous = f.adapter.main.at(-1)
       if (previous?.signal === undefined) throw new Error('The main request signal is missing')
       const request = independent.markAgentLoopRequest({
@@ -1282,9 +1282,9 @@ describe('background summaries through a real agent loop', () => {
  */
 async function secondTimelineCopy(): Promise<typeof Timeline> {
   const shared = new Map<string, object>([
-    ['@deepseek-ai/cordis', Cordis], ['@deepseek-ai/dsh-error', DshError], ['@deepseek-ai/dsh-llm', Llm],
-    ['@deepseek-ai/dsh-scope', Scope], ['@deepseek-ai/dsh-session-store', SessionPackage], ['@deepseek-ai/dsh-tools', Tools],
-    ['@deepseek-ai/dsh-util-crypto', UtilCrypto], ['@deepseek-ai/schemastery', Schemastery], ['zod', Zod],
+    ['@deepseek-ai/cordis', Cordis], ['@turbo-agent/turbo-error', DshError], ['@turbo-agent/turbo-llm', Llm],
+    ['@turbo-agent/turbo-scope', Scope], ['@turbo-agent/turbo-session-store', SessionPackage], ['@turbo-agent/turbo-tools', Tools],
+    ['@turbo-agent/turbo-util-crypto', UtilCrypto], ['@deepseek-ai/schemastery', Schemastery], ['zod', Zod],
   ])
   for (const [id, namespace] of shared) vi.doMock(id, () => namespace)
   vi.resetModules()

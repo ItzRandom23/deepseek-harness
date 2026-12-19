@@ -7,25 +7,25 @@ import {
   SessionSeq,
   type SessionEvent,
   type SessionHeader,
-} from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import { createLiveSession, createUnpublishedSession, MemorySessionDataService, replaySessionFixture } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { LiveSessionOptions } from '@deepseek-ai/dsh-agent-loop-testkit'
-import SessionStore, { type Session } from '@deepseek-ai/dsh-session-store'
-import { createSessionFormatCatalogWithChildren } from '@deepseek-ai/dsh-session-format-catalog'
-import DeepSeekLlmApiExtensionRegistry from '@deepseek-ai/dsh-deepseek-llm-api-extensions'
-import { APP_IDENTITY, createDeveloperMessage, createAssistantMessage, createSystemMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { EnvironmentAttributes } from '@deepseek-ai/dsh-host-environment'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+} from '@turbo-agent/turbo-session'
+import type { Session as SessionInterface } from '@turbo-agent/turbo-session'
+import { createLiveSession, createUnpublishedSession, MemorySessionDataService, replaySessionFixture } from '@turbo-agent/turbo-agent-loop-testkit'
+import type { LiveSessionOptions } from '@turbo-agent/turbo-agent-loop-testkit'
+import SessionStore, { type Session } from '@turbo-agent/turbo-session-store'
+import { createSessionFormatCatalogWithChildren } from '@turbo-agent/turbo-session-format-catalog'
+import DeepSeekLlmApiExtensionRegistry from '@turbo-agent/turbo-deepseek-llm-api-extensions'
+import { APP_IDENTITY, createDeveloperMessage, createAssistantMessage, createSystemMessage, createUserMessage } from '@turbo-agent/turbo-llm'
+import type { EnvironmentAttributes } from '@turbo-agent/turbo-host-environment'
+import type { JsonValue } from '@turbo-agent/turbo-util-values'
 import * as SessionLogDeepSeek from '../src/index.ts'
-import OTel, { type ExecutionEnvironmentSnapshot } from '@deepseek-ai/dsh-otel'
+import OTel, { type ExecutionEnvironmentSnapshot } from '@turbo-agent/turbo-otel'
 import type { HostFactsOptions } from '../src/environment.ts'
 import type { DeepSeekSessionLogExtension, DeepSeekSessionLogWireEvent, DeepSeekSessionLogWireSurfaceOp } from '../src/types.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@turbo-agent/turbo-brand'
 
 const hostQueries = vi.hoisted(() => ({ collectEnvironment: vi.fn() }))
-vi.mock('@deepseek-ai/dsh-host-environment', async importOriginal => ({
-  ...await importOriginal<typeof import('@deepseek-ai/dsh-host-environment')>(),
+vi.mock('@turbo-agent/turbo-host-environment', async importOriginal => ({
+  ...await importOriginal<typeof import('@turbo-agent/turbo-host-environment')>(),
   collectEnvironment: hostQueries.collectEnvironment,
 }))
 

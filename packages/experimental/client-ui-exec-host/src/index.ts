@@ -3,17 +3,17 @@
  * hosts, browses one host's directories, and records the host and directory a Session's tool calls
  * run on. It records no `workspace-root/change` itself: `ctx.toolExecHosts` owns that event, so the model's
  * `change_host` and this option commit the same record.
- * @module @deepseek-ai/dsh-client-ui-exec-host
+ * @module @turbo-agent/turbo-client-ui-exec-host
  */
 
 import { posix, win32 } from 'node:path'
 import type { Context } from '@deepseek-ai/cordis'
-import type { ExecHostRegistry } from '@deepseek-ai/dsh-exec-host'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import { ExecHostFiles } from '@deepseek-ai/dsh-fs-exec-host'
-import type { Session } from '@deepseek-ai/dsh-session'
-import type { ToolExecHostService } from '@deepseek-ai/dsh-tool-exec-host'
-import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
+import type { ExecHostRegistry } from '@turbo-agent/turbo-exec-host'
+import { HarnessError } from '@turbo-agent/turbo-error'
+import { ExecHostFiles } from '@turbo-agent/turbo-fs-exec-host'
+import type { Session } from '@turbo-agent/turbo-session'
+import type { ToolExecHostService } from '@turbo-agent/turbo-tool-exec-host'
+import { Remote, RemoteError, TypertRemoteService } from '@turbo-agent/turbo-typert-protocol'
 import type {
   ExecHostOptionDirectory, ExecHostOptionHost, ExecHostOptionListing, ExecHostOptionRefusedReason,
   ExecHostOptionSelection, ExecHostOptionState, ExecHostOptionUnavailableReason,

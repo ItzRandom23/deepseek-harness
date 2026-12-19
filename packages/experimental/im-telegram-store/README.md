@@ -3,7 +3,7 @@ description: "Keep the Telegram IM adapter's session across restarts: authorizat
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-im-telegram-store
+# @turbo-agent/turbo-im-telegram-store
 
 English | [中文](README.zh.md)
 
@@ -29,7 +29,7 @@ Mount the plugin before the Telegram adapter, in a profile that provides `creden
 
 ```yaml
 - id: im-telegram-store
-  name: '@deepseek-ai/dsh-im-telegram-store'
+  name: '@turbo-agent/turbo-im-telegram-store'
 - id: im-telegram
   name: '@deepseek-ai/cordis-plugin-im-adapter-telegram'
   config:
@@ -89,7 +89,7 @@ Independent: nothing it stores reaches a request.
 
 <a id="known-limitations-and-deferred-work"></a>
 
-The following constraints apply to `@deepseek-ai/dsh-im-telegram-store`:
+The following constraints apply to `@turbo-agent/turbo-im-telegram-store`:
 
 - **One process per account** — two processes sharing one `$DSH_HOME` and one Telegram account would advance the same cursors and authorization concurrently.
 - **Temporary keys are not stored** — perfect-forward-secrecy keys and server salts are renegotiated after a restart.

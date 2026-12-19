@@ -1,22 +1,22 @@
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import { describe, expect, it } from 'vitest'
+import * as NativeToolRegistry from '@turbo-agent/turbo-tool-registry-native'
+import { describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
-import AgentPresets from '@deepseek-ai/dsh-agent-preset-registry'
-import LlmRuntime, { createUserMessage, type GenerateOptions, type Message, type StreamChunk } from '@deepseek-ai/dsh-llm'
-import { type SessionId, type SessionEvent } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import AgentRegistry, { type Agent } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import PlanModeController from '@deepseek-ai/dsh-plan-mode'
-import UserQuestionService, { UserQuestionError } from '@deepseek-ai/dsh-user-questions'
+import AgentPresets from '@turbo-agent/turbo-agent-preset-registry'
+import LlmRuntime, { createUserMessage, type GenerateOptions, type Message, type ReasoningEffortId, type StreamChunk } from '@turbo-agent/turbo-llm'
+import { type SessionId, type SessionEvent } from '@turbo-agent/turbo-session'
+import SessionStore from '@turbo-agent/turbo-session-store'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import SystemPrompt from '@turbo-agent/turbo-system-prompt'
+import ToolRuntime from '@turbo-agent/turbo-tools'
+import { defineContentToolFixture } from '@turbo-agent/turbo-tool-testkit'
+import AgentRegistry, { type Agent } from '@turbo-agent/turbo-agent'
+import AgentLoop from '@turbo-agent/turbo-agent-loop'
+import PlanModeController from '@turbo-agent/turbo-plan-mode'
+import UserQuestionService, { UserQuestionError } from '@turbo-agent/turbo-user-questions'
 import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@turbo-agent/turbo-brand'
 
 const PLAN_CONFIG = { section: 'Test plan mode instructions.' }
 
@@ -28,7 +28,7 @@ const PLAN_CONFIG = { section: 'Test plan mode instructions.' }
  * Only the model is mocked; the loop, the session log, and the plugin are
  * real.
  */
-async function harness(adapter: MockAdapter): Promise<Context> {
+async function harness(adapter: MockAdapter, config: { section: string; reasoningEffort?: string } = PLAN_CONFIG): Promise<Context> {
   const ctx = new Context()
   await ctx.plugin(LlmRuntime)
   await ctx.plugin(SessionStore)
@@ -39,7 +39,7 @@ async function harness(adapter: MockAdapter): Promise<Context> {
   await ctx.plugin(NativeToolRegistry)
   await ctx.plugin(AgentRegistry)
   await ctx.plugin(AgentLoop, {})
-  await ctx.plugin(PlanModeController, PLAN_CONFIG)
+  await ctx.plugin(PlanModeController, config)
   ctx.llm.registerAdapter(['mock'], adapter)
   for (const name of ['read', 'write']) {
     ctx.tools.register(defineContentToolFixture({
@@ -97,7 +97,23 @@ function findEvent<T extends SessionEvent['type']>(
 }
 
 describe('plan mode through the agent loop', () => {
-  it('a pre-turn set() makes the FIRST header plan-shaped, and a non-shell call is guidance-constrained only', async () => {
+  it('applies a low preset effort on creation, raises it in plan mode, and lowers it again on exit', async () => {
+    const adapter = new MockAdapter([textResponse('short reply')], {
+      efforts: [
+        { id: brandString<ReasoningEffortId>('minimal'), name: 'Minimal' },
+        { id: brandString<ReasoningEffortId>('deep'), name: 'Deep' },
+      ],
+    })
+    const ctx = await harness(adapter, { section: PLAN_CONFIG.section, reasoningEffort: 'low' })
+    const agent = await ctx.agentLoop.create(brandString<SessionId>('it-effort'), { provider: 'mock', model: 'mock' })
+    await vi.waitFor(() => { expect(agent.model.current()?.reasoningEffort).toBe('minimal') })
+    ctx.planMode.set(agent, true)
+    await vi.waitFor(() => { expect(agent.model.current()?.reasoningEffort).toBe('deep') })
+    ctx.planMode.set(agent, false)
+    await vi.waitFor(() => { expect(agent.model.current()?.reasoningEffort).toBe('minimal') })
+  })
+
+  it('a pre-turn set() makes the FIRST header plan-shaped and denies a mutating tool at execution', async () => {
     const adapter = new MockAdapter([
       toolCallResponse('call-1', 'write', {}, 'Writing during plan.'),
       textResponse('Noted in the plan.'),
@@ -123,11 +139,12 @@ describe('plan mode through the agent loop', () => {
     expect(agent.session.surface.nodes[0]).toBe(systemNode.seq)
     expect(systemText(agent)).toContain('plan mode')
 
-    // No tool gate: the write RUNS — plan restrains by the section's
-    // guidance alone (enforcement lives on the independent sandbox/approval
-    // axes). The mode itself stays plan throughout.
+    // The tool catalog stays stable, but the execution guard denies writes
+    // while plan mode is active. The mode itself stays plan throughout.
     const result = findEvent(log, 'tool/result')
-    expect(result.data.message.isError).toBe(false)
+    expect(result.data.message.isError).toBe(true)
+    expect(JSON.stringify(result.data.message.content)).toContain('read-only mode denies')
+    expect(JSON.stringify(result.data.message.content)).toContain('write')
     expect(planActive(ctx, agent)).toBe(true)
     expect(log.filter(event => event.type === 'user/message').filter(event => event.data.source.kind === 'plan-mode')
       .map(event => event.data.content)).toEqual([

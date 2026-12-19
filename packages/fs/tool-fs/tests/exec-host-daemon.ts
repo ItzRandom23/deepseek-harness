@@ -1,12 +1,12 @@
 /** A real execution host daemon served in this process over a pair of streams, for file-tool tests. */
 import { PassThrough } from 'node:stream'
 import type { Context, Fiber } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import ExecHostRegistry from '@deepseek-ai/dsh-exec-host'
-import { serveConnection } from '@deepseek-ai/dsh-exec-host/src/daemon.ts'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import { executeDefinitionFixture } from '@deepseek-ai/dsh-tool-testkit'
-import type { ToolHostId, ToolHostTarget, ToolExecutionResult } from '@deepseek-ai/dsh-tools'
+import { brandString } from '@turbo-agent/turbo-brand'
+import ExecHostRegistry from '@turbo-agent/turbo-exec-host'
+import { serveConnection } from '@turbo-agent/turbo-exec-host/src/daemon.ts'
+import type { ToolCallId } from '@turbo-agent/turbo-llm'
+import { executeDefinitionFixture } from '@turbo-agent/turbo-tool-testkit'
+import type { ToolHostId, ToolHostTarget, ToolExecutionResult } from '@turbo-agent/turbo-tools'
 
 /** The exec host the helpers register. */
 export const buildHost = brandString<ToolHostId>('build-host')

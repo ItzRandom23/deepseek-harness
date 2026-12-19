@@ -2,9 +2,9 @@
 
 import { Buffer } from 'node:buffer'
 import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { TerminalController, TerminalScreenPage, WebTerminalInfo } from '@deepseek-ai/dsh-api-terminal-controller'
-import { defineTool } from '@deepseek-ai/dsh-tools'
+import type { Agent } from '@turbo-agent/turbo-agent'
+import type { TerminalController, TerminalScreenPage, WebTerminalInfo } from '@turbo-agent/turbo-api-terminal-controller'
+import { defineTool } from '@turbo-agent/turbo-tools'
 import { newestBytes } from './session.ts'
 
 /** Lines returned when the model names no count, as the tool schema states. */

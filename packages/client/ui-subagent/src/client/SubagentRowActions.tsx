@@ -1,10 +1,10 @@
 /** Row-end control of a subagent row in the Session panel: open the subagent in the right Sidebar. */
-import type { SessionListState } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { SubagentAddress } from '@deepseek-ai/dsh-subagent/client'
-import { IconChevronRightOutlineRegular, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InjectFace, PropsLocale, PropsRuntime, TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type {} from '@deepseek-ai/dsh-client-ui-session-panel/client'
+import type { SessionListState } from '@turbo-agent/turbo-api-session-controller/client'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
+import type { SubagentAddress } from '@turbo-agent/turbo-subagent/client'
+import { IconChevronRightOutlineRegular, Tooltip } from '@turbo-agent/turbo-client-ui-primitives/client'
+import type { InjectFace, PropsLocale, PropsRuntime, TranslateNS } from '@turbo-agent/turbo-client-ui-slots/client'
+import type {} from '@turbo-agent/turbo-client-ui-session-panel/client'
 import { describeCatalogEntry } from './SubagentCatalog.tsx'
 import type { NS } from './locales.ts'
 

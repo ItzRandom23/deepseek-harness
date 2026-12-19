@@ -10,7 +10,7 @@ The shipped Web presets all prepare the model for work in a workspace: even `min
 
 ## Decision
 
-- The `@deepseek-ai/dsh-web-app` bundle ships a fifth preset, `chat`, in [`presets/chat.patch.yml`](../../../../packages/bundle/web-app/presets/chat.patch.yml): `persona` with the chat application's one-sentence system prompt as the complete prompt and optional runtime context off, `latest-reminder`, `tool-web`, and the `compaction-basic` and `command-compact` pair that `minimal` uses.
+- The `@turbo-agent/turbo-web-app` bundle ships a fifth preset, `chat`, in [`presets/chat.patch.yml`](../../../../packages/bundle/web-app/presets/chat.patch.yml): `persona` with the chat application's one-sentence system prompt as the complete prompt and optional runtime context off, `latest-reminder`, `tool-web`, and the `compaction-basic` and `command-compact` pair that `minimal` uses.
 - [`dsh-latest-reminder`](../../../../packages/context/latest-reminder/README.md) is a new preset row. It appends the chat application's line, `<date>,<weekday>,<location>,<platform>,<language>`, behind each message from a person, through the `agent/pre-step` listener and `<system-reminder>` frame that `time-context` uses. The location is empty and the platform is `Web`.
 - The reminder language is a Host fact: the row configuration, otherwise the Node process language, otherwise English. Weekday and language names are the chat application's own for the eight interface languages.
 - The preset is second in the roster and stays listed when Coding Tools is off. The new-task default stays `standard`.

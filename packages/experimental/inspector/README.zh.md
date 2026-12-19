@@ -3,7 +3,7 @@ description: "面向 Host 与浏览器 Client Cordis 运行时的实验性 Chrom
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-experimental-inspector
+# @turbo-agent/turbo-experimental-inspector
 
 [English](README.md) | 中文
 
@@ -45,10 +45,10 @@ Inspector 是唯一的 root 作用域 `shell.bottom` 占用者。其 Client 入�
 
 ```ts ignore-check
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-experimental-inspector/client'
-import type { DevtoolsTabProps } from '@deepseek-ai/dsh-experimental-inspector/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { DEVTOOLS_TAB_SLOT } from '@deepseek-ai/dsh-experimental-inspector/client'
+import type {} from '@turbo-agent/turbo-experimental-inspector/client'
+import type { DevtoolsTabProps } from '@turbo-agent/turbo-experimental-inspector/client'
+import type { PropsLocale } from '@turbo-agent/turbo-client-ui-slots/client'
+import { DEVTOOLS_TAB_SLOT } from '@turbo-agent/turbo-experimental-inspector/client'
 import { NS, dictionaries } from './locales.ts'
 import { SlotsView } from './SlotsView.tsx'
 
@@ -136,7 +136,7 @@ Host 插件注入 `webServer` 和 `connection`，接受以下字段：
 | `maxStallProfiles` | `20` | 是 | Worker 保留的采样数量，最多 20 |
 | `traceSkill` | `true` | 是 | 存在 skill 注册表时注册 `inspector-trace` skill |
 
-生成的[配置目录](../../../docs/config-catalog.zh.md#deepseek-aidsh-experimental-inspector)是全部已接受字段及其声明的详尽来源。
+生成的[配置目录](../../../docs/config-catalog.zh.md#turbo-agentturbo-experimental-inspector)是全部已接受字段及其声明的详尽来源。
 
 标为**即时生效**的字段声明为 `.volatile()`：无论来自[插件页](#plugins-page-configuration)还是配置文件，修改都会应用到运行中的 Inspector，不重启 Worker，也不重新挂载插件。其余字段在 Worker 启动时就固定在 Worker 和 Client bootstrap 中，修改其中任何一个都会重启 Inspector。`stallSamplingIntervalUs` 不能即时生效，因为 V8 拒绝在 profile 录制期间修改采样间隔，而滚动 profile 始终在录制。
 
@@ -147,7 +147,7 @@ Worker 监听后，Host 会记录一个 `devtools://` URL。同一个 Worker 提
 <a id="plugins-page-configuration"></a>
 ## 插件页中的配置
 
-Host 提供 profile entry `experimental-inspector` 的表单期间，Client 端在插件页的 `plugins.row.config` slot 中注册组合包行 `experimental-inspector` 的配置，key 为 `@deepseek-ai/dsh-experimental-inspector-profile#experimental-inspector`。开发者工具组合包页面上的这一行随之出现打开该页的**配置**控件；设置中不列出该页。该页需要 `slots`、`locale` 和 `configForms` 服务，并作为独立 chunk 加载；它不需要已连接的 Worker。存在 Settings 服务时，Host 插件向其注册 `configure({ auto: false })`，因为该页取代了自动生成的页面。
+Host 提供 profile entry `experimental-inspector` 的表单期间，Client 端在插件页的 `plugins.row.config` slot 中注册组合包行 `experimental-inspector` 的配置，key 为 `@turbo-agent/turbo-experimental-inspector-profile#experimental-inspector`。开发者工具组合包页面上的这一行随之出现打开该页的**配置**控件；设置中不列出该页。该页需要 `slots`、`locale` 和 `configForms` 服务，并作为独立 chunk 加载；它不需要已连接的 Worker。存在 Settings 服务时，Host 插件向其注册 `configure({ auto: false })`，因为该页取代了自动生成的页面。
 
 该页把八个即时生效字段分为**网络**（`captureFetch`）和**卡顿采集**（`profileStalls`、五个整数限制和 `traceSkill`）两组。修改先暂存：**保存** 通过一次带 revision 校验的 mutation 写入全部修改，离开页面会丢弃未保存的修改。数字字段会显示是否存在已保存的覆盖值，并提供 **恢复默认**；留空的字段保存时等同于恢复默认。小于 1 的数字和大于 20 的 `maxStallProfiles` 会被标为无效；心跳间隔不小于卡顿阈值时，这两个字段都会被标为无效；只要暂存了其中任何一项，**保存** 就不可用。
 
@@ -158,7 +158,7 @@ Host 提供 profile entry `experimental-inspector` 的表单期间，Client 端�
 
 ```ts
 import type { Context } from '@deepseek-ai/cordis'
-import type { InspectorJsonValue } from '@deepseek-ai/dsh-experimental-inspector'
+import type { InspectorJsonValue } from '@turbo-agent/turbo-experimental-inspector'
 
 declare const ctx: Context
 declare const topic: string

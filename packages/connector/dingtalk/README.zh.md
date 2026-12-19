@@ -3,7 +3,7 @@ description: "把钉钉插件加入 profile：官方 dws 及其技能，以及�
 kind: "package-bundle"
 ---
 
-# @deepseek-ai/dsh-dingtalk
+# @turbo-agent/turbo-dingtalk
 
 [English](README.md) | 中文
 
@@ -30,8 +30,8 @@ kind: "package-bundle"
 在 Web 侧边栏的**插件**页面安装，或使用 CLI：
 
 ```sh
-dsh plugin --profile web add @deepseek-ai/dsh-dingtalk
-dsh plugin --profile web remove @deepseek-ai/dsh-dingtalk
+dsh plugin --profile web add @turbo-agent/turbo-dingtalk
+dsh plugin --profile web remove @turbo-agent/turbo-dingtalk
 ```
 
 本包没有需要批准的安装脚本。`dingtalk` 行加载时，会下载 dws release 1.0.71 的两个资产：当前平台的归档（18 到 26 MB）和 `dws-skills.zip`（3.7 MB）。每个资产都先从 GitHub Releases 下载，GitHub 失败或在 `releaseTimeoutMs` 内没有送达时改用官方 Gitee 镜像；该行校验大小和 SHA-256 后，保存在它的缓存目录中：由 `dsh` 启动的 profile 中是 `$DSH_HOME/cache/dingtalk/<profile>/`，其他情况是 `$DSH_HOME/cache/dingtalk/`。它的 release 第一次在 profile 的目录中就位时（加载时已在位，或下载完成后），该行删除一次其中的其他 release，因此插件更新换了固定的 release 之后只留下一份；release 没有变化时不会重新下载。下载完成之前，运行时上下文不给出 `dws` 的路径，技能目录中也没有 `dingtalk` skill。当前平台没有对应的归档时，该行加载失败并给出平台；如需使用其他 `dws`，请设置 `binDir`。同时设置 `binDir` 和 `skillsDir` 时，该行不下载任何内容。
@@ -69,7 +69,7 @@ dsh plugin --profile web remove @deepseek-ai/dsh-dingtalk
 
 账号检查和退出登录使用 [`cli-account` 行](../cli-account/README.zh.md#use-this-package)的 `commandTimeoutMs`，默认 30 秒。登录最多等待用户 10 分钟，每条命令最多保留 1 MiB stdout；这两个上限由 CLI 账号 Service 固定。dws 自身在 6 分钟后停止等待授权。
 
-生成的[配置目录](../../../docs/config-catalog.zh.md#deepseek-aidsh-dingtalk)是支持字段的完整来源。
+生成的[配置目录](../../../docs/config-catalog.zh.md#turbo-agentturbo-dingtalk)是支持字段的完整来源。
 
 -----
 

@@ -9,6 +9,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { DesktopHostProcess } from '../src/host-process.ts'
 import { desktopClientMetadata } from '../src/client-metadata.ts'
 import { connectDesktopWelcome, type DesktopWelcomeBackend } from '../src/welcome-backend.ts'
+import { needsWelcome } from '../src/welcome-api.ts'
 import { builtHost, prepareDesktopHome } from './harness.ts'
 
 afterEach(() => { vi.unstubAllEnvs() })
@@ -73,6 +74,42 @@ async function mockPlatform() {
 }
 
 describe.skipIf(!existsSync(builtHost))('built Desktop welcome flow', () => {
+  it('opens the shipped default profile without account, provider, or outbound requests', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'dsh-desktop-welcome-default-'))
+    let host: DesktopHostProcess | undefined
+    try {
+      const { project, paths } = await prepareDesktopHome(root)
+      const outboundLog = join(root, 'outbound-requests.log')
+      const guard = `const originalFetch=globalThis.fetch;const fs=process.getBuiltinModule('node:fs');globalThis.fetch=(input,init)=>{const u=new URL(typeof input==='string'||input instanceof URL?String(input):input.url);if(!['127.0.0.1','localhost','[::1]'].includes(u.hostname)){fs.appendFileSync(${JSON.stringify(outboundLog)},u.href+'\\n');throw new TypeError('outbound network blocked in test')}return originalFetch(input,init)}`
+      vi.stubEnv('NODE_OPTIONS', `--import=data:text/javascript,${encodeURIComponent(guard)}`)
+      const nodeBin = join(root, 'runtime/primary-runtime/dependencies/node/bin')
+      mkdirSync(nodeBin, { recursive: true })
+      cpSync(process.execPath, join(nodeBin, process.platform === 'win32' ? 'node.exe' : 'node'))
+      const blocked: string[] = []
+      const send: NonNullable<Parameters<typeof connectDesktopWelcome>[2]> = async (input, init) => {
+        const url = new URL(input)
+        if (url.hostname !== '127.0.0.1' && url.hostname !== 'localhost') {
+          blocked.push(url.href)
+          throw new Error(`outbound network blocked in test: ${url.href}`)
+        }
+        return fetch(input, init)
+      }
+      host = new DesktopHostProcess(process.execPath, project, paths.profile, {
+        primaryRuntime: join(root, 'runtime', 'primary-runtime'),
+      })
+      const { url, authenticationCookie } = await host.start()
+      const backend = connectDesktopWelcome(url, authenticationCookie, send)
+      const state = await backend.read()
+      expect(state).toMatchObject({ loggedIn: false, hasApiKey: false, writable: false })
+      expect(needsWelcome(state)).toBe(true)
+      expect(blocked).toEqual([])
+      expect(existsSync(outboundLog) ? readFileSync(outboundLog, 'utf8') : '').toBe('')
+    } finally {
+      await host?.stop()
+      rmSync(root, { recursive: true, force: true })
+    }
+  })
+
   it('persists explicit API keys and browser account login independently across Host restarts', async () => {
     const root = mkdtempSync(join(tmpdir(), 'dsh-desktop-welcome-'))
     let host: DesktopHostProcess | undefined

@@ -2,11 +2,11 @@
  * Vocabulary for the web capability seam (`ctx.web`). Search and fetch deliberately share one
  * seam so provider selection, cancellation, errors, and product configuration have one owner,
  * while retaining separate request and result types.
- * @module @deepseek-ai/dsh-web/types
+ * @module @turbo-agent/turbo-web/types
  */
 
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import type { LocalizedText } from '@deepseek-ai/dsh-package-manifest'
+import { HarnessError } from '@turbo-agent/turbo-error'
+import type { LocalizedText } from '@turbo-agent/turbo-package-manifest'
 
 declare module '@deepseek-ai/cordis' {
   interface Events {

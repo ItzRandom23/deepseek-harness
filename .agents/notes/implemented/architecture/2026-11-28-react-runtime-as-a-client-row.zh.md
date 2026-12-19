@@ -16,7 +16,7 @@ Web 外壳打包 React、React DOM 和 TanStack Virtual，并预置它们的模�
 
 ### `ui-react` 提供五个模块 id
 
-[`@deepseek-ai/dsh-client-ui-react`](../../../../packages/client/ui-react/README.zh.md) 是带 `platform: 'web'` 和 `immediately: true` 的动态插件包，Host `apply` 为空，`/client` 入口只导出一个空的 `apply`。它的 row 向模块表提供 `react`、`react/jsx-runtime`、`react-dom`、`react-dom/client` 和 `@tanstack/react-virtual`，[`packages/bundle/web-app/cordis.patch.yml`](../../../../packages/bundle/web-app/cordis.patch.yml) 列出了这一 row。组合把这一 row 替换为提供相同 id 的包，即可更换 React 运行时。
+[`@turbo-agent/turbo-client-ui-react`](../../../../packages/client/ui-react/README.zh.md) 是带 `platform: 'web'` 和 `immediately: true` 的动态插件包，Host `apply` 为空，`/client` 入口只导出一个空的 `apply`。它的 row 向模块表提供 `react`、`react/jsx-runtime`、`react-dom`、`react-dom/client` 和 `@tanstack/react-virtual`，[`packages/bundle/web-app/cordis.patch.yml`](../../../../packages/bundle/web-app/cordis.patch.yml) 列出了这一 row。组合把这一 row 替换为提供相同 id 的包，即可更换 React 运行时。
 
 [`PLATFORM_MODULES`](../../../../packages/client/web/src/platform.ts) 不变：它仍是每个动态 bundle 留给模块表的说明符列表，变化的只是这五项的提供方。
 

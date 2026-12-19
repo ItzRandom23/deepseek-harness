@@ -11,11 +11,11 @@
 import { createHash } from 'node:crypto'
 import { z } from 'zod'
 import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { MessageId, type ContextFormed, type UserMessage } from '@deepseek-ai/dsh-llm'
-import type { SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-session-persistence'
-import { defineDomain, domainTable, type Domain } from '@deepseek-ai/dsh-storage-domain'
+import type { Agent } from '@turbo-agent/turbo-agent'
+import { MessageId, type ContextFormed, type UserMessage } from '@turbo-agent/turbo-llm'
+import type { SessionHeader, SessionId } from '@turbo-agent/turbo-session'
+import type {} from '@turbo-agent/turbo-session-persistence'
+import { defineDomain, domainTable, type Domain } from '@turbo-agent/turbo-storage-domain'
 import type {
   ImBinding, ImChatKey, ImConfig, ImDelivery, ImMessage, ImResetOptions, ImSessionFilter, ImSessionRecord, ImSessions,
   ImSessionSpec,
@@ -27,7 +27,7 @@ import { runKeyed, WriteQueue } from './serial.ts'
 import { isStoredMessage, isStoredRecord, storedChatKey, storedSessionId } from './state.ts'
 import { inputBytes } from './store.ts'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@turbo-agent/turbo-llm' {
   interface MessageSourceMap {
     /** IM input admitted by `ctx.im.sessions.deliver`. @persistenceAttribution */
     im: { kind: 'im' } & ContextFormed

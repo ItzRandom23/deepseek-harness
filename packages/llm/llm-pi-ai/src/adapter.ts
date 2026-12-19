@@ -47,7 +47,7 @@ import {
   offloadedImageText,
   requestImageHandleText,
   textOnlyImageText,
-} from '@deepseek-ai/dsh-llm'
+} from '@turbo-agent/turbo-llm'
 import type {
   GenerateOptions,
   ImageAttachmentAccess,
@@ -60,10 +60,10 @@ import type {
   ResolvedRetryPolicy,
   StreamChunk,
   ToolSchema,
-} from '@deepseek-ai/dsh-llm'
-import type { AttachmentStore, ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { idleWatchdog, timeoutOf } from '@deepseek-ai/dsh-timeout'
+} from '@turbo-agent/turbo-llm'
+import type { AttachmentStore, ImageAttachmentRef } from '@turbo-agent/turbo-attachment'
+import { brandString } from '@turbo-agent/turbo-brand'
+import { idleWatchdog, timeoutOf } from '@turbo-agent/turbo-timeout'
 import type { ResolvedPiAiProviderProfile } from './config.ts'
 import { requestImageTarget, toPiContext } from './context.ts'
 import { resolveImageRequestBudget } from './image-policy.ts'
@@ -400,6 +400,18 @@ export class PiAiAdapter extends LlmAdapter {
         id: model.id,
         name: model.name,
         inputModalities: [...model.input],
+        // Catalog rates surface only when some rate is priced; a hand-declared
+        // route's zero rates would otherwise display as a false $0 estimate.
+        ...model.cost.input + model.cost.output + model.cost.cacheRead + model.cost.cacheWrite > 0
+          ? {
+            pricing: {
+              inputPer1M: model.cost.input,
+              outputPer1M: model.cost.output,
+              cacheReadPer1M: model.cost.cacheRead,
+              cacheWritePer1M: model.cost.cacheWrite,
+            },
+          }
+          : {},
       }))
     })
   }

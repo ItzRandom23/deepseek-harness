@@ -4,9 +4,9 @@ import { spawn } from 'node:child_process'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { performance } from 'node:perf_hooks'
-import { SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
-import { projectionCacheDomainSpec } from '@deepseek-ai/dsh-session-projection-cache'
-import { startMockLlmServer } from '@deepseek-ai/dsh-llm-mock-server'
+import { SESSION_FORMAT_VERSION } from '@turbo-agent/turbo-session'
+import { projectionCacheDomainSpec } from '@turbo-agent/turbo-session-projection-cache'
+import { startMockLlmServer } from '@turbo-agent/turbo-llm-mock-server'
 import { serializeRecord } from '../../packages/storage/storage-json/src/format.ts'
 import { assertBuiltBenchmarkRuntime } from '../support/built-worker.ts'
 import { syntheticRecord } from './projection-cache-shape.ts'
@@ -44,7 +44,7 @@ const IO_CONCURRENCY = 16
 const READY_TIMEOUT_MS = 120_000
 /** Bound on graceful shutdown after the measurement. */
 const EXIT_TIMEOUT_MS = 30_000
-const READY_LINE = /^dsh web: http:\/\/127\.0\.0\.1:\d+\//m
+const READY_LINE = /^turbo-agent web: http:\/\/127\.0\.0\.1:\d+\//m
 
 async function seed(home: string, records: number): Promise<SeedReport> {
   const directory = join(home, 'storages', projectionCacheDomainSpec.name, 'sessions')
@@ -103,7 +103,7 @@ async function launch(home: string): Promise<LaunchReport> {
     })
     try {
       const readyMs = await new Promise<number>((resolve, reject) => {
-        const deadline = setTimeout(() => { reject(new Error('dsh web did not print its URL in time')) }, READY_TIMEOUT_MS)
+        const deadline = setTimeout(() => { reject(new Error('Turbo Agent web did not print its URL in time')) }, READY_TIMEOUT_MS)
         child.stdout.setEncoding('utf8').on('data', (chunk: string) => {
           stdout += chunk
           if (READY_LINE.test(stdout)) {
@@ -113,7 +113,7 @@ async function launch(home: string): Promise<LaunchReport> {
         })
         child.stderr.setEncoding('utf8').on('data', (chunk: string) => { stderr += chunk })
         child.once('error', (error) => { clearTimeout(deadline); reject(error) })
-        void exited.then((code) => { clearTimeout(deadline); reject(new Error(`dsh web exited with ${String(code)} before printing its URL`)) })
+        void exited.then((code) => { clearTimeout(deadline); reject(new Error(`Turbo Agent web exited with ${String(code)} before printing its URL`)) })
       })
       return { mode: 'launch', readyMs, peakRssMb: await peakRssMb(child.pid), modelRequests: model.requests.length }
     } catch (error: unknown) {
@@ -130,8 +130,8 @@ async function launch(home: string): Promise<LaunchReport> {
 }
 
 assertBuiltBenchmarkRuntime(import.meta.url, Object.fromEntries([
-  '@deepseek-ai/dsh-session',
-  '@deepseek-ai/dsh-session-projection-cache',
+  '@turbo-agent/turbo-session',
+  '@turbo-agent/turbo-session-projection-cache',
 ].map(name => [name, import.meta.resolve(name)])))
 
 const USAGE = 'usage: web-startup.worker.js <home> <seed records|launch>'

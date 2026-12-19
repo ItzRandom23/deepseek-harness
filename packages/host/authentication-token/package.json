@@ -1,11 +1,11 @@
 {
-  "name": "@deepseek-ai/dsh-host-authentication-token",
+  "name": "@turbo-agent/turbo-host-authentication-token",
   "description": "Default token authentication provider and HTTP cookie exchange",
   "version": "0.3.0-rc.1",
   "publishConfig": { "access": "public" },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ItzRandom23/deepseek-harness.git",
     "directory": "packages/host/authentication-token"
   },
   "type": "module",
@@ -27,30 +27,30 @@
   "files": ["locale/de.json", "locale/en.json", "locale/es.json", "locale/fr.json", "locale/ja.json", "locale/pt.json", "locale/ru.json", "locale/zh.json", "lib/index.js", "lib/types/**/*.d.ts", "lib/types/**/*.d.ts.map", "lib/**/*.js.map", "src"],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
+    "@turbo-agent/turbo-brand": "workspace:*",
+    "@turbo-agent/turbo-credentials": "workspace:*",
+    "@turbo-agent/turbo-error": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "zod": "4.6.6"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-device-hub": "workspace:*",
+    "@turbo-agent/turbo-device-hub": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-host-webserver": "workspace:*"
+    "@turbo-agent/turbo-client-connection": "workspace:*",
+    "@turbo-agent/turbo-host-webserver": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-api-gateway": "workspace:*",
-    "@deepseek-ai/dsh-api-remote-access": "workspace:*",
-    "@deepseek-ai/dsh-typert-registry": "workspace:*",
-    "@deepseek-ai/dsh-device-hub": "workspace:*",
+    "@turbo-agent/turbo-api-gateway": "workspace:*",
+    "@turbo-agent/turbo-api-remote-access": "workspace:*",
+    "@turbo-agent/turbo-typert-registry": "workspace:*",
+    "@turbo-agent/turbo-device-hub": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
     "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-host-webserver": "workspace:*",
-    "@deepseek-ai/dsh-credentials-local": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-host-frontend-static": "workspace:*"
+    "@turbo-agent/turbo-client-connection": "workspace:*",
+    "@turbo-agent/turbo-host-webserver": "workspace:*",
+    "@turbo-agent/turbo-credentials-local": "workspace:*",
+    "@turbo-agent/turbo-typert-protocol": "workspace:*",
+    "@turbo-agent/turbo-host-frontend-static": "workspace:*"
   }
 }

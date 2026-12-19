@@ -1,8 +1,8 @@
 /** Default model references remain live without a settings service. */
 import { Context } from '@deepseek-ai/cordis'
 import { expect, it, onTestFinished, vi } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ReasoningEffortId } from '@deepseek-ai/dsh-llm'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { ReasoningEffortId } from '@turbo-agent/turbo-llm'
 import DefaultModel from '../src/index.ts'
 import { liveConfig } from '../../../settings/settings/tests/live-config.ts'
 
@@ -19,6 +19,16 @@ it('reads complete selections from volatile config and clears omitted reasoning 
   expect(consumer.currentSelection()).toEqual({ provider: 'p', model: 'm' })
 })
 
+it('reports no default selection until provider and model are both configured', async () => {
+  const standalone = new Context()
+  onTestFinished(() => standalone.fiber.dispose())
+  await standalone.plugin(DefaultModel, {})
+  expect(standalone.agentDefaultModel.currentSelection()).toBeUndefined()
+  await standalone.agentDefaultModel.saveSelection({ provider: 'test', model: 'ignored' })
+  // Without a configuration editor the save is a no-op, so still no default.
+  expect(standalone.agentDefaultModel.currentSelection()).toBeUndefined()
+})
+
 it('persists complete selections through its owning profile entry', async () => {
   const { configurationFixture } = await import('../../../settings/settings/tests/configuration-fixture.ts')
   const { ctx } = await configurationFixture({ hmr: false })
@@ -30,7 +40,7 @@ it('persists complete selections through its owning profile entry', async () => 
   onTestFinished(() => standalone.fiber.dispose())
   await standalone.plugin(DefaultModel, { provider: 'test', model: 'original' })
   await standalone.agentDefaultModel.saveSelection({ provider: 'test', model: 'ignored' })
-  expect(standalone.agentDefaultModel.currentSelection().model).toBe('original')
+  expect(standalone.agentDefaultModel.currentSelection()!.model).toBe('original')
 })
 
 it('serializes overlapping saves and continues after a rejected write', async () => {

@@ -12,6 +12,9 @@ export type AgentPresetSettingsKey =
   | 'composerSeatLabel'
   | 'composerNoticeTitle'
   | 'composerNoticeBody'
+  | 'batchSuggest.title'
+  | 'batchSuggest.body'
+  | 'batchSuggest.action'
   | 'headerHint'
   | 'nav'
   | 'sectionIntro'
@@ -23,10 +26,12 @@ export type AgentPresetSettingsKey =
   | 'presetChatDescription'
   | 'presetPtcName'
   | 'presetPtcDescription'
-  | 'presetMinimalName'
-  | 'presetMinimalDescription'
-  | 'presetCordisName'
-  | 'presetCordisDescription'
+  | 'presetCodeReviewName'
+  | 'presetCodeReviewDescription'
+  | 'presetDocsWriterName'
+  | 'presetDocsWriterDescription'
+  | 'presetLogAnalystName'
+  | 'presetLogAnalystDescription'
   | 'inUse'
   | 'noDescription'
   | 'brokenBadge'
@@ -44,35 +49,34 @@ export type AgentPresetSettingsKey =
 export const en: Record<AgentPresetSettingsKey, string> = {
   ...guideEn,
   builtInGroup: 'Built-in', customGroup: 'Custom',
-  sectionIntro: 'Choose the agent’s tools and how it works. Use Standard mode for everyday tasks, or Creator mode to add capabilities to DSH.',
+  sectionIntro: 'Choose the agent’s tools and how it works. Use Forge mode for everyday tasks, or Converse mode for conversation and lookup.',
 
   seatHint: 'Choose the agent preset for your new task',
   composerSeatHint: 'Choose the agent preset this task continues with',
   composerSeatLabel: 'Agent preset: {name}',
   composerNoticeTitle: 'You can switch modes before starting the conversation',
-  composerNoticeBody:
-    'The mode sets the agent’s tools and how it works. Use Standard mode to carry out tasks, or Chat mode for conversation and everyday search.',
+  composerNoticeBody: 'The mode sets the agent’s tools and how it works. Use Forge mode to carry out tasks, or Converse mode for conversation and everyday search.',
+  'batchSuggest.title': 'Bulk task detected',
+  'batchSuggest.body': 'Batch mode runs tools as programs and filters results before they reach the model, which suits bulk work like this.',
+  'batchSuggest.action': 'Use Batch mode',
   headerHint: 'The agent preset chosen when this task started',
   nav: 'Agent presets',
 
   setDefault: 'Set as new task default',
   view: 'View configuration',
 
-  presetStandardName: 'Standard mode',
-  presetStandardDescription:
-    'Work with code, files, and information. Suitable for most tasks, with search, editing, terminal commands, and other tools available as needed.',
-  presetChatName: 'Chat mode',
-  presetChatDescription:
-    'A conversation close to DeepSeek Chat on the web. It searches the web and reads links as needed, and does not read or change files or run commands.',
-  presetPtcName: 'PTC mode',
-  presetPtcDescription:
-    'Includes all Standard mode capabilities. Better suited to tasks that call tools in batches and then filter, organize, deduplicate, count, or summarize the results.',
-  presetMinimalName: 'Minimal mode',
-  presetMinimalDescription:
-    'The agent uses a terminal and image reading, with context compaction. Useful for testing and comparing its basic performance.',
-  presetCordisName: 'Creator mode',
-  presetCordisDescription:
-    'Customize DSH through conversation. Let the agent write plugins that add features or UI, or combine tools and prompts to create your own mode.',
+  presetStandardName: 'Forge mode',
+  presetStandardDescription: 'The full workspace agent for everyday work: files, terminal, web, skills, subagents, and planning. It can also create plugins and custom modes.',
+  presetChatName: 'Converse mode',
+  presetChatDescription: 'A lightweight conversation mode with web search, link reading, a persistent shell, and image reading. It does not edit files or load skills.',
+  presetPtcName: 'Batch mode',
+  presetPtcDescription: 'Includes all Forge mode capabilities. Tool calls run as programs that filter, organize, deduplicate, count, or summarize results before they reach the model.',
+  presetCodeReviewName: 'Code Review mode',
+  presetCodeReviewDescription: 'A read-only reviewer: searches code and runs checks, reports bugs and test gaps with file and line references, and does not edit files.',
+  presetDocsWriterName: 'Docs Writer mode',
+  presetDocsWriterDescription: 'Documentation-focused writing: edits pages and READMEs in the project style and keeps examples accurate, without changing code unless asked.',
+  presetLogAnalystName: 'Log Analyst mode',
+  presetLogAnalystDescription: 'Batch log analysis: aggregates logs with programs, then reports the most frequent errors, examples, and likely causes.',
 
   inUse: 'New task default',
 
@@ -80,16 +84,16 @@ export const en: Record<AgentPresetSettingsKey, string> = {
   brokenBadge: 'Failed to load',
 
   switchRefused: 'Could not switch to {name}: {reason}',
-  standardUnavailable: 'Standard mode is unavailable. Restore it or choose another available mode.',
+  standardUnavailable: 'Forge mode is unavailable. Restore it or choose another available mode.',
 
   close: 'Close',
 
   creatorDraft: 'Let the agent help me create a preset',
   createPlugin: 'Let the agent create a plugin',
-  createPluginDescription: 'Enter Creator mode and make your own DSH plugin',
-  createPluginChecking: 'Checking whether Creator mode is available',
+  createPluginDescription: 'Ask in Forge mode to make your own plugin',
+  createPluginChecking: 'Checking whether Forge mode is available',
   createPluginUnavailable: 'Temporarily unavailable. Reopen this menu to retry',
-  createPluginMissing: 'Creator mode is not included in this configuration',
+  createPluginMissing: 'Forge mode is not included in this configuration',
 
 }
 
@@ -97,30 +101,34 @@ export const en: Record<AgentPresetSettingsKey, string> = {
 export const zh: Record<AgentPresetSettingsKey, string> = {
   ...guideZh,
   builtInGroup: '内置', customGroup: '自定义',
-  sectionIntro: '选择 Agent 的工具和工作方式。日常任务用「标准模式」，扩展 DSH 的能力用「创造模式」。',
+  sectionIntro: '选择 Agent 的工具和工作方式。日常任务用「锻造模式」，对话和查资料用「对话模式」。',
 
   seatHint: '选择新任务使用的 Agent 预设',
   composerSeatHint: '选择继续本任务使用的 Agent 预设',
   composerSeatLabel: 'Agent 预设：{name}',
   composerNoticeTitle: '开始对话前可以切换模式',
-  composerNoticeBody: '会话模式会影响工具调用、工作方式等，执行任务可选用「标准模式」，聊天和日常搜索可用「聊天模式」。',
+  composerNoticeBody: '会话模式会影响工具调用、工作方式等，执行任务可选用「锻造模式」，聊天和日常搜索可用「对话模式」。',
+  'batchSuggest.title': '检测到批量任务',
+  'batchSuggest.body': '批处理模式以程序方式运行工具，并在结果抵达模型前进行筛选，适合这类批量工作。',
+  'batchSuggest.action': '使用批处理模式',
   headerHint: '本任务的 Agent 预设，在任务开始时确定',
   nav: 'Agent 预设',
 
   setDefault: '设为新任务默认',
   view: '查看配置',
 
-  presetStandardName: '标准模式',
-  presetStandardDescription: '处理代码、文件和资料，适合大多数任务。Agent 会按需使用检索、编辑和终端等工具。',
-  presetChatName: '聊天模式',
-  presetChatDescription:
-    '接近 DeepSeek 网页端的对话体验：按需联网搜索、阅读链接后作答。不读写文件，也不运行命令。',
-  presetPtcName: 'PTC 模式',
-  presetPtcDescription: '包含标准模式的所有能力，更适合批量调用工具，并对结果进行筛选、整理、去重、统计或汇总的任务。',
-  presetMinimalName: '极简模式',
-  presetMinimalDescription: 'Agent 使用终端和图片读取工具，并支持上下文压缩，适合测试和对比其基础表现。',
-  presetCordisName: '创造模式',
-  presetCordisDescription: '用对话定制 DSH：让 Agent 编写插件，添加新功能或界面；也能组合工具和提示词，创建自己的模式。',
+  presetStandardName: '锻造模式',
+  presetStandardDescription: '处理代码、文件和资料的全功能 Agent，适合日常大多数任务，包含检索、编辑、终端、技能、子 Agent 与规划工具，也能创建插件和自定义模式。',
+  presetChatName: '对话模式',
+  presetChatDescription: '轻量对话模式：联网搜索、阅读链接、持久终端与图片读取。不编辑文件，也不加载技能。',
+  presetPtcName: '批处理模式',
+  presetPtcDescription: '包含锻造模式的全部能力。工具调用以程序方式运行，结果在抵达模型前先筛选、整理、去重、统计或汇总。',
+  presetCodeReviewName: '代码审查模式',
+  presetCodeReviewDescription: '只读审查：检索代码并运行检查，报告缺陷与测试缺口并标注文件与行号，不修改文件。',
+  presetDocsWriterName: '文档写作模式',
+  presetDocsWriterDescription: '专注文档写作：按项目风格编辑页面与 README，保证示例准确；除非要求，不改动代码。',
+  presetLogAnalystName: '日志分析模式',
+  presetLogAnalystDescription: '批量日志分析：用程序聚合日志，再报告最频繁的错误、示例与可能原因。',
 
   inUse: '新任务默认',
 
@@ -128,99 +136,101 @@ export const zh: Record<AgentPresetSettingsKey, string> = {
   brokenBadge: '加载失败',
 
   switchRefused: '无法切换到「{name}」：{reason}',
-  standardUnavailable: '标准模式不可用，请恢复该模式或选择其他可用模式。',
+  standardUnavailable: '锻造模式不可用，请恢复该模式或选择其他可用模式。',
 
   close: '关闭',
 
   creatorDraft: '让 Agent 帮我创建预设模式',
   createPlugin: '让 Agent 创建插件',
-  createPluginDescription: '进入创造模式，制作属于你的 DSH 插件',
-  createPluginChecking: '正在确认创造模式是否可用',
+  createPluginDescription: '在锻造模式中让 Agent 帮你制作插件',
+  createPluginChecking: '正在确认锻造模式是否可用',
   createPluginUnavailable: '暂时不可用，请重新打开菜单重试',
-  createPluginMissing: '当前配置未提供创造模式',
+  createPluginMissing: '当前配置未提供锻造模式',
 
 }
 
 // The resolution itself is the shared fold in `dsh-agent-preset-registry/display`,
 // re-exported here so every surface in this plugin reads one path; the
 // Settings plugin list inlines the same fold over this plugin's dictionaries.
-export { isBuiltInPreset, presetDisplayText } from '@deepseek-ai/dsh-agent-preset-registry/display'
-export type { PresetDisplaySource, PresetDisplayText } from '@deepseek-ai/dsh-agent-preset-registry/types'
+export { isBuiltInPreset, presetDisplayText } from '@turbo-agent/turbo-agent-preset-registry/display'
+export type { PresetDisplaySource, PresetDisplayText } from '@turbo-agent/turbo-agent-preset-registry/types'
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
   ...guideJa,
   'builtInGroup': '組み込み',
   'customGroup': 'カスタム',
-  'sectionIntro': 'エージェントのツールと動作を選択します。日々のタスクには標準モードを、DSH に機能を追加するにはクリエイターモードを使用してください。',
+  'sectionIntro': 'エージェントのツールと動作を選択します。日常のタスクにはForgeモードを、会話や調べものには会話モードを使用してください。',
   'seatHint': '新しいタスクで使用するエージェントプリセットを選択',
   'composerSeatHint': 'このタスクを続けるエージェントプリセットを選択',
   'composerSeatLabel': 'エージェントプリセット: {name}',
   'composerNoticeTitle': '会話を始める前にモードを切り替えられます',
-  'composerNoticeBody':
-    'モードによって、エージェントのツールと動作が変わります。タスクの実行には標準モードを、会話や日常の検索にはチャットモードを使用してください。',
+  'composerNoticeBody': 'モードによって、エージェントのツールと動作が変わります。タスクの実行にはForgeモードを、会話や日常の検索には会話モードを使用してください。',
+  'batchSuggest.title': '一括タスクを検出',
+  'batchSuggest.body': 'バッチモードはツールをプログラムとして実行し、結果をモデルに届く前に絞り込みます。この種の一括作業に適しています。',
+  'batchSuggest.action': 'バッチモードを使う',
   'headerHint': 'このタスクの開始時に選択されたエージェントプリセット',
   'nav': 'エージェントプリセット',
   'setDefault': '新しいタスクの既定に設定',
   'view': '設定を表示',
-  'presetStandardName': '標準モード',
-  'presetStandardDescription': 'コード、ファイル、情報を扱います。検索、編集、ターミナルコマンドなどのツールを必要に応じて利用でき、ほとんどのタスクに適しています。',
-  'presetChatName': 'チャットモード',
-  'presetChatDescription':
-    'DeepSeek ウェブ版に近い会話体験です。必要に応じてウェブ検索やリンクの読み取りを行って回答します。ファイルの読み書きやコマンドの実行は行いません。',
-  'presetPtcName': 'PTC モード',
-  'presetPtcDescription': '標準モードのすべての機能を含みます。ツールを一括で呼び出し、その結果を絞り込み、整理、重複排除、集計、要約するタスクに適しています。',
-  'presetMinimalName': '最小モード',
-  'presetMinimalDescription': 'エージェントはターミナルと画像読み取りを使用し、コンテキスト圧縮にも対応します。基本的な性能のテストや比較に役立ちます。',
-  'presetCordisName': 'クリエイターモード',
-  'presetCordisDescription': '会話を通じて DSH をカスタマイズします。機能や UI を追加するプラグインをエージェントに書かせたり、ツールとプロンプトを組み合わせて独自のモードを作成したりできます。',
+  'presetStandardName': 'Forgeモード',
+  'presetStandardDescription': 'コード、ファイル、情報を扱うフル機能のエージェント。検索、編集、ターミナル、スキル、サブエージェント、計画に加え、プラグインやカスタムモードの作成もできます。',
+  'presetChatName': '会話モード',
+  'presetChatDescription': 'ウェブ検索、リンクの読み取り、永続シェル、画像読み取りを備えた軽量な会話モード。ファイルは編集せず、スキルも読み込みません。',
+  'presetPtcName': 'バッチモード',
+  'presetPtcDescription': 'Forgeモードのすべての機能を含みます。ツール呼び出しをプログラムとして実行し、結果を絞り込み、整理、重複排除、集計、要約してからモデルに渡します。',
+  'presetCodeReviewName': 'コードレビューモード',
+  'presetCodeReviewDescription': '読み取り専用のレビュアー：コードを検索しチェックを実行して、ファイルと行番号付きでバグとテスト不足を報告します。ファイルは編集しません。',
+  'presetDocsWriterName': 'ドキュメント作成モード',
+  'presetDocsWriterDescription': 'ドキュメント執筆に特化：プロジェクトの文体でページやREADMEを編集し、例の正確さを保ちます。求められない限りコードは変更しません。',
+  'presetLogAnalystName': 'ログ分析モード',
+  'presetLogAnalystDescription': 'バッチでのログ分析：プログラムでログを集計し、最も多いエラー、例、推定原因を報告します。',
   'inUse': '新しいタスクの既定',
   'noDescription': '説明はありません。',
   'brokenBadge': '読み込みに失敗',
   'switchRefused': '{name} に切り替えられませんでした: {reason}',
-  'standardUnavailable': '標準モードは利用できません。復元するか、利用可能な別のモードを選択してください。',
+  'standardUnavailable': 'Forgeモードは利用できません。復元するか、利用可能な別のモードを選択してください。',
   'close': '閉じる',
   'creatorDraft': 'エージェントにプリセット作成を手伝ってもらう',
   'createPlugin': 'エージェントにプラグインを作成してもらう',
-  'createPluginDescription': 'クリエイターモードに入り、独自の DSH プラグインを作成',
-  'createPluginChecking': 'クリエイターモードが利用可能か確認中',
+  'createPluginDescription': 'Forgeモードで独自のプラグインを作成',
+  'createPluginChecking': 'Forgeモードが利用可能か確認中',
   'createPluginUnavailable': '一時的に利用できません。このメニューを開き直して再試行してください',
-  'createPluginMissing': 'この構成にはクリエイターモードが含まれていません',
+  'createPluginMissing': 'この構成にはForgeモードが含まれていません',
 } satisfies Record<keyof typeof en, string>
 
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
   ...guideEs,
   builtInGroup: 'Incorporado', customGroup: 'personalizado',
-  sectionIntro: 'Elija las herramientas del agente y cómo funciona. Utilice el modo Estándar para las tareas diarias o el modo Creador para agregar capacidades a DSH.',
+  sectionIntro: 'Elija las herramientas del agente y cómo funciona. Utilice el modo Forge para las tareas diarias o el modo conversación para conversar y buscar.',
 
   seatHint: 'Elija el agente preestablecido para su nueva tarea',
   composerSeatHint: 'Elija el agente preestablecido con el que continúa esta tarea',
   composerSeatLabel: 'Agente preestablecido: {name}',
   composerNoticeTitle: 'Puede cambiar de modo antes de iniciar la conversación',
-  composerNoticeBody:
-    'El modo define las herramientas del agente y cómo funciona. Utilice el modo Estándar para realizar tareas o el modo Chat para conversar y hacer búsquedas cotidianas.',
+  composerNoticeBody: 'El modo define las herramientas del agente y cómo funciona. Utilice el modo Forge para realizar tareas o el modo conversación para conversar y hacer búsquedas cotidianas.',
+  'batchSuggest.title': 'Tarea por lotes detectada',
+  'batchSuggest.body': 'El modo por lotes ejecuta las herramientas como programas y filtra los resultados antes de que lleguen al modelo, ideal para este trabajo por lotes.',
+  'batchSuggest.action': 'Usar modo por lotes',
   headerHint: 'El agente preestablecido elegido cuando comenzó esta tarea',
   nav: 'Ajustes preestablecidos del agente',
 
   setDefault: 'Establecer como nueva tarea predeterminada',
   view: 'Ver configuración',
 
-  presetStandardName: 'Modo estándar',
-  presetStandardDescription:
-    'Trabaje con código, archivos e información. Adecuado para la mayoría de las tareas, con búsqueda, edición, comandos de terminal y otras herramientas disponibles según sea necesario.',
-  presetChatName: 'Modo chat',
-  presetChatDescription:
-    'Una conversación parecida a la de DeepSeek en la web. El agente busca en la web y lee enlaces cuando hace falta; no lee ni modifica archivos ni ejecuta comandos.',
-  presetPtcName: 'Modo PTC',
-  presetPtcDescription:
-    'Incluye todas las capacidades del modo Estándar. Más adecuado para tareas que llaman a herramientas en lotes y luego filtran, organizan, deduplican, cuentan o resumen los resultados.',
-  presetMinimalName: 'modo mínimo',
-  presetMinimalDescription:
-    'El agente utiliza un terminal y lectura de imágenes, con compactación de contexto. Útil para probar y comparar su rendimiento básico.',
-  presetCordisName: 'Modo creador',
-  presetCordisDescription:
-    'Personaliza DSH a través de la conversación. Deje que el agente escriba complementos que agreguen funciones o interfaz de usuario, o combine herramientas e indicaciones para crear su propio modo.',
+  presetStandardName: 'Modo Forge',
+  presetStandardDescription: 'El agente completo para el trabajo diario con código, archivos e información: búsqueda, edición, terminal, habilidades, subagentes y planificación. También puede crear plugins y modos personalizados.',
+  presetChatName: 'Modo conversación',
+  presetChatDescription: 'Modo de conversación ligero con búsqueda web, lectura de enlaces, una terminal persistente y lectura de imágenes. No edita archivos ni carga habilidades.',
+  presetPtcName: 'Modo por lotes',
+  presetPtcDescription: 'Incluye todas las capacidades del modo Forge. Las llamadas a herramientas se ejecutan como programas que filtran, organizan, deduplican, cuentan o resumen los resultados antes de que lleguen al modelo.',
+  presetCodeReviewName: 'Modo Revisión de código',
+  presetCodeReviewDescription: 'Revisor de solo lectura: busca código y ejecuta comprobaciones, e informa de errores y lagunas de pruebas con archivo y línea, sin editar archivos.',
+  presetDocsWriterName: 'Modo Redacción de documentos',
+  presetDocsWriterDescription: 'Redacción de documentación: edita páginas y README en el estilo del proyecto y mantiene los ejemplos exactos, sin tocar código salvo petición.',
+  presetLogAnalystName: 'Modo Análisis de registros',
+  presetLogAnalystDescription: 'Análisis de registros por lotes: agrega registros con programas e informa de los errores más frecuentes, ejemplos y causas probables.',
 
   inUse: 'Nueva tarea predeterminada',
 
@@ -228,16 +238,16 @@ export const es = {
   brokenBadge: 'No se pudo cargar',
 
   switchRefused: 'No se pudo cambiar a {name}: {reason}',
-  standardUnavailable: 'El modo estándar no está disponible. Restáuralo o elige otro modo disponible.',
+  standardUnavailable: 'El modo Forge no está disponible. Restaúralo o elige otro modo disponible.',
 
   close: 'Cerrar',
 
   creatorDraft: 'Deja que el agente me ayude a crear un preset',
   createPlugin: 'Deje que el agente cree un complemento',
-  createPluginDescription: 'Ingrese al modo Creador y cree su propio complemento DSH',
-  createPluginChecking: 'Comprobando si el modo Creador está disponible',
+  createPluginDescription: 'Pide en el modo Forge tu propio plugin',
+  createPluginChecking: 'Comprobando si el modo Forge está disponible',
   createPluginUnavailable: 'Temporalmente no disponible. Vuelve a abrir este menú para volver a intentarlo.',
-  createPluginMissing: 'El modo creador no está incluido en esta configuración.',
+  createPluginMissing: 'Esta configuración no incluye el modo Forge',
 
 } satisfies Record<keyof typeof en, string>
 
@@ -245,35 +255,34 @@ export const es = {
 export const fr = {
   ...guideFr,
   builtInGroup: 'Intégré', customGroup: 'Personnalisé',
-  sectionIntro: 'Choisissez les outils de l’agent et son fonctionnement. Utilisez le mode Standard pour les tâches quotidiennes ou le mode Créateur pour ajouter des fonctionnalités à DSH.',
+  sectionIntro: 'Choisissez les outils de l’agent et son fonctionnement. Utilisez le mode Forge pour les tâches quotidiennes, ou le mode conversation pour discuter et rechercher.',
 
   seatHint: "Choisissez le préréglage d'agent pour votre nouvelle tâche",
   composerSeatHint: "Choisissez le préréglage d'agent avec lequel cette tâche continue",
   composerSeatLabel: "Préréglage d'agent : {name}",
   composerNoticeTitle: 'Vous pouvez changer de mode avant de commencer la conversation',
-  composerNoticeBody:
-    'Le mode définit les outils de l’agent et son fonctionnement. Utilisez le mode Standard pour réaliser des tâches ou le mode Discussion pour converser et faire des recherches courantes.',
+  composerNoticeBody: 'Le mode définit les outils de l’agent et son fonctionnement. Utilisez le mode Forge pour réaliser des tâches, ou le mode conversation pour discuter et faire des recherches courantes.',
+  'batchSuggest.title': 'Tâche par lots détectée',
+  'batchSuggest.body': 'Le mode par lots exécute les outils comme des programmes et filtre les résultats avant qu’ils n’atteignent le modèle, ce qui convient à ce travail par lots.',
+  'batchSuggest.action': 'Utiliser le mode par lots',
   headerHint: "Le préréglage d'agent choisi au démarrage de cette tâche",
   nav: "Préréglages d'agent",
 
   setDefault: 'Définir comme nouvelle tâche par défaut',
   view: 'Afficher la configuration',
 
-  presetStandardName: 'Mode standard',
-  presetStandardDescription:
-    'Travaillez avec du code, des fichiers et des informations. Convient à la plupart des tâches, avec recherche, édition, commandes de terminal et autres outils disponibles selon les besoins.',
-  presetChatName: 'Mode discussion',
-  presetChatDescription:
-    "Une conversation proche de celle de DeepSeek sur le web. L'agent recherche sur le web et lit des liens au besoin ; il ne lit ni ne modifie de fichiers et n'exécute aucune commande.",
-  presetPtcName: 'Mode PTC',
-  presetPtcDescription:
-    'Inclut toutes les fonctionnalités du mode Standard. Mieux adapté aux tâches qui appellent des outils par lots, puis filtrent, organisent, dédupliquent, comptent ou résument les résultats.',
-  presetMinimalName: 'Mode minimal',
-  presetMinimalDescription:
-    "L'agent utilise un terminal et une lecture d'image, avec compactage du contexte. Utile pour tester et comparer ses performances de base.",
-  presetCordisName: 'Mode Créateur',
-  presetCordisDescription:
-    "Personnalisez DSH via la conversation. Laissez l'agent écrire des plugins qui ajoutent des fonctionnalités ou une interface utilisateur, ou combinez des outils et des invites pour créer votre propre mode.",
+  presetStandardName: 'Mode Forge',
+  presetStandardDescription: 'L’agent complet pour le travail quotidien avec le code, les fichiers et l’information : recherche, édition, terminal, compétences, sous-agents et planification. Il peut aussi créer des plugins et des modes personnalisés.',
+  presetChatName: 'Mode conversation',
+  presetChatDescription: 'Mode de conversation léger avec recherche web, lecture de liens, un terminal persistant et lecture d’images. Il n’édite pas de fichiers et ne charge pas de compétences.',
+  presetPtcName: 'Mode par lots',
+  presetPtcDescription: 'Inclut toutes les capacités du mode Forge. Les appels d’outils s’exécutent comme des programmes qui filtrent, organisent, dédupliquent, comptent ou résument les résultats avant qu’ils n’atteignent le modèle.',
+  presetCodeReviewName: 'Mode Revue de code',
+  presetCodeReviewDescription: 'Relecteur en lecture seule : recherche dans le code et lance des vérifications, signale les bogues et les lacunes de tests avec fichier et ligne, sans modifier de fichiers.',
+  presetDocsWriterName: 'Mode Rédaction de documentation',
+  presetDocsWriterDescription: 'Rédaction de documentation : modifie les pages et les README dans le style du projet et garde des exemples exacts, sans toucher au code sauf demande.',
+  presetLogAnalystName: 'Mode Analyse de journaux',
+  presetLogAnalystDescription: 'Analyse de journaux par lots : agrège les journaux par programmes, puis rapporte les erreurs les plus fréquentes, des exemples et les causes probables.',
 
   inUse: 'Nouvelle tâche par défaut',
 
@@ -281,16 +290,16 @@ export const fr = {
   brokenBadge: 'Échec du chargement',
 
   switchRefused: 'Impossible de passer à {name} : {reason}',
-  standardUnavailable: "Le mode standard n'est pas disponible. Restaurez-le ou choisissez un autre mode disponible.",
+  standardUnavailable: 'Le mode Forge n’est pas disponible. Restaurez-le ou choisissez un autre mode disponible.',
 
   close: 'Fermer',
 
   creatorDraft: "Laissez l'agent m'aider à créer un préréglage",
   createPlugin: "Laissez l'agent créer un plugin",
-  createPluginDescription: 'Entrez en mode Créateur et créez votre propre plugin DSH',
-  createPluginChecking: 'Vérifier si le mode Créateur est disponible',
+  createPluginDescription: 'Demandez au mode Forge de créer votre plugin',
+  createPluginChecking: 'Vérification de la disponibilité du mode Forge',
   createPluginUnavailable: 'Temporairement indisponible. Rouvrez ce menu pour réessayer',
-  createPluginMissing: "Le mode Créateur n'est pas inclus dans cette configuration",
+  createPluginMissing: 'Cette configuration n’inclut pas le mode Forge',
 
 } satisfies Record<keyof typeof en, string>
 
@@ -298,35 +307,34 @@ export const fr = {
 export const de = {
   ...guideDe,
   builtInGroup: 'Eingebaut', customGroup: 'Benutzerdefiniert',
-  sectionIntro: 'Wählen Sie die Tools des Agenten und deren Funktionsweise aus. Verwenden Sie den Standardmodus für alltägliche Aufgaben oder den Creator-Modus, um DSH Funktionen hinzuzufügen.',
+  sectionIntro: 'Wählen Sie die Tools des Agenten und deren Funktionsweise aus. Verwenden Sie den Forge-Modus für alltägliche Aufgaben oder den Gesprächsmodus für Gespräche und Recherchen.',
 
   seatHint: 'Wählen Sie die Agentenvoreinstellung für Ihre neue Aufgabe',
   composerSeatHint: 'Wählen Sie die Agentenvoreinstellung, mit der diese Aufgabe fortgesetzt wird',
   composerSeatLabel: 'Agentenvoreinstellung: {name}',
   composerNoticeTitle: 'Sie können den Modus wechseln, bevor Sie die Unterhaltung beginnen',
-  composerNoticeBody:
-    'Der Modus legt die Tools des Agenten und seine Arbeitsweise fest. Verwenden Sie den Standardmodus für Aufgaben oder den Chatmodus für Unterhaltungen und alltägliche Suchen.',
+  composerNoticeBody: 'Der Modus bestimmt Tools und Verhalten des Agenten. Nutzen Sie den Forge-Modus für Aufgaben oder den Gesprächsmodus für Gespräche und die alltägliche Suche.',
+  'batchSuggest.title': 'Stapelaufgabe erkannt',
+  'batchSuggest.body': 'Der Stapelmodus führt Tools als Programme aus und filtert Ergebnisse, bevor sie das Modell erreichen – passend für diese Stapelarbeit.',
+  'batchSuggest.action': 'Stapelmodus verwenden',
   headerHint: 'Die Agentenvoreinstellung, die beim Start dieser Aufgabe ausgewählt wurde',
   nav: 'Agentenvoreinstellungen',
 
   setDefault: 'Als Standard für neue Aufgabe festlegen',
   view: 'Konfiguration anzeigen',
 
-  presetStandardName: 'Standardmodus',
-  presetStandardDescription:
-    'Arbeiten Sie mit Code, Dateien und Informationen. Geeignet für die meisten Aufgaben, da bei Bedarf Suche, Bearbeitung, Terminalbefehle und andere Tools verfügbar sind.',
-  presetChatName: 'Chatmodus',
-  presetChatDescription:
-    'Eine Unterhaltung ähnlich wie mit DeepSeek im Web. Der Agent sucht bei Bedarf im Web und liest Links; er liest und ändert keine Dateien und führt keine Befehle aus.',
-  presetPtcName: 'PTC-Modus',
-  presetPtcDescription:
-    'Beinhaltet alle Funktionen des Standardmodus. Besser geeignet für Aufgaben, bei denen Tools stapelweise aufgerufen und die Ergebnisse dann gefiltert, organisiert, dedupliziert, gezählt oder zusammengefasst werden.',
-  presetMinimalName: 'Minimalmodus',
-  presetMinimalDescription:
-    'Der Agent verwendet ein Terminal und das Lesen von Bildern mit Kontextkomprimierung. Nützlich zum Testen und Vergleichen der Grundleistung.',
-  presetCordisName: 'Erstellermodus',
-  presetCordisDescription:
-    'Passen Sie DSH durch Gespräche an. Lassen Sie den Agenten Plugins schreiben, die Funktionen oder Benutzeroberflächen hinzufügen, oder kombinieren Sie Tools und Eingabeaufforderungen, um Ihren eigenen Modus zu erstellen.',
+  presetStandardName: 'Forge-Modus',
+  presetStandardDescription: 'Der vollständige Agent für die tägliche Arbeit mit Code, Dateien und Informationen: Suche, Bearbeiten, Terminal, Fähigkeiten, Subagenten und Planung. Er kann auch Plugins und eigene Modi erstellen.',
+  presetChatName: 'Gesprächsmodus',
+  presetChatDescription: 'Leichter Gesprächsmodus mit Websuche, Linklesen, persistenter Shell und Bildlesen. Er bearbeitet keine Dateien und lädt keine Fähigkeiten.',
+  presetPtcName: 'Stapelmodus',
+  presetPtcDescription: 'Enthält alle Fähigkeiten des Forge-Modus. Toolaufrufe laufen als Programme, die Ergebnisse filtern, ordnen, deduplizieren, zählen oder zusammenfassen, bevor sie das Modell erreichen.',
+  presetCodeReviewName: 'Code-Review-Modus',
+  presetCodeReviewDescription: 'Nur lesender Reviewer: durchsucht Code und führt Prüfungen aus, meldet Fehler und Testlücken mit Datei und Zeile, ohne Dateien zu bearbeiten.',
+  presetDocsWriterName: 'Modus Dokumentation schreiben',
+  presetDocsWriterDescription: 'Dokumentationsfokus: bearbeitet Seiten und READMEs im Projektstil und hält Beispiele korrekt, ohne Code zu ändern, außer auf Wunsch.',
+  presetLogAnalystName: 'Modus Protokollanalyse',
+  presetLogAnalystDescription: 'Stapel-Protokollanalyse: aggregiert Protokolle mit Programmen und berichtet die häufigsten Fehler, Beispiele und wahrscheinlichen Ursachen.',
 
   inUse: 'Neuer Aufgabenstandard',
 
@@ -334,16 +342,16 @@ export const de = {
   brokenBadge: 'Laden fehlgeschlagen',
 
   switchRefused: 'Konnte nicht zu {name} wechseln: {reason}',
-  standardUnavailable: 'Der Standardmodus ist nicht verfügbar. Stellen Sie es wieder her oder wählen Sie einen anderen verfügbaren Modus.',
+  standardUnavailable: 'Der Forge-Modus ist nicht verfügbar. Stellen Sie ihn wieder her oder wählen Sie einen anderen verfügbaren Modus.',
 
   close: 'Schließen',
 
   creatorDraft: 'Lassen Sie sich vom Agenten beim Erstellen einer Voreinstellung helfen',
   createPlugin: 'Lassen Sie den Agenten ein Plugin erstellen',
-  createPluginDescription: 'Wechseln Sie in den Erstellermodus und erstellen Sie Ihr eigenes DSH-Plugin',
-  createPluginChecking: 'Prüfen, ob der Creator-Modus verfügbar ist',
+  createPluginDescription: 'Bitten Sie im Forge-Modus um Ihr eigenes Plugin',
+  createPluginChecking: 'Prüfen, ob der Forge-Modus verfügbar ist',
   createPluginUnavailable: 'Vorübergehend nicht verfügbar. Öffnen Sie dieses Menü erneut, um es erneut zu versuchen',
-  createPluginMissing: 'Der Creator-Modus ist in dieser Konfiguration nicht enthalten',
+  createPluginMissing: 'Diese Konfiguration enthält den Forge-Modus nicht',
 
 } satisfies Record<keyof typeof en, string>
 
@@ -351,35 +359,34 @@ export const de = {
 export const ru = {
   ...guideRu,
   builtInGroup: 'Встроенный', customGroup: 'Пользовательский',
-  sectionIntro: 'Выбирайте инструменты агента и то, как они работают. Используйте стандартный режим для повседневных задач или режим Creator, чтобы расширить возможности DSH.',
+  sectionIntro: 'Выберите инструменты и поведение агента. Используйте режим Forge для повседневных задач или режим беседы для общения и поиска.',
 
   seatHint: 'Выберите предустановку агента для вашей новой задачи',
   composerSeatHint: 'Выберите предустановку агента, с которой продолжится эта задача',
   composerSeatLabel: 'Предустановка агента: {name}',
   composerNoticeTitle: 'Перед началом диалога можно сменить режим',
-  composerNoticeBody:
-    'Режим определяет инструменты агента и то, как он работает. Используйте стандартный режим для выполнения задач или режим чата для общения и повседневного поиска.',
+  composerNoticeBody: 'Режим определяет инструменты и поведение агента. Используйте режим Forge для выполнения задач или режим беседы для общения и повседневного поиска.',
+  'batchSuggest.title': 'Обнаружена пакетная задача',
+  'batchSuggest.body': 'Пакетный режим выполняет инструменты как программы и фильтрует результаты до того, как они попадут в модель, что подходит для такой пакетной работы.',
+  'batchSuggest.action': 'Использовать пакетный режим',
   headerHint: 'Предварительная настройка агента, выбранная при запуске этой задачи',
   nav: 'Настройки агента',
 
   setDefault: 'Установить в качестве новой задачи по умолчанию',
   view: 'Посмотреть конфигурацию',
 
-  presetStandardName: 'Стандартный режим',
-  presetStandardDescription:
-    'Работайте с кодом, файлами и информацией. Подходит для большинства задач, с поиском, редактированием, командами терминала и другими инструментами, доступными по мере необходимости.',
-  presetChatName: 'Режим чата',
-  presetChatDescription:
-    'Диалог, близкий к DeepSeek в веб-версии. Агент при необходимости ищет в интернете и читает ссылки; он не читает и не изменяет файлы и не выполняет команды.',
-  presetPtcName: 'Режим PTC',
-  presetPtcDescription:
-    'Включает все возможности стандартного режима. Лучше подходит для задач, которые вызывают инструменты в пакетном режиме, а затем фильтруют, организуют, дедуплицируют, подсчитывают или суммируют результаты.',
-  presetMinimalName: 'Минимальный режим',
-  presetMinimalDescription:
-    'Агент использует терминал и чтение изображений со сжатием контекста. Полезно для тестирования и сравнения его базовой производительности.',
-  presetCordisName: 'Режим автора',
-  presetCordisDescription:
-    'Настройте DSH через разговор. Позвольте агенту писать плагины, которые добавляют функции или пользовательский интерфейс, или комбинируйте инструменты и подсказки для создания собственного режима.',
+  presetStandardName: 'Режим Forge',
+  presetStandardDescription: 'Полноценный агент для повседневной работы с кодом, файлами и информацией: поиск, редактирование, терминал, навыки, субагенты и планирование. Он также может создавать плагины и собственные режимы.',
+  presetChatName: 'Режим беседы',
+  presetChatDescription: 'Лёгкий режим беседы с веб-поиском, чтением ссылок, постоянным терминалом и чтением изображений. Он не редактирует файлы и не загружает навыки.',
+  presetPtcName: 'Пакетный режим',
+  presetPtcDescription: 'Включает все возможности режима Forge. Вызовы инструментов выполняются как программы, которые фильтруют, упорядочивают, дедуплицируют, подсчитывают или обобщают результаты до того, как они попадут в модель.',
+  presetCodeReviewName: 'Режим ревью кода',
+  presetCodeReviewDescription: 'Ревьюер только для чтения: ищет по коду и запускает проверки, сообщает об ошибках и пробелах в тестах с файлом и строкой, не редактирует файлы.',
+  presetDocsWriterName: 'Режим документации',
+  presetDocsWriterDescription: 'Написание документации: редактирует страницы и README в стиле проекта и сохраняет точность примеров, не меняя код без запроса.',
+  presetLogAnalystName: 'Режим анализа журналов',
+  presetLogAnalystDescription: 'Пакетный анализ журналов: агрегирует журналы программами и сообщает о самых частых ошибках, примерах и вероятных причинах.',
 
   inUse: 'Новая задача по умолчанию',
 
@@ -387,16 +394,16 @@ export const ru = {
   brokenBadge: 'Не удалось загрузить',
 
   switchRefused: 'Не удалось переключиться на {name}: {reason}',
-  standardUnavailable: 'Стандартный режим недоступен. Восстановите его или выберите другой доступный режим.',
+  standardUnavailable: 'Режим Forge недоступен. Восстановите его или выберите другой доступный режим.',
 
   close: 'Закрыть',
 
   creatorDraft: 'Позвольте агенту помочь мне создать пресет',
   createPlugin: 'Позвольте агенту создать плагин',
-  createPluginDescription: 'Войдите в режим Creator и создайте свой собственный плагин DSH.',
-  createPluginChecking: 'Проверка доступности режима Creator',
+  createPluginDescription: 'Попросите в режиме Forge создать ваш плагин',
+  createPluginChecking: 'Проверка доступности режима Forge',
   createPluginUnavailable: 'Временно недоступен. Откройте это меню еще раз, чтобы повторить попытку.',
-  createPluginMissing: 'Режим Creator не включен в эту конфигурацию.',
+  createPluginMissing: 'В этой конфигурации нет режима Forge',
 
 } satisfies Record<keyof typeof en, string>
 
@@ -404,35 +411,34 @@ export const ru = {
 export const pt = {
   ...guidePt,
   builtInGroup: 'Integrado', customGroup: 'Personalizado',
-  sectionIntro: 'Escolha as ferramentas do agente e como funciona. Use o modo Padrão para tarefas diárias ou o modo Criador para adicionar recursos ao DSH.',
+  sectionIntro: 'Escolha as ferramentas e o comportamento do agente. Use o modo Forge para tarefas diárias ou o modo conversa para conversar e pesquisar.',
 
   seatHint: 'Escolha a predefinição de agente para sua nova tarefa',
   composerSeatHint: 'Escolha a predefinição de agente com a qual esta tarefa continua',
   composerSeatLabel: 'Predefinição de agente: {name}',
   composerNoticeTitle: 'Você pode trocar de modo antes de começar a conversa',
-  composerNoticeBody:
-    'O modo define as ferramentas do agente e como ele funciona. Use o modo Padrão para executar tarefas ou o modo de conversa para conversar e fazer buscas do dia a dia.',
+  composerNoticeBody: 'O modo define as ferramentas e o comportamento do agente. Use o modo Forge para executar tarefas ou o modo conversa para conversar e pesquisar no dia a dia.',
+  'batchSuggest.title': 'Tarefa em lote detectada',
+  'batchSuggest.body': 'O modo em lote executa ferramentas como programas e filtra os resultados antes que eles cheguem ao modelo, adequado para este trabalho em lote.',
+  'batchSuggest.action': 'Usar modo em lote',
   headerHint: 'A predefinição do agente escolhida quando esta tarefa foi iniciada',
   nav: 'Predefinições de agente',
 
   setDefault: 'Definir como nova tarefa padrão',
   view: 'Ver configuração',
 
-  presetStandardName: 'Modo padrão',
-  presetStandardDescription:
-    'Trabalhe com código, arquivos e informações. Adequado para a maioria das tarefas, com pesquisa, edição, comandos de terminal e outras ferramentas disponíveis conforme necessário.',
-  presetChatName: 'Modo de conversa',
-  presetChatDescription:
-    'Uma conversa parecida com a do DeepSeek na web. O agente pesquisa na web e lê links quando necessário; ele não lê nem altera arquivos e não executa comandos.',
-  presetPtcName: 'modo PTC',
-  presetPtcDescription:
-    'Inclui todos os recursos do modo Padrão. Mais adequado para tarefas que chamam ferramentas em lotes e depois filtram, organizam, desduplicam, contam ou resumem os resultados.',
-  presetMinimalName: 'Modo mínimo',
-  presetMinimalDescription:
-    'O agente utiliza terminal e leitura de imagens, com compactação de contexto. Útil para testar e comparar seu desempenho básico.',
-  presetCordisName: 'Modo criador',
-  presetCordisDescription:
-    'Personalize DSH por meio de conversa. Deixe o agente escrever plug-ins que adicionem recursos ou UI, ou combine ferramentas e prompts para criar seu próprio modo.',
+  presetStandardName: 'Modo Forge',
+  presetStandardDescription: 'O agente completo para o trabalho diário com código, arquivos e informações: busca, edição, terminal, habilidades, subagentes e planejamento. Ele também pode criar plugins e modos personalizados.',
+  presetChatName: 'Modo conversa',
+  presetChatDescription: 'Modo de conversa leve com busca na web, leitura de links, um terminal persistente e leitura de imagens. Ele não edita arquivos nem carrega habilidades.',
+  presetPtcName: 'Modo em lote',
+  presetPtcDescription: 'Inclui todos os recursos do modo Forge. As chamadas de ferramentas são executadas como programas que filtram, organizam, deduplicam, contam ou resumem os resultados antes que eles cheguem ao modelo.',
+  presetCodeReviewName: 'Modo de Revisão de Código',
+  presetCodeReviewDescription: 'Revisor somente leitura: busca no código e executa verificações, relata bugs e lacunas de teste com arquivo e linha, sem editar arquivos.',
+  presetDocsWriterName: 'Modo de Escrita de Documentos',
+  presetDocsWriterDescription: 'Escrita de documentação: edita páginas e READMEs no estilo do projeto e mantém os exemplos corretos, sem alterar código salvo pedido.',
+  presetLogAnalystName: 'Modo de Análise de Logs',
+  presetLogAnalystDescription: 'Análise de logs em lote: agrega logs com programas e relata os erros mais frequentes, exemplos e causas prováveis.',
 
   inUse: 'Novo padrão de tarefa',
 
@@ -440,15 +446,15 @@ export const pt = {
   brokenBadge: 'Falha ao carregar',
 
   switchRefused: 'Não foi possível mudar para {name}: {reason}',
-  standardUnavailable: 'O modo padrão não está disponível. Restaure-o ou escolha outro modo disponível.',
+  standardUnavailable: 'O modo Forge não está disponível. Restaure-o ou escolha outro modo disponível.',
 
   close: 'Fechar',
 
   creatorDraft: 'Deixe o agente me ajudar a criar uma predefinição',
   createPlugin: 'Deixe o agente criar um plugin',
-  createPluginDescription: 'Entre no modo Criador e crie seu próprio plug-in DSH',
-  createPluginChecking: 'Verificando se o modo Criador está disponível',
+  createPluginDescription: 'Peça ao modo Forge para criar seu plugin',
+  createPluginChecking: 'Verificando se o modo Forge está disponível',
   createPluginUnavailable: 'Temporariamente indisponível. Reabra este menu para tentar novamente',
-  createPluginMissing: 'O modo criador não está incluído nesta configuração',
+  createPluginMissing: 'Esta configuração não inclui o modo Forge',
 
 } satisfies Record<keyof typeof en, string>

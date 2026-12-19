@@ -3,7 +3,7 @@ description: "面向包作者的会话数据层：单个 Session 的头部、继
 kind: "package-library"
 ---
 
-# @deepseek-ai/dsh-session-data
+# @turbo-agent/turbo-session-data
 
 [English](README.md) | 中文
 
@@ -31,8 +31,8 @@ kind: "package-library"
 ### 入口
 
 ```ts
-import { ArraySessionData, SessionDataService, SESSION_DATA_READONLY } from '@deepseek-ai/dsh-session-data'
-import type { ReadonlySessionData, SessionData, SessionStateDefinition } from '@deepseek-ai/dsh-session-data'
+import { ArraySessionData, SessionDataService, SESSION_DATA_READONLY } from '@turbo-agent/turbo-session-data'
+import type { ReadonlySessionData, SessionData, SessionStateDefinition } from '@turbo-agent/turbo-session-data'
 ```
 
 `ctx.sessionData.create(id, meta?, options?)` 从 id 与 metadata 构建并校验新 Session 的头部与 seed；`create(header, options?)` 接受完整头部，返回尚未构建任何 Session 的可写 `SessionData`。`ctx.sessionData.open(id, { mode: 'write' })` 对以写入方式恢复的已存储 Session 返回可写数据；`open(id, { mode: 'read' })` 返回 `ReadonlySessionData` 快照，其 `persistedEventCount` 只统计已存储事件。
@@ -49,8 +49,8 @@ import type { ReadonlySessionData, SessionData, SessionStateDefinition } from '@
 
 ```ts
 import type { Context } from '@deepseek-ai/cordis'
-import type { Session } from '@deepseek-ai/dsh-session'
-import type { SessionStateDefinition } from '@deepseek-ai/dsh-session-data'
+import type { Session } from '@turbo-agent/turbo-session'
+import type { SessionStateDefinition } from '@turbo-agent/turbo-session-data'
 
 declare const ctx: Context
 declare const session: Session

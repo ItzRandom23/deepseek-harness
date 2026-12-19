@@ -4,9 +4,9 @@
  * fake one. When `ctx.sharedTexture` is absent, the service is not provided.
  */
 import type { Context } from '@deepseek-ai/cordis'
-import type { TypertRemoteContribution } from '@deepseek-ai/dsh-typert-protocol'
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
-import type {} from '@deepseek-ai/dsh-shared-texture/client'
+import type { TypertRemoteContribution } from '@turbo-agent/turbo-typert-protocol'
+import type {} from '@turbo-agent/turbo-api-remotes/client'
+import type {} from '@turbo-agent/turbo-shared-texture/client'
 import type { FrameForwardingClient } from './api.ts'
 import { FrameForwardingClientService } from './service.ts'
 

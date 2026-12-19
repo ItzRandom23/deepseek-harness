@@ -4,7 +4,7 @@
  * browser uploads the archive, or the Host obtains it from the signed-in
  * DeepSeek account. The archive is staged in an unnamed file of the staging
  * directory while it is imported.
- * @module @deepseek-ai/dsh-deepseek-chat-import
+ * @module @turbo-agent/turbo-deepseek-chat-import
  */
 
 import { randomUUID } from 'node:crypto'
@@ -12,15 +12,15 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { Context } from '@deepseek-ai/cordis'
 import Schema from '@deepseek-ai/schemastery'
-import { principalOf, Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import type {} from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-attachment'
-import type {} from '@deepseek-ai/dsh-client-connection'
-import type {} from '@deepseek-ai/dsh-deepseek-account'
-import type {} from '@deepseek-ai/dsh-session-data'
-import type {} from '@deepseek-ai/dsh-session-persistence'
-import type {} from '@deepseek-ai/dsh-workspace'
-import type { WorkspaceId } from '@deepseek-ai/dsh-workspace/types'
+import { principalOf, Remote, RemoteError, TypertRemoteService } from '@turbo-agent/turbo-typert-protocol'
+import type {} from '@turbo-agent/turbo-agent'
+import type {} from '@turbo-agent/turbo-attachment'
+import type {} from '@turbo-agent/turbo-client-connection'
+import type {} from '@turbo-agent/turbo-deepseek-account'
+import type {} from '@turbo-agent/turbo-session-data'
+import type {} from '@turbo-agent/turbo-session-persistence'
+import type {} from '@turbo-agent/turbo-workspace'
+import type { WorkspaceId } from '@turbo-agent/turbo-workspace/types'
 import { importDeepseekChatExport } from './importer.ts'
 import { ACCOUNT_PATH, UPLOAD_PATH } from './protocol.ts'
 import { createAccountRoute, createUploadRoute } from './upload.ts'

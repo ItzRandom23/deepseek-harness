@@ -16,26 +16,26 @@ import type {
   InboxTarget,
   PreStepDecision,
   RequestErrorAction,
-} from '@deepseek-ai/dsh-agent'
-import { AgentModel, agentEvents, assembleContextFor } from '@deepseek-ai/dsh-agent'
-import type { GenerateOptions, LlmCallConfig, Message, PreparedLlmCall } from '@deepseek-ai/dsh-llm'
+} from '@turbo-agent/turbo-agent'
+import { AgentModel, agentEvents, assembleContextFor } from '@turbo-agent/turbo-agent'
+import type { GenerateOptions, LlmCallConfig, Message, PreparedLlmCall } from '@turbo-agent/turbo-llm'
 import {
   LlmError,
   createAssistantMessage,
   createDeveloperMessage,
   errorChain,
   markAgentLoopRequest,
-} from '@deepseek-ai/dsh-llm'
-import { assertNever, deepFreeze } from '@deepseek-ai/dsh-util-values'
-import type { Scope } from '@deepseek-ai/dsh-scope'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import type { EpochHeader, RequestContext, Session, SessionId, SessionSeq, TurnEndReason, UserMessage } from '@deepseek-ai/dsh-session'
-import { ToolCallRecovery } from '@deepseek-ai/dsh-session'
-import { canonicalHeader, headerEquals } from '@deepseek-ai/dsh-session-store'
-import { renderContextSections } from '@deepseek-ai/dsh-system-prompt'
-import type { PromptAssembly } from '@deepseek-ai/dsh-system-prompt'
-import { ToolBatchExecutionError } from '@deepseek-ai/dsh-tools'
-import { ToolStep } from '@deepseek-ai/dsh-tools/pipeline'
+} from '@turbo-agent/turbo-llm'
+import { assertNever, deepFreeze } from '@turbo-agent/turbo-util-values'
+import type { Scope } from '@turbo-agent/turbo-scope'
+import { createScope } from '@turbo-agent/turbo-scope'
+import type { EpochHeader, RequestContext, Session, SessionId, SessionSeq, TurnEndReason, UserMessage } from '@turbo-agent/turbo-session'
+import { ToolCallRecovery } from '@turbo-agent/turbo-session'
+import { canonicalHeader, headerEquals } from '@turbo-agent/turbo-session-store'
+import { renderContextSections } from '@turbo-agent/turbo-system-prompt'
+import type { PromptAssembly } from '@turbo-agent/turbo-system-prompt'
+import { ToolBatchExecutionError } from '@turbo-agent/turbo-tools'
+import { ToolStep } from '@turbo-agent/turbo-tools/pipeline'
 import type { Context } from '@deepseek-ai/cordis'
 import { ReactLoopInbox, type InboxProjectionState } from './inbox.ts'
 import { RuntimeContextProjection } from './runtime-context.ts'

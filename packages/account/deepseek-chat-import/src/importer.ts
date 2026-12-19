@@ -10,12 +10,12 @@
 
 import { stat } from 'node:fs/promises'
 import { extname } from 'node:path'
-import type { ImageAttachmentRef, ImageMediaType, SaveImageAttachment } from '@deepseek-ai/dsh-attachment'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionData } from '@deepseek-ai/dsh-session-data'
-import { validateSessionLog } from '@deepseek-ai/dsh-session-store'
+import type { ImageAttachmentRef, ImageMediaType, SaveImageAttachment } from '@turbo-agent/turbo-attachment'
+import { brandString } from '@turbo-agent/turbo-brand'
+import { SESSION_FORMAT_VERSION } from '@turbo-agent/turbo-session'
+import type { SessionEvent, SessionHeader, SessionId } from '@turbo-agent/turbo-session'
+import type { SessionData } from '@turbo-agent/turbo-session-data'
+import { validateSessionLog } from '@turbo-agent/turbo-session-store'
 import { convertConversation, ExportConversationError, selectBranch } from './conversation.ts'
 import type { ConvertConversationOptions, ConvertedConversation } from './conversation.ts'
 import {

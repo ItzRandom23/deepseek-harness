@@ -1,6 +1,6 @@
 /** Machine-routable browser ownership failures. @module */
 
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import { HarnessError } from '@turbo-agent/turbo-error'
 
 /**
  * Every {@link BrowserSessionError} code:

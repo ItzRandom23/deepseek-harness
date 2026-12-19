@@ -6,15 +6,15 @@
  * type-only.
  */
 
-import type {} from '@deepseek-ai/dsh-api-session-controller/remote-events'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type {} from '@deepseek-ai/dsh-deepseek-account/types'
-import type {} from '@deepseek-ai/dsh-permission-presets/types'
-import type {} from '@deepseek-ai/dsh-plugin-manager/types'
-import type {} from '@deepseek-ai/dsh-plugin-market/types'
-import type {} from '@deepseek-ai/dsh-schedule/client'
-import type { TypertForwardableEventEntry } from '@deepseek-ai/dsh-typert-protocol'
-import type {} from '@deepseek-ai/dsh-web/types'
+import type {} from '@turbo-agent/turbo-api-session-controller/remote-events'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
+import type {} from '@turbo-agent/turbo-deepseek-account/types'
+import type {} from '@turbo-agent/turbo-permission-presets/types'
+import type {} from '@turbo-agent/turbo-plugin-manager/types'
+import type {} from '@turbo-agent/turbo-plugin-market/types'
+import type {} from '@turbo-agent/turbo-schedule/client'
+import type { TypertForwardableEventEntry } from '@turbo-agent/turbo-typert-protocol'
+import type {} from '@turbo-agent/turbo-web/types'
 
 /**
  * Host events this application forwards without renaming. The explicit mode is

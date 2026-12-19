@@ -11,22 +11,22 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Include, { parseEntryYaml, type PatchOptions } from '@deepseek-ai/cordis-plugin-include'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { createDetachedSession } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import ExecHostRegistry from '@deepseek-ai/dsh-exec-host'
-import * as SshConfigExecHost from '@deepseek-ai/dsh-exec-host-ssh-config'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import LocalSandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicy from '@deepseek-ai/dsh-sandbox-policy'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import LocalSubprocess from '@deepseek-ai/dsh-subprocess-local'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as ToolExecHost from '@deepseek-ai/dsh-tool-exec-host'
-import * as NativeRoot from '@deepseek-ai/dsh-tool-registry-native'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import WorkingDirectory from '@deepseek-ai/dsh-working-directory'
+import { createDetachedSession } from '@turbo-agent/turbo-agent-loop-testkit'
+import { brandString } from '@turbo-agent/turbo-brand'
+import ExecHostRegistry from '@turbo-agent/turbo-exec-host'
+import * as SshConfigExecHost from '@turbo-agent/turbo-exec-host-ssh-config'
+import LocalFileSystem from '@turbo-agent/turbo-fs-local'
+import LocalSandbox from '@turbo-agent/turbo-sandbox-local'
+import SandboxPolicy from '@turbo-agent/turbo-sandbox-policy'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import type { SessionId } from '@turbo-agent/turbo-session'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import LocalSubprocess from '@turbo-agent/turbo-subprocess-local'
+import SystemPrompt from '@turbo-agent/turbo-system-prompt'
+import * as ToolExecHost from '@turbo-agent/turbo-tool-exec-host'
+import * as NativeRoot from '@turbo-agent/turbo-tool-registry-native'
+import ToolRuntime from '@turbo-agent/turbo-tools'
+import WorkingDirectory from '@turbo-agent/turbo-working-directory'
 import ExecHostOptionService from '../src/index.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
@@ -40,10 +40,10 @@ const rows = patches.flatMap(patch => patch.insert ?? [])
 
 /** The plugin each row of the bundle patch names, as the Loader builtin that stands in for its installed package. */
 const PLUGINS: Record<string, unknown> = {
-  '@deepseek-ai/dsh-exec-host': ExecHostRegistry,
-  '@deepseek-ai/dsh-exec-host-ssh-config': SshConfigExecHost,
-  '@deepseek-ai/dsh-tool-exec-host': ToolExecHost,
-  '@deepseek-ai/dsh-client-ui-exec-host': ExecHostOptionService,
+  '@turbo-agent/turbo-exec-host': ExecHostRegistry,
+  '@turbo-agent/turbo-exec-host-ssh-config': SshConfigExecHost,
+  '@turbo-agent/turbo-tool-exec-host': ToolExecHost,
+  '@turbo-agent/turbo-client-ui-exec-host': ExecHostOptionService,
 }
 
 let context: Context | undefined
@@ -110,10 +110,10 @@ describe('Execution Host bundle', () => {
   it('inserts the registry, SSH discovery, tool routing and the option, each a runtime dependency, with no configuration', () => {
     expect(patches.map(patch => Object.keys(patch))).toEqual([['insert']])
     expect(rows.map(row => [row.id, row.name])).toEqual([
-      ['exec-host', '@deepseek-ai/dsh-exec-host'],
-      ['exec-host-ssh-config', '@deepseek-ai/dsh-exec-host-ssh-config'],
-      ['tool-exec-host', '@deepseek-ai/dsh-tool-exec-host'],
-      ['client-ui-exec-host', '@deepseek-ai/dsh-client-ui-exec-host'],
+      ['exec-host', '@turbo-agent/turbo-exec-host'],
+      ['exec-host-ssh-config', '@turbo-agent/turbo-exec-host-ssh-config'],
+      ['tool-exec-host', '@turbo-agent/turbo-tool-exec-host'],
+      ['client-ui-exec-host', '@turbo-agent/turbo-client-ui-exec-host'],
     ])
     // tool-exec-host keeps allowHostSwitch at false, and discovery reads the user's own SSH configuration.
     expect(rows.filter(row => row.config !== undefined || row.disabled !== undefined)).toEqual([])
@@ -122,7 +122,7 @@ describe('Execution Host bundle', () => {
     }
     // Discovery starts each alias through the single-destination SSH provider as a child plugin, so the bundle
     // installs that package without a row of its own.
-    expect(manifest.dependencies).toHaveProperty('@deepseek-ai/dsh-exec-host-ssh')
+    expect(manifest.dependencies).toHaveProperty('@turbo-agent/turbo-exec-host-ssh')
   })
 
   it('offers each concrete SSH Host alias in the option without change_host, and unloads with the profile', async () => {

@@ -8,8 +8,8 @@
  * select one by name.
  *
  * This package owns the Service Definition role of the capability seam. Service Providers
- * (`@deepseek-ai/dsh-subagent-spawn-in-process`, `-fork`, `-acp`) and the model-facing
- * consumer (`@deepseek-ai/dsh-tool-subagent`) are separate packages.
+ * (`@turbo-agent/turbo-subagent-spawn-in-process`, `-fork`, `-acp`) and the model-facing
+ * consumer (`@turbo-agent/turbo-tool-subagent`) are separate packages.
  *
  * `startActivation` establishes every child under the activation manager, which
  * owns execution, result delivery, and resource release. Local providers declare
@@ -26,23 +26,23 @@
  * serialization and hostile-input validation belong at real process, worker,
  * persistence, and model boundaries.
  *
- * @module @deepseek-ai/dsh-subagent
+ * @module @turbo-agent/turbo-subagent
  */
 import type { Volatile } from '@deepseek-ai/cordis'
 
 import { Context, Service } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-working-directory'
-import type {} from '@deepseek-ai/dsh-attachment'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { scopeTarget } from '@deepseek-ai/dsh-scope'
-import type { Scoped } from '@deepseek-ai/dsh-scope'
-import { assertObjectJsonSchema } from '@deepseek-ai/dsh-tools'
-import type { ContentBlock, MessageId, ReasoningEffortId } from '@deepseek-ai/dsh-llm'
-import type { Agent, ModelSelection } from '@deepseek-ai/dsh-agent'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { canonicalClientTimeZone } from '@deepseek-ai/dsh-util-time'
-import { Remote, RemoteError, TypertRemoteService, principalOf, type Principal } from '@deepseek-ai/dsh-typert-protocol'
+import type {} from '@turbo-agent/turbo-working-directory'
+import type {} from '@turbo-agent/turbo-attachment'
+import { brandString } from '@turbo-agent/turbo-brand'
+import { scopeTarget } from '@turbo-agent/turbo-scope'
+import type { Scoped } from '@turbo-agent/turbo-scope'
+import { assertObjectJsonSchema } from '@turbo-agent/turbo-tools'
+import type { ContentBlock, MessageId, ReasoningEffortId } from '@turbo-agent/turbo-llm'
+import type { Agent, ModelSelection } from '@turbo-agent/turbo-agent'
+import type { SessionId } from '@turbo-agent/turbo-session'
+import { canonicalClientTimeZone } from '@turbo-agent/turbo-util-time'
+import { Remote, RemoteError, TypertRemoteService, principalOf, type Principal } from '@turbo-agent/turbo-typert-protocol'
 import {
   rejectModelSelection, rejectPrompt, validateControlRequest,
 } from './control.ts'

@@ -1,14 +1,14 @@
 /** Composer context-occupancy meter: a ring and percentage below the card fed by the
  * `contextPressure` projection, with a click-open panel of the heuristic
- * `contextBreakdown` composition (system prompt, tools, conversation).
+ * `contextBreakdown` composition (system prompt, tools, tool results, conversation).
  * Renders nothing until a provider reports both pressure and a route
  * capacity. */
 
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
-import type { UseProjection } from '@deepseek-ai/dsh-api-session-controller/client'
+import type { UseProjection } from '@turbo-agent/turbo-api-session-controller/client'
 // Type-only: the `contextPressure` / `contextBreakdown` projection key merges.
-import type {} from '@deepseek-ai/dsh-token-meter/client'
-import { Tooltip, useDismissOnOutsidePointer } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type {} from '@turbo-agent/turbo-token-meter/client'
+import { Tooltip, useDismissOnOutsidePointer } from '@turbo-agent/turbo-client-ui-primitives/client'
 import type { ComposerBarProps } from '../contract/slots.ts'
 import { contextOccupancy } from '../context-occupancy.ts'
 import css from './ContextMeter.module.css'
@@ -28,6 +28,7 @@ const READING_SLOT = '\u0000'
 const ROWS = [
   { key: 'systemTokens', label: 'context.system', color: css.colorSystem },
   { key: 'toolsTokens', label: 'context.tools', color: css.colorTools },
+  { key: 'toolResultTokens', label: 'context.toolResults', color: css.colorToolResults },
   { key: 'messageTokens', label: 'context.messages', color: css.colorMessages },
 ] as const
 
@@ -57,6 +58,7 @@ export interface ContextMeterProps {
 export function ContextMeter({ useProjection, t, Portal }: ContextMeterProps) {
   const pressure = useProjection('contextPressure')
   const breakdown = useProjection('contextBreakdown')
+  const tokenUsage = useProjection('tokenUsage')
   const [open, setOpen] = useState(false)
   const rootRef = useRef<HTMLSpanElement | null>(null)
   const panelRef = useRef<HTMLDivElement | null>(null)
@@ -88,11 +90,17 @@ export function ContextMeter({ useProjection, t, Portal }: ContextMeterProps) {
   // which at 0% occupancy would draw a filled bar over an empty context.
   const breakdownTotal = breakdown === undefined
     ? 0
-    : breakdown.systemTokens + breakdown.toolsTokens + breakdown.messageTokens
+    : breakdown.systemTokens + breakdown.toolsTokens + breakdown.messageTokens + breakdown.toolResultTokens
   const parts = breakdown === undefined || breakdownTotal === 0
     ? [{ key: 'total', color: undefined, width: percent }]
     : ROWS.map(row => ({ key: row.key, color: row.color, width: percent * breakdown[row.key] / breakdownTotal }))
   const segments = parts.filter(part => part.width > 0)
+  const inputTokens = tokenUsage === undefined
+    ? 0
+    : tokenUsage.uncachedInputTokens + tokenUsage.cacheReadTokens + tokenUsage.cacheWriteTokens
+  const cachePercent = tokenUsage === undefined || inputTokens === 0
+    ? undefined
+    : Math.round(tokenUsage.cacheReadTokens / inputTokens * 100)
 
   return (
     <span ref={rootRef} style={{ anchorName }} className={css.root}>
@@ -161,6 +169,9 @@ export function ContextMeter({ useProjection, t, Portal }: ContextMeterProps) {
                 </div>
               ))}
             </dl>
+          )}
+          {cachePercent !== undefined && (
+            <div className={css.cacheLine}>{t('context.cacheHits', { percent: `${String(cachePercent)}%` })}</div>
           )}
         </div>
       </Portal>}

@@ -1,13 +1,14 @@
 /** Product-wide, versioned preview notice. */
 
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect } from 'react'
 import type { ReactNode } from 'react'
-import type { SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { InjectFace, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { Button } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { SnapshotStore } from '@turbo-agent/turbo-client-store'
+import type { InjectFace, PropsRuntime } from '@turbo-agent/turbo-client-ui-slots/client'
+import { Button } from '@turbo-agent/turbo-client-ui-primitives/client'
 import type { WelcomeNoticeState, WelcomeNoticeStore } from './welcome-store.ts'
 import type { en } from './locales.ts'
 import { OnboardingModal } from './OnboardingModal.tsx'
+import { useLoadWhenIdle, useOnboardingCompletion } from './onboarding-step.ts'
 import css from './WelcomeNotice.module.css'
 
 /** Registration-side dependencies of {@link WelcomeNotice}. */
@@ -34,16 +35,8 @@ export type WelcomeNoticeProps =
 export function WelcomeNotice(props: WelcomeNoticeProps): ReactNode {
   const { complete, controller, useWelcome, t } = props
   const state = useWelcome(snapshot => snapshot)
-  const finished = useRef(false)
-  const finish = useCallback((): void => {
-    if (finished.current) return
-    finished.current = true
-    complete()
-  }, [complete])
-
-  useEffect(() => {
-    if (state.status === 'idle') void controller.load()
-  }, [controller, state.status])
+  const { finish } = useOnboardingCompletion(complete)
+  useLoadWhenIdle(state.status, controller)
 
   useEffect(() => {
     if (state.acknowledged) finish()

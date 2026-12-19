@@ -5,16 +5,16 @@
  */
 import {
   type SessionListState, type SessionSearchResultItem, type SessionSummary,
-} from '@deepseek-ai/dsh-api-session-controller/client'
-import { selectSessionDirectory } from '@deepseek-ai/dsh-api-session-controller/client/directories'
-import type { WorkspaceId, WorkspaceView } from '@deepseek-ai/dsh-api-workspace-controller/client'
+} from '@turbo-agent/turbo-api-session-controller/client'
+import { selectSessionDirectory } from '@turbo-agent/turbo-api-session-controller/client/directories'
+import type { WorkspaceId, WorkspaceView } from '@turbo-agent/turbo-api-workspace-controller/client'
 import type {
   SessionStatusSnapshot,
-} from '@deepseek-ai/dsh-client-ui-session-status/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { TextSearchIndex, type SearchKeys } from '@deepseek-ai/dsh-util-text-search'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
-import { workspaceTitleOf } from '@deepseek-ai/dsh-util-workspace-path'
+} from '@turbo-agent/turbo-client-ui-session-status/client'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
+import { TextSearchIndex, type SearchKeys } from '@turbo-agent/turbo-util-text-search'
+import { assertNever } from '@turbo-agent/turbo-util-values'
+import { workspaceTitleOf } from '@turbo-agent/turbo-util-workspace-path'
 
 /** Group key for Sessions outside every Workspace. */
 export const UNGROUPED_KEY = ''

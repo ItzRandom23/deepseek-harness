@@ -2,11 +2,15 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
+import { build } from 'tsdown'
 import { afterEach, describe, expect, it } from 'vitest'
+import { resourceHelperBundleOptions } from './build-exe-for-python-sdk-bundle.ts'
 
 const root = resolve(import.meta.dirname, '..')
 const script = resolve(root, 'scripts/build-exe-for-python-sdk.ts')
 const temporaryDirectories: string[] = []
+// The builder's dry-run rendering quotes argv entries that contain whitespace.
+const quotedExecPath = /\s/u.test(process.execPath) ? JSON.stringify(process.execPath) : process.execPath
 
 afterEach(() => {
   for (const directory of temporaryDirectories.splice(0)) {
@@ -114,13 +118,42 @@ describe('Python runtime executable builder CLI', () => {
     expect(cliConfig).not.toContain('runtime-bootstrap')
     expect(cliConfig).toContain("clean: ['lib/*.js']")
     expect(cliTsconfig).not.toContain('packages/subprocess/subprocess-local')
-    expect(cliManifest.dependencies).not.toHaveProperty('@deepseek-ai/dsh-subprocess-local')
-    expect(cliManifest.devDependencies).toHaveProperty('@deepseek-ai/dsh-subprocess-local')
-    expect(runtimeManifest.dependencies).toHaveProperty('@deepseek-ai/dsh-subprocess-local')
-    expect(bootstrap).toContain("import('@deepseek-ai/dsh/lib/bin.js')")
+    expect(cliManifest.dependencies).not.toHaveProperty('@turbo-agent/turbo-subprocess-local')
+    expect(cliManifest.devDependencies).toHaveProperty('@turbo-agent/turbo-subprocess-local')
+    expect(runtimeManifest.dependencies).toHaveProperty('@turbo-agent/turbo-subprocess-local')
+    expect(bootstrap).toContain("import('@turbo-agent/turbo/lib/bin.js')")
     expect(bootstrap).toContain('await runCli({ packageManager })')
-    expect(bootstrap).toContain("import('@deepseek-ai/dsh-subprocess-local/runner')")
+    expect(bootstrap).toContain("import('@turbo-agent/turbo-subprocess-local/runner')")
     expect(bootstrap).toContain('await runSelectedSubprocessRunner(selection)')
+  })
+
+  it('keeps Turbo Agent workspace packages external in resource helper bundles', async () => {
+    const setup = mkdtempSync(join(tmpdir(), 'dsh-python-helper-bundle-'))
+    temporaryDirectories.push(setup)
+    const packageDirectory = join(setup, 'node_modules', '@turbo-agent', 'turbo-workspace-probe')
+    mkdirSync(packageDirectory, { recursive: true })
+    writeFileSync(join(packageDirectory, 'package.json'), JSON.stringify({
+      name: '@turbo-agent/turbo-workspace-probe',
+      version: '1.2.3',
+      type: 'module',
+      exports: { '.': './index.js' },
+    }))
+    writeFileSync(join(packageDirectory, 'index.js'), [
+      "import { createRequire } from 'node:module'",
+      "export const version = createRequire(import.meta.url)('../package.json').version",
+      '',
+    ].join('\n'))
+    const entry = join(setup, 'entry.ts')
+    writeFileSync(entry, "export { version } from '@turbo-agent/turbo-workspace-probe'\n")
+
+    const bundles = await build({ ...resourceHelperBundleOptions({ probe: entry }, setup), write: false })
+    const output = bundles.flatMap(bundle => bundle.chunks)
+      .filter(chunk => chunk.type === 'chunk')
+      .map(chunk => chunk.code)
+      .join('\n')
+
+    expect(output).toContain('from "@turbo-agent/turbo-workspace-probe"')
+    expect(output).not.toContain('../package.json')
   })
 
   it('runs pnpm through its JavaScript entrypoint without a command shell', () => {
@@ -132,9 +165,9 @@ describe('Python runtime executable builder CLI', () => {
     )
 
     expect(result.status).toBe(0)
-    expect(result.stdout).toContain(`${process.execPath} C:\\tools\\pnpm.cjs run verify-runtime-closure`)
+    expect(result.stdout).toContain(`${quotedExecPath} C:\\tools\\pnpm.cjs run verify-runtime-closure`)
     expect(result.stdout).not.toMatch(/\[dry-run\] .* run build(?::src)?$/m)
-    expect(result.stdout).toContain(`${process.execPath} C:\\tools\\pnpm.cjs --filter dsh-python-runtime-closure deploy`)
+    expect(result.stdout).toContain(`${quotedExecPath} C:\\tools\\pnpm.cjs --filter dsh-python-runtime-closure deploy`)
     const deploy = result.stdout.split('\n').find(line => line.includes(' --filter dsh-python-runtime-closure deploy'))
     expect(deploy).toContain('--prod --config.allow-unused-patches=true')
     expect(deploy).toContain('--config.hoist-workspace-packages=false')
@@ -149,7 +182,7 @@ describe('Python runtime executable builder CLI', () => {
       expect(result.stdout).toContain(`"**/node_modules/@google/genai/${unloaded}"`)
     }
     expect(result.stdout).not.toContain('@google/genai/dist/node')
-    expect(result.stdout).toContain(`${process.execPath} C:\\tools\\pnpm.cjs exec pkg`)
+    expect(result.stdout).toContain(`${quotedExecPath} C:\\tools\\pnpm.cjs exec pkg`)
     expect(result.stdout).not.toMatch(/pnpm\.cmd/i)
   })
 
@@ -170,7 +203,7 @@ describe('Python runtime executable builder CLI', () => {
     )
 
     expect(result.status).toBe(0)
-    expect(result.stdout).toContain(`${process.execPath} ${entrypoint} run verify-runtime-closure`)
+    expect(result.stdout).toContain(`${quotedExecPath} ${entrypoint} run verify-runtime-closure`)
     expect(result.stdout).not.toMatch(/pnpm\.cmd/i)
   })
 

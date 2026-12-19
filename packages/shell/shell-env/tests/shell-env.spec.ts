@@ -1,20 +1,21 @@
 /**
- * Registry tests for `@deepseek-ai/dsh-shell-env`: built-in facts, contributor
+ * Registry tests for `@turbo-agent/turbo-shell-env`: built-in facts, contributor
  * ownership and validation, collection ordering, effect-scoped disposal, and
  * the explicit disposer contract.
  */
 
-import { homedir } from 'node:os'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
-import type { ToolExecution } from '@deepseek-ai/dsh-tools'
-import { ShellEnvRegistry } from '@deepseek-ai/dsh-shell-env'
-import * as BashEnvPlugin from '@deepseek-ai/dsh-shell-env'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import type { ToolCallId } from '@turbo-agent/turbo-llm'
+import type { Agent } from '@turbo-agent/turbo-agent'
+import { SESSION_FORMAT_VERSION } from '@turbo-agent/turbo-session'
+import type { ToolExecution } from '@turbo-agent/turbo-tools'
+import { ShellEnvRegistry } from '@turbo-agent/turbo-shell-env'
+import * as BashEnvPlugin from '@turbo-agent/turbo-shell-env'
+import { brandString } from '@turbo-agent/turbo-brand'
 
 const testToolSignal = new AbortController().signal
 
@@ -92,9 +93,17 @@ describe('ShellEnvRegistry', () => {
     const fromEnvironment = new ShellEnvRegistry(new Context())
     expect(fromEnvironment.collect(execution()).DSH_HOME).toBe(resolve('./ambient-dsh-home'))
 
-    vi.stubEnv('DSH_HOME', undefined)
-    const fromDefault = new ShellEnvRegistry(new Context())
-    expect(fromDefault.collect(execution()).DSH_HOME).toBe(join(homedir(), '.dsh'))
+    const home = mkdtempSync(join(tmpdir(), 'dsh-shell-env-home-'))
+    try {
+      vi.stubEnv('TURBO_HOME', undefined)
+      vi.stubEnv('DSH_HOME', undefined)
+      vi.stubEnv('USERPROFILE', home)
+      vi.stubEnv('HOME', home)
+      const fromDefault = new ShellEnvRegistry(new Context())
+      expect(fromDefault.collect(execution()).DSH_HOME).toBe(join(home, '.turbo'))
+    } finally {
+      rmSync(home, { recursive: true, force: true })
+    }
   })
 
   it('collects declared contributor variables and omits unavailable values', () => {

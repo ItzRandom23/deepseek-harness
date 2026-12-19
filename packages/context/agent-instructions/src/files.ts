@@ -1,15 +1,15 @@
 /**
  * Instruction-file discovery and bounded, abort-aware provider reads.
  *
- * @module @deepseek-ai/dsh-agent-instructions/files
+ * @module @turbo-agent/turbo-agent-instructions/files
  */
 
 import { createReadStream } from 'node:fs'
 import { stat } from 'node:fs/promises'
 import { dirname, isAbsolute, join, posix, relative, resolve, win32 } from 'node:path'
-import type { FileSystem, FsInfo, FsTarget, FsVersion } from '@deepseek-ai/dsh-fs'
-import { AGENTS_HOME_DIR_NAME, DSH_HOME_DIR_NAME, agentsHomeDisplay, dshHomeDisplay } from '@deepseek-ai/dsh-home-paths'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import type { FileSystem, FsInfo, FsTarget, FsVersion } from '@turbo-agent/turbo-fs'
+import { AGENTS_HOME_DIR_NAME, DSH_HOME_DIR_NAME, agentsHomeDisplay, dshHomeDisplay } from '@turbo-agent/turbo-home-paths'
+import { assertNever } from '@turbo-agent/turbo-util-values'
 import { resolveConfig, resolveDiscoveryConfig, type ResolvedConfig, type ResolvedDiscoveryConfig } from './config.ts'
 import { trimmedInstructionDigest } from './digest.ts'
 import {
@@ -105,15 +105,16 @@ export function instructionFileKey(absolutePath: string, host: string | undefine
 }
 
 /**
- * List the user-global instruction files in the home directory of an execution host: `.dsh/AGENTS.md`, then
- * `.agents/AGENTS.md`, in the path form of that host's platform.
+ * List the user-global instruction files in the home directory of an execution host: the current
+ * `.turbo/AGENTS.md`, then the legacy upstream `.dsh/AGENTS.md` (hosts still on the old layout keep
+ * their instructions discoverable), then `.agents/AGENTS.md`, in the path form of that host's platform.
  * @param home - canonical home directory that the execution host's daemon reports.
  * @param platform - the daemon machine's `process.platform`.
  * @returns absolute paths on that execution host, in model precedence order.
  */
 export function executionHostHomeFiles(home: string, platform: string): string[] {
   const path = platform === 'win32' ? win32 : posix
-  return [DSH_HOME_DIR_NAME, AGENTS_HOME_DIR_NAME].map(root => path.join(home, root, USER_GLOBAL_FILE))
+  return [DSH_HOME_DIR_NAME, '.dsh', AGENTS_HOME_DIR_NAME].map(root => path.join(home, root, USER_GLOBAL_FILE))
 }
 
 interface UserGlobalRoot {

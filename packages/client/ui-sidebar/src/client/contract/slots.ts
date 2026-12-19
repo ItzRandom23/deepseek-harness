@@ -10,14 +10,14 @@
 import type { RefCallback } from 'react'
 import type {
   InjectFace, PropsLocale, PropsRenderFactories, PropsRenderSlots, PropsRuntime, SlotHookFactory,
-} from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
-import type { WorkspaceId } from '@deepseek-ai/dsh-api-workspace-controller/client'
-import type { ShortcutCatalogEntry } from '@deepseek-ai/dsh-client-shortcuts/client'
-import type { MainPanelId } from '@deepseek-ai/dsh-client-ui-layout/client'
-import type { ProductEventMap } from '@deepseek-ai/dsh-client-product-analytics/client'
+} from '@turbo-agent/turbo-client-ui-slots/client'
+import type { ObservableSnapshot } from '@turbo-agent/turbo-client-store'
+import type { WorkspaceId } from '@turbo-agent/turbo-api-workspace-controller/client'
+import type { ShortcutCatalogEntry } from '@turbo-agent/turbo-client-shortcuts/client'
+import type { MainPanelId } from '@turbo-agent/turbo-client-ui-layout/client'
+import type { ProductEventMap } from '@turbo-agent/turbo-client-product-analytics/client'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@turbo-agent/turbo-client-ui-slots/client' {
   interface SlotFactoryMap {
     /** Reuse a registered panel icon in navigation rows and menus. */
     'sidebar.panel.icon': {

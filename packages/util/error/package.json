@@ -1,13 +1,13 @@
 {
-  "name": "@deepseek-ai/dsh-error",
-  "description": "Dependency-free HarnessError base class with a stable machine-routable code for the DeepSeek Harness",
+  "name": "@turbo-agent/turbo-error",
+  "description": "Dependency-free HarnessError base class with a stable machine-routable code for the Turbo Agent",
   "version": "0.3.0-rc.1",
   "publishConfig": {
     "access": "public"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/ItzRandom23/deepseek-harness.git",
     "directory": "packages/util/error"
   },
   "type": "module",

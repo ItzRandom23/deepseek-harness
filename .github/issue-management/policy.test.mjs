@@ -933,6 +933,16 @@ for (const [name, pull, requested, count] of [
   })
 }
 
+test('reads the pull request from the repository named by the event', async (t) => {
+  const fixture = mockPolicyApi(t, { pull: { draft: true } })
+  const event = {
+    repository: { full_name: 'fork-owner/fork-repository' },
+    pull_request: { number: 10 },
+  }
+  assert.deepEqual(await runPullRequestPreflight(event), { eligible: false, needsProject: false })
+  assert.equal(fixture.requests[0], '/repos/fork-owner/fork-repository/pulls/10')
+})
+
 test('validates informational Issues and ignores PR numbers without Project reads', async (t) => {
   const fixture = mockPolicyApi(t, { pull: { body: 'Refs #2; Fixes #3' }, issues: { 2: {}, 3: { pull_request: {} } } })
   const event = { pull_request: { number: 10, draft: true, body: 'Fixes #999' } }

@@ -1,8 +1,8 @@
 - insert:
     - id: exec-host
-      name: '@deepseek-ai/dsh-exec-host'
+      name: '@turbo-agent/turbo-exec-host'
     - id: tool-exec-host
-      name: '@deepseek-ai/dsh-tool-exec-host'
+      name: '@turbo-agent/turbo-tool-exec-host'
       config:
         style: switch
         allowHostSwitch: true

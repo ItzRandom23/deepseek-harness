@@ -6,8 +6,8 @@
   en: 28fb7eb8f758fdf0
   zh: a36d6f03e331ad86
 /sessions/sessioneventmap-the-event-vocabulary:
-  en: 541354f6468e117d
-  zh: 2d7a665bad828a02
+  en: 4c66378da41a9579
+  zh: 80940761439d193e
 /sessions/sessioneventmap-the-event-vocabulary/the-request-header-event-request-header:
   en: 2bea33ab180118bd
   zh: 46971bc570a8fbcb
@@ -42,8 +42,8 @@
   en: 2dbf1890d8c38701
   zh: 9948971a092b3243
 /sessions/session-public-api/sessioneventinput-one-proposed-event:
-  en: 8175dbac6073fcfc
-  zh: 2b253aecea8a5722
+  en: ce33c691ebcfb5b2
+  zh: fbdccd8223e7cead
 /sessions/derived-history-derivemessages-and-deriveeventmessage:
   en: 45d1a9ee6d610ac5
   zh: 79c061252fde4ceb
@@ -51,8 +51,8 @@
   en: e71ce85c171911e8
   zh: ab640cc0afa128b8
 /sessions/session-data:
-  en: 7f1f753a4e82387e
-  zh: d4dd86eaff07f5ab
+  en: cab0b585056b25dc
+  zh: aae11425516a91c8
 /sessions/why-a-turn-ended-turnendreasonmap:
   en: 966cc60273fb3911
   zh: de5123ea9dbb0df2
@@ -63,8 +63,8 @@
   en: 1a8d9d3869e15d73
   zh: 379c3f53f25d836b
 /sessions/plugin-contributed-log-only-events:
-  en: 0a014a755b75449f
-  zh: 9d59d74490a1bcb2
+  en: e0daf4e64e17352e
+  zh: aa6e4314d1b087b3
 /sessions/plugin-contributed-log-only-events/plugin-records:
   en: 1f3524eae869a301
   zh: fa9f34cc23439366

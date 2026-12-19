@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { type JobId, JobRegistry } from '@deepseek-ai/dsh-jobs'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { JobEvents, JobOutputRead, JobRead, JobSpec, JobStatus, JobView } from '@deepseek-ai/dsh-jobs'
-import type { SessionActivity } from '@deepseek-ai/dsh-workspace'
+import type { SessionId } from '@turbo-agent/turbo-session'
+import { type JobId, JobRegistry } from '@turbo-agent/turbo-jobs'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { JobEvents, JobOutputRead, JobRead, JobSpec, JobStatus, JobView } from '@turbo-agent/turbo-jobs'
+import type { SessionActivity } from '@turbo-agent/turbo-workspace'
 
 interface Row {
   readonly id: string

@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import type {
   SessionListState, SessionProjectionMap, SessionSummary,
-} from '@deepseek-ai/dsh-api-session-controller/client'
-import type { WorkspaceId, WorkspaceView } from '@deepseek-ai/dsh-api-workspace-controller/client'
-import type { SessionStatus, SessionStatusSnapshot } from '@deepseek-ai/dsh-client-ui-session-status/client'
-import type { SessionPendingInteraction } from '@deepseek-ai/dsh-client-ui-session/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
-import type { SessionProjectionSnapshot } from '@deepseek-ai/dsh-api-session-controller/client'
+} from '@turbo-agent/turbo-api-session-controller/client'
+import type { WorkspaceId, WorkspaceView } from '@turbo-agent/turbo-api-workspace-controller/client'
+import type { SessionStatus, SessionStatusSnapshot } from '@turbo-agent/turbo-client-ui-session-status/client'
+import type { SessionPendingInteraction } from '@turbo-agent/turbo-client-ui-session/client'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
+import type { JsonValue } from '@turbo-agent/turbo-util-values'
+import type { SessionProjectionSnapshot } from '@turbo-agent/turbo-api-session-controller/client'
 import {
   type ArchivedFilter,
   currentRowSessionId, deriveFlat, deriveGroups, deriveSearchResults, orderByRecency, sessionSearchIndex, owningGroupKey,

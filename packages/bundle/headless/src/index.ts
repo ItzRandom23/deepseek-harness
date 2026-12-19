@@ -1,5 +1,5 @@
 /**
- * @deepseek-ai/dsh-headless — one-shot direct Agent driver. The bundle patch
+ * @turbo-agent/turbo-headless — one-shot direct Agent driver. The bundle patch
  * rides over dsh-base without Host, HTTP, or browser plugins; this runner
  * creates one Agent through the core registry (or adopts the exact Session a
  * `--session-id` names), drives the task to quiescence, streams provider
@@ -7,34 +7,34 @@
  * stdout, and exits. With `--json` it projects the run as newline-delimited
  * events instead of the final text.
  *
- * @module @deepseek-ai/dsh-headless
+ * @module @turbo-agent/turbo-headless
  */
 
 import { randomUUID } from 'node:crypto'
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { Agent, AgentOptions } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-agent-default-model'
-import { installModelSelection } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-fs'
-import { extractTextContent } from '@deepseek-ai/dsh-llm/message'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { APPROVAL_POLICIES, setApprovalPolicy, type ApprovalPolicy } from '@deepseek-ai/dsh-user-approval'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
-import type { SessionEvent, SessionId, SessionLogOffset, SessionOrigin } from '@deepseek-ai/dsh-session'
-import { SessionQueryError } from '@deepseek-ai/dsh-session-query'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { Agent, AgentOptions } from '@turbo-agent/turbo-agent'
+import type {} from '@turbo-agent/turbo-agent-default-model'
+import { installModelSelection } from '@turbo-agent/turbo-agent'
+import type {} from '@turbo-agent/turbo-fs'
+import { extractTextContent } from '@turbo-agent/turbo-llm/message'
+import { createUserMessage } from '@turbo-agent/turbo-llm'
+import { APPROVAL_POLICIES, setApprovalPolicy, type ApprovalPolicy } from '@turbo-agent/turbo-user-approval'
+import { assertNever } from '@turbo-agent/turbo-util-values'
+import type { SessionEvent, SessionId, SessionLogOffset, SessionOrigin } from '@turbo-agent/turbo-session'
+import { SessionQueryError } from '@turbo-agent/turbo-session-query'
 // Empty type imports carry the loader Context merge for the settlement await,
 // the cmdline Context merge for the appExit host value, and the sessionQuery
 // and agentPresets Context merges for exact Session adoption.
 import type {} from '@deepseek-ai/cordis-plugin-loader'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry'
-import type {} from '@deepseek-ai/dsh-cmdline'
-import type {} from '@deepseek-ai/dsh-session-query'
-import type {} from '@deepseek-ai/dsh-subagent'
+import type {} from '@turbo-agent/turbo-agent-preset-registry'
+import type {} from '@turbo-agent/turbo-cmdline'
+import type {} from '@turbo-agent/turbo-session-query'
+import type {} from '@turbo-agent/turbo-subagent'
 // Optional service peers stay type-only so profiles can omit their packages.
-import type {} from '@deepseek-ai/dsh-permission-presets'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
+import type {} from '@turbo-agent/turbo-permission-presets'
+import type {} from '@turbo-agent/turbo-sandbox-policy'
 import type {} from './startup.ts'
 import { internals } from './runner-internals.ts'
 import { projectJsonRun, boundJsonLine } from './json-stream.ts'
@@ -331,15 +331,21 @@ async function run(ctx: Context, config: Config, io: HeadlessIo): Promise<void> 
     ? await internals.readStdin()
     : config.task
   if (task.trim() === '') {
-    throw new Error('a task is required, for example: dsh --profile headless "run the tests"')
+    throw /* plain-error: Invalid CLI invocation is reported directly to the user. */ new Error('a task is required, for example: turbo-agent --profile headless "run the tests"')
   }
 
   const selection = defaultModel.currentSelection()
+  if (selection === undefined) {
+    throw /* plain-error: A missing default provider is reported directly to the user with setup steps. */ new Error(
+      'headless: no default model is configured; add a provider endpoint and API key, '
+      + 'select a model in Settings → Models, or set provider/model on the agent-default-model row in your profile patch',
+    )
+  }
   const agentOptions: AgentOptions = { ...selection }
   // This bundle composes no preset roster, so the model-facing rows sit in the
   // host plane and the agent reads them from the global layer. A deployment
   // that DOES configure one has to join it here first
-  // (@deepseek-ai/dsh-agent-preset-registry README, "Composing a child agent").
+  // (@turbo-agent/turbo-agent-preset-registry README, "Composing a child agent").
   const setup = (agentCtx: Context, agent: Agent): void => {
     // A resumed Session continues with this run's configured model.
     if (config.sessionId !== undefined) {

@@ -6,7 +6,7 @@
  * cases are the policy's own answers rather than this host's substitute for them.
  */
 
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
 import {
   existsSync,
   mkdirSync,
@@ -20,18 +20,18 @@ import {
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { MemorySessionDataService, createUnpublishedSession, provideWorkingDirectoryFixture } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { MemorySessionDataService, createUnpublishedSession, provideWorkingDirectoryFixture } from '@turbo-agent/turbo-agent-loop-testkit'
 import { Context } from '@deepseek-ai/cordis'
-import { createScope, type Scope } from '@deepseek-ai/dsh-scope'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { SESSION_FORMAT_VERSION, type SessionId } from '@deepseek-ai/dsh-session'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { type ToolExecutionToken, type ToolRunContext } from '@deepseek-ai/dsh-tools'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import * as FsPolicy from '@deepseek-ai/dsh-fs-observation-policy'
-import * as ToolFs from '@deepseek-ai/dsh-tool-fs'
+import { createScope, type Scope } from '@turbo-agent/turbo-scope'
+import type { Agent } from '@turbo-agent/turbo-agent'
+import { SESSION_FORMAT_VERSION, type SessionId } from '@turbo-agent/turbo-session'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { ToolCallId } from '@turbo-agent/turbo-llm'
+import SystemPrompt from '@turbo-agent/turbo-system-prompt'
+import ToolRuntime, { type ToolExecutionToken, type ToolRunContext } from '@turbo-agent/turbo-tools'
+import LocalFileSystem from '@turbo-agent/turbo-fs-local'
+import * as FsPolicy from '@turbo-agent/turbo-fs-observation-policy'
+import * as ToolFs from '@turbo-agent/turbo-tool-fs'
 import {
   installSourceSessionAccess,
   type ForkEnforcementFs,
@@ -39,7 +39,7 @@ import {
 } from '../src/host/fork-enforcement.ts'
 import type { ForkToolExecution } from '../src/host/fork-tool-guard.ts'
 import { executeOneTool } from './tool-call.ts'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import * as NativeToolRegistry from '@turbo-agent/turbo-tool-registry-native'
 
 const testToolSignal = new AbortController().signal
 const session = 'session-shared'

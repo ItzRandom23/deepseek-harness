@@ -1,7 +1,7 @@
 /** Sidebar-owned commands resolved against the currently mounted page. */
-import type { Shortcuts, ShortcutBinding, ShortcutCommandId } from '@deepseek-ai/dsh-client-shortcuts/client'
-import type { TranslateNS } from '@deepseek-ai/dsh-client-locale/client'
-import { closeTopModal } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { Shortcuts, ShortcutBinding, ShortcutCommandId } from '@turbo-agent/turbo-client-shortcuts/client'
+import type { TranslateNS } from '@turbo-agent/turbo-client-locale/client'
+import { closeTopModal } from '@turbo-agent/turbo-client-ui-primitives/client'
 import type { SidebarRightController } from './service.ts'
 import type { SidebarRightTarget } from './focus.ts'
 import type {} from './locales.ts'

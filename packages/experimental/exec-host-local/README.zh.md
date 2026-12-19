@@ -3,7 +3,7 @@ description: "通过托管的 Node 进程提供本地执行主机。"
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-exec-host-local
+# @turbo-agent/turbo-exec-host-local
 
 [English](README.md) | 中文
 
@@ -28,8 +28,8 @@ kind: "package-reference"
 挂载注册表和提供方，然后将贡献的执行主机标识传给 `ctx.execHosts.define` 返回的运行器。多个提供方实例可以贡献不同的本地执行主机。
 
 ```yaml
-- name: '@deepseek-ai/dsh-exec-host'
-- name: '@deepseek-ai/dsh-exec-host-local'
+- name: '@turbo-agent/turbo-exec-host'
+- name: '@turbo-agent/turbo-exec-host-local'
   config:
     handle: local
     displayName: Local workspace
@@ -46,7 +46,7 @@ kind: "package-reference"
 | `killGraceMs` | 2000 | 在为 `exec` 进程组预留协商的宽限时间后，终止守护进程的额外宽限时间 |
 | `maxStderrBytes` | 64 KiB | 保留的守护进程 stderr 字节数 |
 
-[配置目录](../../../docs/config-catalog.zh.md#deepseek-aidsh-exec-host-local)提供完整的字段参考。默认守护进程是已安装的 `dsh-exec-host` 打包产物，需要 Node 24。卸载提供方会移除执行主机标识并关闭其连接。强制终止守护进程前，提供方预留注册表为 `exec` 进程组协商的宽限时间，再加上本提供方的额外 `killGraceMs`。注册表负责取消、结果校验和 origin 回调，与 SSH 执行主机一致。
+[配置目录](../../../docs/config-catalog.zh.md#turbo-agentturbo-exec-host-local)提供完整的字段参考。默认守护进程是已安装的 `dsh-exec-host` 打包产物，需要 Node 24。卸载提供方会移除执行主机标识并关闭其连接。强制终止守护进程前，提供方预留注册表为 `exec` 进程组协商的宽限时间，再加上本提供方的额外 `killGraceMs`。注册表负责取消、结果校验和 origin 回调，与 SSH 执行主机一致。
 
 -----
 

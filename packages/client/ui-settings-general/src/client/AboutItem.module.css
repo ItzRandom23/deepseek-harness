@@ -1,0 +1,29 @@
+.row {
+  padding: 16px 0;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l2);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.description {
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.links a {
+  color: var(--dsw-alias-state-business-primary);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .links a:hover {
+    text-decoration: underline;
+  }
+}

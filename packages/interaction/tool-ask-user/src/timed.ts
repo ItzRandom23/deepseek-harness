@@ -3,11 +3,11 @@
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import { defineTool, ToolArgsError, ToolContextUnavailableError, type ToolExecution } from '@deepseek-ai/dsh-tools'
-import { TIMED_WAIT_PARAMETER } from '@deepseek-ai/dsh-user-questions'
+import { defineTool, ToolArgsError, ToolContextUnavailableError, type ToolExecution } from '@turbo-agent/turbo-tools'
+import { TIMED_WAIT_PARAMETER } from '@turbo-agent/turbo-user-questions'
 import type {
   AskUserQuestionAnswer, AskUserQuestionRequestEvent,
-} from '@deepseek-ai/dsh-user-questions/types'
+} from '@turbo-agent/turbo-user-questions/types'
 
 function validateTimeout(timeout: number): number {
   if (timeout !== -1 && (!Number.isInteger(timeout) || timeout < 1 || timeout > 2_147_483)) {
@@ -109,6 +109,7 @@ export function registerTimedAskUser(ctx: Context, timeout = 120): void {
   /* jscpd:ignore-start -- The timed schema intentionally shares question fields with the legacy tool. */
   ctx.tools.register(defineTool({
     name: 'ask_user_question',
+    readOnly: true,
     host: 'independent',
     description,
     parameters: {

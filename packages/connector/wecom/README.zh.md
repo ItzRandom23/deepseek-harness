@@ -3,7 +3,7 @@ description: "把企业微信插件加入 profile：官方 wecom-cli 及其技�
 kind: "package-bundle"
 ---
 
-# @deepseek-ai/dsh-wecom
+# @turbo-agent/turbo-wecom
 
 [English](README.md) | 中文
 
@@ -30,8 +30,8 @@ kind: "package-bundle"
 在 Web 侧栏的**插件**页面安装，或使用 CLI：
 
 ```sh
-dsh plugin --profile web add @deepseek-ai/dsh-wecom
-dsh plugin --profile web remove @deepseek-ai/dsh-wecom
+dsh plugin --profile web add @turbo-agent/turbo-wecom
+dsh plugin --profile web remove @turbo-agent/turbo-wecom
 ```
 
 `@wecom/cli` 把原生程序放在 `@wecom/cli-darwin-arm64` 等平台包中，这些包安装时不运行构建脚本。没有与本机匹配的平台包或可执行文件缺失时，`wecom` 行会加载失败，并给出缺失的包名或路径。
@@ -66,7 +66,7 @@ dsh plugin --profile web remove @deepseek-ai/dsh-wecom
 
 授权检查使用 [`cli-account` 行](../cli-account/README.zh.md#use-this-package)的 `commandTimeoutMs`，默认 30 秒。扫码授权最多等待用户 10 分钟，每条命令最多保留 1 MiB 的 stdout；这两个上限由 CLI 账号 Service 固定。子指南从 [`upstream-skills` 行](../upstream-skills/README.zh.md#use-this-package)的 `skillsUrls` 下载，每个前缀的时限是该行的 `skillsTimeoutMs`。
 
-生成的[配置目录](../../../docs/config-catalog.zh.md#deepseek-aidsh-wecom)是受支持字段的完整来源。
+生成的[配置目录](../../../docs/config-catalog.zh.md#turbo-agentturbo-wecom)是受支持字段的完整来源。
 
 -----
 

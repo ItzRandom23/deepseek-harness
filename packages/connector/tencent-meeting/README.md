@@ -3,7 +3,7 @@ description: "Add the Tencent Meeting plugin to a profile: the official tmeet wi
 kind: "package-bundle"
 ---
 
-# @deepseek-ai/dsh-tencent-meeting
+# @turbo-agent/turbo-tencent-meeting
 
 English | [中文](README.zh.md)
 
@@ -30,8 +30,8 @@ The Tencent Meeting plugin lets conversations use Tencent Meeting through the of
 Install the plugin from the Web sidebar's **Plugins** page or with the CLI:
 
 ```sh
-dsh plugin --profile web add @deepseek-ai/dsh-tencent-meeting
-dsh plugin --profile web remove @deepseek-ai/dsh-tencent-meeting
+dsh plugin --profile web add @turbo-agent/turbo-tencent-meeting
+dsh plugin --profile web remove @turbo-agent/turbo-tencent-meeting
 ```
 
 `@tencentcloud/tmeet` declares an install script, so the first installation stops with `@tencentcloud/tmeet` among the pending build scripts. On the Plugins page, select **Allow these scripts and retry**; with the CLI, set `allowBuilds` for it to `true` in the profile's `pnpm-workspace.yaml` and run the command again. The script makes the packaged executable executable and stops tmeet's event daemon, which ends the event subscriptions running on this computer, including those of the user's own terminal. The approval stays in the profile, so each later installation of a new `@tencentcloud/tmeet` version runs the script again; the sign-in stays in place. When the package has no executable for the computer's platform, or the executable is missing, the plugin fails to load with an error that names the platform or path.
@@ -67,7 +67,7 @@ A check runs `auth status`, which in tmeet 1.1.3 prints plain text, exits with c
 
 An account check or sign-out gets the `commandTimeoutMs` of the [`cli-account` row](../cli-account/README.md#use-this-package), 30 seconds by default. Sign-in waits up to 10 minutes for the user, and each command keeps at most 1 MiB of stdout; the CLI account Service fixes both limits. tmeet itself stops waiting for authorization after 5 minutes. The guide is downloaded from the `skillsUrls` of the [`upstream-skills` row](../upstream-skills/README.md#use-this-package), each within its `skillsTimeoutMs`.
 
-The generated [config catalog](../../../docs/config-catalog.md#deepseek-aidsh-tencent-meeting) is the exhaustive source of supported fields.
+The generated [config catalog](../../../docs/config-catalog.md#turbo-agentturbo-tencent-meeting) is the exhaustive source of supported fields.
 
 -----
 

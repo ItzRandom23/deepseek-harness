@@ -3,7 +3,7 @@ description: "Contribute a local execution host backed by a managed Node process
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-exec-host-local
+# @turbo-agent/turbo-exec-host-local
 
 English | [中文](README.zh.md)
 
@@ -28,8 +28,8 @@ Run execution-host functions in a local Node process while origin callbacks stay
 Mount the registry and provider, then pass the contributed handle to the runners that `ctx.execHosts.define` returns. Multiple provider instances may contribute distinct local execution hosts.
 
 ```yaml
-- name: '@deepseek-ai/dsh-exec-host'
-- name: '@deepseek-ai/dsh-exec-host-local'
+- name: '@turbo-agent/turbo-exec-host'
+- name: '@turbo-agent/turbo-exec-host-local'
   config:
     handle: local
     displayName: Local workspace
@@ -46,7 +46,7 @@ Mount the registry and provider, then pass the contributed handle to the runners
 | `killGraceMs` | 2000 | Additional daemon termination grace after the negotiated `exec` process-group grace |
 | `maxStderrBytes` | 64 KiB | Retained daemon stderr |
 
-The [configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-exec-host-local) owns the exhaustive field reference. The default daemon is the installed `dsh-exec-host` bundle and requires Node 24. Provider removal removes the handle and closes its connection. Before forcing daemon termination, the provider allows the registry's negotiated `exec` process-group grace plus this provider's additional `killGraceMs`. The registry owns cancellation, result validation and origin callbacks exactly as for SSH execution hosts.
+The [configuration catalog](../../../docs/config-catalog.md#turbo-agentturbo-exec-host-local) owns the exhaustive field reference. The default daemon is the installed `dsh-exec-host` bundle and requires Node 24. Provider removal removes the handle and closes its connection. Before forcing daemon termination, the provider allows the registry's negotiated `exec` process-group grace plus this provider's additional `killGraceMs`. The registry owns cancellation, result validation and origin callbacks exactly as for SSH execution hosts.
 
 -----
 

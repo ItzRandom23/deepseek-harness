@@ -8,40 +8,40 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import LocalBashExecutor from '@deepseek-ai/dsh-bash-local'
-import ForgeService from '@deepseek-ai/dsh-experimental-forge'
-import * as ForgeGitHub from '@deepseek-ai/dsh-experimental-forge-github'
-import * as ForgeGitLab from '@deepseek-ai/dsh-forge-gitlab'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import LlmRuntime, { createUserMessage, LlmAdapter, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk, ToolCallBlock } from '@deepseek-ai/dsh-llm'
-import NodeRuntime from '@deepseek-ai/dsh-ptc-runtime-node'
-import LocalSandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicy from '@deepseek-ai/dsh-sandbox-policy'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore, { pluginRecordOf } from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import type { Session } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import * as ShellEnv from '@deepseek-ai/dsh-shell-env'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as ToolBash from '@deepseek-ai/dsh-tool-bash'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import * as PtcToolRegistry from '@deepseek-ai/dsh-tool-registry-ptc'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import WorkingDirectoryService from '@deepseek-ai/dsh-working-directory'
-import { GH_COMMANDS } from '@deepseek-ai/dsh-experimental-forge-github/src/commands.ts'
-import { GLAB_COMMANDS } from '@deepseek-ai/dsh-forge-gitlab/src/commands.ts'
+import AgentRegistry from '@turbo-agent/turbo-agent'
+import AgentLoop from '@turbo-agent/turbo-agent-loop'
+import LocalBashExecutor from '@turbo-agent/turbo-bash-local'
+import ForgeService from '@turbo-agent/turbo-experimental-forge'
+import * as ForgeGitHub from '@turbo-agent/turbo-experimental-forge-github'
+import * as ForgeGitLab from '@turbo-agent/turbo-forge-gitlab'
+import LocalFileSystem from '@turbo-agent/turbo-fs-local'
+import LlmRuntime, { createUserMessage, LlmAdapter, type ToolCallId } from '@turbo-agent/turbo-llm'
+import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk, ToolCallBlock } from '@turbo-agent/turbo-llm'
+import NodeRuntime from '@turbo-agent/turbo-ptc-runtime-node'
+import LocalSandbox from '@turbo-agent/turbo-sandbox-local'
+import SandboxPolicy from '@turbo-agent/turbo-sandbox-policy'
+import { type SessionId } from '@turbo-agent/turbo-session'
+import SessionStore, { pluginRecordOf } from '@turbo-agent/turbo-session-store'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import type { Session } from '@turbo-agent/turbo-session'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import * as ShellEnv from '@turbo-agent/turbo-shell-env'
+import LocalSubprocessRuntime from '@turbo-agent/turbo-subprocess-local'
+import SystemPrompt from '@turbo-agent/turbo-system-prompt'
+import * as ToolBash from '@turbo-agent/turbo-tool-bash'
+import * as NativeToolRegistry from '@turbo-agent/turbo-tool-registry-native'
+import * as PtcToolRegistry from '@turbo-agent/turbo-tool-registry-ptc'
+import ToolRuntime from '@turbo-agent/turbo-tools'
+import WorkingDirectoryService from '@turbo-agent/turbo-working-directory'
+import { GH_COMMANDS } from '@turbo-agent/turbo-experimental-forge-github/src/commands.ts'
+import { GLAB_COMMANDS } from '@turbo-agent/turbo-forge-gitlab/src/commands.ts'
 import { compileRules } from '../src/commands.ts'
 import ForgeSessionService from '../src/index.ts'
 import type { SessionChangeRequest, SessionChangeRequestsListener } from '../src/index.ts'
-import type { ShellExecution } from '@deepseek-ai/dsh-shell'
-import type { ToolExecution, ToolExecutionResult, ToolExecutionToken } from '@deepseek-ai/dsh-tools'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { checkpointRowsOf, createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
+import type { ShellExecution } from '@turbo-agent/turbo-shell'
+import type { ToolExecution, ToolExecutionResult, ToolExecutionToken } from '@turbo-agent/turbo-tools'
+import { brandString } from '@turbo-agent/turbo-brand'
+import { checkpointRowsOf, createLiveSession } from '@turbo-agent/turbo-agent-loop-testkit'
 
 /**
  * GitHub CLI fixture: `pr create` prints PR 8; `pr view` prints PR 9, whose description links PR 6;
@@ -240,10 +240,10 @@ const suite = process.platform === 'win32' ? describe.skip : describe
 
 /** Plugins that replace the native executor in PTC mode, in load order. */
 const PTC_MODULES = [
-  ['@deepseek-ai/dsh-sandbox-local', LocalSandbox],
-  ['@deepseek-ai/dsh-sandbox-policy', SandboxPolicy],
-  ['@deepseek-ai/dsh-ptc-runtime-node', NodeRuntime],
-  ['@deepseek-ai/dsh-tool-registry-ptc', PtcToolRegistry],
+  ['@turbo-agent/turbo-sandbox-local', LocalSandbox],
+  ['@turbo-agent/turbo-sandbox-policy', SandboxPolicy],
+  ['@turbo-agent/turbo-ptc-runtime-node', NodeRuntime],
+  ['@turbo-agent/turbo-tool-registry-ptc', PtcToolRegistry],
 ] as const
 
 /**
@@ -264,34 +264,34 @@ async function load(mode: 'native' | 'ptc' = 'native') {
   await chmod(join(bin, 'git'), 0o755)
 
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/dsh-llm', LlmRuntime],
-    ['@deepseek-ai/dsh-session-store', SessionStore],
-    ['@deepseek-ai/dsh-session-data-persisted', PersistedSessionDataService],
-    ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
-    ['@deepseek-ai/dsh-system-prompt', SystemPrompt],
-    ['@deepseek-ai/dsh-fs-local', LocalFileSystem],
-    ['@deepseek-ai/dsh-working-directory', WorkingDirectoryService],
-    ['@deepseek-ai/dsh-tools', ToolRuntime],
-    ...mode === 'native' ? [['@deepseek-ai/dsh-tool-registry-native', NativeToolRegistry] as const] : PTC_MODULES,
-    ['@deepseek-ai/dsh-agent', AgentRegistry],
-    ['@deepseek-ai/dsh-agent-loop', AgentLoop],
-    ['@deepseek-ai/dsh-subprocess-local', LocalSubprocessRuntime],
-    ['@deepseek-ai/dsh-shell-env', ShellEnv],
-    ['@deepseek-ai/dsh-bash-local', LocalBashExecutor],
-    ['@deepseek-ai/dsh-tool-bash', ToolBash],
-    ['@deepseek-ai/dsh-experimental-forge', ForgeService],
-    ['@deepseek-ai/dsh-experimental-forge-github', ForgeGitHub],
-    ['@deepseek-ai/dsh-forge-gitlab', ForgeGitLab],
-    ['@deepseek-ai/dsh-experimental-forge-session', ForgeSessionService],
+    ['@turbo-agent/turbo-llm', LlmRuntime],
+    ['@turbo-agent/turbo-session-store', SessionStore],
+    ['@turbo-agent/turbo-session-data-persisted', PersistedSessionDataService],
+    ['@turbo-agent/turbo-session-projection', SessionProjectionRegistry],
+    ['@turbo-agent/turbo-system-prompt', SystemPrompt],
+    ['@turbo-agent/turbo-fs-local', LocalFileSystem],
+    ['@turbo-agent/turbo-working-directory', WorkingDirectoryService],
+    ['@turbo-agent/turbo-tools', ToolRuntime],
+    ...mode === 'native' ? [['@turbo-agent/turbo-tool-registry-native', NativeToolRegistry] as const] : PTC_MODULES,
+    ['@turbo-agent/turbo-agent', AgentRegistry],
+    ['@turbo-agent/turbo-agent-loop', AgentLoop],
+    ['@turbo-agent/turbo-subprocess-local', LocalSubprocessRuntime],
+    ['@turbo-agent/turbo-shell-env', ShellEnv],
+    ['@turbo-agent/turbo-bash-local', LocalBashExecutor],
+    ['@turbo-agent/turbo-tool-bash', ToolBash],
+    ['@turbo-agent/turbo-experimental-forge', ForgeService],
+    ['@turbo-agent/turbo-experimental-forge-github', ForgeGitHub],
+    ['@turbo-agent/turbo-forge-gitlab', ForgeGitLab],
+    ['@turbo-agent/turbo-experimental-forge-session', ForgeSessionService],
   ])
   const configs: Record<string, readonly string[]> = {
-    '@deepseek-ai/dsh-shell-env': [`dshHome: ${JSON.stringify(join(root, 'dsh-home'))}`],
-    '@deepseek-ai/dsh-sandbox-policy': ['mode: danger-full-access'],
-    '@deepseek-ai/dsh-bash-local': ['timeoutMs: 20000'],
-    '@deepseek-ai/dsh-experimental-forge': ['activeIntervalMs: 600000', 'idleIntervalMs: 600000'],
-    '@deepseek-ai/dsh-experimental-forge-github': [`ghCommand: ${JSON.stringify(join(bin, 'gh'))}`],
-    '@deepseek-ai/dsh-forge-gitlab': [`glabCommand: ${JSON.stringify(join(bin, 'glab'))}`, 'hosts: [gitlab.example.test]'],
-    '@deepseek-ai/dsh-experimental-forge-session': [`discoveryTimeoutMs: ${LOOKUP_TIMEOUT_MS}`],
+    '@turbo-agent/turbo-shell-env': [`dshHome: ${JSON.stringify(join(root, 'dsh-home'))}`],
+    '@turbo-agent/turbo-sandbox-policy': ['mode: danger-full-access'],
+    '@turbo-agent/turbo-bash-local': ['timeoutMs: 20000'],
+    '@turbo-agent/turbo-experimental-forge': ['activeIntervalMs: 600000', 'idleIntervalMs: 600000'],
+    '@turbo-agent/turbo-experimental-forge-github': [`ghCommand: ${JSON.stringify(join(bin, 'gh'))}`],
+    '@turbo-agent/turbo-forge-gitlab': [`glabCommand: ${JSON.stringify(join(bin, 'glab'))}`, 'hosts: [gitlab.example.test]'],
+    '@turbo-agent/turbo-experimental-forge-session': [`discoveryTimeoutMs: ${LOOKUP_TIMEOUT_MS}`],
   }
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, [...modules.keys()].flatMap(name => [
@@ -325,7 +325,7 @@ async function observerFixture() {
     isError: false, content: [{ type: 'text', text: '{"number":9}' }],
     value: { kind: 'foreground', cwd: root, exitCode: 0, signal: null, timedOut: false, aborted: false },
   }
-  const entry = [...ctx.loader.entries()].find(candidate => candidate.options.name === 'cordis:@deepseek-ai/dsh-experimental-forge-session')!
+  const entry = [...ctx.loader.entries()].find(candidate => candidate.options.name === 'cordis:@turbo-agent/turbo-experimental-forge-session')!
   const records = () => handle.agent.session.snapshotEvents().flatMap((event) => {
     const record = pluginRecordOf(event)
     return record?.type === 'plugin:forge-session/binding' ? [record.data] : []
@@ -504,7 +504,7 @@ suite('forge-session through a real cordis.yml Loader composition', () => {
       ? [entry.update.snapshot.title, entry.update.snapshot.checksRollup]
       : null)).toEqual([['Change 7', 'pending'], ['Change 8', 'success'], ['Change 9', 'success']]) })
 
-    const entry = [...ctx.loader.entries()].find(candidate => candidate.options.name === 'cordis:@deepseek-ai/dsh-experimental-forge-session')
+    const entry = [...ctx.loader.entries()].find(candidate => candidate.options.name === 'cordis:@turbo-agent/turbo-experimental-forge-session')
     const row = checkpointRowsOf(ctx, agent.session).forgeChangeRequests
     await entry?.fiber?.dispose()
     expect(checkpointRowsOf(ctx, agent.session)).toHaveProperty('forgeChangeRequests', row)

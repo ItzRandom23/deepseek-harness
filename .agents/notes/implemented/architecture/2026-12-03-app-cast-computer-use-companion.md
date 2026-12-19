@@ -12,7 +12,7 @@ English | [中文](2026-12-03-app-cast-computer-use-companion.zh.md)
 
 The private `startCompanion` request accepts the kind `app-cast` and a listening Unix socket. The Computer Use helper application connects the socket, starts its bundled capture companion with the connection as standard input and output, and acknowledges readiness. macOS attributes capture to the helper application, whose permission page owns the Screen Recording grant.
 
-- **Capture belongs to app-cast.** Both platforms use the app-cast executable and its JSON-lines protocol. Windows starts it directly. On macOS, app-cast uses the optional `cuaCompanionLauncher` service declared by `@deepseek-ai/dsh-cua` and provided by `@deepseek-ai/dsh-cua-macos`.
+- **Capture belongs to app-cast.** Both platforms use the app-cast executable and its JSON-lines protocol. Windows starts it directly. On macOS, app-cast uses the optional `cuaCompanionLauncher` service declared by `@turbo-agent/turbo-cua` and provided by `@turbo-agent/turbo-cua-macos`.
 - **A separate process, not the control process.** A capture fault cannot take down the process that releases held input and serves consent.
 - **The application selects the executable.** Its signed bundle contains the companion at a fixed path, including in development builds. The helper checks its signature and, when team-signed, requires the same team.
 - **The connection owns the child.** The Host holds its control connection while the companion streams. Closing that connection stops and reaps the child.

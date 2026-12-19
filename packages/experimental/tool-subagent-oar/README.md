@@ -3,7 +3,7 @@ description: "Expose one external subagent tool that selects a configured runtim
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-experimental-tool-subagent-oar
+# @turbo-agent/turbo-experimental-tool-subagent-oar
 
 English | [中文](README.zh.md)
 
@@ -31,12 +31,16 @@ Mount this tool beside configured external providers, such as [OAR provider inst
 
 Choose this tool when one model-facing entry should select among independent, one-shot providers. It rejects providers that inherit the parent conversation or support continuation. Use the [shared subagent tool](../../subagent/tool-subagent/README.md) for continuable child agents or broader child configuration.
 
+### Agent teamwork
+
+With the Agent Teams service mounted, the caller's tree decides whether this tool can start an external agent. While teamwork is off for the Session, the tool is withheld from the model's tool list and a direct call is refused with the `TEAMWORK_REQUIRED` error; agents that already run stay reachable through the control tools. Without the Agent Teams service the tool is standalone delegation and stays available. The [Team mode contract](../../team/agent-team/README.md#delegation-while-teamwork-is-off) owns this rule.
+
 ### Minimal configuration
 
 With `oar-codex` and `oar-claude` already registered, mount this row in the composition:
 
 ```yaml
-- name: '@deepseek-ai/dsh-experimental-tool-subagent-oar'
+- name: '@turbo-agent/turbo-experimental-tool-subagent-oar'
   config:
     providers:
       codex: oar-codex
@@ -48,7 +52,7 @@ With `oar-codex` and `oar-claude` already registered, mount this row in the comp
 | `providers` | required | Nonempty map from model-visible runtime aliases to registered provider names |
 | `toolName` | `subagent_oar` | Tool name; every mounted instance needs a distinct name |
 
-The [configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-experimental-tool-subagent-oar) owns accepted fields and validation. A call requires `runtime`, `description`, and `prompt`. Optional `name` names the child, unique among the caller's children and cannot be `lead`; omission selects `agent-1`, `agent-2`, and so on, under the [subagent runtime's name rule](../../subagent/subagent/README.md#agent-names). The child starts in the caller's workspace directory. The prompt must contain the context the child needs. Native installation, authentication, model settings, and permissions belong to the selected provider.
+The [configuration catalog](../../../docs/config-catalog.md#turbo-agentturbo-experimental-tool-subagent-oar) owns accepted fields and validation. A call requires `runtime`, `description`, and `prompt`. Optional `name` names the child, unique among the caller's children and cannot be `lead`; omission selects `agent-1`, `agent-2`, and so on, under the [subagent runtime's name rule](../../subagent/subagent/README.md#agent-names). The child starts in the caller's workspace directory. The prompt must contain the context the child needs. Native installation, authentication, model settings, and permissions belong to the selected provider.
 
 -----
 
@@ -80,7 +84,7 @@ The [configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-exper
 
 #### What the model sees
 
-The [tool catalog](../../../docs/tool-catalog.md#deepseek-aidsh-experimental-tool-subagent-oar) owns the description and argument schema. The `runtime` enum contains the configured aliases. After acceptance, the tool returns `started subagent <name>`, where `<name>` is the child's full name from the root, such as `reviewer`. The shared subagent service later supplies the child's answer or failure notice.
+The [tool catalog](../../../docs/tool-catalog.md#turbo-agentturbo-experimental-tool-subagent-oar) owns the description and argument schema. The `runtime` enum contains the configured aliases. After acceptance, the tool returns `started subagent <name>`, where `<name>` is the child's full name from the root, such as `reviewer`. The shared subagent service later supplies the child's answer or failure notice.
 
 #### Token effect
 

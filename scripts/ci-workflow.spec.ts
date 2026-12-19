@@ -18,13 +18,13 @@ const nativeWindowsPnpmDestination = '${{ runner.temp }}/setup-pnpm-js-${{ githu
 function expectCoverageShardTimingRestore(lanes: Record<string, unknown>[], prefix: string): string {
   const key = prefix + '${{ github.run_id }}-${{ github.run_attempt }}'
   const restore = lanes.findIndex(step => step.name === 'Restore coverage duration history')
-  expect(restore).toBeGreaterThan(lanes.findIndex(step => step.uses === 'actions/checkout@v7.0.1'))
+  expect(restore).toBeGreaterThan(lanes.findIndex(step => step.uses === 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'))
   expect(lanes.findIndex(step => step.run === 'pnpm run check:ci:coverage-shard')).toBeGreaterThan(restore)
   expect(lanes[restore]).toMatchObject({
-    uses: 'actions/cache/restore@v6.1.0',
+    uses: 'actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9',
     with: { path: '.coverage-times.json', key, 'restore-keys': `${prefix}\n` },
   })
-  expect(lanes.filter(step => isRecord(step.with) && step.with.path === '.coverage-times.json' && step.uses === 'actions/cache/save@v6.1.0')).toEqual([])
+  expect(lanes.filter(step => isRecord(step.with) && step.with.path === '.coverage-times.json' && step.uses === 'actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9')).toEqual([])
   return key
 }
 
@@ -69,10 +69,11 @@ describe('CI workflow', () => {
       && Array.isArray(coverage.strategy.matrix.shard) ? coverage.strategy.matrix.shard.length : 0
     expect(coverageLanes).toBe(2)
     expect(workflowJob(ci, 'node-24-coverage-report').needs).toBe('node-24-coverage')
-    // The merge is CPU- and heap-bound; it runs on 8-vCPU pools.
+    // The merge is CPU- and heap-bound; repository variables may select a larger pool.
     const reportRunner = String(workflowJob(ci, 'node-24-coverage-report')['runs-on'])
     expect(reportRunner).toContain("'blacksmith-8vcpu-ubuntu-2404'")
-    expect(reportRunner).toContain("'dsh-ubuntu-24-04-8core'")
+    expect(reportRunner).toContain('vars.DSH_CI_LINUX_RUNNER')
+    expect(reportRunner).toContain("'ubuntu-24.04'")
     // Windows coverage has the same two-shard fan-out and merged report.
     const windowsCoverage = workflowJob(ciWindows, 'windows-coverage')
     expect(windowsCoverage.strategy).toEqual({ 'fail-fast': false, matrix: { shard: [1, 2] } })
@@ -83,7 +84,8 @@ describe('CI workflow', () => {
     expect(workflowJob(ciWindows, 'windows-coverage-report').needs).toBe('windows-coverage')
     const windowsReportRunner = String(workflowJob(ciWindows, 'windows-coverage-report')['runs-on'])
     expect(windowsReportRunner).toContain("'blacksmith-8vcpu-windows-2025'")
-    expect(windowsReportRunner).toContain("'dsh-windows-2025-8core'")
+    expect(windowsReportRunner).toContain('vars.DSH_CI_WINDOWS_RUNNER')
+    expect(windowsReportRunner).toContain("'windows-2025'")
     // The two benchmark phases run as one matrix; their report job renders after them.
     const bench = workflowJob(ci, 'node-24-bench')
     expect(bench.strategy).toEqual({
@@ -299,7 +301,7 @@ describe('CI workflow', () => {
     const hostSteps = scripts.scripts['build:lib:host']!.split(' && ')
     expect(hostSteps[0]).toBe('tsx scripts/compile-referenced-projects.ts host-libraries')
     expect(hostSteps).toContain('tsc-compat -p tsconfig.host.json')
-    expect(hostSteps.at(-1)).toBe('pnpm --filter @deepseek-ai/dsh-desktop run bundle')
+    expect(hostSteps.at(-1)).toBe('pnpm --filter @turbo-agent/turbo-desktop run bundle')
     expect(scripts.scripts['build:lib:client']).toContain('tsc-compat -b tsconfig.client.json')
     expect(scripts.scripts.typecheck).toBe('tsx scripts/build.ts --scope typecheck')
   })
@@ -341,7 +343,7 @@ describe('CI workflow', () => {
 
   it('selects artifact builds only for PR release and API rehearsals', () => {
     const official = "${{ github.event_name == 'pull_request' && 'pnpm run build:artifacts --profile official' || 'pnpm run build:official' }}"
-    // release:pack refuses to pack the @deepseek-ai/dsh documentation a build did not stage, so the PR lane stages it too.
+    // release:pack refuses to pack the @turbo-agent/turbo documentation a build did not stage, so the PR lane stages it too.
     const release = "${{ github.event_name == 'pull_request' && 'pnpm run build:artifacts --profile official --stage-dsh-docs' || 'pnpm run build:official' }}"
     const vendor = "${{ github.event_name == 'pull_request' && 'pnpm exec tsx scripts/compile-referenced-projects.ts host-libraries' || 'pnpm run build:lib:host' }}"
     for (const [file, jobName, expected] of [
@@ -454,10 +456,10 @@ describe('CI workflow', () => {
     expect(report[merge]).toMatchObject({ env: { NODE_OPTIONS: '--max-old-space-size=4096' } })
     expect(lanes.find(step => step.name === 'Upload coverage shard blobs')).toMatchObject({ with: { overwrite: true } })
     const save = report.findIndex(step => step.name === 'Save coverage duration history')
-    expect(merge).toBeGreaterThan(report.findIndex(step => step.uses === 'actions/download-artifact@v8.0.1'))
+    expect(merge).toBeGreaterThan(report.findIndex(step => step.uses === 'actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c'))
     expect(save).toBeGreaterThan(merge)
     expect(report[save]).toMatchObject({
-      uses: 'actions/cache/save@v6.1.0',
+      uses: 'actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9',
       if: '${{ !cancelled() }}',
       with: { path: '.coverage-times.json', key },
     })
@@ -474,7 +476,7 @@ describe('CI workflow', () => {
     const lanes = stepsOf('windows-coverage')
     const key = expectCoverageShardTimingRestore(lanes, prefix)
     expect(lanes.find(step => step.name === 'Upload coverage shard blobs')).toMatchObject({
-      uses: 'actions/upload-artifact@v7.0.1',
+      uses: 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a',
       with: {
         name: 'coverage-blobs-${{ matrix.shard }}',
         path: 'coverage/shard/',
@@ -485,7 +487,7 @@ describe('CI workflow', () => {
     expect(report.filter(step => step.name === 'Restore coverage duration history')).toEqual([])
     const download = report.findIndex(step => step.name === 'Download coverage shard blobs')
     expect(report[download]).toMatchObject({
-      uses: 'actions/download-artifact@v8.0.1',
+      uses: 'actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c',
       with: { pattern: 'coverage-blobs-*', path: '${{ runner.temp }}/coverage-shards' },
     })
     const merge = report.findIndex(step => step.run === 'pnpm run test:coverage:merge-shards "$env:RUNNER_TEMP/coverage-shards"')
@@ -497,7 +499,7 @@ describe('CI workflow', () => {
     const save = report.findIndex(step => step.name === 'Save coverage duration history')
     expect(save).toBeGreaterThan(merge)
     expect(report[save]).toMatchObject({
-      uses: 'actions/cache/save@v6.1.0',
+      uses: 'actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9',
       if: '${{ !cancelled() }}',
       with: { path: '.coverage-times.json', key },
     })
@@ -549,7 +551,7 @@ describe('CI workflow', () => {
       if (jobName === 'node-24-web-snapshot') {
         const browserCache: unknown = job.steps.find(step => isRecord(step) && isRecord(step.with)
           && step.with.path === '${{ env.PLAYWRIGHT_BROWSERS_PATH }}')
-        expect(browserCache).toMatchObject({ uses: 'actions/cache/restore@v6.1.0' })
+        expect(browserCache).toMatchObject({ uses: 'actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9' })
       }
       const store: unknown = job.steps.find(step => isRecord(step) && step.name === 'Configure pnpm store path')
       expect(store).toMatchObject({
@@ -630,16 +632,17 @@ describe('CI workflow', () => {
     expect(Object.keys(workflow.jobs).filter(name => name.startsWith('windows'))).toEqual([])
     // The split native jobs all resolve their pool through the Windows switch.
     for (const [jobName, job, cores, hosted] of [
-      ['windows-build', windowsBuild, 16, 'dsh-windows-2025-16core'],
-      ['windows-coverage', windowsCoverage, 16, 'dsh-windows-2025-16core'],
-      ['windows-coverage-report', windowsCoverageReport, 8, 'dsh-windows-2025-8core'],
-      ['windows-native-tests', windowsNativeTests, 2, 'dsh-windows-2025-16core'],
+      ['windows-build', windowsBuild, 16, 'windows-2025'],
+      ['windows-coverage', windowsCoverage, 16, 'windows-2025'],
+      ['windows-coverage-report', windowsCoverageReport, 8, 'windows-2025'],
+      ['windows-native-tests', windowsNativeTests, 2, 'windows-2025'],
     ] as const) {
       expect(typeof job['runs-on']).toBe('string')
       expect(job['runs-on'], `${jobName} runs-on must use the Windows failover switch`).toContain('DSH_CI_FAILOVER_WINDOWS')
       expect(job['runs-on'], `${jobName} runs-on must not use the Linux failover switch`).not.toContain('DSH_CI_FAILOVER_LINUX')
       expect(job['runs-on']).toContain('self-hosted')
       expect(job['runs-on']).toContain('dsh-win-ci')
+      expect(job['runs-on']).toContain('vars.DSH_CI_WINDOWS_RUNNER')
       expect(job['runs-on']).toContain(hosted)
       expect(evaluateRunsOn(job['runs-on'], { vars: { DSH_CI_FAILOVER_WINDOWS: 'blacksmith' } }))
         .toBe(`blacksmith-${cores}vcpu-windows-2025`)
@@ -811,7 +814,7 @@ describe('CI workflow', () => {
     expect(node24Bench.steps).toContainEqual({
       name: 'Install benchmark browser and hosted dependencies',
       if: "matrix.phase == 'last'",
-      run: 'pnpm --filter @deepseek-ai/dsh-benchmarks exec playwright install --with-deps chromium',
+      run: 'pnpm --filter @turbo-agent/turbo-benchmarks exec playwright install --with-deps chromium',
     })
     expect(JSON.stringify(node24Bench.steps)).not.toContain('DSH_CI_FAILOVER_LINUX')
     expect(node24Bench.steps).toContainEqual({
@@ -854,10 +857,10 @@ describe('CI workflow', () => {
       })
     }
     for (const [name, selector, variable, pool, hosted] of [
-      ['linux gates', selectors.linux, 'DSH_CI_FAILOVER_LINUX', ['self-hosted', 'linux', 'x64', 'vm-backup'], 'dsh-ubuntu-24-04-16core'],
+      ['linux gates', selectors.linux, 'DSH_CI_FAILOVER_LINUX', ['self-hosted', 'linux', 'x64', 'vm-backup'], 'ubuntu-24.04'],
       ['linux aggregate', selectors.linuxAggregate, 'DSH_CI_FAILOVER_LINUX', ['self-hosted', 'linux', 'x64', 'vm-backup'], 'ubuntu-latest'],
-      ['windows lanes', selectors.windows, 'DSH_CI_FAILOVER_WINDOWS', ['self-hosted', 'dsh-win-ci', 'windows'], 'dsh-windows-2025-16core'],
-      ['windows coverage report', selectors.windowsCoverageReport, 'DSH_CI_FAILOVER_WINDOWS', ['self-hosted', 'dsh-win-ci', 'windows'], 'dsh-windows-2025-8core'],
+      ['windows lanes', selectors.windows, 'DSH_CI_FAILOVER_WINDOWS', ['self-hosted', 'dsh-win-ci', 'windows'], 'windows-2025'],
+      ['windows coverage report', selectors.windowsCoverageReport, 'DSH_CI_FAILOVER_WINDOWS', ['self-hosted', 'dsh-win-ci', 'windows'], 'windows-2025'],
     ] as const) {
       expect(evaluate(selector, { [variable]: 'blacksmith' }), `${name} blacksmith value`).toMatch(/^blacksmith-/)
       expect(evaluate(selector, { [variable]: 'selfhosted' }), `${name} selfhosted value`).toEqual(pool)
@@ -968,7 +971,7 @@ describe('CI workflow', () => {
   it('always restores the hosted benchmark pnpm cache', () => {
     const benchmark = workflowJob(loadWorkflow('.github/workflows/ci.yml'), 'node-24-bench')
     if (!Array.isArray(benchmark.steps)) throw new TypeError('benchmark job must define steps')
-    const caches = benchmark.steps.filter(step => isRecord(step) && step.uses === 'actions/cache/restore@v6.1.0')
+    const caches = benchmark.steps.filter(step => isRecord(step) && step.uses === 'actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9')
 
     expect(caches).toHaveLength(1)
     expect(caches[0]).not.toHaveProperty('if')
@@ -992,7 +995,7 @@ describe('CI workflow', () => {
       env: { DSH_GATE_VERBOSE: '1' },
       run: 'pnpm run check:ci:bench-prebuilt',
     })
-    expect(steps[index('Download build output')]).toMatchObject({ uses: 'actions/download-artifact@v8.0.1', with: { name: 'build-output' } })
+    expect(steps[index('Download build output')]).toMatchObject({ uses: 'actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c', with: { name: 'build-output' } })
     expect(index('Download build output')).toBeGreaterThan(index('Install (immutable)'))
     expect(index('Unpack build output')).toBeGreaterThan(index('Download build output'))
     // A restored addon from another runner pool that does not load is rebuilt here.
@@ -1013,7 +1016,7 @@ describe('CI workflow', () => {
     expect(benchmark.steps).toContainEqual({
       name: 'Upload benchmark results',
       if: '${{ !cancelled() }}',
-      uses: 'actions/upload-artifact@v7.0.1',
+      uses: 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a',
       with: {
         name: 'benchmark-results-${{ matrix.shard }}',
         path: 'benchmarks/.dsh-report/',
@@ -1038,7 +1041,7 @@ describe('CI workflow', () => {
     expect(steps[publish]).toEqual({
       name: 'Upload scaled benchmark report',
       if: '${{ !cancelled() }}',
-      uses: 'actions/upload-artifact@v7.0.1',
+      uses: 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a',
       with: {
         name: 'benchmark-report',
         path: 'benchmarks/.dsh-report/',
@@ -1364,7 +1367,7 @@ describe('CI workflow', () => {
     // pinned by scripts/lane-test-budget.spec.ts.
     const config = readFileSync(resolve(root, 'vitest.config.ts'), 'utf8')
 
-    expect(config).toContain('const laneTestBudget = coverageTestTimeoutOptions(process.env[COVERAGE_TEST_TIMEOUT_ENV])')
+    expect(config).toContain('const laneTestBudget = coverageTestTimeoutOptions(\n  process.env[COVERAGE_TEST_TIMEOUT_ENV]')
     expect(config.match(/^ {10}\.\.\.laneTestBudget,$/gm)).toHaveLength(2)
   })
 })
@@ -1482,13 +1485,13 @@ describe('bubblewrap preparation script', () => {
           name: 'Restore verified bubblewrap archive',
           id: 'bubblewrap-cache',
           ...(guard === undefined ? {} : { if: guard }),
-          uses: 'actions/cache/restore@v6.1.0',
+          uses: 'actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9',
           with: cache,
         })
         expect(steps[preparation + 1]).toEqual({
           name: 'Save verified bubblewrap archive',
           if: guard === undefined ? cacheHit : `(${guard}) && ${cacheHit}`,
-          uses: 'actions/cache/save@v6.1.0',
+          uses: 'actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9',
           with: cache,
         })
       }
@@ -1592,7 +1595,7 @@ describe('Python release workflows', () => {
       step => typeof step.uses === 'string' && step.uses.startsWith('actions/checkout@'),
     )).toBe(false)
     expect([...runtimeSteps, ...sdkSteps].filter(
-      step => step.uses === 'pypa/gh-action-pypi-publish@release/v1',
+      step => step.uses === 'pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086',
     )).toHaveLength(2)
     expect(runtimePublish).toMatchObject({
       with: { 'packages-dir': 'dist/runtime/', attestations: false },
@@ -2262,7 +2265,7 @@ describe('Weighted approval machine workflow', () => {
       const step = steps.find(value => typeof value.uses === 'string' && value.uses.startsWith('actions/setup-node@'))
       if (!isRecord(step) || !isRecord(step.with)) throw new TypeError('review Node setup must define with')
       delete step.with.token
-    }, 'review_coverage: actions/setup-node@v7.0.0 must pass the read token explicitly')
+    }, 'review_coverage: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 must pass the read token explicitly')
 
     expect(steps.find(step => step.id === 'target')).toEqual({
       name: 'Resolve review target',
@@ -2294,9 +2297,9 @@ describe('Weighted approval machine workflow', () => {
     expect(steps.find(step => typeof step.uses === 'string' && step.uses.startsWith('actions/setup-node@'))).toMatchObject({
       name: 'Set up Node.js',
       if: "steps.target.outputs.found == 'true' && steps.target.outputs.draft == 'false'",
-      uses: 'actions/setup-node@v7.0.0',
+      uses: 'actions/setup-node@820762786026740c76f36085b0efc47a31fe5020',
       with: {
-        'node-version': '^24.22.3',
+        'node-version-file': '.nvmrc',
         'package-manager-cache': false,
         token: readTokenExpression,
       },
@@ -2404,18 +2407,20 @@ describe('Plugin compatibility workflows', () => {
       'timeout-minutes': 30,
       'strategy': { 'fail-fast': false, 'matrix': { side: ['before', 'after'] } },
     })
-    // The typecheck runs on the 8-vCPU Blacksmith runner or the 16-core hosted runner; the self-hosted pool is never selected.
-    for (const [mode, runner] of [['blacksmith', 'blacksmith-8vcpu-ubuntu-2404'], ['selfhosted', 'dsh-ubuntu-24-04-16core'], ['', 'dsh-ubuntu-24-04-16core']] as const) {
+    // The typecheck runs on the 8-vCPU Blacksmith runner or a repository-selected hosted runner.
+    for (const [mode, runner] of [['blacksmith', 'blacksmith-8vcpu-ubuntu-2404'], ['selfhosted', 'ubuntu-24.04'], ['', 'ubuntu-24.04']] as const) {
       expect(evaluateRunsOn(types['runs-on'], { vars: { DSH_CI_FAILOVER_LINUX: mode } }), `types runner for "${mode}"`).toBe(runner)
     }
+    expect(evaluateRunsOn(types['runs-on'], { vars: { DSH_CI_LINUX_RUNNER: 'custom-linux' } })).toBe('custom-linux')
     expect(onlyStep(analysis, 'types')).toEqual({ uses: CHECK_ACTION, with: { 'command': 'declarations', 'side': '${{ matrix.side }}', 'node-version': NODE_VERSION } })
 
     const analyze = workflowJob(analysis, 'analyze')
     expect(analyze).toMatchObject({ 'needs': 'types', 'if': "${{ !cancelled() && needs.types.result != 'skipped' }}", 'timeout-minutes': 45 })
     // Each analysis worker needs more heap than the 8 GB hosted runner's default allows.
-    for (const [mode, runner] of [['blacksmith', 'blacksmith-4vcpu-ubuntu-2404'], ['selfhosted', 'dsh-ubuntu-24-04-16core'], ['', 'dsh-ubuntu-24-04-16core']] as const) {
+    for (const [mode, runner] of [['blacksmith', 'blacksmith-4vcpu-ubuntu-2404'], ['selfhosted', 'ubuntu-24.04'], ['', 'ubuntu-24.04']] as const) {
       expect(evaluateRunsOn(analyze['runs-on'], { vars: { DSH_CI_FAILOVER_LINUX: mode } }), `analyze runner for "${mode}"`).toBe(runner)
     }
+    expect(evaluateRunsOn(analyze['runs-on'], { vars: { DSH_CI_LINUX_RUNNER: 'custom-linux' } })).toBe('custom-linux')
     expect(onlyStep(analysis, 'analyze')).toEqual({ uses: CHECK_ACTION, with: { 'command': 'community', 'node-version': NODE_VERSION } })
   })
 

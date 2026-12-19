@@ -1,16 +1,16 @@
-# DeepSeek Harness
+# Turbo Agent
 
 [English](README.md) | 中文
 
-DeepSeek Harness（`dsh`）是由 [DeepSeek AI](https://deepseek.com) 开发的开源 agent harness（智能体框架）。
+Turbo Agent 是一个开源 agent harness（智能体框架）。它与 DeepSeek 无隶属或背书关系。
 
 它构建于**一切皆插件**的架构之上，由 [Cordis](https://github.com/cordiverse/cordis) 驱动，其设计参见论文 [_A Programming Paradigm for Spatiotemporal Composability_](https://arxiv.org/abs/2608.25512)。
 
-文档：[https://deepseek-harness.github.io/deepseek-harness/](https://deepseek-harness.github.io/deepseek-harness/)
+文档：[https://github.com/ItzRandom23/deepseek-harness/](https://github.com/ItzRandom23/deepseek-harness/)
 
 ## 开发者预览
 
-DeepSeek Harness 处于 _开发者预览_ 阶段，正在快速迭代。**未来将出现破坏兼容性的变更。**
+Turbo Agent 处于 _开发者预览_ 阶段，正在快速迭代。**未来将出现破坏兼容性的变更。**
 
 运行本项目前，请阅读[安全说明](SAFETY.zh.md)。
 
@@ -23,7 +23,7 @@ DeepSeek Harness 处于 _开发者预览_ 阶段，正在快速迭代。**未来
 安装 `Node.js`，然后运行：
 
 ```sh
-npx @deepseek-ai/dsh web
+npx --package=@turbo-agent/turbo turbo-agent web
 ```
 
 该命令默认会在 `http://127.0.0.1:3080` 启动 Web UI，本机启动时还会用默认浏览器打开页面。通过 SSH 启动时只打印宿主机 URL，因为本地转发地址由 SSH 客户端或编辑器持有。传入 `--no-open` 可仅运行服务器而不打开浏览器。详见 [Web UI 指南](docs/user/guide/index.zh.md)。
@@ -35,35 +35,19 @@ npx @deepseek-ai/dsh web
 如需从仓库源码运行：
 
 ```sh
-git clone https://github.com/deepseek-ai/deepseek-harness.git
+git clone https://github.com/ItzRandom23/deepseek-harness.git
 cd deepseek-harness
 pnpm install
 pnpm run build
-pnpm dsh web
+pnpm turbo-agent web
 ```
 
-`pnpm run build` 会准备仓库产物。`pnpm dsh web` 会直接使用这些已构建产物，不会重新构建。
+`pnpm run build` 会准备仓库产物。`pnpm turbo-agent web` 会直接使用这些已构建产物，不会重新构建。
 
 ## 社区与支持
 
-- 通过 [GitHub Discussions](https://github.com/deepseek-ai/deepseek-harness/discussions) 提交反馈或 bug 报告。
+- 通过 [GitHub Discussions](https://github.com/ItzRandom23/deepseek-harness/discussions) 提交反馈或 bug 报告。
 - 为你的插件仓库添加 [`dsh-plugin`](https://github.com/topics/dsh-plugin) 话题，便于被发现。
-- 欢迎加入 DeepSeek Harness 企微群！扫描下方二维码填写入群问卷，小助手会定期发送入群邀请。
-
-<table>
-  <thead>
-    <tr>
-      <th align="center">入群问卷</th>
-      <th align="center">微信公众号</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td align="center"><a href="https://trtgsjkv6r.feishu.cn/share/base/form/shrcnIt5twSVdLGD52KJBckGCgg"><img src="https://cdn.deepseek.com/harness/readme/community-wecom-survey.png" alt="DeepSeek Harness 入群问卷二维码" width="180" height="180"></a></td>
-      <td align="center"><img src="https://cdn.deepseek.com/harness/readme/community-wechat-official-account.png" alt="DeepSeek Harness 团队微信公众号二维码" width="180" height="180"></td>
-    </tr>
-  </tbody>
-</table>
 
 ## 参与贡献
 
@@ -77,17 +61,19 @@ pnpm dsh web
 
 面向 agent：请遵循 [AGENTS.md](AGENTS.md)。
 
-## 引用
+## 与上游的差异
 
-```bibtex
-@misc{deepseek-harness2026,
-  title={DeepSeek Harness: Everything is a Plugin},
-  author={DeepSeek-AI},
-  year={2026},
-  publisher={GitHub},
-  howpublished={\url{https://github.com/deepseek-ai/deepseek-harness}},
-}
-```
+Turbo Agent 与上游 DeepSeek Harness 的差异包括：品牌（Turbo Agent 名称、`turbo-agent`/`tbagent` CLI、`~/.turbo` home 并回退 `~/.dsh`、不随附遥测端点、会话日志上传默认关闭）、token 优化（见下文），以及兼容性保留（vendored `@deepseek-ai/cordis` 作用域与 DeepSeek 提供方路由/密钥保持原名，使既有设置与会话继续加载）。上游写出的会话数据可原样加载；已发布会话中重品牌前的 plugin 来源名仍由格式迁移识别。
+
+完整对比见[《Turbo Agent 与 DeepSeek Harness 的差异》](docs/turbo/differences-from-upstream.md)。
+
+## Token 优化
+
+[docs/turbo/optimizations.md](docs/turbo/optimizations.md) 记录了提示词缓存稳定性、工具输出整形、压缩时去重、工具按需加载与模型路由，并在 [docs/turbo/baseline.md](docs/turbo/baseline.md) 中提供无密钥基线。[docs/turbo/live-results.md](docs/turbo/live-results.md) 中的实时对比尚未运行，因此不声明实时节省或任务成功率持平。每轮 token 统计在 Web UI 的上下文计量器中展示。
+
+## 基于
+
+Turbo Agent 基于 DeepSeek Harness（MIT），原作者为 DeepSeek AI。原版权声明保留不变，见 [LICENSE](LICENSE)。
 
 ## 许可证
 

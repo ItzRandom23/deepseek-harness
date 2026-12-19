@@ -1,5 +1,5 @@
-import type { AttachmentId } from '@deepseek-ai/dsh-attachment/types'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import type { AttachmentId } from '@turbo-agent/turbo-attachment/types'
+import { brandString } from '@turbo-agent/turbo-brand'
 // @vitest-environment jsdom
 /**
  * SlotTestRuntime behavior: root declaration + rendering, session
@@ -13,16 +13,16 @@ import { Context } from '@deepseek-ai/cordis'
 import { stubConfigForm } from '../src/config-form.ts'
 import { act, cleanup } from '@testing-library/react'
 import { useSyncExternalStore } from 'react'
-import { createSnapshotStore, defineStore } from '@deepseek-ai/dsh-client-store'
-import { createScope, type SessionReference } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { WorkspaceId } from '@deepseek-ai/dsh-api-workspace-controller/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import { createSnapshotStore, defineStore } from '@turbo-agent/turbo-client-store'
+import { createScope, type SessionReference } from '@turbo-agent/turbo-api-session-controller/client'
+import type { WorkspaceId } from '@turbo-agent/turbo-api-workspace-controller/client'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
 import type {
   GlobalStandardProps, PropsRenderSlots, SessionStandardProps, SlotRendererHost,
-} from '@deepseek-ai/dsh-client-ui-slots/client'
-import { SlotTestRuntime } from '@deepseek-ai/dsh-client-test-runtime'
+} from '@turbo-agent/turbo-client-ui-slots/client'
+import { SlotTestRuntime } from '@turbo-agent/turbo-client-test-runtime'
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@turbo-agent/turbo-client-ui-slots/client' {
   interface SlotMap {
     'trt.panel': { kind: 'single'; scope: 'root'; owner: { label?: string } }
     'trt.chat': { kind: 'single'; scope: 'session' }

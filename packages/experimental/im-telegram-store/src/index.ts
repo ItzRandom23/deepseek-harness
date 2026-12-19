@@ -14,7 +14,7 @@
  * The entry mounts the plugin; the record shapes, the domain, the credential keys and the service object live in
  * [`./store.ts`](./store.ts), which the tests read directly.
  *
- * @module @deepseek-ai/dsh-im-telegram-store
+ * @module @turbo-agent/turbo-im-telegram-store
  */
 
 import type { Context } from '@deepseek-ai/cordis'

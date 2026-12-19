@@ -1,8 +1,8 @@
 /** Translate Messages events while preserving block order and cumulative usage. */
 
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { LlmError, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { ContentBlock, FinishReason, StreamChunk, TokenUsage } from '@deepseek-ai/dsh-llm'
+import { brandString } from '@turbo-agent/turbo-brand'
+import { LlmError, type ToolCallId } from '@turbo-agent/turbo-llm'
+import type { ContentBlock, FinishReason, StreamChunk, TokenUsage } from '@turbo-agent/turbo-llm'
 import { object, replayState } from './replay.ts'
 import type { ReplayBlock } from './replay.ts'
 

@@ -27,7 +27,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import type { ChangeEvent, ReactNode } from 'react'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { JsonValue } from '@turbo-agent/turbo-util-values'
 import { apiKeyFailure } from './apiKey.ts'
 import { ApiKeyInput } from './ApiKeyInput.tsx'
 import { EditorFooter } from './EditorFooter.tsx'
@@ -55,6 +55,25 @@ const NS = 'llm-pi-ai'
  * credential seam with a raw regular expression the user cannot act on.
  */
 const ROUTE_PATTERN = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/
+
+/** The OpenAI-compatible wire protocol every endpoint preset speaks. */
+const OPENAI_COMPLETIONS = 'openai-completions'
+
+/**
+ * Well-known OpenAI-compatible endpoints a first-run user can start from:
+ * picking one prefills route, name, endpoint, and protocol; models still come
+ * from endpoint discovery in the list below.
+ */
+const ENDPOINT_PRESETS: readonly {
+  route: string
+  displayName: string
+  baseURL: string
+  labelKey: 'presetOpenRouter' | 'presetOllama' | 'presetLmStudio'
+}[] = [
+  { route: 'openrouter', displayName: 'OpenRouter', baseURL: 'https://openrouter.ai/api/v1', labelKey: 'presetOpenRouter' },
+  { route: 'ollama', displayName: 'Ollama', baseURL: 'http://localhost:11434/v1', labelKey: 'presetOllama' },
+  { route: 'lm-studio', displayName: 'LM Studio', baseURL: 'http://localhost:1234/v1', labelKey: 'presetLmStudio' },
+]
 
 /**
  * Endpoint examples for protocols whose SDK expects a different base than an
@@ -239,6 +258,29 @@ export function CustomProviderCard(props: CustomProviderCardProps): ReactNode {
 
   return (
     <div ref={card} className={styles['editor']} data-footer-note={failure !== undefined || undefined}>
+      {protocols.includes(OPENAI_COMPLETIONS) && (
+        <div className={styles['field']}>
+          <span className={styles['fieldLabel']}>{t('customPreset')}</span>
+          <div className={styles['presetRow']}>
+            {ENDPOINT_PRESETS.map(preset => (
+              <button
+                key={preset.route}
+                type="button"
+                className={styles['secondaryButton']}
+                disabled={profileDisabled || taken.includes(preset.route)}
+                onClick={() => {
+                  setRoute(preset.route)
+                  setDisplayName(preset.displayName)
+                  setBaseURL(preset.baseURL)
+                  setProtocol(OPENAI_COMPLETIONS)
+                }}
+              >
+                {t(preset.labelKey)}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       {/* The two names of the route sit side by side, as do the protocol and
           the endpoint whose example it decides; a narrow card stacks each pair. */}
       <div className={styles['fieldPair']}>

@@ -1,24 +1,24 @@
 /** Host producer regression: shell results bounded by the real spill policy, observed on the tool result and the PTC dispatch log. */
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { executeModelToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
-import * as PtcToolRegistry from '@deepseek-ai/dsh-tool-registry-ptc'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import { executeModelToolFixture } from '@turbo-agent/turbo-tool-testkit'
+import * as NativeToolRegistry from '@turbo-agent/turbo-tool-registry-native'
+import * as PtcToolRegistry from '@turbo-agent/turbo-tool-registry-ptc'
 import { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { PtcInspectableValue, PtcRuntime } from '@deepseek-ai/dsh-ptc-runtime'
-import type { PtcRunRequest, PtcRunSpec, PtcRunResult } from '@deepseek-ai/dsh-ptc-runtime'
-import { estimateContent } from '@deepseek-ai/dsh-token-meter/estimate'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import { type SessionId } from '@deepseek-ai/dsh-session'
-import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import { createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { type SpillLocator, SpillStore, type SaveTextSpill, type SpillRef } from '@deepseek-ai/dsh-spill'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import * as SpillPolicy from '@deepseek-ai/dsh-spill-policy'
-import { formatSpillNotice } from '@deepseek-ai/dsh-spill-policy/notice'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import type { Agent } from '@turbo-agent/turbo-agent'
+import { PtcInspectableValue, PtcRuntime } from '@turbo-agent/turbo-ptc-runtime'
+import type { PtcRunRequest, PtcRunSpec, PtcRunResult } from '@turbo-agent/turbo-ptc-runtime'
+import { estimateContent } from '@turbo-agent/turbo-token-meter/estimate'
+import type { ToolCallId } from '@turbo-agent/turbo-llm'
+import { type SessionId } from '@turbo-agent/turbo-session'
+import type { Session as SessionInterface } from '@turbo-agent/turbo-session'
+import { createUnpublishedSession, MemorySessionDataService } from '@turbo-agent/turbo-agent-loop-testkit'
+import { type SpillLocator, SpillStore, type SaveTextSpill, type SpillRef } from '@turbo-agent/turbo-spill'
+import { brandString } from '@turbo-agent/turbo-brand'
+import * as SpillPolicy from '@turbo-agent/turbo-spill-policy'
+import { formatSpillNotice } from '@turbo-agent/turbo-spill-policy/notice'
+import SystemPrompt from '@turbo-agent/turbo-system-prompt'
+import ToolRuntime from '@turbo-agent/turbo-tools'
+import { defineContentToolFixture } from '@turbo-agent/turbo-tool-testkit'
 import { describe, expect, it } from 'vitest'
 
 const spillReference = {
@@ -122,7 +122,8 @@ describe.each([
       { outcome: 'terminating signal', marker: '\n[killed by signal: SIGTERM]' },
       { outcome: 'markerless output', marker: '' },
     ])('replaces a spilled $outcome result with a bounded preview and saves the original', async ({ marker }) => {
-      const original = 'HEAD 雪\n'.repeat(200) + marker
+      // Distinct lines: identical consecutive lines are shaped away before retention and would never spill.
+      const original = Array.from({ length: 200 }, (_, index) => `HEAD 雪 ${index}\n`).join('') + marker
       const { content, callId: spilledCallId, saves } = await executeShell(original, nested, name)
       expect(saves).toHaveLength(1)
       expect(saves[0]!.input).toMatchObject({

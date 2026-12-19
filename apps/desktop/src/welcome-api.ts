@@ -1,7 +1,7 @@
 /** Operations available to the isolated native welcome renderer. */
 
-import type { AccountView, SignInAttemptId } from '@deepseek-ai/dsh-deepseek-account/types'
-import type { ProductEventMap } from '@deepseek-ai/dsh-client-product-analytics/types'
+import type { AccountView, SignInAttemptId } from '@turbo-agent/turbo-deepseek-account/types'
+import type { ProductEventMap } from '@turbo-agent/turbo-client-product-analytics/types'
 import type { DesktopLocale } from './locale.ts'
 
 /** Private native welcome channels, installed only while its window exists. */
@@ -10,6 +10,7 @@ export const WELCOME_IPC = {
   analytics: 'dsh-welcome:analytics',
   analyticsEnabled: 'dsh-welcome:analytics-enabled',
   skip: 'dsh-welcome:skip',
+  openProviderSetup: 'dsh-welcome:open-provider-setup',
   start: 'dsh-welcome:start',
   cancel: 'dsh-welcome:cancel',
   copyLink: 'dsh-welcome:copy-link',
@@ -51,6 +52,8 @@ export interface WelcomeOperations {
    * @returns completion after the workspace opens.
    */
   skip(): Promise<void>
+  /** @returns completion after the workspace opens on the Models provider setup. */
+  openProviderSetup(): Promise<void>
 }
 
 /** The renderer receives localized copy, login operations, and safe account snapshots. */

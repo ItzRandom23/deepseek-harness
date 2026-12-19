@@ -6,11 +6,11 @@ import { PassThrough, Writable } from 'node:stream'
 import { Context } from '@deepseek-ai/cordis'
 import type { Converter, RenderImagesRequest } from '@deepseek-ai/libreoffice-kit'
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@turbo-agent/turbo-brand'
 import {
   SubprocessError, SubprocessExecutableNotFoundError, SubprocessRuntime, type SubprocessCollectedOutputs,
   type SubprocessHandle, type SubprocessOutcome, type SubprocessSpawnSpec,
-} from '@deepseek-ai/dsh-subprocess'
+} from '@turbo-agent/turbo-subprocess'
 import OfficeKit, { Config, type OfficeImagesRequest, type OfficeKitSource, type OfficeSourceKey } from '../src/index.ts'
 import { resolveKitModule } from '../src/locate.ts'
 

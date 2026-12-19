@@ -12,7 +12,7 @@ Status: implemented
 
 私有请求 `startCompanion` 接受种类 `app-cast` 和已监听的 Unix socket。Computer use helper 应用连接 socket，以该连接作为标准输入输出启动内置的采集伴随进程，然后确认就绪。macOS 把采集归属于 helper 应用，屏幕录制授权由它的权限页管理。
 
-- **采集归 app-cast 所有。** 两个平台使用 app-cast 的可执行文件和 JSON-lines 协议。Windows 直接启动它。macOS 上 app-cast 使用由 `@deepseek-ai/dsh-cua` 声明、`@deepseek-ai/dsh-cua-macos` 提供的可选服务 `cuaCompanionLauncher`。
+- **采集归 app-cast 所有。** 两个平台使用 app-cast 的可执行文件和 JSON-lines 协议。Windows 直接启动它。macOS 上 app-cast 使用由 `@turbo-agent/turbo-cua` 声明、`@turbo-agent/turbo-cua-macos` 提供的可选服务 `cuaCompanionLauncher`。
 - **独立进程，而非控制进程。** 采集故障不会带走负责释放按住的输入和提供同意的进程。
 - **应用选择可执行文件。** 正式版和开发版的签名应用包都在固定位置内置伴随进程。helper 校验其签名，有团队标识时还要求签名团队一致。
 - **控制连接持有子进程。** 伴随进程传输期间宿主保持控制连接。关闭控制连接会停止并回收子进程。

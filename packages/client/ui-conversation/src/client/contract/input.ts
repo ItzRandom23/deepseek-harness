@@ -7,11 +7,11 @@
  * here owns submission state (phase, claim, attempt).
  */
 import type { Context } from '@deepseek-ai/cordis'
-import type { SessionBinding } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { InboxState } from '@deepseek-ai/dsh-agent/types'
-import type { ObservableSnapshot, SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { Branded } from '@deepseek-ai/dsh-brand'
-import type { QuoteSummary } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { SessionBinding } from '@turbo-agent/turbo-api-session-controller/client'
+import type { InboxState } from '@turbo-agent/turbo-agent/types'
+import type { ObservableSnapshot, SnapshotStore } from '@turbo-agent/turbo-client-store'
+import type { Branded } from '@turbo-agent/turbo-brand'
+import type { QuoteSummary } from '@turbo-agent/turbo-client-ui-primitives/client'
 import type { ArbitrateKey, ArbitrateOutcome, DraftQuote, Occurrence, ReferenceInsert, TokenSpan } from './draft-editor.ts'
 import type { InputSubmitMode, MessageSubmission } from './composer-submission.ts'
 

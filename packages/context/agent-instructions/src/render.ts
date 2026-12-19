@@ -1,7 +1,7 @@
 /**
  * Model-facing workspace instruction rendering within an explicit byte budget.
  *
- * @module @deepseek-ai/dsh-agent-instructions/render
+ * @module @turbo-agent/turbo-agent-instructions/render
  */
 
 import * as nodePath from 'node:path'
@@ -10,7 +10,9 @@ import {
   DEFAULT_AGENTS_HOME_DISPLAY,
   DEFAULT_DSH_HOME_DISPLAY,
   DSH_HOME_ENV,
-} from '@deepseek-ai/dsh-home-paths'
+  TURBO_AGENTS_HOME_ENV,
+  TURBO_HOME_ENV,
+} from '@turbo-agent/turbo-home-paths'
 import type { InstructionFile, LoadedInstructionFile } from './files.ts'
 
 const SYSTEM_REMINDER_OPEN = '<system-reminder>'
@@ -160,9 +162,15 @@ export function displayPathFunctions(path: string): nodePath.PlatformPath {
  * @returns `user-global`, `agents-global`, `.`, or the containing project-relative or absolute directory.
  */
 export function scopeForDisplayPath(displayPath: string): string {
+  // Both the current $TURBO_HOME label and the legacy $DSH_HOME label classify
+  // as user-global: resumed sessions may carry baselines rendered under either,
+  // including the pre-rebrand ~/.dsh default display.
   if (displayPath === `${DEFAULT_DSH_HOME_DISPLAY}/${USER_GLOBAL_FILE}`
+    || displayPath === `~/.dsh/${USER_GLOBAL_FILE}`
+    || displayPath === `$${TURBO_HOME_ENV}/${USER_GLOBAL_FILE}`
     || displayPath === `$${DSH_HOME_ENV}/${USER_GLOBAL_FILE}`) return USER_GLOBAL_DIRECTORY
   if (displayPath === `${DEFAULT_AGENTS_HOME_DISPLAY}/${USER_GLOBAL_FILE}`
+    || displayPath === `$${TURBO_AGENTS_HOME_ENV}/${USER_GLOBAL_FILE}`
     || displayPath === `$${AGENTS_HOME_ENV}/${USER_GLOBAL_FILE}`) return AGENTS_GLOBAL_DIRECTORY
   return displayPathFunctions(displayPath).dirname(displayPath)
 }

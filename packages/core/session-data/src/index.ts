@@ -6,7 +6,7 @@
  * Loading it also augments the `Session` and `SessionStore` interfaces with
  * `readonlyView` and the Store's data construction methods.
  *
- * @module @deepseek-ai/dsh-session-data
+ * @module @turbo-agent/turbo-session-data
  */
 
 import './augment-session.ts'

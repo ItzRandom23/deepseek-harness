@@ -1,13 +1,13 @@
 /** Public plugin management records shared with clients. */
-import type { Branded } from '@deepseek-ai/dsh-brand'
-import type { PluginLocalizedMeta } from '@deepseek-ai/dsh-package-manifest'
-import type { PluginInventoryEntry } from '@deepseek-ai/dsh-host-plugin-inventory/types'
-export type { PluginEntryId } from '@deepseek-ai/dsh-host-plugin-inventory/types'
-import type { PluginEntryId } from '@deepseek-ai/dsh-host-plugin-inventory/types'
-import type {} from '@deepseek-ai/dsh-typert-protocol'
-import type { DetailFailureReason } from '@deepseek-ai/dsh-plugin-detail/types'
+import type { Branded } from '@turbo-agent/turbo-brand'
+import type { PluginLocalizedMeta } from '@turbo-agent/turbo-package-manifest'
+import type { PluginInventoryEntry } from '@turbo-agent/turbo-host-plugin-inventory/types'
+export type { PluginEntryId } from '@turbo-agent/turbo-host-plugin-inventory/types'
+import type { PluginEntryId } from '@turbo-agent/turbo-host-plugin-inventory/types'
+import type {} from '@turbo-agent/turbo-typert-protocol'
+import type { DetailFailureReason } from '@turbo-agent/turbo-plugin-detail/types'
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@turbo-agent/turbo-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** The profile lists no such bundle, or its directory cannot be resolved. */
     'plugin-manager/unknown-bundle': { readonly name: string }

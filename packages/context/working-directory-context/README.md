@@ -3,7 +3,7 @@ description: "Required runtime context that names the Session's working director
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-working-directory-context
+# @turbo-agent/turbo-working-directory-context
 
 English | [中文](README.zh.md)
 
@@ -25,10 +25,10 @@ English | [中文](README.zh.md)
 <a id="use-this-package"></a>
 ## Use this package
 
-Mount this plugin in a composition with `@deepseek-ai/dsh-working-directory` and `@deepseek-ai/dsh-system-prompt`, the two services it injects. It takes no configuration.
+Mount this plugin in a composition with `@turbo-agent/turbo-working-directory` and `@turbo-agent/turbo-system-prompt`, the two services it injects. It takes no configuration.
 
 ```yaml
-- name: '@deepseek-ai/dsh-working-directory-context'
+- name: '@turbo-agent/turbo-working-directory-context'
 ```
 
 The line names the directory `ctx.workingDirectory.get(session)` reports after validation. With the experimental [`dsh-tool-exec-host`](../../experimental/tool-exec-host/README.md) plugin and `allowHostSwitch: false`, an execution host that the Session selected is the Agent's only machine, and the line names the directory on that host instead.

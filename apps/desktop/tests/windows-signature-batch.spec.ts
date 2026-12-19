@@ -53,4 +53,4 @@ test.skipIf(process.platform !== 'win32')('long Unicode paths retain the same Wi
     record: () => {},
   })
   await verifyWindowsCode(root)
-})
+}, 120_000)

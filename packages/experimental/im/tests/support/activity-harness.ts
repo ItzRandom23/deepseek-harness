@@ -5,10 +5,10 @@
  */
 import { Context } from '@deepseek-ai/cordis'
 import { h } from '@deepseek-ai/cordis-plugin-im-core'
-import type { Agent, AgentStatus, AssistantStreamFrame } from '@deepseek-ai/dsh-agent'
-import { ToolCallId, type GenerateOptions, type StreamChunk } from '@deepseek-ai/dsh-llm'
-import type { Session, SessionEvent, SessionId } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-tools'
+import type { Agent, AgentStatus, AssistantStreamFrame } from '@turbo-agent/turbo-agent'
+import { ToolCallId, type GenerateOptions, type StreamChunk } from '@turbo-agent/turbo-llm'
+import type { Session, SessionEvent, SessionId } from '@turbo-agent/turbo-session'
+import type {} from '@turbo-agent/turbo-tools'
 import {
   ImChatKey, ImMessageKey, ImSourceId,
   type ImActivity, type ImActivityChange, type ImChat, type ImMessage, type ImSessionRecord, type ImSessionSpec,

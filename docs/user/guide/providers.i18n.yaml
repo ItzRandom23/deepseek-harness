@@ -12,8 +12,8 @@
   en: 1043fe672fc51d1a
   zh: fdf7974f32be6096
 /configure-models/add-a-custom-model-api:
-  en: 1f55d7d94cbfbd80
-  zh: 94e5a8bc7625d760
+  en: d19248a0459fd6aa
+  zh: fdd0746f1214971b
 /configure-models/add-a-custom-model-api/discover-models:
   en: e0caf0279fcf62c9
   zh: 88f9265d298762c7
@@ -21,20 +21,20 @@
   en: e92ca9bb46f87505
   zh: f392a3c5ad1fea89
 /configure-models/advanced-configuration:
-  en: ad5b204874494aeb
-  zh: b8f589f76e6c00ec
+  en: 5ded765883237b7d
+  zh: 49eef3ab9ce25477
 /configure-models/advanced-configuration/image-input:
   en: ba16bcbc9cbeb53e
   zh: 4d7e45b740d17a7b
 /configure-models/advanced-configuration/deepseek-account-models:
-  en: fc09d02a89b211a7
-  zh: e0f23a8912a24178
+  en: ccc23c41aa69bfa0
+  zh: 5efd4100b6b94e54
 /configure-models/advanced-configuration/reasoning-effort:
   en: 7b63c223a900e9b2
   zh: d947e058f1c16876
 /configure-models/advanced-configuration/request-compatibility:
-  en: cf531ba5fa83ecea
-  zh: 131cd734cfc06091
+  en: f18a20b3d80bc285
+  zh: af521e3ed6ccb85a
 /configure-models/advanced-configuration/providers-supplied-by-a-deployment:
   en: 0b73233f039e4818
   zh: d377cca36fdc812f

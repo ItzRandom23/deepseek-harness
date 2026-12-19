@@ -5,45 +5,45 @@
 /:
   en: 7d93a3d92ee06b47
   zh: 7a50b8fab1133713
-/deepseek-ai-dsh-im-connector:
-  en: 0e39398d4b6c8f38
-  zh: f9da6984bc0123d9
-/deepseek-ai-dsh-im-connector/summary:
-  en: 20ade26c3306ffe4
-  zh: 2a15e71864fbeefb
-/deepseek-ai-dsh-im-connector/table-of-contents:
+/turbo-agent-turbo-im-connector:
+  en: 8cb373d0a34d96fe
+  zh: 98b9d57f676486ba
+/turbo-agent-turbo-im-connector/summary:
+  en: 153b89a1ae646659
+  zh: 0ec11c96a7c7859a
+/turbo-agent-turbo-im-connector/table-of-contents:
   en: d152484eb41ac6b4
   zh: 4ebceb2533647b32
-/deepseek-ai-dsh-im-connector/use-this-package:
-  en: 4e003e94556be642
-  zh: 7a486efa9c46f7cb
-/deepseek-ai-dsh-im-connector/use-this-package/register-a-platform:
-  en: 47f9429ee4f5e8eb
-  zh: c67be8c859e8dc7c
-/deepseek-ai-dsh-im-connector/use-this-package/manage-bots:
+/turbo-agent-turbo-im-connector/use-this-package:
+  en: 88e75abf14ee4aec
+  zh: 1d8178d6a59bcac2
+/turbo-agent-turbo-im-connector/use-this-package/register-a-platform:
+  en: 3224851160aac2b5
+  zh: bc03cc0915940d27
+/turbo-agent-turbo-im-connector/use-this-package/manage-bots:
   en: 9b6aeae54fce3309
   zh: 12791da13e4953b0
-/deepseek-ai-dsh-im-connector/use-this-package/relationship-to-connector-plugins:
+/turbo-agent-turbo-im-connector/use-this-package/relationship-to-connector-plugins:
   en: cba292257d1d88cd
   zh: a4446e3b77edf643
-/deepseek-ai-dsh-im-connector/understand-the-implementation:
+/turbo-agent-turbo-im-connector/understand-the-implementation:
   en: a2ee7a2ba2afd36d
   zh: 198ffa739743a87c
-/deepseek-ai-dsh-im-connector/understand-the-implementation/source-map:
+/turbo-agent-turbo-im-connector/understand-the-implementation/source-map:
   en: 2a08e1bf46a56cd2
   zh: c83928aeff15bea9
-/deepseek-ai-dsh-im-connector/further-exploration:
+/turbo-agent-turbo-im-connector/further-exploration:
   en: 466b40730d6b3538
   zh: fc192bc4d99f9778
-/deepseek-ai-dsh-im-connector/model-experience:
+/turbo-agent-turbo-im-connector/model-experience:
   en: afe4a08d9fb852c0
   zh: 6e62c26e9541a3a6
-/deepseek-ai-dsh-im-connector/model-experience/kv-cache-effect:
+/turbo-agent-turbo-im-connector/model-experience/kv-cache-effect:
   en: 976fbc5fd3b67e6b
   zh: 33f501032c3ba505
-/deepseek-ai-dsh-im-connector/known-limitations-and-deferred-work:
-  en: 0c0b62184f626529
-  zh: 323994ea8203428d
-/deepseek-ai-dsh-im-connector/known-limitations-and-deferred-work/dev-note:
+/turbo-agent-turbo-im-connector/known-limitations-and-deferred-work:
+  en: 94d9b200bbf99444
+  zh: 985eca8cbc85d299
+/turbo-agent-turbo-im-connector/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 4f9f026b33f03db6

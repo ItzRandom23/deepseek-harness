@@ -2,8 +2,8 @@
 
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import { MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
-import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
+import { MAX_TIMER_DELAY_MS } from '@turbo-agent/turbo-timeout'
+import { Remote, TypertRemoteService } from '@turbo-agent/turbo-typert-protocol'
 
 declare module '@deepseek-ai/cordis' {
   interface Context {

@@ -1,8 +1,8 @@
 /** Read-only help stays local to Settings and never changes the selected preset. */
 import { useId, useLayoutEffect, useRef, useState } from 'react'
 import type { KeyboardEvent, ReactNode } from 'react'
-import type { TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { Button, IconCloseOutlineRegular, IconListPenOutlineRegular, MarkdownText, Modal, SegmentedTabs, Tag } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { TranslateNS } from '@turbo-agent/turbo-client-ui-slots/client'
+import { Button, IconCloseOutlineRegular, IconListPenOutlineRegular, MarkdownText, Modal, SegmentedTabs, Tag } from '@turbo-agent/turbo-client-ui-primitives/client'
 import type { AgentPresetSettingsKey } from './locales.ts'
 import css from './PresetGuideDialog.module.css'
 
@@ -20,8 +20,9 @@ const guides = new Map<string, PresetGuide>([
   ['standard', { name: 'presetStandardName', intro: 'guideStandardIntro', explanation: 'guideStandardExplanation', usage: 'guideStandardUsage' }],
   ['chat', { name: 'presetChatName', intro: 'guideChatIntro', explanation: 'guideChatExplanation', usage: 'guideChatUsage' }],
   ['ptc', { name: 'presetPtcName', intro: 'guidePtcIntro', explanation: 'guidePtcExplanation', usage: 'guidePtcUsage' }],
-  ['minimal', { name: 'presetMinimalName', intro: 'guideMinimalIntro', explanation: 'guideMinimalExplanation', usage: 'guideMinimalUsage' }],
-  ['cordis', { name: 'presetCordisName', intro: 'guideCordisIntro', explanation: 'guideCordisExplanation', usage: 'guideCordisUsage' }],
+  ['code-review', { name: 'presetCodeReviewName', intro: 'guideCodeReviewIntro', explanation: 'guideCodeReviewExplanation', usage: 'guideCodeReviewUsage' }],
+  ['docs-writer', { name: 'presetDocsWriterName', intro: 'guideDocsWriterIntro', explanation: 'guideDocsWriterExplanation', usage: 'guideDocsWriterUsage' }],
+  ['log-analyst', { name: 'presetLogAnalystName', intro: 'guideLogAnalystIntro', explanation: 'guideLogAnalystExplanation', usage: 'guideLogAnalystUsage' }],
 ])
 
 /**

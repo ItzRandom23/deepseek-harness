@@ -1,26 +1,27 @@
-import { imageOffloadProjection } from '@deepseek-ai/dsh-compaction-image-offload/projection'
+import { imageOffloadProjection } from '@turbo-agent/turbo-compaction-image-offload/projection'
 import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { MemorySessionDataService, createUnpublishedSession } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { type ToolCallId , createMessage, createToolResultMessage } from '@deepseek-ai/dsh-llm'
-import type { ContentBlock } from '@deepseek-ai/dsh-llm'
+import { brandString } from '@turbo-agent/turbo-brand'
+import { MemorySessionDataService, createUnpublishedSession } from '@turbo-agent/turbo-agent-loop-testkit'
+import { type ToolCallId , createMessage, createToolResultMessage } from '@turbo-agent/turbo-llm'
+import type { ContentBlock } from '@turbo-agent/turbo-llm'
 import {
   type SessionId,
   SessionSeq,
-} from '@deepseek-ai/dsh-session'
-import type { Session } from '@deepseek-ai/dsh-session-store'
-import type { SurfaceEvent } from '@deepseek-ai/dsh-session'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import TokenMeter from '@deepseek-ai/dsh-token-meter'
+} from '@turbo-agent/turbo-session'
+import type { Session } from '@turbo-agent/turbo-session-store'
+import type { SurfaceEvent } from '@turbo-agent/turbo-session'
+import PersistedSessionDataService from '@turbo-agent/turbo-session-data-persisted'
+import SessionProjectionRegistry from '@turbo-agent/turbo-session-projection'
+import TokenMeter from '@turbo-agent/turbo-token-meter'
 import ToolResultPruner, {
   codePointLength,
   DEFAULTS,
   PRUNE_MARKER,
   resolveConfig,
-} from '@deepseek-ai/dsh-compaction-tool-result-pruner'
-import type { ToolResultPruneConfig } from '@deepseek-ai/dsh-compaction-tool-result-pruner'
+} from '@turbo-agent/turbo-compaction-tool-result-pruner'
+import type { ToolResultPruneConfig } from '@turbo-agent/turbo-compaction-tool-result-pruner'
+import { DEDUPE_MARKER } from '../src/config.ts'
 
 const MODEL = 'test-model'
 const SMALL: ToolResultPruneConfig = {
@@ -111,9 +112,13 @@ describe('tool-result pruning configuration', () => {
     const raw = { thresholdChars: 100, headChars: 20, tailChars: 10 }
     const resolved = resolveConfig(raw)
     raw.headChars = 1
-    expect(resolved).toEqual({ thresholdChars: 100, headChars: 20, tailChars: 10 })
+    expect(resolved).toEqual({
+      thresholdChars: 100, headChars: 20, tailChars: 10, dedupeRepeatedResults: false, dedupeMinChars: 40,
+    })
     expect(Object.isFrozen(resolved)).toBe(true)
-    expect(DEFAULTS).toEqual({ thresholdChars: 8192, headChars: 4096, tailChars: 1024 })
+    expect(DEFAULTS).toEqual({
+      thresholdChars: 8192, headChars: 4096, tailChars: 1024, dedupeRepeatedResults: false, dedupeMinChars: 40,
+    })
     expect(Object.isFrozen(DEFAULTS)).toBe(true)
   })
 
@@ -290,5 +295,60 @@ describe('ToolResultPruner session transaction', () => {
     const replay = await createUnpublishedSession(ctx, { id: session.id, seed: session.snapshotEvents() })
     expect(replay.deriveMessages()).toEqual(session.deriveMessages())
     expect(replay.surface.replaceGeneration).toBe(session.surface.replaceGeneration)
+  })
+
+  it('stubs earlier identical results and keeps only the latest when dedupe is on', async () => {
+    const ctx = serviceContext()
+    const session = await createUnpublishedSession(ctx, { id: brandString<SessionId>('dedupe') })
+    const repeated = 'r'.repeat(120)
+    appendToolStep(session, 1, 'first', [{ type: 'text', text: repeated }])
+    appendToolStep(session, 2, 'second', [{ type: 'text', text: repeated }])
+    appendToolStep(session, 3, 'other', [{ type: 'text', text: 'o'.repeat(120) }])
+    session.append('turn/start', { turn: 4 })
+    const wide: ToolResultPruneConfig = {
+      thresholdChars: 100_000, headChars: 4, tailChars: 3, dedupeRepeatedResults: true,
+    }
+    const result = service(wide, ctx).pruneSession(session)
+    expect(result.pruned.map(entry => entry.callId)).toEqual([brandString<ToolCallId>('first')])
+    expect(result.charsRemoved).toBe(120 - codePointLength(DEDUPE_MARKER))
+    const toolTexts = session.deriveMessages()
+      .filter(message => message.role === 'tool')
+      .map(message => message.content.flatMap(block => block.type === 'text' ? [block.text] : []).join(''))
+    expect(toolTexts).toEqual([DEDUPE_MARKER, repeated, 'o'.repeat(120)])
+  })
+
+  it('leaves identical results untouched when dedupe is off or below the minimum size', async () => {
+    const ctx = serviceContext()
+    const off = await createUnpublishedSession(ctx, { id: brandString<SessionId>('dedupe-off') })
+    appendToolStep(off, 1, 'first', [{ type: 'text', text: 'r'.repeat(120) }])
+    appendToolStep(off, 2, 'second', [{ type: 'text', text: 'r'.repeat(120) }])
+    off.append('turn/start', { turn: 3 })
+    const wide: ToolResultPruneConfig = { thresholdChars: 100_000, headChars: 4, tailChars: 3 }
+    expect(service(wide, ctx).pruneSession(off)).toEqual({ pruned: [], charsRemoved: 0 })
+
+    const tiny = await createUnpublishedSession(ctx, { id: brandString<SessionId>('dedupe-tiny') })
+    appendToolStep(tiny, 1, 'first', [{ type: 'text', text: 'tiny repeated' }])
+    appendToolStep(tiny, 2, 'second', [{ type: 'text', text: 'tiny repeated' }])
+    tiny.append('turn/start', { turn: 3 })
+    const dedupe: ToolResultPruneConfig = { ...wide, dedupeRepeatedResults: true }
+    expect(service(dedupe).pruneSession(tiny)).toEqual({ pruned: [], charsRemoved: 0 })
+  })
+
+  it('does not dedupe results containing non-text blocks', async () => {
+    const ctx = serviceContext()
+    const session = await createUnpublishedSession(ctx, { id: brandString<SessionId>('dedupe-image') })
+    const content: ContentBlock[] = [
+      { type: 'text', text: 'i'.repeat(120) },
+      { type: 'image', attachment: {
+        attachmentId: `sha256:${'b'.repeat(64)}` as never, mediaType: 'image/png', bytes: 1, width: 1, height: 1,
+      } },
+    ]
+    appendToolStep(session, 1, 'first', content)
+    appendToolStep(session, 2, 'second', content)
+    session.append('turn/start', { turn: 3 })
+    const wide: ToolResultPruneConfig = {
+      thresholdChars: 100_000, headChars: 4, tailChars: 3, dedupeRepeatedResults: true,
+    }
+    expect(service(wide, ctx).pruneSession(session)).toEqual({ pruned: [], charsRemoved: 0 })
   })
 })

@@ -2,24 +2,24 @@
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write apps/cli/README.md
-/deepseek-ai-dsh:
-  en: ebdc75fa0da18801
-  zh: 5c6cd2554b8f8a98
-/deepseek-ai-dsh/entry-modes:
+/turbo-agent-turbo:
+  en: 738d0f31ac894a2d
+  zh: 8f9d239554111391
+/turbo-agent-turbo/entry-modes:
   en: b39e472a8157a2c8
   zh: e18a5966ffd8693d
-/deepseek-ai-dsh/app-arguments:
+/turbo-agent-turbo/app-arguments:
   en: cc03e6b75206661b
   zh: 99e41f4143198352
-/deepseek-ai-dsh/profiles:
-  en: 28481f38f2c0bfdb
-  zh: bfff66b1061cdd06
-/deepseek-ai-dsh/optional-overlays:
+/turbo-agent-turbo/profiles:
+  en: 5f1b5347175233dc
+  zh: 3dfc7ce4a1d75aa8
+/turbo-agent-turbo/optional-overlays:
   en: bedb55bd3a80599c
   zh: a381da5cd5db885b
-/deepseek-ai-dsh/installed-payload:
+/turbo-agent-turbo/installed-payload:
   en: c8f1ae2b3a9a1850
   zh: 924081b10f6bdc99
-/deepseek-ai-dsh/development:
-  en: 0a289c1235869927
-  zh: a1f473f70036ad37
+/turbo-agent-turbo/development:
+  en: 07f15e21e949c97e
+  zh: a096899aab27af60

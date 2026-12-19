@@ -1,18 +1,18 @@
 /** Agent activation, composition, and initial model route owned by API Session. */
 
-import type {} from '@deepseek-ai/dsh-fs'
+import type {} from '@turbo-agent/turbo-fs'
 import { randomUUID } from 'node:crypto'
 import { mkdir } from 'node:fs/promises'
 import type { Context } from '@deepseek-ai/cordis'
-import type { Agent, AgentOptions, AgentSetup } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-agent-default-model'
-import { installModelSelection } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-agent-preset-registry'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { Session, SessionId } from '@deepseek-ai/dsh-session'
-import { SessionQueryError, type SessionObservation } from '@deepseek-ai/dsh-session-query'
-import { RemoteError, remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
-import type {} from '@deepseek-ai/dsh-typert-registry'
+import type { Agent, AgentOptions, AgentSetup } from '@turbo-agent/turbo-agent'
+import type {} from '@turbo-agent/turbo-agent-default-model'
+import { installModelSelection } from '@turbo-agent/turbo-agent'
+import type {} from '@turbo-agent/turbo-agent-preset-registry'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { Session, SessionId } from '@turbo-agent/turbo-session'
+import { SessionQueryError, type SessionObservation } from '@turbo-agent/turbo-session-query'
+import { RemoteError, remoteErrorOf } from '@turbo-agent/turbo-typert-protocol'
+import type {} from '@turbo-agent/turbo-typert-registry'
 
 /** Cold Session identity absent from persistence. */
 export class ApiSessionNotFound extends Error {}
@@ -471,9 +471,9 @@ export class ApiSessionAgentController {
     const defaults = this.ctx.agentDefaultModel
     // A Session that records no selection or request follows default changes.
     return {
-      get provider() { return defaults.currentSelection().provider },
-      get model() { return defaults.currentSelection().model },
-      get reasoningEffort() { return defaults.currentSelection().reasoningEffort },
+      get provider() { return defaults.currentSelection()?.provider as string },
+      get model() { return defaults.currentSelection()?.model as string },
+      get reasoningEffort() { return defaults.currentSelection()?.reasoningEffort },
     }
   }
 

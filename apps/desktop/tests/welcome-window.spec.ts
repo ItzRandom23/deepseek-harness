@@ -47,6 +47,7 @@ const operations = {
   copySignInLink: async () => undefined,
   saveApiKey: () => Promise.resolve({ ok: true as const }),
   skip: () => Promise.resolve(),
+  openProviderSetup: () => Promise.resolve(),
 }
 
 describe('desktop welcome window', () => {

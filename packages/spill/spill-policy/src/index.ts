@@ -3,36 +3,49 @@
  * Post-execute policies settle before retention; canonical program values
  * remain intact. Missing recovery storage or image pricing keeps the original
  * content and reports the reason through the logger.
- * @module @deepseek-ai/dsh-spill-policy
+ * @module @turbo-agent/turbo-spill-policy
  */
-import type {} from '@deepseek-ai/dsh-tool-registry-ptc'
+import type {} from '@turbo-agent/turbo-tool-registry-ptc'
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import { createUserMessage, resolveImageAttachmentAccess } from '@deepseek-ai/dsh-llm'
-import type { ContentBlock, ImageBlock, LlmImageRequestPrice, ToolCallId } from '@deepseek-ai/dsh-llm'
-import { estimateContent } from '@deepseek-ai/dsh-token-meter/estimate'
-import type { SpillRef } from '@deepseek-ai/dsh-spill'
-import type { PostToolDecision, ToolExecution } from '@deepseek-ai/dsh-tools'
-import type {} from '@deepseek-ai/dsh-attachment'
-import type {} from '@deepseek-ai/dsh-fs'
+import { createUserMessage, resolveImageAttachmentAccess } from '@turbo-agent/turbo-llm'
+import type { ContentBlock, ImageBlock, LlmImageRequestPrice, ToolCallId } from '@turbo-agent/turbo-llm'
+import { estimateContent } from '@turbo-agent/turbo-token-meter/estimate'
+import type { SpillRef } from '@turbo-agent/turbo-spill'
+import type { PostToolDecision, ToolExecution } from '@turbo-agent/turbo-tools'
+import type {} from '@turbo-agent/turbo-attachment'
+import type {} from '@turbo-agent/turbo-fs'
 import type { SpillPolicyExec } from './types.ts'
 import { formatSpillNotice } from './notice.ts'
 import { retainContent } from './retention.ts'
 import type { RetainableBlock } from './retention.ts'
+import { shapeContent } from './shaping.ts'
+import type { ShapingOptions } from './shaping.ts'
 
 export type { SpillPolicyExec } from './types.ts'
 
 /** Optional result-retention budget. */
 export interface Config {
-  /** Maximum estimated tokens in a retained result, including image descriptors and omission notices. Omitted disables retention. */
+  /** Estimated-token cap for retained results, notices included. Omitted disables retention and shaping. */
   maxInlineTokens?: number
+  /** Strip ANSI escape sequences and carriage-return progress updates from text results. Defaults to true. */
+  stripAnsi?: boolean
+  /** Collapse runs of identical consecutive short non-empty lines behind an omission marker. Defaults to true. */
+  collapseDuplicateLines?: boolean
+  /** Longest line length eligible for duplicate collapsing; longer repeated lines stay intact for retention. Defaults to 60. */
+  collapseDuplicateLineMaxLength?: number
 }
 
 /** Cordis plugin identity. */
 export const name = 'spill-policy'
 /** Tools own both model-facing results and PTC dispatch logs. */
 export const inject = ['tools']
-export const Config: z<Config> = z.object({ maxInlineTokens: z.number() })
+export const Config: z<Config> = z.object({
+  maxInlineTokens: z.number(),
+  stripAnsi: z.boolean().default(true),
+  collapseDuplicateLines: z.boolean().default(true),
+  collapseDuplicateLineMaxLength: z.number().default(60),
+})
 
 /** Narrow the model's ordered content without rewriting unsupported blocks. */
 function retainable(content: readonly ContentBlock[]): content is RetainableBlock[] {
@@ -53,6 +66,15 @@ export function apply(ctx: Context, config: Config): void {
     throw new Error(`spill-policy: maxInlineTokens must be a non-negative integer (got ${cap})`)
   }
   const maxTokens = cap
+  const collapseDuplicateLineMaxLength = config.collapseDuplicateLineMaxLength ?? 60
+  if (!Number.isSafeInteger(collapseDuplicateLineMaxLength) || collapseDuplicateLineMaxLength < 1) {
+    throw /* plain-error: Invalid plugin configuration is rejected once at load. */ new Error(`spill-policy: collapseDuplicateLineMaxLength must be a positive integer (got ${collapseDuplicateLineMaxLength})`)
+  }
+  const shaping: ShapingOptions = {
+    stripAnsi: config.stripAnsi ?? true,
+    collapseDuplicateLines: config.collapseDuplicateLines ?? true,
+    collapseDuplicateLineMaxLength,
+  }
 
   /** Price actual request images and their accompanying descriptor text. */
   function pricing(exec: ToolExecution, images: ImageBlock[]): (block: RetainableBlock) => number {
@@ -92,27 +114,33 @@ export function apply(ctx: Context, config: Config): void {
   async function bound(
     exec: ToolExecution, content: ContentBlock[], toolName: string, callId: ToolCallId, label: 'result' | 'dispatch',
   ): Promise<ContentBlock[] | undefined> {
-    if (!retainable(content)) return undefined
+    // Shaping runs before pricing so decoration never spends the budget;
+    // `read` results keep their exact file text. Non-retainable content
+    // still receives shaped text blocks, but no retention.
+    const shaped = toolName === 'read' ? content : shapeContent(content, shaping)
+    if (!retainable(shaped)) return shaped === content ? undefined : shaped as ContentBlock[]
     try {
-      const images = content.filter((block): block is ImageBlock => block.type === 'image')
+      const images = shaped.filter((block): block is ImageBlock => block.type === 'image')
       const price = pricing(exec, images)
-      if (content.reduce((total, block) => total + price(block), 0) <= maxTokens) return undefined
+      if (shaped.reduce((total, block) => total + price(block), 0) <= maxTokens) {
+        return shaped === content ? undefined : shaped
+      }
       const owner = (exec as SpillPolicyExec).agent?.session.header.id
       if (owner === undefined) throw new Error(`no session owner for ${toolName} ${label}`)
       const spillStore = ctx.get('spillStore')
       if (spillStore === undefined) throw new Error('no ctx.spillStore backend loaded')
       const ref: SpillRef = await spillStore.saveText({
         owner: { sessionId: owner }, source: { kind: 'tool', toolName, callId, label },
-        suggestedName: `${toolName}.txt`, content: fullText(content),
+        suggestedName: `${toolName}.txt`, content: fullText(shaped),
       })
-      const totalBytes = content.reduce((total, block) => total + (block.type === 'text' ? Buffer.byteLength(block.text, 'utf8') : 0), 0)
+      const totalBytes = shaped.reduce((total, block) => total + (block.type === 'text' ? Buffer.byteLength(block.text, 'utf8') : 0), 0)
       const notice = (bytes: number, count: number): Extract<RetainableBlock, { type: 'text' }> => ({
         type: 'text', text: formatSpillNotice({ kind: 'exact', count: bytes }, ref, count),
       })
       const worstNotice = notice(totalBytes, images.length)
       const reserved = price(GAP) + price({ type: 'text', text: `\n\n${worstNotice.text}` })
       if (price(worstNotice) > maxTokens) throw new Error(`spill notice for ${toolName} exceeds maxInlineTokens`)
-      const retained = retainContent(content, Math.max(0, maxTokens - reserved), price)
+      const retained = retainContent(shaped, Math.max(0, maxTokens - reserved), price)
       const footer = notice(retained.omittedBytes, retained.omittedImages)
       const result = retained.head.length + retained.tail.length === 0
         ? [footer]

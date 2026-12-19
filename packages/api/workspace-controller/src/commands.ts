@@ -1,10 +1,10 @@
 /** Workspace command implementation and stable Remote failure mapping. */
 
 import type { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { WorkspaceId } from '@deepseek-ai/dsh-workspace/types'
-import type { Workspace } from '@deepseek-ai/dsh-workspace'
+import { brandString } from '@turbo-agent/turbo-brand'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
+import type { WorkspaceId } from '@turbo-agent/turbo-workspace/types'
+import type { Workspace } from '@turbo-agent/turbo-workspace'
 import {
   WorkspaceActiveSessionError,
   WorkspaceActiveSessionsError,
@@ -12,9 +12,9 @@ import {
   WorkspaceMoveInvalidError,
   WorkspaceOrderInvalidError,
   WorkspaceUnknownSessionError,
-} from '@deepseek-ai/dsh-workspace'
-import { errorMessage } from '@deepseek-ai/dsh-error'
-import { RemoteError, remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
+} from '@turbo-agent/turbo-workspace'
+import { errorMessage } from '@turbo-agent/turbo-error'
+import { RemoteError, remoteErrorOf } from '@turbo-agent/turbo-typert-protocol'
 import { workspaceView } from './feed.ts'
 import type {
   WorkspaceArchiveSessionRequest,

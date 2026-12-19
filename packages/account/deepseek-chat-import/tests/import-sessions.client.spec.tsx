@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
-import { allowAllAccess, contextMenuHook, makeTranslate, responsiveHooks, themeHooks } from '@deepseek-ai/dsh-client-test-runtime'
+import { allowAllAccess, contextMenuHook, makeTranslate, responsiveHooks, themeHooks } from '@turbo-agent/turbo-client-test-runtime'
 import { act, cleanup, createEvent, fireEvent, render, within } from '@testing-library/react'
 import { useSyncExternalStore } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { SessionListState, SessionSummary } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { WorkspaceId, WorkspaceSnapshot } from '@deepseek-ai/dsh-api-workspace-controller/client'
-import type { GlobalStandardProps, PropsRenderFactories } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { WorkspacePickerInput } from '@deepseek-ai/dsh-client-ui-workspace/client'
+import type { SessionListState, SessionSummary } from '@turbo-agent/turbo-api-session-controller/client'
+import type { WorkspaceId, WorkspaceSnapshot } from '@turbo-agent/turbo-api-workspace-controller/client'
+import type { GlobalStandardProps, PropsRenderFactories } from '@turbo-agent/turbo-client-ui-slots/client'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
+import type { WorkspacePickerInput } from '@turbo-agent/turbo-client-ui-workspace/client'
 import { ImportToast, type ImportFailureNotice } from '../src/client/ImportToast.tsx'
 import { ImportSessionsRow } from '../src/client/ImportSessions.tsx'
 import type {
@@ -187,7 +187,7 @@ describe('ImportSessionsRow', () => {
   it('shows the title, the description, and the action that opens the dialog', async () => {
     const { view, readHostLimits } = bench()
     expect(view.getByText('Import DeepSeek chats')).toBeTruthy()
-    expect(view.getByText('Import your chats from your DeepSeek account or from a ZIP export of the DeepSeek website, and continue them in DeepSeek Harness.')).toBeTruthy()
+    expect(view.getByText('Import your chats from your DeepSeek account or from a ZIP export of the DeepSeek website, and continue them in Turbo Agent.')).toBeTruthy()
     expect(view.queryByRole('dialog')).toBeNull()
     // Rendering the row sends the Host nothing; opening the import asks once.
     expect(readHostLimits).not.toHaveBeenCalled()

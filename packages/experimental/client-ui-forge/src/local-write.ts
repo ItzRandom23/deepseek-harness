@@ -6,8 +6,8 @@
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type { Session } from '@deepseek-ai/dsh-session'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import type { Session } from '@turbo-agent/turbo-session'
+import { assertNever } from '@turbo-agent/turbo-util-values'
 import { gitUnconfined } from './git.ts'
 import type { Git } from './git.ts'
 import type { FileLayers } from './layers.ts'

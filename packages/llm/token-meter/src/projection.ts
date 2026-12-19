@@ -1,10 +1,10 @@
 /**
  * Pure client-safe token-projection vocabulary.
  *
- * @module @deepseek-ai/dsh-token-meter/projection
+ * @module @turbo-agent/turbo-token-meter/projection
  */
 
-import type { SessionProjectionSummaryExcluded } from '@deepseek-ai/dsh-session-projection/types'
+import type { SessionProjectionSummaryExcluded } from '@turbo-agent/turbo-session-projection/types'
 
 /**
  * Durable cumulative provider usage for a complete session log.
@@ -17,6 +17,12 @@ export interface TokenUsageProjection {
   outputTokens: number
   cacheReadTokens: number
   cacheWriteTokens: number
+  /**
+   * Summed provider-reported billed cost (USD) across attempts that reported
+   * one; absent until any attempt does. Attempts without billed cost
+   * contribute tokens above but no dollars, so this is a floor, not a total.
+   */
+  billedCostUsd?: number | undefined
 }
 
 /**
@@ -51,7 +57,7 @@ export interface ContextPressureProjection {
 
 /**
  * Heuristic composition of the next request's context: what the prompt is
- * made of, not what it costs. All three figures use the meter's fixed
+ * made of, not what it costs. All four figures use the meter's fixed
  * density estimate, so they will not sum to the provider-anchored
  * `projectedTokens`: the estimator systematically underprices CJK text and
  * JSON schemas, which is exactly the error the anchoring in
@@ -63,11 +69,13 @@ export interface ContextBreakdownProjection {
   systemTokens: number
   /** Heuristic tokens of the newest request envelope's tool schemas; 0 before any request. */
   toolsTokens: number
-  /** Heuristic tokens of every other visible surface node. */
+  /** Heuristic tokens of every visible surface node that is neither system nor tool result. */
   messageTokens: number
+  /** Heuristic tokens of surviving tool-result messages. */
+  toolResultTokens: number
 }
 
-declare module '@deepseek-ai/dsh-session-projection/types' {
+declare module '@turbo-agent/turbo-session-projection/types' {
   interface SessionProjectionMap {
     /** Provider-reported usage accumulated across the complete durable log. */
     tokenUsage: TokenUsageProjection

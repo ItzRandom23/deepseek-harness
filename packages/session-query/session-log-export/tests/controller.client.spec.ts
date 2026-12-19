@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { SessionId } from '@turbo-agent/turbo-session/types'
 import {
   downloadUrl, SessionLogDownloadController, sessionLogZipFilename,
 } from '../src/client/controller.ts'
@@ -14,17 +14,17 @@ afterEach(() => {
 
 describe('SessionLogDownloadController', () => {
   it('downloads the host ZIP and publishes one shared success state', async () => {
-    const fetcher = vi.fn(async () => new Response('zip', { status: 200 }))
+    const fetcher = vi.fn(async (_url: string | URL, _init?: RequestInit) => new Response('zip', { status: 200 }))
     const save = vi.fn()
     const controller = new SessionLogDownloadController(fetcher, save)
 
     await controller.download(SID)
 
     expect(fetcher).toHaveBeenCalledOnce()
-    const [route, init] = fetcher.mock.calls[0] as unknown as [string, RequestInit]
+    const [route, init] = fetcher.mock.calls[0]!
     expect(route).toBe(`api/session.export?sessionId=${SID}&includeDescendants=true`)
-    expect(init.method).toBe('HEAD')
-    expect(init.signal).toBeInstanceOf(AbortSignal)
+    expect(init!.method).toBe('HEAD')
+    expect(init!.signal).toBeInstanceOf(AbortSignal)
     expect(save).toHaveBeenCalledWith(
       route,
       'dsh-session-session-export-controller.zip',
@@ -32,6 +32,14 @@ describe('SessionLogDownloadController', () => {
     expect(controller.store.getSnapshot().bySession[SID]).toEqual({
       order: 0, open: true, status: 'success', error: null,
     })
+  })
+
+  it('asks the host to redact when the redacted download is requested', async () => {
+    const fetcher = vi.fn(async (_url: string | URL, _init?: RequestInit) => new Response('zip', { status: 200 }))
+    const controller = new SessionLogDownloadController(fetcher, vi.fn())
+    await controller.download(SID, true)
+    const [route] = fetcher.mock.calls[0]!
+    expect(route).toBe(`api/session.export?sessionId=${SID}&includeDescendants=true&redact=true`)
   })
 
   it('collapses concurrent gestures and preserves a dismissed dialog', async () => {

@@ -1,0 +1,25 @@
+{
+  "feedbackFormUrl": "<FEEDBACK_FORM_URL>",
+  "supportEmail": "<SUPPORT_EMAIL>",
+  "privacyPolicyUrl": "<PRIVACY_POLICY_URL>",
+  "tagline": "Do more with fewer tokens",
+  "aboutTagline": "Build fast. Spend less.",
+  "homeGreetings": [
+    "Ready when you are",
+    "Let's build something",
+    "Full speed ahead"
+  ],
+  "homeBadge": "Beta",
+  "homeAnimation": {
+    "enabled": true,
+    "playOncePerLaunch": true
+  },
+  "store": {
+    "productName": "Turbo Agent",
+    "storeProductId": "9MXRJ813SVRH",
+    "packageIdentityName": "IRInteractiveStudios.TurboAgent",
+    "publisher": "CN=012BB390-D5CA-4AFD-958F-C33F547A48BB",
+    "publisherDisplayName": "IR Interactive Studios",
+    "packageFamilyName": "IRInteractiveStudios.TurboAgent_ez7p41tnvgfsr"
+  }
+}

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { jsonSchemaToTs, renderToolsSdk } from '@deepseek-ai/dsh-tool-registry-ptc/src/ts-types.ts'
-import type { ToolSdkSchema } from '@deepseek-ai/dsh-tool-registry-ptc/src/ts-types.ts'
-import type { JsonSchemaNode } from '@deepseek-ai/dsh-tools/src/json-schema.ts'
-import { parameterSchemaSpecToJsonSchema } from '@deepseek-ai/dsh-tools'
+import { jsonSchemaToTs, renderToolsSdk } from '@turbo-agent/turbo-tool-registry-ptc/src/ts-types.ts'
+import type { ToolSdkSchema } from '@turbo-agent/turbo-tool-registry-ptc/src/ts-types.ts'
+import type { JsonSchemaNode } from '@turbo-agent/turbo-tools/src/json-schema.ts'
+import { parameterSchemaSpecToJsonSchema } from '@turbo-agent/turbo-tools'
 
 describe('jsonSchemaToTs', () => {
   it('maps every unified schema construct', () => {
