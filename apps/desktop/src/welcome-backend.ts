@@ -36,6 +36,18 @@ function record(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
+/** A non-success HTTP answer to one welcome RPC, with the method and status needed for recovery. */
+class DesktopWelcomeHttpError extends Error {
+  /**
+   * @param method - RPC method name.
+   * @param status - HTTP response status.
+   */
+  constructor(readonly method: string, readonly status: number) {
+    super(`desktop welcome: Web request failed (${method} HTTP ${String(status)})`)
+    this.name = 'DesktopWelcomeHttpError'
+  }
+}
+
 /**
  * Connect the native HTTP client to the Desktop Host; every request sends `cookie` explicitly and uses no cookie jar.
  * @param hostUrl - URL of the running Desktop Host; only its origin is used.
@@ -60,7 +72,7 @@ export function connectDesktopWelcome(
       headers: { 'content-type': 'application/json', cookie },
       body: JSON.stringify({ type: 'client-request', rpcId, method, payload: { args: request.args } }),
     })
-    if (!response.ok) throw new Error('desktop welcome: Web request failed')
+    if (!response.ok) throw new DesktopWelcomeHttpError(method, response.status)
     const envelope: unknown = await response.json()
     if (!record(envelope) || envelope.type !== 'server-response' || envelope.rpcId !== rpcId
       || !record(envelope.result) || envelope.result.ok !== true) {
@@ -121,8 +133,15 @@ export function connectDesktopWelcome(
       Object.assign(states, batch)
     }
     if (ref !== undefined && !record(states[ref])) throw new Error('desktop welcome: missing credential metadata')
+    let loggedIn = false
+    try {
+      loggedIn = (await account.state()).status === 'credential-stored'
+    } catch (error) {
+      // The shipped profile has no DeepSeek account service; absence of that optional route is signed out.
+      if (!(error instanceof DesktopWelcomeHttpError) || error.status !== 404) throw error
+    }
     return {
-      loggedIn: (await account.state()).status === 'credential-stored',
+      loggedIn,
       hasApiKey: Object.values(states).some(value => record(value) && value.configured === true),
       writable: ref !== undefined && record(states[ref]) && states[ref].writable === true,
       localePreference: localePreference(namespaces),

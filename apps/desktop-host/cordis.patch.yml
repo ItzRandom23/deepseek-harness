@@ -1,4 +1,4 @@
 - insert:
     - id: remote-config
       name: '@turbo-agent/turbo-remote-config'
-      disabled: false
+      disabled: true

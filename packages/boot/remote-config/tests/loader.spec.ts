@@ -36,13 +36,21 @@ async function boot(root: string, endpoint = 'https://example.test/config', with
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, [
     '- name: cordis:storage', '- name: cordis:json', '  config:', `    root: ${JSON.stringify(join(root, 'storages'))}`,
-    '- name: cordis:domain', '  config:', '    backend: json', '- name: cordis:config', `  disabled: ${row.disabled}`,
+    '- name: cordis:domain', '  config:', '    backend: json', '- name: cordis:config', '  disabled: false',
     '  config:', `    endpoint: ${endpoint}`, '',
   ].join('\n'))
   await ctx.loader.create({ name: 'cordis:include', config: { path: pathToFileURL(configPath).href } })
   await ctx.loader.await()
   return ctx
 }
+
+it('disables the DeepSeek remote-config endpoint in the shipped Desktop profile', async () => {
+  const shipped = load(await readFile(new URL('../../../../apps/desktop-host/cordis.patch.yml', import.meta.url), 'utf8')) as {
+    insert: { id: string; disabled: boolean }[]
+  }[]
+  const row = shipped.flatMap(patch => patch.insert).find(entry => entry.id === 'remote-config')
+  expect(row?.disabled).toBe(true)
+})
 
 it('loads through YAML, persists to the storage root and restores while offline after restart', async () => {
   const root = await mkdtemp(join(tmpdir(), 'dsh-remote-config-'))

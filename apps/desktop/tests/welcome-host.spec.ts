@@ -85,6 +85,26 @@ describe('desktop welcome Web operations', () => {
     expect(host.send.mock.calls[0]![0]).toContain('/api/settings/describe')
   })
 
+  it('treats an absent optional account route as signed out and keeps local-only metadata reads', async () => {
+    const host = transport()
+    const send = vi.fn<NonNullable<Parameters<typeof connectDesktopWelcome>[2]>>(async (input, init) => {
+      const { method } = JSON.parse(init!.body as string) as { method: string }
+      return method === 'account/getState' ? new Response(null, { status: 404 }) : host.send(input, init)
+    })
+    const backend = connectDesktopWelcome(url, cookie, send)
+    expect(await backend.read()).toMatchObject({ loggedIn: false, hasApiKey: false })
+    for (const [input] of send.mock.calls) expect(new URL(input).origin).toBe('http://127.0.0.1:19387')
+  })
+
+  it('does not hide a non-404 account failure', async () => {
+    const host = transport()
+    const send = vi.fn<NonNullable<Parameters<typeof connectDesktopWelcome>[2]>>(async (input, init) => {
+      const { method } = JSON.parse(init!.body as string) as { method: string }
+      return method === 'account/getState' ? new Response(null, { status: 503 }) : host.send(input, init)
+    })
+    await expect(connectDesktopWelcome(url, cookie, send).read()).rejects.toThrow('account/getState HTTP 503')
+  })
+
   it('allows profiles without the official provider and retains custom key detection', async () => {
     const host = transport()
     host.namespaces.splice(0, 1)

@@ -44,6 +44,7 @@ First Turbo Agent release. Turbo Agent is an independent fork of DeepSeek Harnes
 ### Fixed
 
 - Agent teamwork off now stops new agents: with the Agent Teams service mounted, the `subagent`, `subagent_fork`, `workflow`, and external delegation tools are withheld from the model's tool list while the Session's tree has teamwork off, their delegation guidance is dropped, and a direct call is refused with the `TEAMWORK_REQUIRED` error. Agents that already run stay reachable through the control tools, and a composition without the Agent Teams service keeps standalone delegation.
+- Desktop onboarding no longer treats the optional DeepSeek account route (`account/getState`) as required, so the shipped profile reaches its welcome window with no account. The Desktop Host also ships `remote-config` disabled, removing the hard-coded `harness.deepseek.com` configuration request before any provider is configured.
 
 ### Removed
 

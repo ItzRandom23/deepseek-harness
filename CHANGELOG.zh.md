@@ -44,6 +44,7 @@
 ### 已修复
 
 - 关闭智能体团队协同时不再启动新智能体：挂载 Agent Teams 服务后，会话所在树关闭团队协同时，`subagent`、`subagent_fork`、`workflow` 以及外部委派工具不会出现在模型的工具列表中，其委派指引会被移除，直接调用也会以 `TEAMWORK_REQUIRED` 错误被拒绝。已在运行的智能体仍可通过控制工具联系，未挂载 Agent Teams 服务的组合仍保留独立委派能力。
+- 桌面引导不再把可选的 DeepSeek 账号路由（`account/getState`）视为启动必需项，因此随附配置可在没有账号的情况下打开欢迎窗口。Desktop Host 还随附已禁用的 `remote-config`，消除了配置任何提供方之前向硬编码 `harness.deepseek.com` 发出的配置请求。
 
 ### 移除
 
