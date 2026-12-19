@@ -1,6 +1,6 @@
 # Local verification record
 
-Verified 18 December 2026 on Windows x64 with Node 26.15.0 and pnpm 11.28.5, and in Docker Desktop 29.9.2 using the official `node:24.22.3-bookworm` image (Node 24.22.3, pnpm 11.28.5, Linux x64). GitHub Actions is disabled by GitHub on the fork; no CI result is claimed.
+Verified 18-19 December 2026 on Windows x64 with Node 26.15.0 and pnpm 11.28.5, and in Docker Desktop 29.9.2 using the official `node:24.22.3-bookworm` image (Node 24.22.3, pnpm 11.28.5, Linux x64). GitHub Actions is disabled by GitHub on the fork; no CI result is claimed.
 
 The clean clone was created from the local repository at the original audited head and later fast-forwarded through the startup-cleanup fix head and the final generated-catalog head. It was never edited by hand. The Linux clone was first created on the Windows bind mount, then cloned again inside the container filesystem; the bind-mount run was stopped because a single compiler step took over ten minutes. Build and typecheck below ran at the original audited head; lint and coverage ran at the startup-cleanup fix head; frozen-lockfile install, tool-catalog verification, docs build, and docs-fragment verification ran at the final generated-catalog head. Changes after the build head were the startup-cleanup plugin and generated catalogs, the NuGet pins, one lint fix, one error annotation, and the node-tar manifest range; no product behavior outside those changes was edited after coverage started.
 
@@ -13,13 +13,15 @@ The clean clone was created from the local repository at the original audited he
 | `pnpm run typecheck` | 24.22.3 | Linux | Passed; 5/5 gates in 21.61s. Same command also passed 5/5 on Windows Node 26.15.0 after the final code edits. |
 | `pnpm run lint` | 24.22.3 | Linux | First run failed on `packages/plan/plan-mode/src/reasoning-effort.ts:53` (non-null assertion; caused by this branch). Fixed to optional chaining; rerun passed with 0 warnings and 0 errors in 239.6s. |
 | `pnpm run lint` | 26.15.0 | Windows | Passed after the same fix: 0 warnings and 0 errors, 8796 files. |
-| `pnpm run test:coverage` | 24.22.3 | Linux | **Failed**: 3,331 test files passed, 93 failed, 28 skipped; 71,292 tests passed, 255 failed, 1 expected fail, 291 skipped; 2,316.61s. 139 failure messages were Vitest 5-second timeouts, 14 reported `sandbox-unavailable`, and the run overlapped the 83-command verify sweep and Store packaging. Changed-area tests (plan-mode, fs-sandbox, upstream-skills archive, legacy-cleanup, reasoning-effort) all passed. This is not a green coverage result; an isolated rerun is required. |
+| `pnpm run test:coverage` | 24.22.3 | Linux | **Failed on both attempts.** First: 3,331 test files passed, 93 failed, 28 skipped; 71,292 tests passed, 255 failed, 1 expected fail, 291 skipped; 2,316.61s. 139 messages were 5-second timeouts, 14 reported `sandbox-unavailable`, and the run overlapped the verify sweep and Store packaging. Second, in a privileged container with bubblewrap: 3,347 files passed, 79 failed, 26 skipped; 71,349 tests passed, 220 failed, 1 expected fail, 269 skipped; 1,926.32s; 106 timeout messages and no `sandbox-unavailable`. A dependency install for another advisory batch ran during the second run. Changed-area tests passed; this gate is still not green. |
 | `pnpm run test:docs` | 26.15.0 | Windows | Passed; 22/22 gates after the changelog and decision updates. |
 | `pnpm run docs:build` | 24.22.3 | Linux | Passed after 68.12s of page rendering. A Windows attempt failed earlier in esbuild temp cleanup with `Access is denied` while other jobs were running. |
 | `pnpm run verify-doc-site-fragments` | 24.22.3 | Linux | Passed; 5,824 internal references resolve; 213 raw Markdown files and llms.txt emitted. Windows run failed before the docs site existed. |
 | `pnpm run sbom` | 26.15.0 | Windows | Passed; 1,868 CycloneDX components. |
 | `pnpm run verify-production-advisories` | 26.15.0 | Windows | Passed; 0 unaccepted high/critical production advisories. |
 | `gitleaks detect --source . --redact --log-opts=--all --config .gitleaks.toml` | 26.15.0 | Windows | Passed; scanned 517,955,706 bytes in 5m0s, no leaks found. |
+
+After the clean-clone gates, pnpm overrides for the remaining reachable moderate advisories were expanded. On Windows Node 26.15.0 after that change, `pnpm install --frozen-lockfile --ignore-scripts` passed in 1.2s, `pnpm run typecheck` passed 5/5 in 48.42s, and `pnpm audit --prod` reported 0 advisories. A targeted suite over seven affected package directories completed 101 of 103 spec files with no `FAIL` line before the two remaining long files (`linked-resolution-matrix.spec.ts` and `poppler-real.spec.ts`) were stopped after more than 25 minutes. No full coverage or clean-clone build result exists for this final dependency batch.
 
 ## Verify-script sweep
 
@@ -112,4 +114,3 @@ Scripts that need arguments were invoked as defined by the manifest `pnpm run <n
 | `verify-upgrade-guides` | 26.15.0 | Windows | Passed |
 | `verify-v3-event-vocabulary` | 26.15.0 | Windows | Not passing — Command without arguments: requires --source-ref <commit>; not a repository result. |
 | `verify-workflow-guest` | 26.15.0 | Windows | Passed |
-
