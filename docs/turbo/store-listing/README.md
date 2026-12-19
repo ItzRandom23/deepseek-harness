@@ -2,6 +2,10 @@
 
 English only. Values in `<...>` come from `turbo.config.json` and must be resolved by the owner before submission.
 
+## Tagline
+
+UI tagline: “Do more with fewer tokens”. Do not publish “Build fast. Spend less.” or any savings claim in the Store listing until [live-results.md](../live-results.md) contains measured evidence; no savings number is used.
+
 ## Short description
 
 Turbo Agent — a local AI coding harness that works with the model provider you choose.
@@ -29,7 +33,7 @@ Developer tools. Start with English-language markets; more localization is defer
 
 ## What's new for the first release
 
-First Store package for Turbo Agent. Includes provider setup without an account, the feedback link, and the Windows desktop build.
+First Store package for Turbo Agent (Beta). Includes provider setup without an account, the feedback link, and the Windows desktop build.
 
 ## Support and privacy
 

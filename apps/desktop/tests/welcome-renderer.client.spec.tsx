@@ -33,7 +33,7 @@ describe('shipped desktop welcome', () => {
     expect(document.title).toBe(api.messages.welcomeTitle)
     expect(document.querySelector('img')?.getAttribute('src')).toBe('assets/welcome-brand.svg')
     expect(document.querySelector('#welcome-heading')?.textContent).toContain('Turbo Agent')
-    expect(document.querySelector('#welcome-description')?.textContent).toBe('Do more with fewer tokens.')
+    expect(document.querySelector('#welcome-description')?.textContent).toBe('Do more with fewer tokens')
     expect(document.querySelector('#sign-in')).toBeNull()
     expect(document.querySelector('#key-form')).toBeNull()
     expect(document.querySelector('#auth-page')).toBeNull()

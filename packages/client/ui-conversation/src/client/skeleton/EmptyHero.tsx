@@ -4,10 +4,11 @@
 import { useState } from 'react'
 import type { ReactNode, Ref } from 'react'
 import {
-  FISH_LOGO_PATH, FISH_LOGO_VIEWBOX, IconChevronDownOutlineRegular, IconFolderCloseRegular, IconFolderOpenRegular,
+  FISH_LOGO_PATH, FISH_LOGO_VIEWBOX, HOME_COPY, IconChevronDownOutlineRegular, IconFolderCloseRegular, IconFolderOpenRegular,
 } from '@turbo-agent/turbo-client-ui-primitives/client'
 import { workspaceTitleOf } from '@turbo-agent/turbo-util-workspace-path'
 import type { ConversationContentProps } from '../contract/slots.ts'
+import { currentHeroGreeting } from './hero-greeting.ts'
 import css from './HeroShell.module.css'
 
 /** The owner's locale seat type, passed to hero chrome as a plain prop. */
@@ -131,8 +132,9 @@ function HeroFish({ hovering }: { hovering: boolean }) {
  * @param props - see {@link HeroShellProps}.
  * @returns the centered hero element tree.
  */
-export function HeroShell({ t, renderSlot, headline, children }: HeroShellProps) {
+export function HeroShell({ renderSlot, headline, children }: HeroShellProps) {
   const [hovering, setHovering] = useState(false)
+  const [greeting] = useState(currentHeroGreeting)
   return (
     <div className={css.root}>
       <div className={css.stack}>
@@ -154,8 +156,8 @@ export function HeroShell({ t, renderSlot, headline, children }: HeroShellProps)
           </span>
           <span className={css.titleGroup}>
             {/* Own element: keeps the headline text addressable apart from the badge. */}
-            <span>{headline ?? t('hero.headline')}</span>
-            {headline === undefined && <span className={css.previewBadge}>{t('hero.preview')}</span>}
+            <span>{headline ?? greeting}</span>
+            {headline === undefined && <span className={css.previewBadge}>{HOME_COPY.badge}</span>}
           </span>
         </div>
         <div className={css.body}>

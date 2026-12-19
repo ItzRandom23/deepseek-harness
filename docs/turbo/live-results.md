@@ -11,3 +11,7 @@ To run the later benchmark, set a dedicated low-limit key in the environment (fo
 No claim of live token savings or live success parity is made for any optimization. Until that evidence exists, output shaping and repeated-result dedupe remain disabled in the shipped base bundle. Synthetic fixture measurements in the optimization notes are heuristics only.
 
 The local baseline is recorded in [baseline.md](baseline.md); it is keyless evidence of recorded-session shape, not a live success or cost result.
+
+## Claim approval
+
+“Build fast. Spend less.”, “Spend less”, and any similar cost or token-saving claim may appear in the Store listing or README only after this file contains a measured result from a completed live comparison that supports that wording. UI copy alone is not evidence. Until then, do not put a savings number or such a claim in public Store or README copy.

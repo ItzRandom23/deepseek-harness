@@ -17,10 +17,22 @@ const taglineContent = [
   `export const welcomeTagline = '${tagline}'`,
   '',
 ].join('\n')
+const homeCopyTarget = 'packages/client/ui-primitives/src/client/product-copy.generated.ts'
+const quote = value => `'${String(value).replaceAll('\\', '\\\\').replaceAll("'", "\\'").replaceAll('\n', '\\n').replaceAll('\r', '\\r')}'`
+const homeCopyContent = [
+  '/** Generated from turbo.config.json by scripts/gen-product-config.mjs. Do not edit by hand. */',
+  'export const HOME_COPY = {',
+  `  greetings: [${config.homeGreetings.map(quote).join(', ')}],`,
+  `  badge: ${quote(config.homeBadge)},`,
+  `  aboutTagline: ${quote(config.aboutTagline)},`,
+  '} as const',
+  '',
+].join('\n')
 if (process.argv.includes('--check')) {
   const current = readFileSync(target, 'utf8')
   const currentTagline = readFileSync(taglineTarget, 'utf8')
-  if (current !== content || currentTagline !== taglineContent) {
+  const currentHomeCopy = readFileSync(homeCopyTarget, 'utf8')
+  if (current !== content || currentTagline !== taglineContent || currentHomeCopy !== homeCopyContent) {
     console.error(`gen-product-config: generated product config is stale; run pnpm run gen-product-config`)
     process.exitCode = 1
   } else {
@@ -29,5 +41,6 @@ if (process.argv.includes('--check')) {
 } else {
   writeFileSync(target, content)
   writeFileSync(taglineTarget, taglineContent)
+  writeFileSync(homeCopyTarget, homeCopyContent)
   console.log(`gen-product-config: wrote ${target}`)
 }

@@ -1,5 +1,6 @@
 /** About rows for General Settings: attribution and project links. */
 import type { PropsLocale, PropsRuntime } from '@turbo-agent/turbo-client-ui-slots/client'
+import { HOME_COPY } from '@turbo-agent/turbo-client-ui-primitives/client'
 import css from './AboutItem.module.css'
 import { feedbackFormUrl } from './product-links.ts'
 
@@ -20,6 +21,9 @@ const LINKS = [
 export function AboutItem({ t }: PropsRuntime<'settings.general.group.about.item'> & PropsLocale<'settings'>) {
   return (
     <>
+      <div className={css.row}>
+        <div className={css.description}>{HOME_COPY.aboutTagline}</div>
+      </div>
       <div className={css.row}>
         <div className={css.description}>{t('about.basedOn')}</div>
       </div>

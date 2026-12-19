@@ -20,6 +20,11 @@ if (isPlaceholder(config.supportEmail) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(con
   failures.push('supportEmail must be a real email address')
 }
 if (isPlaceholder(config.tagline)) failures.push('tagline must be a non-empty string')
+if (isPlaceholder(config.aboutTagline)) failures.push('aboutTagline must be a non-empty string')
+if (isPlaceholder(config.homeBadge)) failures.push('homeBadge must be a non-empty string')
+if (!Array.isArray(config.homeGreetings) || config.homeGreetings.length === 0 || config.homeGreetings.some(isPlaceholder)) {
+  failures.push('homeGreetings must be a non-empty list of strings')
+}
 const store = config.store ?? {}
 for (const key of ['packageIdentityName', 'publisher', 'publisherDisplayName']) {
   if (isPlaceholder(store[key])) failures.push(`store.${key} is unresolved`)

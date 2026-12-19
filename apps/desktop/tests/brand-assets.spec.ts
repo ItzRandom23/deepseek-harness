@@ -11,7 +11,7 @@ const roots = [
 const oldWordmarkSignature = 'M213.743'
 
 function files(directory: string): string[] {
-  return readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const path = join(directory, entry.name)
     return entry.isDirectory() ? files(path) : [path]
   })
