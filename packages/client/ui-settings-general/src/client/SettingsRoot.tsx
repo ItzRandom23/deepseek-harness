@@ -131,6 +131,17 @@ export function SettingsRoot(props: SettingsRootComponentProps) {
   const { open, activeId } = useStore(state => state)
   const shortcut = useShortcuts(rows => rows.find(row => row.id === 'settings.open'))
   const { close, openSection } = actions
+  useEffect(() => {
+    const openFromHash = (): void => {
+      const match = /^#settings=([a-z0-9-]+)$/u.exec(window.location.hash)
+      if (match === null || match[1] === undefined) return
+      openSection(match[1])
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`)
+    }
+    openFromHash()
+    window.addEventListener('hashchange', openFromHash)
+    return () => { window.removeEventListener('hashchange', openFromHash) }
+  }, [openSection])
   const [requestedOnboarding, setRequestedOnboarding] = useState<string | undefined>()
   const [completedOnboarding, setCompletedOnboarding] = useState<ReadonlySet<string>>(() => new Set())
   const [showRecovery, setShowRecovery] = useState(false)

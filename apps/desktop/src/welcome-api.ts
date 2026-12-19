@@ -10,6 +10,7 @@ export const WELCOME_IPC = {
   analytics: 'dsh-welcome:analytics',
   analyticsEnabled: 'dsh-welcome:analytics-enabled',
   skip: 'dsh-welcome:skip',
+  openProviderSetup: 'dsh-welcome:open-provider-setup',
   start: 'dsh-welcome:start',
   cancel: 'dsh-welcome:cancel',
   copyLink: 'dsh-welcome:copy-link',
@@ -51,6 +52,8 @@ export interface WelcomeOperations {
    * @returns completion after the workspace opens.
    */
   skip(): Promise<void>
+  /** @returns completion after the workspace opens on the Models provider setup. */
+  openProviderSetup(): Promise<void>
 }
 
 /** The renderer receives localized copy, login operations, and safe account snapshots. */

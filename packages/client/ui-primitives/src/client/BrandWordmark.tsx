@@ -1,4 +1,6 @@
 import type { IconProps } from './icons/props.ts'
+import iconUrl from './assets/turbo-agent-icon.svg'
+import { TURBO_AGENT_WORDMARK_PATH } from './brand-wordmark-artwork.ts'
 
 /** Display options for the Turbo Agent wordmark. */
 export interface BrandWordmarkProps extends IconProps {
@@ -27,10 +29,9 @@ export function BrandWordmark({ size = 24, className, includeMark = true, label 
       fill="none"
       aria-hidden="true"
     >
-      {includeMark && <path d="M2 3h24v7h-8v11h-8V10H2V3z" fill="currentColor" transform="translate(0 1.5)" />}
-      <text x={includeMark ? 32 : 0} y="18" fontSize="16" fontWeight="700" fill="currentColor" fontFamily="system-ui, sans-serif">
-        {label}
-      </text>
+      <title>{label}</title>
+      {includeMark && <image href={iconUrl} width="24" height="24" />}
+      <path d={TURBO_AGENT_WORDMARK_PATH} fill="currentColor" />
     </svg>
   )
 }

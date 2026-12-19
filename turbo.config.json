@@ -2,6 +2,7 @@
   "feedbackFormUrl": "<FEEDBACK_FORM_URL>",
   "supportEmail": "<SUPPORT_EMAIL>",
   "privacyPolicyUrl": "<PRIVACY_POLICY_URL>",
+  "tagline": "Do more with fewer tokens.",
   "store": {
     "productName": "Turbo Agent",
     "storeProductId": "9MXRJ813SVRH",

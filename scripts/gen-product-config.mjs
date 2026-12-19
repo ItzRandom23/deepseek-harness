@@ -10,15 +10,24 @@ const content = [
   `export const feedbackFormUrlRaw = '${value}'`,
   '',
 ].join('\n')
+const taglineTarget = 'apps/desktop/src/welcome-config.generated.ts'
+const tagline = String(config.tagline ?? '').replaceAll('\\', '\\\\').replaceAll("'", "\\'").replaceAll('\n', '\\n').replaceAll('\r', '\\r')
+const taglineContent = [
+  '/** Generated from turbo.config.json by scripts/gen-product-config.mjs. Do not edit by hand. */',
+  `export const welcomeTagline = '${tagline}'`,
+  '',
+].join('\n')
 if (process.argv.includes('--check')) {
   const current = readFileSync(target, 'utf8')
-  if (current !== content) {
-    console.error(`gen-product-config: ${target} is stale; run pnpm run gen-product-config`)
+  const currentTagline = readFileSync(taglineTarget, 'utf8')
+  if (current !== content || currentTagline !== taglineContent) {
+    console.error(`gen-product-config: generated product config is stale; run pnpm run gen-product-config`)
     process.exitCode = 1
   } else {
-    console.log('gen-product-config: browser feedback link is in sync with turbo.config.json')
+    console.log('gen-product-config: browser feedback link and welcome tagline are in sync with turbo.config.json')
   }
 } else {
   writeFileSync(target, content)
+  writeFileSync(taglineTarget, taglineContent)
   console.log(`gen-product-config: wrote ${target}`)
 }

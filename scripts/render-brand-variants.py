@@ -8,6 +8,19 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "assets/branding-source/logo-1024.png"
 EXPORTS = ROOT / "assets/branding-source/exports"
 APPX = ROOT / "apps/desktop/build/appx"
+BRAND_SOURCE = ROOT / "assets/branding-source"
+BRAND_DESTINATIONS = (
+    ROOT / "apps/desktop/renderer/assets",
+    ROOT / "apps/web/public",
+    ROOT / "packages/client/ui-brand-official/src/client/assets",
+)
+WORDMARK_ASSETS = (
+    "turbo-agent-icon.svg",
+    "turbo-agent-wordmark-on-light.svg",
+    "turbo-agent-wordmark-on-dark.svg",
+    "turbo-agent-wordmark-mono.svg",
+    "turbo-agent-wordmark-adaptive.svg",
+)
 
 
 def resize(size: tuple[int, int]) -> Image.Image:
@@ -30,6 +43,15 @@ def save_appx(name: str, image: Image.Image) -> None:
 
 
 def main() -> None:
+    for destination in BRAND_DESTINATIONS:
+        destination.mkdir(parents=True, exist_ok=True)
+        for name in WORDMARK_ASSETS:
+            copyfile(BRAND_SOURCE / name, destination / name)
+    copyfile(BRAND_SOURCE / "turbo-agent-wordmark-adaptive.svg", ROOT / "apps/desktop/renderer/assets/welcome-brand.svg")
+    primitives = ROOT / "packages/client/ui-primitives/src/client/assets"
+    primitives.mkdir(parents=True, exist_ok=True)
+    copyfile(BRAND_SOURCE / "turbo-agent-icon.svg", primitives / "turbo-agent-icon.svg")
+
     for size in (16, 24, 32, 44, 48, 50, 64, 71, 128, 150, 180, 192, 256, 310, 512, 1024):
         save(f"icon-{size}.png", resize((size, size)))
 

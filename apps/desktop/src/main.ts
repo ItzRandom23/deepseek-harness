@@ -1466,10 +1466,13 @@ async function main(): Promise<void> {
     })
     return window
   }
-  const enterWorkspace = async ({ activate = true }: { activate?: boolean } = {}): Promise<void> => {
+  const enterWorkspace = async (
+    { activate = true, settingsSection }: { activate?: boolean; settingsSection?: string } = {},
+  ): Promise<void> => {
     if (quitting) return
     const window = mainWindow ?? createMainWindow()
-    await navigateMain(applicationUrl)
+    const workspaceUrl = settingsSection === undefined ? applicationUrl : `${applicationUrl}#settings=${encodeURIComponent(settingsSection)}`
+    await navigateMain(workspaceUrl)
     if (isQuitting() || recovery.active || window.isDestroyed()) return
     if (process.platform === 'win32') window.setBackgroundColor(chromeFallbackFill())
     if (activate) window.show()
@@ -1532,6 +1535,7 @@ async function main(): Promise<void> {
           return { ok: true }
         },
         skip: enterWorkspace,
+        openProviderSetup: () => enterWorkspace({ settingsSection: 'models' }),
       })
       const window = welcomeWindow
       window.once('closed', () => {

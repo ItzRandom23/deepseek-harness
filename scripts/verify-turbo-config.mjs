@@ -19,6 +19,7 @@ for (const key of ['feedbackFormUrl', 'privacyPolicyUrl']) {
 if (isPlaceholder(config.supportEmail) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(config.supportEmail)) {
   failures.push('supportEmail must be a real email address')
 }
+if (isPlaceholder(config.tagline)) failures.push('tagline must be a non-empty string')
 const store = config.store ?? {}
 for (const key of ['packageIdentityName', 'publisher', 'publisherDisplayName']) {
   if (isPlaceholder(store[key])) failures.push(`store.${key} is unresolved`)
