@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write README.md
 /turbo-agent:
-  en: bf2d3300365667b9
-  zh: 0ce31c4e144cd3ee
+  en: a7e0f5d4e7c9a563
+  zh: 64a1bece82d7f311
 /turbo-agent/developer-preview:
   en: 1d91e59ecb3c6d08
   zh: 45bad26db413b050
@@ -27,11 +27,11 @@
   en: 803ca2b11b497bed
   zh: 8b4071eb0e7783ef
 /turbo-agent/differences-from-upstream:
-  en: edbb996f3ce5f15a
-  zh: 8037e59e8fcecbf2
+  en: bb10b59999b3496e
+  zh: 5eec45cebc39958f
 /turbo-agent/token-optimizations:
-  en: 74e7fe76ab363822
-  zh: 5010c2c2b6ed2d2f
+  en: cae6eb44627eb468
+  zh: c675a70ae3661a6f
 /turbo-agent/based-on:
   en: a3087c0498a28550
   zh: 3de0b89347e053a6

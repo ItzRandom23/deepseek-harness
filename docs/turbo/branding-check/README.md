@@ -1,5 +1,7 @@
 # Branding check
 
+English | [中文](README.zh.md)
+
 The rebuilt unpackaged desktop app was launched with a clean profile, blocked external proxy, no account, and no provider. Its live Electron CDP pages were read and captured by Playwright.
 
 - Before the change, the welcome renderer showed the retired DeepSeek whale/wordmark and the Sign in / Add API Key / Set up later choices. The old path was removed with the rewrite.

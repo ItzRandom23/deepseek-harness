@@ -2,7 +2,7 @@
 
 English | [中文](README.zh.md)
 
-Turbo Agent is an open-source agent harness optimized to cut token usage without lowering task success. It is not affiliated with or endorsed by DeepSeek.
+Turbo Agent is an open-source agent harness. It is not affiliated with or endorsed by DeepSeek.
 
 It is built on an **everything-is-a-plugin** architecture and powered by [Cordis](https://github.com/cordiverse/cordis), whose design is described in [_A Programming Paradigm for Spatiotemporal Composability_](https://arxiv.org/abs/2608.25512).
 
@@ -61,9 +61,11 @@ For agents, follow [AGENTS.md](AGENTS.md).
 
 Turbo Agent diverges from upstream DeepSeek Harness in branding (Turbo Agent name, `turbo-agent`/`tbagent` CLI, `~/.turbo` home with `~/.dsh` fallback, no shipped telemetry endpoints, session-log upload opt-in), token optimizations (see below), and compatibility carve-outs (the vendored `@deepseek-ai/cordis` scope and DeepSeek provider routes/keys keep their names so existing settings and sessions keep loading). Session data written by upstream loads unchanged; pre-rebrand plugin-source names in released sessions are still recognized by the format migrations.
 
+Read [How Turbo Agent differs from DeepSeek Harness](docs/turbo/differences-from-upstream.md) for the full comparison.
+
 ## Token optimizations
 
-Turbo Agent ships the token-saving features described in [docs/turbo/optimizations.md](docs/turbo/optimizations.md) — prompt-cache stability, tool-output shaping, compaction-time dedupe, lazy tool loading, and model routing — with measured keyless baselines in [docs/turbo/baseline.md](docs/turbo/baseline.md). Per-turn token accounting (system prompt, tool schemas, history, tool results, cached vs uncached input) is built in via the token meter and shown in the Web UI context meter.
+[docs/turbo/optimizations.md](docs/turbo/optimizations.md) documents prompt-cache stability, tool-output shaping, compaction-time dedupe, lazy tool loading, and model routing, with keyless baselines in [docs/turbo/baseline.md](docs/turbo/baseline.md). The live comparison in [docs/turbo/live-results.md](docs/turbo/live-results.md) was not run, so no live savings or task-success parity is claimed. Per-turn token accounting is shown in the Web UI context meter.
 
 ## Based on
 
