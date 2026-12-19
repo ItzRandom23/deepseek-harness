@@ -10,6 +10,10 @@
     "Full speed ahead"
   ],
   "homeBadge": "Beta",
+  "homeAnimation": {
+    "enabled": true,
+    "playOncePerLaunch": true
+  },
   "store": {
     "productName": "Turbo Agent",
     "storeProductId": "9MXRJ813SVRH",

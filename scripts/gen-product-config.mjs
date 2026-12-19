@@ -25,6 +25,7 @@ const homeCopyContent = [
   `  greetings: [${config.homeGreetings.map(quote).join(', ')}],`,
   `  badge: ${quote(config.homeBadge)},`,
   `  aboutTagline: ${quote(config.aboutTagline)},`,
+  `  homeAnimation: { enabled: ${JSON.stringify(config.homeAnimation.enabled)}, playOncePerLaunch: ${JSON.stringify(config.homeAnimation.playOncePerLaunch)} },`,
   '} as const',
   '',
 ].join('\n')

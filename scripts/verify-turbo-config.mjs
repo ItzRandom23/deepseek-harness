@@ -25,6 +25,8 @@ if (isPlaceholder(config.homeBadge)) failures.push('homeBadge must be a non-empt
 if (!Array.isArray(config.homeGreetings) || config.homeGreetings.length === 0 || config.homeGreetings.some(isPlaceholder)) {
   failures.push('homeGreetings must be a non-empty list of strings')
 }
+if (typeof config.homeAnimation?.enabled !== 'boolean') failures.push('homeAnimation.enabled must be a boolean')
+if (typeof config.homeAnimation?.playOncePerLaunch !== 'boolean') failures.push('homeAnimation.playOncePerLaunch must be a boolean')
 const store = config.store ?? {}
 for (const key of ['packageIdentityName', 'publisher', 'publisherDisplayName']) {
   if (isPlaceholder(store[key])) failures.push(`store.${key} is unresolved`)

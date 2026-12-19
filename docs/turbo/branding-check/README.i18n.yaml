@@ -3,5 +3,5 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/turbo/branding-check/README.md
 /branding-check:
-  en: ecf7c22aba87c120
-  zh: 34fb309da70d2b64
+  en: c39388a63920777f
+  zh: e7626d97fe7cc989

@@ -21,12 +21,15 @@ const HOLES = [
   'sidebar.brand.mark',
   'sidebar.brand.name',
   HERO_HOLE,
+  'conversation.hero.frame',
+  'settings.general.group.display.item',
 ] as const
 
 async function bench(declare = true) {
   const ctx = new Context()
   await ctx.plugin(SlotRegistry).await()
   ctx.provide('locale', new LocaleRuntime(ctx))
+  ctx.provide('theme', {})
   const slots = ctx.get('slots') as SlotRegistry
   const declareHoles = () => slots.register({
     name: 'root',
@@ -45,7 +48,7 @@ describe('official browser-brand plugin', () => {
   })
 
   it('declares the slot registry and locale', () => {
-    expect(inject).toEqual(['slots', 'locale'])
+    expect(inject).toEqual(['slots', 'locale', 'theme'])
   })
 
   it('fills the sidebar brand slots in local builds too', async () => {

@@ -51,6 +51,7 @@ def main() -> None:
     primitives = ROOT / "packages/client/ui-primitives/src/client/assets"
     primitives.mkdir(parents=True, exist_ok=True)
     copyfile(BRAND_SOURCE / "turbo-agent-icon.svg", primitives / "turbo-agent-icon.svg")
+    copyfile(BRAND_SOURCE / "logo-mono.svg", ROOT / "packages/client/ui-chat/src/client/assets/running-mark.svg")
 
     for size in (16, 24, 32, 44, 48, 50, 64, 71, 128, 150, 180, 192, 256, 310, 512, 1024):
         save(f"icon-{size}.png", resize((size, size)))

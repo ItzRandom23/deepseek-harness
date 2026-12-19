@@ -1,6 +1,6 @@
 {
   "name": "@turbo-agent/turbo-client-ui-brand-official",
-  "description": "Official Turbo Agent brand artwork and click-triggered home background",
+  "description": "Official Turbo Agent brand artwork, home bolt animation, and animation preference",
   "version": "0.3.0-rc.1",
   "publishConfig": {
     "access": "public"

@@ -11,3 +11,5 @@
 尚未捕获：About 对话框、系统标题栏、Web 加载屏幕和安装程序/MSIX 图标截图。鲸鱼运行状态资源仍需替换。
 
 `before-home-heading.png` 是带 "Into the Unknown" 和 "Preview" 的旧主页；`home-after.png` 是重新构建的主页，显示配置的启动问候语 "Ready when you are"、"Beta" 徽章和 Turbo Agent 标志。标语移入 `turbo.config.json` 后，深色/浅色欢迎截图已刷新。
+
+`home-bolt-{light,dark}-{start,mid,end}.png` 显示 Turbo Agent 点阵闪电开场动画；`home-bolt-light-reduced.png` 是减弱动态效果状态。实现、测得的渲染器任务耗时及限制见 [home-animation.md](../home-animation.md)。

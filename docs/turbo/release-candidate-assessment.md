@@ -21,7 +21,7 @@ Assessed 19 December 2026 on `turbo-agent-work`. This is a local-evidence assess
 | SBOM | PASS | `pnpm run sbom`: wrote 1,865 components to `.artifacts/sbom.cdx.json`. | agent |
 | Secret scan | NOT REPRODUCED | `gitleaks` is not on PATH in this session. The earlier full-history scan at an older head found no leaks, but that is not a fresh current-head scan. | agent |
 | CI | FAILED / INCOMPLETE | GitHub Actions runs accepted for the current branch head: Node Addon System and Release (vendor) succeeded; Release (dsh) failed in `Dependency layout`; Build PR preview failed in `cloudflare pages preview`; E2E and plugin-compat were skipped; CI, CI Python, CI Windows, and Security were still in progress at observation. | owner / CI |
-| Brand sweep | NOT CLEAN | Retired DeepSeek wordmark path is absent from checked brand assets and the welcome has no sign-in control. The whale running-status APNG/component is still present; other old assets and metadata were not exhaustively rescanned. | agent |
+| Brand sweep | PARTIAL | Source, built Web, and fresh client artifacts contain no whale filenames, signatures, or known hashes after removing stale compiled types. The older TEST MSIX still contains both whale signatures and predates this change; it must be rebuilt. | agent |
 | Store package | NOT REVALIDATED | A prior AppX built and signed with the temporary cert, but trust and install are unverified. A full Store build has not been rerun since the branding and home-copy changes. | agent / owner |
 | Store identity | PASS for reserved fields | `turbo.config.json` has product name, Store product id, package identity, publisher, and publisher display name filled. | owner |
 | Product-goal evidence | PARTIAL | Keyless baselines and optimization documentation exist; `live-results.md` says the live A/B was skipped and no live savings or success parity is claimed. No separate product-goal command result was found. | agent |
@@ -31,8 +31,8 @@ Assessed 19 December 2026 on `turbo-agent-work`. This is a local-evidence assess
 ## Blockers: agent can fix
 
 1. Re-run the full coverage gate at the current head and classify or fix its failures. Earlier red runs are not a pass.
-2. Finish the brand sweep: replace the old running-whale APNG/component, check remaining assets and image metadata, and add current-head evidence.
-3. Rebuild the Store AppX from this head and revalidate its contents and install path after the owner trusts the test certificate.
+2. Finish the brand sweep: re-scan built output after another clean, check remaining image metadata, and confirm the new animation screenshots and evidence.
+3. Rebuild the Store AppX from this head, re-scan its contents, and revalidate its install path after the owner trusts the test certificate.
 4. Obtain a fresh full-history gitleaks result once the binary is available.
 5. Capture the remaining before/after screenshots and refresh the release audit and local-verification record with current-head evidence.
 6. Investigate the failed CI lanes (`Release (dsh)` dependency layout and the PR-preview build) and rerun them after fixes.
