@@ -30,6 +30,7 @@ import { resolveDesktopBuildVersion } from './desktop-build-version.mjs'
 import { resolveDesktopPolicyEnvironment } from './desktop-policy-environment.mjs'
 import { desktopArtifactOutput, desktopTargetBuildPaths, resolveDesktopBuildTarget } from './desktop-build-paths.mjs'
 import { installWindowsDirectoryInstaller } from './windows-directory-installer.mjs'
+import { prepareStoreAppxPayload } from './store-payload.mjs'
 import { preserveWindowsRuntimeSignature, signWindowsCode } from './windows-runtime-signature.mjs'
 import { prepareWindowsAsarUnpack, verifyWindowsAsarUnpack } from './windows-asar-unpack.mjs'
 import { recordPackagingEvent } from './packaging-run.mjs'
@@ -252,6 +253,12 @@ export function createElectronBuilderConfig(
       await verifyDesktopRuntime(buildPaths.dsh, productVersion, { platform: resolvedPlatform, arch: resolvedArch })
       // Unsigned Windows builds skip electron-builder's afterSign hook.
       if (packagesWindows && unsigned) await verifyWindowsAsarUnpack(buildPaths.dsh, resourcesDir, windowsCode)
+      if (storeBuild) {
+        const excluded = prepareStoreAppxPayload(context.appOutDir)
+        if (excluded.length > 0) {
+          console.log(`desktop store: excluded the unreferenced python-docx source template (${String(excluded.length)} OPC-reserved paths)`)
+        }
+      }
     },
     afterSign: async context => {
       if (windowsSigner !== undefined) {

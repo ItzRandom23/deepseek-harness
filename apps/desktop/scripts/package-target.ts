@@ -355,6 +355,14 @@ async function main(): Promise<void> {
     : loadDesktopPackageEnvironment(target.platform, process.env, APP_ROOT, {
       unsigned: invocation.unsigned, prepareOnly: invocation.prepareOnly,
     })
+  if (target.platform === 'win32' && environment.DSH_DESKTOP_STORE_BUILD === '1') {
+    // This host cannot write from Electron Node mode to AppData\Local\Temp; keep disposable build files inside the
+    // writable workspace. Store packaging only; signed Windows distribution keeps the OS-selected temp directory.
+    const tempDirectory = join(APP_ROOT, '.desktop-build', 'store-temp')
+    mkdirSync(tempDirectory, { recursive: true })
+    environment.TEMP = tempDirectory
+    environment.TMP = tempDirectory
+  }
   const productVersion = packageVersion(join(APP_ROOT, 'package.json'), 'desktop package')
   // Release settings come from the selected configuration files, so the version this run publishes is an
   // argument; the environment variable below only carries it to the child processes that build.
